@@ -230,6 +230,7 @@ async def create_audit_job(
             "tolerance": (
                 tolerance if tolerance is not None else manifest_options.get("tolerance", 0.005)
             ),
+            "metric_tolerances": manifest_options.get("metric_tolerances"),
             "extra_artifacts": extras,
         }
         worker = threading.Thread(
@@ -528,6 +529,7 @@ def _infer_project_roles(
                 "prediction_task",
                 "average",
                 "tolerance",
+                "metric_tolerances",
             }
             manifest_options = {
                 key: value for key, value in experiment.items() if key in option_keys

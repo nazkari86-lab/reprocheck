@@ -50,6 +50,11 @@
         "prediction_task": { "enum": ["classification", "regression"] },
         "average": { "enum": ["auto", "binary", "macro", "weighted"] },
         "tolerance": { "type": "number", "minimum": 0 },
+        "metric_tolerances": {
+          "type": "object",
+          "propertyNames": { "minLength": 1 },
+          "additionalProperties": { "type": "number", "minimum": 0 }
+        },
         "artifacts": {
           "type": "object",
           "propertyNames": {

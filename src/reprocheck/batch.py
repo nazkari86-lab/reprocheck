@@ -144,6 +144,7 @@ def _run_experiment(root: Path, experiment: dict[str, Any]) -> AuditReport:
         prediction_task=experiment.get("prediction_task", "classification"),
         average=experiment.get("average", "auto"),
         tolerance=experiment.get("tolerance", 0.005),
+        metric_tolerances=experiment.get("metric_tolerances"),
         extra_artifacts=[
             (role, _resolve_path(root, path)) for role, path in sorted(artifacts.items())
         ],

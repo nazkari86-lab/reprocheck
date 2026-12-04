@@ -290,3 +290,29 @@ def test_cli_runs_real_artifact_study(tmp_path: Path):
     assert result["corpus"]["artifacts"] == 60
     assert result["reprocheck"]["recall"] == 1.0
     assert result["reprocheck"]["precision"] < 1.0
+
+
+def test_cli_applies_different_absolute_tolerances_to_claims(tmp_path: Path):
+    report = tmp_path / "report.md"
+    report.write_text("Accuracy: 0.409\nruntime_seconds: 10.0\n", encoding="utf-8")
+    metrics = tmp_path / "metrics.json"
+    metrics.write_text('{"accuracy": 0.411, "runtime_seconds": 9.97}', encoding="utf-8")
+    output = tmp_path / "audit.json"
+    args = ["audit", "--report", str(report), "--metrics", str(metrics), "--output", str(output)]
+    assert (
+        main(args + ["--metric-tolerance", "acc=0.0005", "--metric-tolerance", "runtime=0.05"]) == 1
+    )
+
+    payload = json.loads(output.read_text())
+    assert {c["claim"]["metric"]: (c["status"], c["tolerance"]) for c in payload["claims"]} == {
+        "accuracy": ("mismatch", 0.0005),
+        "runtime_seconds": ("supported", 0.05),
+    }
+    assert payload["parameters"]["metric_tolerances"] == {
+        "accuracy": 0.0005,
+        "runtime_seconds": 0.05,
+    }
+    assert main(["verify", "--certificate", str(output), "--artifact-dir", str(tmp_path)]) == 0
+
+    assert main(args + ["--metric-tolerance", "acc=0.1", "--metric-tolerance", "accuracy=0.1"]) == 2
+    assert main(args + ["--metric-tolerance", "accuracy=nan"]) == 2

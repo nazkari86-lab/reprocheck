@@ -99,6 +99,14 @@ def build_parser() -> argparse.ArgumentParser:
     )
     audit.add_argument("--average", choices=["auto", "binary", "macro", "weighted"], default="auto")
     audit.add_argument("--tolerance", type=float, default=0.005)
+    audit.add_argument(
+        "--metric-tolerance",
+        action="append",
+        default=[],
+        type=_metric_tolerance_spec,
+        metavar="METRIC=VALUE",
+        help="override the absolute claim-comparison tolerance for a metric",
+    )
     audit.add_argument("--output", type=Path, default=Path("outputs/audit.json"))
     audit.add_argument("--html", type=Path)
 
@@ -920,6 +928,9 @@ def main(argv: list[str] | None = None) -> int:
         else None
     )
     try:
+        metric_tolerances = dict(args.metric_tolerance)
+        if len(metric_tolerances) != len(args.metric_tolerance):
+            raise ValueError("Duplicate --metric-tolerance option")
         report = run_audit(
             report_path=args.report,
             report_selector=args.report_selector,
@@ -940,6 +951,7 @@ def main(argv: list[str] | None = None) -> int:
             average=args.average,
             prediction_task=args.prediction_task,
             tolerance=args.tolerance,
+            metric_tolerances=metric_tolerances,
             extra_artifacts=args.artifact,
         )
     except (OSError, UnicodeDecodeError, ValueError) as error:
@@ -990,6 +1002,16 @@ def _load_calibration(path: Path) -> CalibrationResult:
     ):
         raise ValueError("ML calibration thresholds have unexpected or missing fields")
     return CalibrationResult(**{**payload, "thresholds": SelectiveThresholds(**thresholds)})
+
+
+def _metric_tolerance_spec(value: str) -> tuple[str, float]:
+    metric, separator, threshold = value.partition("=")
+    if separator and metric.strip():
+        try:
+            return metric.strip(), float(threshold)
+        except ValueError:
+            pass
+    raise argparse.ArgumentTypeError("Expected METRIC=VALUE")
 
 
 def _artifact_spec(value: str) -> tuple[str, Path]:

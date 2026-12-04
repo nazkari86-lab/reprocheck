@@ -3,6 +3,7 @@ from __future__ import annotations
 import html
 import re
 from collections import Counter
+from collections.abc import Mapping
 from html.parser import HTMLParser
 from typing import Literal
 
@@ -3768,9 +3769,12 @@ def check_claims(
     tolerance: float,
     evidence_levels: dict[str, Literal["reported", "recomputed"]] | None = None,
     evidence_contexts: dict[str, dict[str, str]] | None = None,
+    *,
+    metric_tolerances: Mapping[str, float] | None = None,
 ) -> list[ClaimCheck]:
     checks: list[ClaimCheck] = []
     for claim in claims:
+        threshold = (metric_tolerances or {}).get(claim.metric, tolerance)
         observed = observed_metrics.get(claim.metric)
         if observed is not None and not _contexts_compatible(
             claim.context, (evidence_contexts or {}).get(claim.metric, {})
@@ -3783,7 +3787,7 @@ def check_claims(
                     status="no_evidence",
                     observed=None,
                     difference=None,
-                    tolerance=tolerance,
+                    tolerance=threshold,
                     evidence_level=None,
                     display_kind=(
                         "percentage" if is_unit_interval_metric(claim.metric) else "scalar"
@@ -3799,10 +3803,10 @@ def check_claims(
         checks.append(
             ClaimCheck(
                 claim=claim,
-                status=matched_status if difference <= tolerance else "mismatch",
+                status=matched_status if difference <= threshold else "mismatch",
                 observed=observed,
                 difference=difference,
-                tolerance=tolerance,
+                tolerance=threshold,
                 evidence_level=evidence_level,
                 display_kind=("percentage" if is_unit_interval_metric(claim.metric) else "scalar"),
             )

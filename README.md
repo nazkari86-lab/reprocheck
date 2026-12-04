@@ -318,6 +318,23 @@ reprocheck verify \
   --artifact-dir examples
 ```
 
+### Claim-comparison tolerances
+
+Use `--metric-tolerance METRIC=VALUE` when a report mixes quantities with
+different units or rounding. Repeat the option to set more than one metric.
+
+```bash
+reprocheck audit --report report.md --metrics metrics.json \
+  --metric-tolerance box_ap=0.0005 --metric-tolerance runtime_seconds=0.05
+```
+
+Tolerances are absolute and use ReproCheck's normalized units. A value of
+`0.0005` on a rate equals 0.05 percentage points. An experiment in
+`reprocheck.json` can use the same settings with
+`"metric_tolerances": {"box_ap": 0.0005, "runtime_seconds": 0.05}`.
+Every claim check records its effective tolerance. The global `--tolerance`
+still applies to other claims and to conflicts between evidence sources.
+
 ## Authenticated signatures
 
 Generate an encrypted Ed25519 key once. The password is read from an

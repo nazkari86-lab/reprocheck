@@ -309,3 +309,30 @@ def test_project_manifest_forwards_near_duplicate_configuration(tmp_path: Path):
     child = json.loads((output / "near.audit.json").read_text(encoding="utf-8"))
     assert child["parameters"]["near_method"] == "hybrid_lexical_v1"
     assert child["leakage"]["near_overlap_test_rows"] == 1
+
+
+def test_project_manifest_forwards_metric_tolerances(tmp_path: Path):
+    (tmp_path / "report.md").write_text("Accuracy: 0.409\n", encoding="utf-8")
+    (tmp_path / "metrics.json").write_text('{"accuracy": 0.411}', encoding="utf-8")
+    manifest = tmp_path / "project.json"
+    manifest.write_text(
+        json.dumps(
+            {
+                "schema_version": "reprocheck.project.v1",
+                "experiments": [
+                    {
+                        "id": "precision",
+                        "report": "report.md",
+                        "metrics": "metrics.json",
+                        "metric_tolerances": {"accuracy": 0.0005},
+                    }
+                ],
+            }
+        ),
+        encoding="utf-8",
+    )
+    output = tmp_path / "output"
+    assert main(["check", str(manifest), "--output-dir", str(output)]) == 1
+    audit = json.loads((output / "precision.audit.json").read_text())
+    assert audit["claims"][0]["status"] == "mismatch"
+    assert audit["claims"][0]["tolerance"] == 0.0005

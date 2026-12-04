@@ -1,7 +1,8 @@
 from __future__ import annotations
 
-from collections.abc import Callable
+from collections.abc import Callable, Mapping
 from datetime import UTC, datetime
+import math
 from pathlib import Path
 import re
 
@@ -12,7 +13,7 @@ from .detection import detection_evidence
 from .evidence_graph import build_evidence_graph
 from .evidence import load_metric_evidence, metric_evidence_from_predictions
 from .leakage import audit_csv_splits
-from .metric_names import AVERAGED_CLASSIFICATION_METRICS
+from .metric_names import AVERAGED_CLASSIFICATION_METRICS, canonical_metric
 from .models import AuditReport, MetricObservation
 from .notebook import audit_notebook
 from .provenance import describe_artifact
@@ -43,13 +44,22 @@ def run_audit(
     average: str = "auto",
     prediction_task: str = "classification",
     tolerance: float = 0.005,
+    metric_tolerances: Mapping[str, float] | None = None,
     extra_artifacts: list[tuple[str, Path]] | None = None,
     progress_callback: ProgressCallback | None = None,
 ) -> AuditReport:
     if (train_path is None) != (test_path is None):
         raise ValueError("train and test files must be supplied together")
-    if tolerance < 0:
-        raise ValueError("tolerance must be non-negative")
+    if not math.isfinite(tolerance) or tolerance < 0:
+        raise ValueError("tolerance must be finite and non-negative")
+    claim_tolerances: dict[str, float] = {}
+    for metric, threshold in (metric_tolerances or {}).items():
+        name = canonical_metric(metric)
+        if not name or isinstance(threshold, bool) or not math.isfinite(threshold) or threshold < 0:
+            raise ValueError(f"Invalid metric tolerance for {metric!r}")
+        if name in claim_tolerances:
+            raise ValueError(f"Duplicate metric tolerance for {name!r}")
+        claim_tolerances[name] = threshold
 
     artifacts = [describe_artifact(report_path, "report")]
     for role, path in extra_artifacts or []:
@@ -173,6 +183,7 @@ def run_audit(
         tolerance,
         evidence_levels={name: item.evidence_level for name, item in metric_evidence.items()},
         evidence_contexts={name: item.context for name, item in metric_evidence.items()},
+        metric_tolerances=claim_tolerances,
     )
     findings: list[dict[str, object]] = []
     findings.extend(evidence_conflicts)
@@ -279,6 +290,8 @@ def run_audit(
             {"role": role, "filename": path.name} for role, path in extra_artifacts or []
         ],
     }
+    if claim_tolerances:
+        parameters["metric_tolerances"] = claim_tolerances
     status = "needs_review" if findings else "passed"
     _emit_progress(
         progress_callback,
