@@ -1211,3 +1211,21 @@ def test_qualified_f1_names_survive_extraction(report: str):
         ("macro_f1", pytest.approx(0.4737)),
         ("weighted_f1", pytest.approx(0.8526)),
     ]
+
+
+def test_approximate_accuracy_inside_parentheses_preserves_tilde():
+    claims = extract_claims("The models have similar overall accuracy (~100%).")
+    assert [(claim.metric, claim.value) for claim in claims] == [("accuracy", 1.0)]
+
+
+def test_wrk_stats_keep_original_evidence_even_if_a_table_repeats_it():
+    claims = extract_claims(
+        "    Latency     0.94ms    2.47ms 206.34ms   99.64%\n\n"
+        "| Metric | First | Second |\n"
+        "| --- | --- | --- |\n"
+        "| Max Latency | 206.34 ms | 36.50 ms |\n"
+        "| Avg Latency | 0.94 ms | 1.92 ms |"
+    )
+    observed = {claim.metric: claim.value for claim in claims if claim.line == 1}
+    assert observed["avg_latency_seconds"] == pytest.approx(0.00094)
+    assert observed["max_latency_seconds"] == pytest.approx(0.20634)

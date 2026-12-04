@@ -750,6 +750,7 @@ def extract_claims(text: str) -> list[Claim]:
         for claim in claims
         if claim.context
         or (claim.metric, claim.value) not in structured_pairs
+        or _WRK_LATENCY_RE.fullmatch(claim.raw_text) is not None
         or not re.search(
             r"\b(?:success|runtime|duration|memory|latency|time)\b", claim.raw_text, re.I
         )
@@ -1995,7 +1996,9 @@ def _extract_general_result_claims(text: str) -> list[Claim]:
                 percent=bool(match.group("percent")),
             )
             claims.append(Claim(metric, value, raw_line, line_number))
-        for match in _APPROXIMATE_METRIC_RE.finditer(metric_line):
+        for match in _APPROXIMATE_METRIC_RE.finditer(
+            _averaged_metric_tokens(_balanced_metric_tokens(raw_line))
+        ):
             metric = canonical_metric(match.group("metric"))
             claims.append(
                 Claim(metric, _parse_number(match.group("value")) / 100, raw_line, line_number)
