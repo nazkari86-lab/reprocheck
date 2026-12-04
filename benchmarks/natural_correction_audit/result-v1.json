@@ -1,0 +1,1213 @@
+{
+  "evaluator": {
+    "version": "0.30.7",
+    "wheel_sha256": "acd38ca8fcb4aaa8fc39eb88392339937d47db03d625ad6cb25ff946f84124fe"
+  },
+  "protocol_sha256": "83d3fea02c1769d889473963c5325621b03e4c3ad4119007fff2c8ebb7cb6021",
+  "rows": [
+    {
+      "after": {
+        "default": "supported",
+        "precision_matched": "supported",
+        "report_only": "no_evidence",
+        "source_line": 27,
+        "source_sha256": "3fa80f6fbd8a7e3eb4e31494ba9a36c8a7f43cb6393baf7396252fbf5e2fd76e",
+        "value": 0.396
+      },
+      "before": {
+        "default": "mismatch",
+        "precision_matched": "mismatch",
+        "report_only": "no_evidence",
+        "source_line": 27,
+        "source_sha256": "4748728075af4c44d35bd9409f6ede66e1c8bf6ff645adf7660bebccad0607ca",
+        "value": 0.496
+      },
+      "case": "mmdet-fpg-box-ap",
+      "evidence_files": {
+        "benchmarks/upstream_corrections/sources/mmdet-fpg-box-ap.evidence.jsonl": "9c2221e36049a88112c1d84486db36d92396c162361007255435184f9de560c0"
+      },
+      "evidence_type": "published_evaluation_log",
+      "metric": "box_ap",
+      "reference": 0.396,
+      "source": "https://github.com/open-mmlab/mmdetection/pull/9041",
+      "tolerance": 0.0005
+    },
+    {
+      "after": {
+        "default": "supported",
+        "precision_matched": "supported",
+        "report_only": "no_evidence",
+        "source_line": 28,
+        "source_sha256": "036b73f39c2626c058b2829109a1959cb8f2185bd3b5a9fc7c8b09b9e79ff794",
+        "value": 0.41100000000000003
+      },
+      "before": {
+        "default": "supported",
+        "precision_matched": "mismatch",
+        "report_only": "no_evidence",
+        "source_line": 28,
+        "source_sha256": "9bef352100f069cca4797140796345ac1a8f000bdd61c957a8ec8bbbb8eb7822",
+        "value": 0.409
+      },
+      "case": "mmdet-conditional-detr-box-ap",
+      "evidence_files": {
+        "benchmarks/upstream_corrections/sources/mmdet-conditional-detr-box-ap.evidence.jsonl": "eacc60bb4b1ad8906120f7980e281494039a60b191f52f1de613f3071e56f52b"
+      },
+      "evidence_type": "published_evaluation_log",
+      "metric": "box_ap",
+      "reference": 0.411,
+      "source": "https://github.com/open-mmlab/mmdetection/pull/9889",
+      "tolerance": 0.0005
+    },
+    {
+      "after": {
+        "default": "supported",
+        "precision_matched": "supported",
+        "report_only": "no_evidence",
+        "source_line": 122,
+        "source_sha256": "5f4e00fbc11b20454ef3fa709b9659dd74212f5fc42c297e07aa49782dbfc327",
+        "value": 0.5165
+      },
+      "before": {
+        "default": "mismatch",
+        "precision_matched": "mismatch",
+        "report_only": "no_evidence",
+        "source_line": 122,
+        "source_sha256": "4aa3d415bf2b081617cc1cac4453b50a7b01c2db08e13d7c4eefb63e6484df20",
+        "value": 0.5216
+      },
+      "case": "mmseg-segmenter-results",
+      "evidence_files": {
+        "benchmarks/upstream_corrections/sources/mmseg-segmenter-results.evidence.jsonl": "e908dc084edc3020bfe61d47356e3b618404fa24539ddd1c5b5f881875a1c061"
+      },
+      "evidence_type": "published_evaluation_log",
+      "metric": "miou",
+      "reference": 0.5165,
+      "source": "https://github.com/open-mmlab/mmsegmentation/pull/1695",
+      "tolerance": 5e-05
+    },
+    {
+      "after": {
+        "default": "supported",
+        "precision_matched": "supported",
+        "report_only": "no_evidence",
+        "source_line": 78,
+        "source_sha256": "80fda6e1b6e2046d11dcddf0c75173fd9be524232ec36b03698d503a21810893",
+        "value": 0.5013000000000001
+      },
+      "before": {
+        "default": "supported",
+        "precision_matched": "mismatch",
+        "report_only": "no_evidence",
+        "source_line": 78,
+        "source_sha256": "840ecb19f1cbee6a2f15f991e487ba624080a7d07d3580ede7cc0d1b43ebd5a2",
+        "value": 0.5031
+      },
+      "case": "mmseg-swin-result",
+      "evidence_files": {
+        "benchmarks/upstream_corrections/sources/mmseg-swin-result.evidence.jsonl": "59b259646279b957567359555ebcd069f08b16bcbe85779bd62e2d94714017ab"
+      },
+      "evidence_type": "published_evaluation_log",
+      "metric": "miou",
+      "reference": 0.5013,
+      "source": "https://github.com/open-mmlab/mmsegmentation/pull/2113",
+      "tolerance": 5e-05
+    },
+    {
+      "after": {
+        "default": "supported",
+        "precision_matched": "supported",
+        "report_only": "no_evidence",
+        "source_line": 30,
+        "source_sha256": "2ea202d5878caea56d71be689a0079770bcbfef778818d37c714b370f4ee70b5",
+        "value": 0.653
+      },
+      "before": {
+        "default": "mismatch",
+        "precision_matched": "mismatch",
+        "report_only": "no_evidence",
+        "source_line": 30,
+        "source_sha256": "009df07add260cde379e240f6d8c896f4335d6fc11afd2f015aee69b22b0350d",
+        "value": 0.58
+      },
+      "case": "mmdet3d-second-waymo-results",
+      "evidence_files": {
+        "benchmarks/upstream_corrections/sources/mmdet3d-second-waymo-results.evidence.jsonl": "56a6374a35e581e25a73b269186f073940af0de41a977ee0f84e06be05ce4794"
+      },
+      "evidence_type": "published_evaluation_log",
+      "metric": "map_l1",
+      "reference": 0.65301,
+      "source": "https://github.com/open-mmlab/mmdetection3d/pull/363",
+      "tolerance": 0.0005
+    },
+    {
+      "after": {
+        "default": "supported",
+        "precision_matched": "supported",
+        "report_only": "no_evidence",
+        "source_line": 51,
+        "source_sha256": "a0de0079db7d81a210a36721057c48052c72689eb82fe0215ac341a762c40189",
+        "value": 8.0
+      },
+      "before": {
+        "default": "mismatch",
+        "precision_matched": "mismatch",
+        "report_only": "no_evidence",
+        "source_line": 51,
+        "source_sha256": "236ed28b41f69c607234e2fbd24c56105e084c3bd9978fba7c5b69184474d902",
+        "value": 60.0
+      },
+      "case": "envio-hyperindex-benchmark",
+      "evidence_files": {
+        "benchmarks/upstream_corrections/sources/envio-hyperindex-benchmark.evidence.md": "365ffc81e4dab179107484accd74cbfb7a1af275db3d348abb387b1c3c9ac22f"
+      },
+      "evidence_type": "separate_benchmark_report",
+      "metric": "runtime_seconds",
+      "reference": 8.0,
+      "source": "https://github.com/enviodev/docs/pull/944",
+      "tolerance": 0.5
+    },
+    {
+      "after": {
+        "default": "verified",
+        "precision_matched": "verified",
+        "report_only": "no_evidence",
+        "source_line": 501,
+        "source_sha256": "7cf3702f7b125a4739acb3d3236e171e230367acc03092ad13e21e21d6531a7f",
+        "value": 0.2981
+      },
+      "before": {
+        "default": "verified",
+        "precision_matched": "mismatch",
+        "report_only": "no_evidence",
+        "source_line": 471,
+        "source_sha256": "a1acb2b40c7c235451d6ab2191376e17a0e62bd3b4a27a383a561493a2d527bb",
+        "value": 0.2986
+      },
+      "case": "popoto-locomo-gold-blind-scoring",
+      "evidence_files": {
+        "benchmarks/upstream_discovery_v4/raw_evidence/popoto-locomo-gold-blind-scoring--tests__benchmarks__results__external__locomo_20260807.json": "90d839c02913583cfcbf544f1ba76519352dbd9faf67be7e30698b6fe92435ce"
+      },
+      "evidence_type": "row_derived_reference",
+      "metric": "recall_1",
+      "reference": 0.2980866062437059,
+      "source": "https://github.com/tomcounsell/popoto/pull/528",
+      "tolerance": 5e-05
+    },
+    {
+      "after": {
+        "default": "verified",
+        "precision_matched": "verified",
+        "report_only": "no_evidence",
+        "source_line": 502,
+        "source_sha256": "7cf3702f7b125a4739acb3d3236e171e230367acc03092ad13e21e21d6531a7f",
+        "value": 0.5302
+      },
+      "before": {
+        "default": "mismatch",
+        "precision_matched": "mismatch",
+        "report_only": "no_evidence",
+        "source_line": 472,
+        "source_sha256": "a1acb2b40c7c235451d6ab2191376e17a0e62bd3b4a27a383a561493a2d527bb",
+        "value": 0.5534
+      },
+      "case": "popoto-locomo-gold-blind-scoring",
+      "evidence_files": {
+        "benchmarks/upstream_discovery_v4/raw_evidence/popoto-locomo-gold-blind-scoring--tests__benchmarks__results__external__locomo_20260807.json": "90d839c02913583cfcbf544f1ba76519352dbd9faf67be7e30698b6fe92435ce"
+      },
+      "evidence_type": "row_derived_reference",
+      "metric": "recall_5",
+      "reference": 0.5302114803625377,
+      "source": "https://github.com/tomcounsell/popoto/pull/528",
+      "tolerance": 5e-05
+    },
+    {
+      "after": {
+        "default": "verified",
+        "precision_matched": "verified",
+        "report_only": "no_evidence",
+        "source_line": 503,
+        "source_sha256": "7cf3702f7b125a4739acb3d3236e171e230367acc03092ad13e21e21d6531a7f",
+        "value": 0.6017
+      },
+      "before": {
+        "default": "mismatch",
+        "precision_matched": "mismatch",
+        "report_only": "no_evidence",
+        "source_line": 473,
+        "source_sha256": "a1acb2b40c7c235451d6ab2191376e17a0e62bd3b4a27a383a561493a2d527bb",
+        "value": 0.64
+      },
+      "case": "popoto-locomo-gold-blind-scoring",
+      "evidence_files": {
+        "benchmarks/upstream_discovery_v4/raw_evidence/popoto-locomo-gold-blind-scoring--tests__benchmarks__results__external__locomo_20260807.json": "90d839c02913583cfcbf544f1ba76519352dbd9faf67be7e30698b6fe92435ce"
+      },
+      "evidence_type": "row_derived_reference",
+      "metric": "recall_10",
+      "reference": 0.6017119838872105,
+      "source": "https://github.com/tomcounsell/popoto/pull/528",
+      "tolerance": 5e-05
+    },
+    {
+      "after": {
+        "default": "verified",
+        "precision_matched": "verified",
+        "report_only": "no_evidence",
+        "source_line": 504,
+        "source_sha256": "7cf3702f7b125a4739acb3d3236e171e230367acc03092ad13e21e21d6531a7f",
+        "value": 0.4005
+      },
+      "before": {
+        "default": "mismatch",
+        "precision_matched": "mismatch",
+        "report_only": "no_evidence",
+        "source_line": 474,
+        "source_sha256": "a1acb2b40c7c235451d6ab2191376e17a0e62bd3b4a27a383a561493a2d527bb",
+        "value": 0.4124
+      },
+      "case": "popoto-locomo-gold-blind-scoring",
+      "evidence_files": {
+        "benchmarks/upstream_discovery_v4/raw_evidence/popoto-locomo-gold-blind-scoring--tests__benchmarks__results__external__locomo_20260807.json": "90d839c02913583cfcbf544f1ba76519352dbd9faf67be7e30698b6fe92435ce"
+      },
+      "evidence_type": "row_derived_reference",
+      "metric": "mrr",
+      "reference": 0.40050596139472144,
+      "source": "https://github.com/tomcounsell/popoto/pull/528",
+      "tolerance": 5e-05
+    },
+    {
+      "after": {
+        "default": "verified",
+        "precision_matched": "verified",
+        "report_only": "no_evidence",
+        "source_line": 13,
+        "source_sha256": "0d6f2954fb6de8802ba4a20a0e4eca5dfd63471f84d539f16186b9e3bde68619",
+        "value": 0.892
+      },
+      "before": {
+        "default": "mismatch",
+        "precision_matched": "mismatch",
+        "report_only": "no_evidence",
+        "source_line": 13,
+        "source_sha256": "0297e66433d53575b8ae403c4a2ef4f6d944fd3d9c683c9873d3cf6da4b1fb56",
+        "value": 0.818
+      },
+      "case": "lore-esbuild-ground-truth-correction",
+      "evidence_files": {
+        "benchmarks/upstream_discovery_v4/raw_evidence/lore-esbuild-ground-truth-correction--docs__benchmark-results__esbuild.json": "203546e2d0d5ef7c84559dea4e918525c4840680d5d4bcc28cb56dc303aedd4d",
+        "benchmarks/upstream_discovery_v4/raw_evidence/lore-esbuild-ground-truth-correction--docs__benchmark-results__fastapi.json": "230173865c9e33d1a5106f01b9f305e15633a8cf4db1008ed200147d5c060b10",
+        "benchmarks/upstream_discovery_v4/raw_evidence/lore-esbuild-ground-truth-correction--docs__benchmark-results__jackson-databind.json": "75c7db55266099e7f6fccfdbe8a2995e6cbeb71b6af65b233671dd462b0d6119",
+        "benchmarks/upstream_discovery_v4/raw_evidence/lore-esbuild-ground-truth-correction--docs__benchmark-results__lore-self.json": "be354738965199210f7621266e7d1e908034015dd81b476d4e9f1f70635178af",
+        "benchmarks/upstream_discovery_v4/raw_evidence/lore-esbuild-ground-truth-correction--docs__benchmark-results__postgres.json": "9525c23ea715477f0fb93fc44676d7cb72cb7a549622020b9daa70178dc8d315",
+        "benchmarks/upstream_discovery_v4/raw_evidence/lore-esbuild-ground-truth-correction--docs__benchmark-results__zod.json": "f6fd7baf9c7f2f12529cccfe3e2a2154e8bb89e50ea8a6d2cf62feab03cfaa63"
+      },
+      "evidence_type": "row_derived_reference",
+      "metric": "success_rate_control",
+      "reference": 0.8923076923076924,
+      "source": "https://github.com/jafreck/Lore/pull/240",
+      "tolerance": 0.0005
+    },
+    {
+      "after": {
+        "default": "verified",
+        "precision_matched": "verified",
+        "report_only": "no_evidence",
+        "source_line": 13,
+        "source_sha256": "0d6f2954fb6de8802ba4a20a0e4eca5dfd63471f84d539f16186b9e3bde68619",
+        "value": 0.9490000000000001
+      },
+      "before": {
+        "default": "mismatch",
+        "precision_matched": "mismatch",
+        "report_only": "no_evidence",
+        "source_line": 13,
+        "source_sha256": "0297e66433d53575b8ae403c4a2ef4f6d944fd3d9c683c9873d3cf6da4b1fb56",
+        "value": 0.9259999999999999
+      },
+      "case": "lore-esbuild-ground-truth-correction",
+      "evidence_files": {
+        "benchmarks/upstream_discovery_v4/raw_evidence/lore-esbuild-ground-truth-correction--docs__benchmark-results__esbuild.json": "203546e2d0d5ef7c84559dea4e918525c4840680d5d4bcc28cb56dc303aedd4d",
+        "benchmarks/upstream_discovery_v4/raw_evidence/lore-esbuild-ground-truth-correction--docs__benchmark-results__fastapi.json": "230173865c9e33d1a5106f01b9f305e15633a8cf4db1008ed200147d5c060b10",
+        "benchmarks/upstream_discovery_v4/raw_evidence/lore-esbuild-ground-truth-correction--docs__benchmark-results__jackson-databind.json": "75c7db55266099e7f6fccfdbe8a2995e6cbeb71b6af65b233671dd462b0d6119",
+        "benchmarks/upstream_discovery_v4/raw_evidence/lore-esbuild-ground-truth-correction--docs__benchmark-results__lore-self.json": "be354738965199210f7621266e7d1e908034015dd81b476d4e9f1f70635178af",
+        "benchmarks/upstream_discovery_v4/raw_evidence/lore-esbuild-ground-truth-correction--docs__benchmark-results__postgres.json": "9525c23ea715477f0fb93fc44676d7cb72cb7a549622020b9daa70178dc8d315",
+        "benchmarks/upstream_discovery_v4/raw_evidence/lore-esbuild-ground-truth-correction--docs__benchmark-results__zod.json": "f6fd7baf9c7f2f12529cccfe3e2a2154e8bb89e50ea8a6d2cf62feab03cfaa63"
+      },
+      "evidence_type": "row_derived_reference",
+      "metric": "success_rate_lore",
+      "reference": 0.9487179487179487,
+      "source": "https://github.com/jafreck/Lore/pull/240",
+      "tolerance": 0.0005
+    },
+    {
+      "after": {
+        "default": "mismatch",
+        "precision_matched": "verified",
+        "report_only": "no_evidence",
+        "source_line": 13,
+        "source_sha256": "0d6f2954fb6de8802ba4a20a0e4eca5dfd63471f84d539f16186b9e3bde68619",
+        "value": 5.6
+      },
+      "before": {
+        "default": "mismatch",
+        "precision_matched": "mismatch",
+        "report_only": "no_evidence",
+        "source_line": 13,
+        "source_sha256": "0297e66433d53575b8ae403c4a2ef4f6d944fd3d9c683c9873d3cf6da4b1fb56",
+        "value": 10.8
+      },
+      "case": "lore-esbuild-ground-truth-correction",
+      "evidence_files": {
+        "benchmarks/upstream_discovery_v4/raw_evidence/lore-esbuild-ground-truth-correction--docs__benchmark-results__esbuild.json": "203546e2d0d5ef7c84559dea4e918525c4840680d5d4bcc28cb56dc303aedd4d",
+        "benchmarks/upstream_discovery_v4/raw_evidence/lore-esbuild-ground-truth-correction--docs__benchmark-results__fastapi.json": "230173865c9e33d1a5106f01b9f305e15633a8cf4db1008ed200147d5c060b10",
+        "benchmarks/upstream_discovery_v4/raw_evidence/lore-esbuild-ground-truth-correction--docs__benchmark-results__jackson-databind.json": "75c7db55266099e7f6fccfdbe8a2995e6cbeb71b6af65b233671dd462b0d6119",
+        "benchmarks/upstream_discovery_v4/raw_evidence/lore-esbuild-ground-truth-correction--docs__benchmark-results__lore-self.json": "be354738965199210f7621266e7d1e908034015dd81b476d4e9f1f70635178af",
+        "benchmarks/upstream_discovery_v4/raw_evidence/lore-esbuild-ground-truth-correction--docs__benchmark-results__postgres.json": "9525c23ea715477f0fb93fc44676d7cb72cb7a549622020b9daa70178dc8d315",
+        "benchmarks/upstream_discovery_v4/raw_evidence/lore-esbuild-ground-truth-correction--docs__benchmark-results__zod.json": "f6fd7baf9c7f2f12529cccfe3e2a2154e8bb89e50ea8a6d2cf62feab03cfaa63"
+      },
+      "evidence_type": "row_derived_reference",
+      "metric": "success_rate_delta_pp",
+      "reference": 5.641025641025632,
+      "source": "https://github.com/jafreck/Lore/pull/240",
+      "tolerance": 0.05
+    },
+    {
+      "after": {
+        "default": "verified",
+        "precision_matched": "verified",
+        "report_only": "no_evidence",
+        "source_line": 14,
+        "source_sha256": "0d6f2954fb6de8802ba4a20a0e4eca5dfd63471f84d539f16186b9e3bde68619",
+        "value": 0.07200000000000001
+      },
+      "before": {
+        "default": "mismatch",
+        "precision_matched": "mismatch",
+        "report_only": "no_evidence",
+        "source_line": 14,
+        "source_sha256": "0297e66433d53575b8ae403c4a2ef4f6d944fd3d9c683c9873d3cf6da4b1fb56",
+        "value": 0.174
+      },
+      "case": "lore-esbuild-ground-truth-correction",
+      "evidence_files": {
+        "benchmarks/upstream_discovery_v4/raw_evidence/lore-esbuild-ground-truth-correction--docs__benchmark-results__esbuild.json": "203546e2d0d5ef7c84559dea4e918525c4840680d5d4bcc28cb56dc303aedd4d",
+        "benchmarks/upstream_discovery_v4/raw_evidence/lore-esbuild-ground-truth-correction--docs__benchmark-results__fastapi.json": "230173865c9e33d1a5106f01b9f305e15633a8cf4db1008ed200147d5c060b10",
+        "benchmarks/upstream_discovery_v4/raw_evidence/lore-esbuild-ground-truth-correction--docs__benchmark-results__jackson-databind.json": "75c7db55266099e7f6fccfdbe8a2995e6cbeb71b6af65b233671dd462b0d6119",
+        "benchmarks/upstream_discovery_v4/raw_evidence/lore-esbuild-ground-truth-correction--docs__benchmark-results__lore-self.json": "be354738965199210f7621266e7d1e908034015dd81b476d4e9f1f70635178af",
+        "benchmarks/upstream_discovery_v4/raw_evidence/lore-esbuild-ground-truth-correction--docs__benchmark-results__postgres.json": "9525c23ea715477f0fb93fc44676d7cb72cb7a549622020b9daa70178dc8d315",
+        "benchmarks/upstream_discovery_v4/raw_evidence/lore-esbuild-ground-truth-correction--docs__benchmark-results__zod.json": "f6fd7baf9c7f2f12529cccfe3e2a2154e8bb89e50ea8a6d2cf62feab03cfaa63"
+      },
+      "evidence_type": "row_derived_reference",
+      "metric": "partial_rate_control",
+      "reference": 0.07179487179487179,
+      "source": "https://github.com/jafreck/Lore/pull/240",
+      "tolerance": 0.0005
+    },
+    {
+      "after": {
+        "default": "verified",
+        "precision_matched": "verified",
+        "report_only": "no_evidence",
+        "source_line": 14,
+        "source_sha256": "0d6f2954fb6de8802ba4a20a0e4eca5dfd63471f84d539f16186b9e3bde68619",
+        "value": 0.040999999999999995
+      },
+      "before": {
+        "default": "mismatch",
+        "precision_matched": "mismatch",
+        "report_only": "no_evidence",
+        "source_line": 14,
+        "source_sha256": "0297e66433d53575b8ae403c4a2ef4f6d944fd3d9c683c9873d3cf6da4b1fb56",
+        "value": 0.07400000000000001
+      },
+      "case": "lore-esbuild-ground-truth-correction",
+      "evidence_files": {
+        "benchmarks/upstream_discovery_v4/raw_evidence/lore-esbuild-ground-truth-correction--docs__benchmark-results__esbuild.json": "203546e2d0d5ef7c84559dea4e918525c4840680d5d4bcc28cb56dc303aedd4d",
+        "benchmarks/upstream_discovery_v4/raw_evidence/lore-esbuild-ground-truth-correction--docs__benchmark-results__fastapi.json": "230173865c9e33d1a5106f01b9f305e15633a8cf4db1008ed200147d5c060b10",
+        "benchmarks/upstream_discovery_v4/raw_evidence/lore-esbuild-ground-truth-correction--docs__benchmark-results__jackson-databind.json": "75c7db55266099e7f6fccfdbe8a2995e6cbeb71b6af65b233671dd462b0d6119",
+        "benchmarks/upstream_discovery_v4/raw_evidence/lore-esbuild-ground-truth-correction--docs__benchmark-results__lore-self.json": "be354738965199210f7621266e7d1e908034015dd81b476d4e9f1f70635178af",
+        "benchmarks/upstream_discovery_v4/raw_evidence/lore-esbuild-ground-truth-correction--docs__benchmark-results__postgres.json": "9525c23ea715477f0fb93fc44676d7cb72cb7a549622020b9daa70178dc8d315",
+        "benchmarks/upstream_discovery_v4/raw_evidence/lore-esbuild-ground-truth-correction--docs__benchmark-results__zod.json": "f6fd7baf9c7f2f12529cccfe3e2a2154e8bb89e50ea8a6d2cf62feab03cfaa63"
+      },
+      "evidence_type": "row_derived_reference",
+      "metric": "partial_rate_lore",
+      "reference": 0.041025641025641026,
+      "source": "https://github.com/jafreck/Lore/pull/240",
+      "tolerance": 0.0005
+    },
+    {
+      "after": {
+        "default": "mismatch",
+        "precision_matched": "verified",
+        "report_only": "no_evidence",
+        "source_line": 14,
+        "source_sha256": "0d6f2954fb6de8802ba4a20a0e4eca5dfd63471f84d539f16186b9e3bde68619",
+        "value": -3.1
+      },
+      "before": {
+        "default": "mismatch",
+        "precision_matched": "mismatch",
+        "report_only": "no_evidence",
+        "source_line": 14,
+        "source_sha256": "0297e66433d53575b8ae403c4a2ef4f6d944fd3d9c683c9873d3cf6da4b1fb56",
+        "value": -10.0
+      },
+      "case": "lore-esbuild-ground-truth-correction",
+      "evidence_files": {
+        "benchmarks/upstream_discovery_v4/raw_evidence/lore-esbuild-ground-truth-correction--docs__benchmark-results__esbuild.json": "203546e2d0d5ef7c84559dea4e918525c4840680d5d4bcc28cb56dc303aedd4d",
+        "benchmarks/upstream_discovery_v4/raw_evidence/lore-esbuild-ground-truth-correction--docs__benchmark-results__fastapi.json": "230173865c9e33d1a5106f01b9f305e15633a8cf4db1008ed200147d5c060b10",
+        "benchmarks/upstream_discovery_v4/raw_evidence/lore-esbuild-ground-truth-correction--docs__benchmark-results__jackson-databind.json": "75c7db55266099e7f6fccfdbe8a2995e6cbeb71b6af65b233671dd462b0d6119",
+        "benchmarks/upstream_discovery_v4/raw_evidence/lore-esbuild-ground-truth-correction--docs__benchmark-results__lore-self.json": "be354738965199210f7621266e7d1e908034015dd81b476d4e9f1f70635178af",
+        "benchmarks/upstream_discovery_v4/raw_evidence/lore-esbuild-ground-truth-correction--docs__benchmark-results__postgres.json": "9525c23ea715477f0fb93fc44676d7cb72cb7a549622020b9daa70178dc8d315",
+        "benchmarks/upstream_discovery_v4/raw_evidence/lore-esbuild-ground-truth-correction--docs__benchmark-results__zod.json": "f6fd7baf9c7f2f12529cccfe3e2a2154e8bb89e50ea8a6d2cf62feab03cfaa63"
+      },
+      "evidence_type": "row_derived_reference",
+      "metric": "partial_rate_delta_pp",
+      "reference": -3.076923076923076,
+      "source": "https://github.com/jafreck/Lore/pull/240",
+      "tolerance": 0.05
+    },
+    {
+      "after": {
+        "default": "verified",
+        "precision_matched": "verified",
+        "report_only": "no_evidence",
+        "source_line": 15,
+        "source_sha256": "0d6f2954fb6de8802ba4a20a0e4eca5dfd63471f84d539f16186b9e3bde68619",
+        "value": 0.036000000000000004
+      },
+      "before": {
+        "default": "mismatch",
+        "precision_matched": "mismatch",
+        "report_only": "no_evidence",
+        "source_line": 15,
+        "source_sha256": "0297e66433d53575b8ae403c4a2ef4f6d944fd3d9c683c9873d3cf6da4b1fb56",
+        "value": 0.008
+      },
+      "case": "lore-esbuild-ground-truth-correction",
+      "evidence_files": {
+        "benchmarks/upstream_discovery_v4/raw_evidence/lore-esbuild-ground-truth-correction--docs__benchmark-results__esbuild.json": "203546e2d0d5ef7c84559dea4e918525c4840680d5d4bcc28cb56dc303aedd4d",
+        "benchmarks/upstream_discovery_v4/raw_evidence/lore-esbuild-ground-truth-correction--docs__benchmark-results__fastapi.json": "230173865c9e33d1a5106f01b9f305e15633a8cf4db1008ed200147d5c060b10",
+        "benchmarks/upstream_discovery_v4/raw_evidence/lore-esbuild-ground-truth-correction--docs__benchmark-results__jackson-databind.json": "75c7db55266099e7f6fccfdbe8a2995e6cbeb71b6af65b233671dd462b0d6119",
+        "benchmarks/upstream_discovery_v4/raw_evidence/lore-esbuild-ground-truth-correction--docs__benchmark-results__lore-self.json": "be354738965199210f7621266e7d1e908034015dd81b476d4e9f1f70635178af",
+        "benchmarks/upstream_discovery_v4/raw_evidence/lore-esbuild-ground-truth-correction--docs__benchmark-results__postgres.json": "9525c23ea715477f0fb93fc44676d7cb72cb7a549622020b9daa70178dc8d315",
+        "benchmarks/upstream_discovery_v4/raw_evidence/lore-esbuild-ground-truth-correction--docs__benchmark-results__zod.json": "f6fd7baf9c7f2f12529cccfe3e2a2154e8bb89e50ea8a6d2cf62feab03cfaa63"
+      },
+      "evidence_type": "row_derived_reference",
+      "metric": "fail_rate_control",
+      "reference": 0.035897435897435895,
+      "source": "https://github.com/jafreck/Lore/pull/240",
+      "tolerance": 0.0005
+    },
+    {
+      "after": {
+        "default": "verified",
+        "precision_matched": "verified",
+        "report_only": "no_evidence",
+        "source_line": 15,
+        "source_sha256": "0d6f2954fb6de8802ba4a20a0e4eca5dfd63471f84d539f16186b9e3bde68619",
+        "value": 0.01
+      },
+      "before": {
+        "default": "mismatch",
+        "precision_matched": "mismatch",
+        "report_only": "no_evidence",
+        "source_line": 15,
+        "source_sha256": "0297e66433d53575b8ae403c4a2ef4f6d944fd3d9c683c9873d3cf6da4b1fb56",
+        "value": 0.0
+      },
+      "case": "lore-esbuild-ground-truth-correction",
+      "evidence_files": {
+        "benchmarks/upstream_discovery_v4/raw_evidence/lore-esbuild-ground-truth-correction--docs__benchmark-results__esbuild.json": "203546e2d0d5ef7c84559dea4e918525c4840680d5d4bcc28cb56dc303aedd4d",
+        "benchmarks/upstream_discovery_v4/raw_evidence/lore-esbuild-ground-truth-correction--docs__benchmark-results__fastapi.json": "230173865c9e33d1a5106f01b9f305e15633a8cf4db1008ed200147d5c060b10",
+        "benchmarks/upstream_discovery_v4/raw_evidence/lore-esbuild-ground-truth-correction--docs__benchmark-results__jackson-databind.json": "75c7db55266099e7f6fccfdbe8a2995e6cbeb71b6af65b233671dd462b0d6119",
+        "benchmarks/upstream_discovery_v4/raw_evidence/lore-esbuild-ground-truth-correction--docs__benchmark-results__lore-self.json": "be354738965199210f7621266e7d1e908034015dd81b476d4e9f1f70635178af",
+        "benchmarks/upstream_discovery_v4/raw_evidence/lore-esbuild-ground-truth-correction--docs__benchmark-results__postgres.json": "9525c23ea715477f0fb93fc44676d7cb72cb7a549622020b9daa70178dc8d315",
+        "benchmarks/upstream_discovery_v4/raw_evidence/lore-esbuild-ground-truth-correction--docs__benchmark-results__zod.json": "f6fd7baf9c7f2f12529cccfe3e2a2154e8bb89e50ea8a6d2cf62feab03cfaa63"
+      },
+      "evidence_type": "row_derived_reference",
+      "metric": "fail_rate_lore",
+      "reference": 0.010256410256410256,
+      "source": "https://github.com/jafreck/Lore/pull/240",
+      "tolerance": 0.0005
+    },
+    {
+      "after": {
+        "default": "mismatch",
+        "precision_matched": "verified",
+        "report_only": "no_evidence",
+        "source_line": 15,
+        "source_sha256": "0d6f2954fb6de8802ba4a20a0e4eca5dfd63471f84d539f16186b9e3bde68619",
+        "value": -2.6
+      },
+      "before": {
+        "default": "mismatch",
+        "precision_matched": "mismatch",
+        "report_only": "no_evidence",
+        "source_line": 15,
+        "source_sha256": "0297e66433d53575b8ae403c4a2ef4f6d944fd3d9c683c9873d3cf6da4b1fb56",
+        "value": -0.8
+      },
+      "case": "lore-esbuild-ground-truth-correction",
+      "evidence_files": {
+        "benchmarks/upstream_discovery_v4/raw_evidence/lore-esbuild-ground-truth-correction--docs__benchmark-results__esbuild.json": "203546e2d0d5ef7c84559dea4e918525c4840680d5d4bcc28cb56dc303aedd4d",
+        "benchmarks/upstream_discovery_v4/raw_evidence/lore-esbuild-ground-truth-correction--docs__benchmark-results__fastapi.json": "230173865c9e33d1a5106f01b9f305e15633a8cf4db1008ed200147d5c060b10",
+        "benchmarks/upstream_discovery_v4/raw_evidence/lore-esbuild-ground-truth-correction--docs__benchmark-results__jackson-databind.json": "75c7db55266099e7f6fccfdbe8a2995e6cbeb71b6af65b233671dd462b0d6119",
+        "benchmarks/upstream_discovery_v4/raw_evidence/lore-esbuild-ground-truth-correction--docs__benchmark-results__lore-self.json": "be354738965199210f7621266e7d1e908034015dd81b476d4e9f1f70635178af",
+        "benchmarks/upstream_discovery_v4/raw_evidence/lore-esbuild-ground-truth-correction--docs__benchmark-results__postgres.json": "9525c23ea715477f0fb93fc44676d7cb72cb7a549622020b9daa70178dc8d315",
+        "benchmarks/upstream_discovery_v4/raw_evidence/lore-esbuild-ground-truth-correction--docs__benchmark-results__zod.json": "f6fd7baf9c7f2f12529cccfe3e2a2154e8bb89e50ea8a6d2cf62feab03cfaa63"
+      },
+      "evidence_type": "row_derived_reference",
+      "metric": "fail_rate_delta_pp",
+      "reference": -2.564102564102564,
+      "source": "https://github.com/jafreck/Lore/pull/240",
+      "tolerance": 0.05
+    },
+    {
+      "after": {
+        "default": "verified",
+        "precision_matched": "verified",
+        "report_only": "no_evidence",
+        "source_line": 16,
+        "source_sha256": "0d6f2954fb6de8802ba4a20a0e4eca5dfd63471f84d539f16186b9e3bde68619",
+        "value": 0.873
+      },
+      "before": {
+        "default": "mismatch",
+        "precision_matched": "mismatch",
+        "report_only": "no_evidence",
+        "source_line": 16,
+        "source_sha256": "0297e66433d53575b8ae403c4a2ef4f6d944fd3d9c683c9873d3cf6da4b1fb56",
+        "value": 0.851
+      },
+      "case": "lore-esbuild-ground-truth-correction",
+      "evidence_files": {
+        "benchmarks/upstream_discovery_v4/raw_evidence/lore-esbuild-ground-truth-correction--docs__benchmark-results__esbuild.json": "203546e2d0d5ef7c84559dea4e918525c4840680d5d4bcc28cb56dc303aedd4d",
+        "benchmarks/upstream_discovery_v4/raw_evidence/lore-esbuild-ground-truth-correction--docs__benchmark-results__fastapi.json": "230173865c9e33d1a5106f01b9f305e15633a8cf4db1008ed200147d5c060b10",
+        "benchmarks/upstream_discovery_v4/raw_evidence/lore-esbuild-ground-truth-correction--docs__benchmark-results__jackson-databind.json": "75c7db55266099e7f6fccfdbe8a2995e6cbeb71b6af65b233671dd462b0d6119",
+        "benchmarks/upstream_discovery_v4/raw_evidence/lore-esbuild-ground-truth-correction--docs__benchmark-results__lore-self.json": "be354738965199210f7621266e7d1e908034015dd81b476d4e9f1f70635178af",
+        "benchmarks/upstream_discovery_v4/raw_evidence/lore-esbuild-ground-truth-correction--docs__benchmark-results__postgres.json": "9525c23ea715477f0fb93fc44676d7cb72cb7a549622020b9daa70178dc8d315",
+        "benchmarks/upstream_discovery_v4/raw_evidence/lore-esbuild-ground-truth-correction--docs__benchmark-results__zod.json": "f6fd7baf9c7f2f12529cccfe3e2a2154e8bb89e50ea8a6d2cf62feab03cfaa63"
+      },
+      "evidence_type": "row_derived_reference",
+      "metric": "correctness_control",
+      "reference": 0.8727785248939095,
+      "source": "https://github.com/jafreck/Lore/pull/240",
+      "tolerance": 0.0005
+    },
+    {
+      "after": {
+        "default": "verified",
+        "precision_matched": "verified",
+        "report_only": "no_evidence",
+        "source_line": 16,
+        "source_sha256": "0d6f2954fb6de8802ba4a20a0e4eca5dfd63471f84d539f16186b9e3bde68619",
+        "value": 0.9079999999999999
+      },
+      "before": {
+        "default": "mismatch",
+        "precision_matched": "mismatch",
+        "report_only": "no_evidence",
+        "source_line": 16,
+        "source_sha256": "0297e66433d53575b8ae403c4a2ef4f6d944fd3d9c683c9873d3cf6da4b1fb56",
+        "value": 0.86
+      },
+      "case": "lore-esbuild-ground-truth-correction",
+      "evidence_files": {
+        "benchmarks/upstream_discovery_v4/raw_evidence/lore-esbuild-ground-truth-correction--docs__benchmark-results__esbuild.json": "203546e2d0d5ef7c84559dea4e918525c4840680d5d4bcc28cb56dc303aedd4d",
+        "benchmarks/upstream_discovery_v4/raw_evidence/lore-esbuild-ground-truth-correction--docs__benchmark-results__fastapi.json": "230173865c9e33d1a5106f01b9f305e15633a8cf4db1008ed200147d5c060b10",
+        "benchmarks/upstream_discovery_v4/raw_evidence/lore-esbuild-ground-truth-correction--docs__benchmark-results__jackson-databind.json": "75c7db55266099e7f6fccfdbe8a2995e6cbeb71b6af65b233671dd462b0d6119",
+        "benchmarks/upstream_discovery_v4/raw_evidence/lore-esbuild-ground-truth-correction--docs__benchmark-results__lore-self.json": "be354738965199210f7621266e7d1e908034015dd81b476d4e9f1f70635178af",
+        "benchmarks/upstream_discovery_v4/raw_evidence/lore-esbuild-ground-truth-correction--docs__benchmark-results__postgres.json": "9525c23ea715477f0fb93fc44676d7cb72cb7a549622020b9daa70178dc8d315",
+        "benchmarks/upstream_discovery_v4/raw_evidence/lore-esbuild-ground-truth-correction--docs__benchmark-results__zod.json": "f6fd7baf9c7f2f12529cccfe3e2a2154e8bb89e50ea8a6d2cf62feab03cfaa63"
+      },
+      "evidence_type": "row_derived_reference",
+      "metric": "correctness_lore",
+      "reference": 0.9082185762954993,
+      "source": "https://github.com/jafreck/Lore/pull/240",
+      "tolerance": 0.0005
+    },
+    {
+      "after": {
+        "default": "mismatch",
+        "precision_matched": "verified",
+        "report_only": "no_evidence",
+        "source_line": 16,
+        "source_sha256": "0d6f2954fb6de8802ba4a20a0e4eca5dfd63471f84d539f16186b9e3bde68619",
+        "value": 3.5000000000000004
+      },
+      "before": {
+        "default": "mismatch",
+        "precision_matched": "mismatch",
+        "report_only": "no_evidence",
+        "source_line": 16,
+        "source_sha256": "0297e66433d53575b8ae403c4a2ef4f6d944fd3d9c683c9873d3cf6da4b1fb56",
+        "value": 1.0
+      },
+      "case": "lore-esbuild-ground-truth-correction",
+      "evidence_files": {
+        "benchmarks/upstream_discovery_v4/raw_evidence/lore-esbuild-ground-truth-correction--docs__benchmark-results__esbuild.json": "203546e2d0d5ef7c84559dea4e918525c4840680d5d4bcc28cb56dc303aedd4d",
+        "benchmarks/upstream_discovery_v4/raw_evidence/lore-esbuild-ground-truth-correction--docs__benchmark-results__fastapi.json": "230173865c9e33d1a5106f01b9f305e15633a8cf4db1008ed200147d5c060b10",
+        "benchmarks/upstream_discovery_v4/raw_evidence/lore-esbuild-ground-truth-correction--docs__benchmark-results__jackson-databind.json": "75c7db55266099e7f6fccfdbe8a2995e6cbeb71b6af65b233671dd462b0d6119",
+        "benchmarks/upstream_discovery_v4/raw_evidence/lore-esbuild-ground-truth-correction--docs__benchmark-results__lore-self.json": "be354738965199210f7621266e7d1e908034015dd81b476d4e9f1f70635178af",
+        "benchmarks/upstream_discovery_v4/raw_evidence/lore-esbuild-ground-truth-correction--docs__benchmark-results__postgres.json": "9525c23ea715477f0fb93fc44676d7cb72cb7a549622020b9daa70178dc8d315",
+        "benchmarks/upstream_discovery_v4/raw_evidence/lore-esbuild-ground-truth-correction--docs__benchmark-results__zod.json": "f6fd7baf9c7f2f12529cccfe3e2a2154e8bb89e50ea8a6d2cf62feab03cfaa63"
+      },
+      "evidence_type": "row_derived_reference",
+      "metric": "correctness_delta_pp",
+      "reference": 3.544005140158979,
+      "source": "https://github.com/jafreck/Lore/pull/240",
+      "tolerance": 0.05
+    },
+    {
+      "after": {
+        "default": "verified",
+        "precision_matched": "verified",
+        "report_only": "no_evidence",
+        "source_line": 18,
+        "source_sha256": "0d6f2954fb6de8802ba4a20a0e4eca5dfd63471f84d539f16186b9e3bde68619",
+        "value": 0.89
+      },
+      "before": {
+        "default": "mismatch",
+        "precision_matched": "mismatch",
+        "report_only": "no_evidence",
+        "source_line": 18,
+        "source_sha256": "0297e66433d53575b8ae403c4a2ef4f6d944fd3d9c683c9873d3cf6da4b1fb56",
+        "value": 0.8690000000000001
+      },
+      "case": "lore-esbuild-ground-truth-correction",
+      "evidence_files": {
+        "benchmarks/upstream_discovery_v4/raw_evidence/lore-esbuild-ground-truth-correction--docs__benchmark-results__esbuild.json": "203546e2d0d5ef7c84559dea4e918525c4840680d5d4bcc28cb56dc303aedd4d",
+        "benchmarks/upstream_discovery_v4/raw_evidence/lore-esbuild-ground-truth-correction--docs__benchmark-results__fastapi.json": "230173865c9e33d1a5106f01b9f305e15633a8cf4db1008ed200147d5c060b10",
+        "benchmarks/upstream_discovery_v4/raw_evidence/lore-esbuild-ground-truth-correction--docs__benchmark-results__jackson-databind.json": "75c7db55266099e7f6fccfdbe8a2995e6cbeb71b6af65b233671dd462b0d6119",
+        "benchmarks/upstream_discovery_v4/raw_evidence/lore-esbuild-ground-truth-correction--docs__benchmark-results__lore-self.json": "be354738965199210f7621266e7d1e908034015dd81b476d4e9f1f70635178af",
+        "benchmarks/upstream_discovery_v4/raw_evidence/lore-esbuild-ground-truth-correction--docs__benchmark-results__postgres.json": "9525c23ea715477f0fb93fc44676d7cb72cb7a549622020b9daa70178dc8d315",
+        "benchmarks/upstream_discovery_v4/raw_evidence/lore-esbuild-ground-truth-correction--docs__benchmark-results__zod.json": "f6fd7baf9c7f2f12529cccfe3e2a2154e8bb89e50ea8a6d2cf62feab03cfaa63"
+      },
+      "evidence_type": "row_derived_reference",
+      "metric": "answer_coverage_control",
+      "reference": 0.889920634920635,
+      "source": "https://github.com/jafreck/Lore/pull/240",
+      "tolerance": 0.0005
+    },
+    {
+      "after": {
+        "default": "verified",
+        "precision_matched": "verified",
+        "report_only": "no_evidence",
+        "source_line": 18,
+        "source_sha256": "0d6f2954fb6de8802ba4a20a0e4eca5dfd63471f84d539f16186b9e3bde68619",
+        "value": 0.92
+      },
+      "before": {
+        "default": "mismatch",
+        "precision_matched": "mismatch",
+        "report_only": "no_evidence",
+        "source_line": 18,
+        "source_sha256": "0297e66433d53575b8ae403c4a2ef4f6d944fd3d9c683c9873d3cf6da4b1fb56",
+        "value": 0.889
+      },
+      "case": "lore-esbuild-ground-truth-correction",
+      "evidence_files": {
+        "benchmarks/upstream_discovery_v4/raw_evidence/lore-esbuild-ground-truth-correction--docs__benchmark-results__esbuild.json": "203546e2d0d5ef7c84559dea4e918525c4840680d5d4bcc28cb56dc303aedd4d",
+        "benchmarks/upstream_discovery_v4/raw_evidence/lore-esbuild-ground-truth-correction--docs__benchmark-results__fastapi.json": "230173865c9e33d1a5106f01b9f305e15633a8cf4db1008ed200147d5c060b10",
+        "benchmarks/upstream_discovery_v4/raw_evidence/lore-esbuild-ground-truth-correction--docs__benchmark-results__jackson-databind.json": "75c7db55266099e7f6fccfdbe8a2995e6cbeb71b6af65b233671dd462b0d6119",
+        "benchmarks/upstream_discovery_v4/raw_evidence/lore-esbuild-ground-truth-correction--docs__benchmark-results__lore-self.json": "be354738965199210f7621266e7d1e908034015dd81b476d4e9f1f70635178af",
+        "benchmarks/upstream_discovery_v4/raw_evidence/lore-esbuild-ground-truth-correction--docs__benchmark-results__postgres.json": "9525c23ea715477f0fb93fc44676d7cb72cb7a549622020b9daa70178dc8d315",
+        "benchmarks/upstream_discovery_v4/raw_evidence/lore-esbuild-ground-truth-correction--docs__benchmark-results__zod.json": "f6fd7baf9c7f2f12529cccfe3e2a2154e8bb89e50ea8a6d2cf62feab03cfaa63"
+      },
+      "evidence_type": "row_derived_reference",
+      "metric": "answer_coverage_lore",
+      "reference": 0.9199267399267399,
+      "source": "https://github.com/jafreck/Lore/pull/240",
+      "tolerance": 0.0005
+    },
+    {
+      "after": {
+        "default": "verified",
+        "precision_matched": "verified",
+        "report_only": "no_evidence",
+        "source_line": 18,
+        "source_sha256": "0d6f2954fb6de8802ba4a20a0e4eca5dfd63471f84d539f16186b9e3bde68619",
+        "value": 3.0
+      },
+      "before": {
+        "default": "mismatch",
+        "precision_matched": "mismatch",
+        "report_only": "no_evidence",
+        "source_line": 18,
+        "source_sha256": "0297e66433d53575b8ae403c4a2ef4f6d944fd3d9c683c9873d3cf6da4b1fb56",
+        "value": 2.0
+      },
+      "case": "lore-esbuild-ground-truth-correction",
+      "evidence_files": {
+        "benchmarks/upstream_discovery_v4/raw_evidence/lore-esbuild-ground-truth-correction--docs__benchmark-results__esbuild.json": "203546e2d0d5ef7c84559dea4e918525c4840680d5d4bcc28cb56dc303aedd4d",
+        "benchmarks/upstream_discovery_v4/raw_evidence/lore-esbuild-ground-truth-correction--docs__benchmark-results__fastapi.json": "230173865c9e33d1a5106f01b9f305e15633a8cf4db1008ed200147d5c060b10",
+        "benchmarks/upstream_discovery_v4/raw_evidence/lore-esbuild-ground-truth-correction--docs__benchmark-results__jackson-databind.json": "75c7db55266099e7f6fccfdbe8a2995e6cbeb71b6af65b233671dd462b0d6119",
+        "benchmarks/upstream_discovery_v4/raw_evidence/lore-esbuild-ground-truth-correction--docs__benchmark-results__lore-self.json": "be354738965199210f7621266e7d1e908034015dd81b476d4e9f1f70635178af",
+        "benchmarks/upstream_discovery_v4/raw_evidence/lore-esbuild-ground-truth-correction--docs__benchmark-results__postgres.json": "9525c23ea715477f0fb93fc44676d7cb72cb7a549622020b9daa70178dc8d315",
+        "benchmarks/upstream_discovery_v4/raw_evidence/lore-esbuild-ground-truth-correction--docs__benchmark-results__zod.json": "f6fd7baf9c7f2f12529cccfe3e2a2154e8bb89e50ea8a6d2cf62feab03cfaa63"
+      },
+      "evidence_type": "row_derived_reference",
+      "metric": "answer_coverage_delta_pp",
+      "reference": 3.00061050061049,
+      "source": "https://github.com/jafreck/Lore/pull/240",
+      "tolerance": 0.05
+    },
+    {
+      "after": {
+        "default": "mismatch",
+        "precision_matched": "verified",
+        "report_only": "no_evidence",
+        "source_line": 19,
+        "source_sha256": "0d6f2954fb6de8802ba4a20a0e4eca5dfd63471f84d539f16186b9e3bde68619",
+        "value": 30.7
+      },
+      "before": {
+        "default": "mismatch",
+        "precision_matched": "mismatch",
+        "report_only": "no_evidence",
+        "source_line": 19,
+        "source_sha256": "0297e66433d53575b8ae403c4a2ef4f6d944fd3d9c683c9873d3cf6da4b1fb56",
+        "value": 28.0
+      },
+      "case": "lore-esbuild-ground-truth-correction",
+      "evidence_files": {
+        "benchmarks/upstream_discovery_v4/raw_evidence/lore-esbuild-ground-truth-correction--docs__benchmark-results__esbuild.json": "203546e2d0d5ef7c84559dea4e918525c4840680d5d4bcc28cb56dc303aedd4d",
+        "benchmarks/upstream_discovery_v4/raw_evidence/lore-esbuild-ground-truth-correction--docs__benchmark-results__fastapi.json": "230173865c9e33d1a5106f01b9f305e15633a8cf4db1008ed200147d5c060b10",
+        "benchmarks/upstream_discovery_v4/raw_evidence/lore-esbuild-ground-truth-correction--docs__benchmark-results__jackson-databind.json": "75c7db55266099e7f6fccfdbe8a2995e6cbeb71b6af65b233671dd462b0d6119",
+        "benchmarks/upstream_discovery_v4/raw_evidence/lore-esbuild-ground-truth-correction--docs__benchmark-results__lore-self.json": "be354738965199210f7621266e7d1e908034015dd81b476d4e9f1f70635178af",
+        "benchmarks/upstream_discovery_v4/raw_evidence/lore-esbuild-ground-truth-correction--docs__benchmark-results__postgres.json": "9525c23ea715477f0fb93fc44676d7cb72cb7a549622020b9daa70178dc8d315",
+        "benchmarks/upstream_discovery_v4/raw_evidence/lore-esbuild-ground-truth-correction--docs__benchmark-results__zod.json": "f6fd7baf9c7f2f12529cccfe3e2a2154e8bb89e50ea8a6d2cf62feab03cfaa63"
+      },
+      "evidence_type": "row_derived_reference",
+      "metric": "mean_tool_calls_control",
+      "reference": 30.735897435897435,
+      "source": "https://github.com/jafreck/Lore/pull/240",
+      "tolerance": 0.05
+    },
+    {
+      "after": {
+        "default": "mismatch",
+        "precision_matched": "verified",
+        "report_only": "no_evidence",
+        "source_line": 19,
+        "source_sha256": "0d6f2954fb6de8802ba4a20a0e4eca5dfd63471f84d539f16186b9e3bde68619",
+        "value": 18.4
+      },
+      "before": {
+        "default": "mismatch",
+        "precision_matched": "mismatch",
+        "report_only": "no_evidence",
+        "source_line": 19,
+        "source_sha256": "0297e66433d53575b8ae403c4a2ef4f6d944fd3d9c683c9873d3cf6da4b1fb56",
+        "value": 16.7
+      },
+      "case": "lore-esbuild-ground-truth-correction",
+      "evidence_files": {
+        "benchmarks/upstream_discovery_v4/raw_evidence/lore-esbuild-ground-truth-correction--docs__benchmark-results__esbuild.json": "203546e2d0d5ef7c84559dea4e918525c4840680d5d4bcc28cb56dc303aedd4d",
+        "benchmarks/upstream_discovery_v4/raw_evidence/lore-esbuild-ground-truth-correction--docs__benchmark-results__fastapi.json": "230173865c9e33d1a5106f01b9f305e15633a8cf4db1008ed200147d5c060b10",
+        "benchmarks/upstream_discovery_v4/raw_evidence/lore-esbuild-ground-truth-correction--docs__benchmark-results__jackson-databind.json": "75c7db55266099e7f6fccfdbe8a2995e6cbeb71b6af65b233671dd462b0d6119",
+        "benchmarks/upstream_discovery_v4/raw_evidence/lore-esbuild-ground-truth-correction--docs__benchmark-results__lore-self.json": "be354738965199210f7621266e7d1e908034015dd81b476d4e9f1f70635178af",
+        "benchmarks/upstream_discovery_v4/raw_evidence/lore-esbuild-ground-truth-correction--docs__benchmark-results__postgres.json": "9525c23ea715477f0fb93fc44676d7cb72cb7a549622020b9daa70178dc8d315",
+        "benchmarks/upstream_discovery_v4/raw_evidence/lore-esbuild-ground-truth-correction--docs__benchmark-results__zod.json": "f6fd7baf9c7f2f12529cccfe3e2a2154e8bb89e50ea8a6d2cf62feab03cfaa63"
+      },
+      "evidence_type": "row_derived_reference",
+      "metric": "mean_tool_calls_lore",
+      "reference": 18.38974358974359,
+      "source": "https://github.com/jafreck/Lore/pull/240",
+      "tolerance": 0.05
+    },
+    {
+      "after": {
+        "default": "mismatch",
+        "precision_matched": "verified",
+        "report_only": "no_evidence",
+        "source_line": 19,
+        "source_sha256": "0d6f2954fb6de8802ba4a20a0e4eca5dfd63471f84d539f16186b9e3bde68619",
+        "value": -12.3
+      },
+      "before": {
+        "default": "mismatch",
+        "precision_matched": "mismatch",
+        "report_only": "no_evidence",
+        "source_line": 19,
+        "source_sha256": "0297e66433d53575b8ae403c4a2ef4f6d944fd3d9c683c9873d3cf6da4b1fb56",
+        "value": -11.3
+      },
+      "case": "lore-esbuild-ground-truth-correction",
+      "evidence_files": {
+        "benchmarks/upstream_discovery_v4/raw_evidence/lore-esbuild-ground-truth-correction--docs__benchmark-results__esbuild.json": "203546e2d0d5ef7c84559dea4e918525c4840680d5d4bcc28cb56dc303aedd4d",
+        "benchmarks/upstream_discovery_v4/raw_evidence/lore-esbuild-ground-truth-correction--docs__benchmark-results__fastapi.json": "230173865c9e33d1a5106f01b9f305e15633a8cf4db1008ed200147d5c060b10",
+        "benchmarks/upstream_discovery_v4/raw_evidence/lore-esbuild-ground-truth-correction--docs__benchmark-results__jackson-databind.json": "75c7db55266099e7f6fccfdbe8a2995e6cbeb71b6af65b233671dd462b0d6119",
+        "benchmarks/upstream_discovery_v4/raw_evidence/lore-esbuild-ground-truth-correction--docs__benchmark-results__lore-self.json": "be354738965199210f7621266e7d1e908034015dd81b476d4e9f1f70635178af",
+        "benchmarks/upstream_discovery_v4/raw_evidence/lore-esbuild-ground-truth-correction--docs__benchmark-results__postgres.json": "9525c23ea715477f0fb93fc44676d7cb72cb7a549622020b9daa70178dc8d315",
+        "benchmarks/upstream_discovery_v4/raw_evidence/lore-esbuild-ground-truth-correction--docs__benchmark-results__zod.json": "f6fd7baf9c7f2f12529cccfe3e2a2154e8bb89e50ea8a6d2cf62feab03cfaa63"
+      },
+      "evidence_type": "row_derived_reference",
+      "metric": "mean_tool_calls_delta",
+      "reference": -12.346153846153847,
+      "source": "https://github.com/jafreck/Lore/pull/240",
+      "tolerance": 0.05
+    },
+    {
+      "after": {
+        "default": "mismatch",
+        "precision_matched": "verified",
+        "report_only": "no_evidence",
+        "source_line": 19,
+        "source_sha256": "0d6f2954fb6de8802ba4a20a0e4eca5dfd63471f84d539f16186b9e3bde68619",
+        "value": -40.2
+      },
+      "before": {
+        "default": "mismatch",
+        "precision_matched": "mismatch",
+        "report_only": "no_evidence",
+        "source_line": 19,
+        "source_sha256": "0297e66433d53575b8ae403c4a2ef4f6d944fd3d9c683c9873d3cf6da4b1fb56",
+        "value": -40.5
+      },
+      "case": "lore-esbuild-ground-truth-correction",
+      "evidence_files": {
+        "benchmarks/upstream_discovery_v4/raw_evidence/lore-esbuild-ground-truth-correction--docs__benchmark-results__esbuild.json": "203546e2d0d5ef7c84559dea4e918525c4840680d5d4bcc28cb56dc303aedd4d",
+        "benchmarks/upstream_discovery_v4/raw_evidence/lore-esbuild-ground-truth-correction--docs__benchmark-results__fastapi.json": "230173865c9e33d1a5106f01b9f305e15633a8cf4db1008ed200147d5c060b10",
+        "benchmarks/upstream_discovery_v4/raw_evidence/lore-esbuild-ground-truth-correction--docs__benchmark-results__jackson-databind.json": "75c7db55266099e7f6fccfdbe8a2995e6cbeb71b6af65b233671dd462b0d6119",
+        "benchmarks/upstream_discovery_v4/raw_evidence/lore-esbuild-ground-truth-correction--docs__benchmark-results__lore-self.json": "be354738965199210f7621266e7d1e908034015dd81b476d4e9f1f70635178af",
+        "benchmarks/upstream_discovery_v4/raw_evidence/lore-esbuild-ground-truth-correction--docs__benchmark-results__postgres.json": "9525c23ea715477f0fb93fc44676d7cb72cb7a549622020b9daa70178dc8d315",
+        "benchmarks/upstream_discovery_v4/raw_evidence/lore-esbuild-ground-truth-correction--docs__benchmark-results__zod.json": "f6fd7baf9c7f2f12529cccfe3e2a2154e8bb89e50ea8a6d2cf62feab03cfaa63"
+      },
+      "evidence_type": "row_derived_reference",
+      "metric": "mean_tool_calls_delta_percent",
+      "reference": -40.168515892216575,
+      "source": "https://github.com/jafreck/Lore/pull/240",
+      "tolerance": 0.05
+    },
+    {
+      "after": {
+        "default": "mismatch",
+        "precision_matched": "verified",
+        "report_only": "no_evidence",
+        "source_line": 20,
+        "source_sha256": "0d6f2954fb6de8802ba4a20a0e4eca5dfd63471f84d539f16186b9e3bde68619",
+        "value": 8952.0
+      },
+      "before": {
+        "default": "mismatch",
+        "precision_matched": "mismatch",
+        "report_only": "no_evidence",
+        "source_line": 20,
+        "source_sha256": "0297e66433d53575b8ae403c4a2ef4f6d944fd3d9c683c9873d3cf6da4b1fb56",
+        "value": 8023.0
+      },
+      "case": "lore-esbuild-ground-truth-correction",
+      "evidence_files": {
+        "benchmarks/upstream_discovery_v4/raw_evidence/lore-esbuild-ground-truth-correction--docs__benchmark-results__esbuild.json": "203546e2d0d5ef7c84559dea4e918525c4840680d5d4bcc28cb56dc303aedd4d",
+        "benchmarks/upstream_discovery_v4/raw_evidence/lore-esbuild-ground-truth-correction--docs__benchmark-results__fastapi.json": "230173865c9e33d1a5106f01b9f305e15633a8cf4db1008ed200147d5c060b10",
+        "benchmarks/upstream_discovery_v4/raw_evidence/lore-esbuild-ground-truth-correction--docs__benchmark-results__jackson-databind.json": "75c7db55266099e7f6fccfdbe8a2995e6cbeb71b6af65b233671dd462b0d6119",
+        "benchmarks/upstream_discovery_v4/raw_evidence/lore-esbuild-ground-truth-correction--docs__benchmark-results__lore-self.json": "be354738965199210f7621266e7d1e908034015dd81b476d4e9f1f70635178af",
+        "benchmarks/upstream_discovery_v4/raw_evidence/lore-esbuild-ground-truth-correction--docs__benchmark-results__postgres.json": "9525c23ea715477f0fb93fc44676d7cb72cb7a549622020b9daa70178dc8d315",
+        "benchmarks/upstream_discovery_v4/raw_evidence/lore-esbuild-ground-truth-correction--docs__benchmark-results__zod.json": "f6fd7baf9c7f2f12529cccfe3e2a2154e8bb89e50ea8a6d2cf62feab03cfaa63"
+      },
+      "evidence_type": "row_derived_reference",
+      "metric": "mean_tokens_control",
+      "reference": 8952.325641025642,
+      "source": "https://github.com/jafreck/Lore/pull/240",
+      "tolerance": 0.5
+    },
+    {
+      "after": {
+        "default": "mismatch",
+        "precision_matched": "verified",
+        "report_only": "no_evidence",
+        "source_line": 20,
+        "source_sha256": "0d6f2954fb6de8802ba4a20a0e4eca5dfd63471f84d539f16186b9e3bde68619",
+        "value": 6182.0
+      },
+      "before": {
+        "default": "mismatch",
+        "precision_matched": "mismatch",
+        "report_only": "no_evidence",
+        "source_line": 20,
+        "source_sha256": "0297e66433d53575b8ae403c4a2ef4f6d944fd3d9c683c9873d3cf6da4b1fb56",
+        "value": 5660.0
+      },
+      "case": "lore-esbuild-ground-truth-correction",
+      "evidence_files": {
+        "benchmarks/upstream_discovery_v4/raw_evidence/lore-esbuild-ground-truth-correction--docs__benchmark-results__esbuild.json": "203546e2d0d5ef7c84559dea4e918525c4840680d5d4bcc28cb56dc303aedd4d",
+        "benchmarks/upstream_discovery_v4/raw_evidence/lore-esbuild-ground-truth-correction--docs__benchmark-results__fastapi.json": "230173865c9e33d1a5106f01b9f305e15633a8cf4db1008ed200147d5c060b10",
+        "benchmarks/upstream_discovery_v4/raw_evidence/lore-esbuild-ground-truth-correction--docs__benchmark-results__jackson-databind.json": "75c7db55266099e7f6fccfdbe8a2995e6cbeb71b6af65b233671dd462b0d6119",
+        "benchmarks/upstream_discovery_v4/raw_evidence/lore-esbuild-ground-truth-correction--docs__benchmark-results__lore-self.json": "be354738965199210f7621266e7d1e908034015dd81b476d4e9f1f70635178af",
+        "benchmarks/upstream_discovery_v4/raw_evidence/lore-esbuild-ground-truth-correction--docs__benchmark-results__postgres.json": "9525c23ea715477f0fb93fc44676d7cb72cb7a549622020b9daa70178dc8d315",
+        "benchmarks/upstream_discovery_v4/raw_evidence/lore-esbuild-ground-truth-correction--docs__benchmark-results__zod.json": "f6fd7baf9c7f2f12529cccfe3e2a2154e8bb89e50ea8a6d2cf62feab03cfaa63"
+      },
+      "evidence_type": "row_derived_reference",
+      "metric": "mean_tokens_lore",
+      "reference": 6181.617948717949,
+      "source": "https://github.com/jafreck/Lore/pull/240",
+      "tolerance": 0.5
+    },
+    {
+      "after": {
+        "default": "mismatch",
+        "precision_matched": "verified",
+        "report_only": "no_evidence",
+        "source_line": 20,
+        "source_sha256": "0d6f2954fb6de8802ba4a20a0e4eca5dfd63471f84d539f16186b9e3bde68619",
+        "value": -2771.0
+      },
+      "before": {
+        "default": "mismatch",
+        "precision_matched": "mismatch",
+        "report_only": "no_evidence",
+        "source_line": 20,
+        "source_sha256": "0297e66433d53575b8ae403c4a2ef4f6d944fd3d9c683c9873d3cf6da4b1fb56",
+        "value": -2363.0
+      },
+      "case": "lore-esbuild-ground-truth-correction",
+      "evidence_files": {
+        "benchmarks/upstream_discovery_v4/raw_evidence/lore-esbuild-ground-truth-correction--docs__benchmark-results__esbuild.json": "203546e2d0d5ef7c84559dea4e918525c4840680d5d4bcc28cb56dc303aedd4d",
+        "benchmarks/upstream_discovery_v4/raw_evidence/lore-esbuild-ground-truth-correction--docs__benchmark-results__fastapi.json": "230173865c9e33d1a5106f01b9f305e15633a8cf4db1008ed200147d5c060b10",
+        "benchmarks/upstream_discovery_v4/raw_evidence/lore-esbuild-ground-truth-correction--docs__benchmark-results__jackson-databind.json": "75c7db55266099e7f6fccfdbe8a2995e6cbeb71b6af65b233671dd462b0d6119",
+        "benchmarks/upstream_discovery_v4/raw_evidence/lore-esbuild-ground-truth-correction--docs__benchmark-results__lore-self.json": "be354738965199210f7621266e7d1e908034015dd81b476d4e9f1f70635178af",
+        "benchmarks/upstream_discovery_v4/raw_evidence/lore-esbuild-ground-truth-correction--docs__benchmark-results__postgres.json": "9525c23ea715477f0fb93fc44676d7cb72cb7a549622020b9daa70178dc8d315",
+        "benchmarks/upstream_discovery_v4/raw_evidence/lore-esbuild-ground-truth-correction--docs__benchmark-results__zod.json": "f6fd7baf9c7f2f12529cccfe3e2a2154e8bb89e50ea8a6d2cf62feab03cfaa63"
+      },
+      "evidence_type": "row_derived_reference",
+      "metric": "mean_tokens_delta",
+      "reference": -2770.707692307693,
+      "source": "https://github.com/jafreck/Lore/pull/240",
+      "tolerance": 0.5
+    },
+    {
+      "after": {
+        "default": "mismatch",
+        "precision_matched": "verified",
+        "report_only": "no_evidence",
+        "source_line": 20,
+        "source_sha256": "0d6f2954fb6de8802ba4a20a0e4eca5dfd63471f84d539f16186b9e3bde68619",
+        "value": -30.9
+      },
+      "before": {
+        "default": "mismatch",
+        "precision_matched": "mismatch",
+        "report_only": "no_evidence",
+        "source_line": 20,
+        "source_sha256": "0297e66433d53575b8ae403c4a2ef4f6d944fd3d9c683c9873d3cf6da4b1fb56",
+        "value": -29.5
+      },
+      "case": "lore-esbuild-ground-truth-correction",
+      "evidence_files": {
+        "benchmarks/upstream_discovery_v4/raw_evidence/lore-esbuild-ground-truth-correction--docs__benchmark-results__esbuild.json": "203546e2d0d5ef7c84559dea4e918525c4840680d5d4bcc28cb56dc303aedd4d",
+        "benchmarks/upstream_discovery_v4/raw_evidence/lore-esbuild-ground-truth-correction--docs__benchmark-results__fastapi.json": "230173865c9e33d1a5106f01b9f305e15633a8cf4db1008ed200147d5c060b10",
+        "benchmarks/upstream_discovery_v4/raw_evidence/lore-esbuild-ground-truth-correction--docs__benchmark-results__jackson-databind.json": "75c7db55266099e7f6fccfdbe8a2995e6cbeb71b6af65b233671dd462b0d6119",
+        "benchmarks/upstream_discovery_v4/raw_evidence/lore-esbuild-ground-truth-correction--docs__benchmark-results__lore-self.json": "be354738965199210f7621266e7d1e908034015dd81b476d4e9f1f70635178af",
+        "benchmarks/upstream_discovery_v4/raw_evidence/lore-esbuild-ground-truth-correction--docs__benchmark-results__postgres.json": "9525c23ea715477f0fb93fc44676d7cb72cb7a549622020b9daa70178dc8d315",
+        "benchmarks/upstream_discovery_v4/raw_evidence/lore-esbuild-ground-truth-correction--docs__benchmark-results__zod.json": "f6fd7baf9c7f2f12529cccfe3e2a2154e8bb89e50ea8a6d2cf62feab03cfaa63"
+      },
+      "evidence_type": "row_derived_reference",
+      "metric": "mean_tokens_delta_percent",
+      "reference": -30.949585654150326,
+      "source": "https://github.com/jafreck/Lore/pull/240",
+      "tolerance": 0.05
+    },
+    {
+      "after": {
+        "default": "verified",
+        "precision_matched": "verified",
+        "report_only": "no_evidence",
+        "source_line": 21,
+        "source_sha256": "0d6f2954fb6de8802ba4a20a0e4eca5dfd63471f84d539f16186b9e3bde68619",
+        "value": 110.3
+      },
+      "before": {
+        "default": "mismatch",
+        "precision_matched": "mismatch",
+        "report_only": "no_evidence",
+        "source_line": 21,
+        "source_sha256": "0297e66433d53575b8ae403c4a2ef4f6d944fd3d9c683c9873d3cf6da4b1fb56",
+        "value": 103.2
+      },
+      "case": "lore-esbuild-ground-truth-correction",
+      "evidence_files": {
+        "benchmarks/upstream_discovery_v4/raw_evidence/lore-esbuild-ground-truth-correction--docs__benchmark-results__esbuild.json": "203546e2d0d5ef7c84559dea4e918525c4840680d5d4bcc28cb56dc303aedd4d",
+        "benchmarks/upstream_discovery_v4/raw_evidence/lore-esbuild-ground-truth-correction--docs__benchmark-results__fastapi.json": "230173865c9e33d1a5106f01b9f305e15633a8cf4db1008ed200147d5c060b10",
+        "benchmarks/upstream_discovery_v4/raw_evidence/lore-esbuild-ground-truth-correction--docs__benchmark-results__jackson-databind.json": "75c7db55266099e7f6fccfdbe8a2995e6cbeb71b6af65b233671dd462b0d6119",
+        "benchmarks/upstream_discovery_v4/raw_evidence/lore-esbuild-ground-truth-correction--docs__benchmark-results__lore-self.json": "be354738965199210f7621266e7d1e908034015dd81b476d4e9f1f70635178af",
+        "benchmarks/upstream_discovery_v4/raw_evidence/lore-esbuild-ground-truth-correction--docs__benchmark-results__postgres.json": "9525c23ea715477f0fb93fc44676d7cb72cb7a549622020b9daa70178dc8d315",
+        "benchmarks/upstream_discovery_v4/raw_evidence/lore-esbuild-ground-truth-correction--docs__benchmark-results__zod.json": "f6fd7baf9c7f2f12529cccfe3e2a2154e8bb89e50ea8a6d2cf62feab03cfaa63"
+      },
+      "evidence_type": "row_derived_reference",
+      "metric": "mean_wall_time_seconds_control",
+      "reference": 110.29660769230769,
+      "source": "https://github.com/jafreck/Lore/pull/240",
+      "tolerance": 0.05
+    },
+    {
+      "after": {
+        "default": "verified",
+        "precision_matched": "verified",
+        "report_only": "no_evidence",
+        "source_line": 21,
+        "source_sha256": "0d6f2954fb6de8802ba4a20a0e4eca5dfd63471f84d539f16186b9e3bde68619",
+        "value": 101.7
+      },
+      "before": {
+        "default": "mismatch",
+        "precision_matched": "mismatch",
+        "report_only": "no_evidence",
+        "source_line": 21,
+        "source_sha256": "0297e66433d53575b8ae403c4a2ef4f6d944fd3d9c683c9873d3cf6da4b1fb56",
+        "value": 98.5
+      },
+      "case": "lore-esbuild-ground-truth-correction",
+      "evidence_files": {
+        "benchmarks/upstream_discovery_v4/raw_evidence/lore-esbuild-ground-truth-correction--docs__benchmark-results__esbuild.json": "203546e2d0d5ef7c84559dea4e918525c4840680d5d4bcc28cb56dc303aedd4d",
+        "benchmarks/upstream_discovery_v4/raw_evidence/lore-esbuild-ground-truth-correction--docs__benchmark-results__fastapi.json": "230173865c9e33d1a5106f01b9f305e15633a8cf4db1008ed200147d5c060b10",
+        "benchmarks/upstream_discovery_v4/raw_evidence/lore-esbuild-ground-truth-correction--docs__benchmark-results__jackson-databind.json": "75c7db55266099e7f6fccfdbe8a2995e6cbeb71b6af65b233671dd462b0d6119",
+        "benchmarks/upstream_discovery_v4/raw_evidence/lore-esbuild-ground-truth-correction--docs__benchmark-results__lore-self.json": "be354738965199210f7621266e7d1e908034015dd81b476d4e9f1f70635178af",
+        "benchmarks/upstream_discovery_v4/raw_evidence/lore-esbuild-ground-truth-correction--docs__benchmark-results__postgres.json": "9525c23ea715477f0fb93fc44676d7cb72cb7a549622020b9daa70178dc8d315",
+        "benchmarks/upstream_discovery_v4/raw_evidence/lore-esbuild-ground-truth-correction--docs__benchmark-results__zod.json": "f6fd7baf9c7f2f12529cccfe3e2a2154e8bb89e50ea8a6d2cf62feab03cfaa63"
+      },
+      "evidence_type": "row_derived_reference",
+      "metric": "mean_wall_time_seconds_lore",
+      "reference": 101.69986410256409,
+      "source": "https://github.com/jafreck/Lore/pull/240",
+      "tolerance": 0.05
+    },
+    {
+      "after": {
+        "default": "verified",
+        "precision_matched": "verified",
+        "report_only": "no_evidence",
+        "source_line": 21,
+        "source_sha256": "0d6f2954fb6de8802ba4a20a0e4eca5dfd63471f84d539f16186b9e3bde68619",
+        "value": -8.6
+      },
+      "before": {
+        "default": "mismatch",
+        "precision_matched": "mismatch",
+        "report_only": "no_evidence",
+        "source_line": 21,
+        "source_sha256": "0297e66433d53575b8ae403c4a2ef4f6d944fd3d9c683c9873d3cf6da4b1fb56",
+        "value": -4.7
+      },
+      "case": "lore-esbuild-ground-truth-correction",
+      "evidence_files": {
+        "benchmarks/upstream_discovery_v4/raw_evidence/lore-esbuild-ground-truth-correction--docs__benchmark-results__esbuild.json": "203546e2d0d5ef7c84559dea4e918525c4840680d5d4bcc28cb56dc303aedd4d",
+        "benchmarks/upstream_discovery_v4/raw_evidence/lore-esbuild-ground-truth-correction--docs__benchmark-results__fastapi.json": "230173865c9e33d1a5106f01b9f305e15633a8cf4db1008ed200147d5c060b10",
+        "benchmarks/upstream_discovery_v4/raw_evidence/lore-esbuild-ground-truth-correction--docs__benchmark-results__jackson-databind.json": "75c7db55266099e7f6fccfdbe8a2995e6cbeb71b6af65b233671dd462b0d6119",
+        "benchmarks/upstream_discovery_v4/raw_evidence/lore-esbuild-ground-truth-correction--docs__benchmark-results__lore-self.json": "be354738965199210f7621266e7d1e908034015dd81b476d4e9f1f70635178af",
+        "benchmarks/upstream_discovery_v4/raw_evidence/lore-esbuild-ground-truth-correction--docs__benchmark-results__postgres.json": "9525c23ea715477f0fb93fc44676d7cb72cb7a549622020b9daa70178dc8d315",
+        "benchmarks/upstream_discovery_v4/raw_evidence/lore-esbuild-ground-truth-correction--docs__benchmark-results__zod.json": "f6fd7baf9c7f2f12529cccfe3e2a2154e8bb89e50ea8a6d2cf62feab03cfaa63"
+      },
+      "evidence_type": "row_derived_reference",
+      "metric": "mean_wall_time_seconds_delta",
+      "reference": -8.596743589743596,
+      "source": "https://github.com/jafreck/Lore/pull/240",
+      "tolerance": 0.05
+    },
+    {
+      "after": {
+        "default": "mismatch",
+        "precision_matched": "verified",
+        "report_only": "no_evidence",
+        "source_line": 21,
+        "source_sha256": "0d6f2954fb6de8802ba4a20a0e4eca5dfd63471f84d539f16186b9e3bde68619",
+        "value": -7.8
+      },
+      "before": {
+        "default": "mismatch",
+        "precision_matched": "mismatch",
+        "report_only": "no_evidence",
+        "source_line": 21,
+        "source_sha256": "0297e66433d53575b8ae403c4a2ef4f6d944fd3d9c683c9873d3cf6da4b1fb56",
+        "value": -4.6
+      },
+      "case": "lore-esbuild-ground-truth-correction",
+      "evidence_files": {
+        "benchmarks/upstream_discovery_v4/raw_evidence/lore-esbuild-ground-truth-correction--docs__benchmark-results__esbuild.json": "203546e2d0d5ef7c84559dea4e918525c4840680d5d4bcc28cb56dc303aedd4d",
+        "benchmarks/upstream_discovery_v4/raw_evidence/lore-esbuild-ground-truth-correction--docs__benchmark-results__fastapi.json": "230173865c9e33d1a5106f01b9f305e15633a8cf4db1008ed200147d5c060b10",
+        "benchmarks/upstream_discovery_v4/raw_evidence/lore-esbuild-ground-truth-correction--docs__benchmark-results__jackson-databind.json": "75c7db55266099e7f6fccfdbe8a2995e6cbeb71b6af65b233671dd462b0d6119",
+        "benchmarks/upstream_discovery_v4/raw_evidence/lore-esbuild-ground-truth-correction--docs__benchmark-results__lore-self.json": "be354738965199210f7621266e7d1e908034015dd81b476d4e9f1f70635178af",
+        "benchmarks/upstream_discovery_v4/raw_evidence/lore-esbuild-ground-truth-correction--docs__benchmark-results__postgres.json": "9525c23ea715477f0fb93fc44676d7cb72cb7a549622020b9daa70178dc8d315",
+        "benchmarks/upstream_discovery_v4/raw_evidence/lore-esbuild-ground-truth-correction--docs__benchmark-results__zod.json": "f6fd7baf9c7f2f12529cccfe3e2a2154e8bb89e50ea8a6d2cf62feab03cfaa63"
+      },
+      "evidence_type": "row_derived_reference",
+      "metric": "mean_wall_time_seconds_delta_percent",
+      "reference": -7.794204889533653,
+      "source": "https://github.com/jafreck/Lore/pull/240",
+      "tolerance": 0.05
+    },
+    {
+      "after": {
+        "default": "verified",
+        "precision_matched": "verified",
+        "report_only": "no_evidence",
+        "source_line": 18,
+        "source_sha256": "cc921c36c4684c4cd6fe209ce95d6f529369ac33c8d881962a532341be1ceb39",
+        "value": 31.0
+      },
+      "before": {
+        "default": "mismatch",
+        "precision_matched": "mismatch",
+        "report_only": "no_evidence",
+        "source_line": 18,
+        "source_sha256": "e05a741567c2509cadfdea32b271199447747a9de0f7263555e145efc67f492f",
+        "value": 30.0
+      },
+      "case": "sestrav-feature-count-label-correction",
+      "evidence_files": {
+        "benchmarks/upstream_discovery_v4/raw_evidence/sestrav-feature-count-label-correction--models__rf_oof_predictions.csv": "b82fc17fee11556cb15e80bb7ef10e6f92ff807fa6d7d79b7d0bf9f35c900be2",
+        "benchmarks/upstream_discovery_v4/raw_evidence/sestrav-feature-count-label-correction--results__table3_tier_a_metrics.csv": "93829af6359ccac5db9cd8910fbae5a95a7c7df1c75c2a1daefcb2b34801cced"
+      },
+      "evidence_type": "row_derived_reference",
+      "metric": "feature_count",
+      "reference": 31.0,
+      "source": "https://github.com/Gavin-Borges/SESTRAV/pull/213",
+      "tolerance": 0.0
+    }
+  ],
+  "schema_version": "reprocheck.natural-correction-audit.result.v1",
+  "scope": "Known historical corrections, curated with sufficient public evidence. A positive case is a correction record; multiple records from one correction are dependent. No prevalence or recall estimate for arbitrary submissions.",
+  "summary": {
+    "conditions": {
+      "default": {
+        "after": {
+          "mismatch": 13,
+          "supported": 6,
+          "verified": 19
+        },
+        "before": {
+          "mismatch": 35,
+          "supported": 2,
+          "verified": 1
+        }
+      },
+      "precision_matched": {
+        "after": {
+          "supported": 6,
+          "verified": 32
+        },
+        "before": {
+          "mismatch": 38
+        }
+      },
+      "report_only": {
+        "after": {
+          "no_evidence": 38
+        },
+        "before": {
+          "no_evidence": 38
+        }
+      }
+    },
+    "corrections": 9,
+    "evidence_types": {
+      "published_evaluation_log": 5,
+      "row_derived_reference": 32,
+      "separate_benchmark_report": 1
+    },
+    "metric_pairs": 38
+  }
+}
