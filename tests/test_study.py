@@ -67,9 +67,10 @@ def test_real_artifact_study_fails_closed_on_incomplete_historical_labels(tmp_pa
         ],
     }
     assert result["reprocheck"]["tp"] == 40
-    assert result["reprocheck"]["fp"] == 58
+    # The expanded parser finds additional measurements outside the historical labels.
+    assert result["reprocheck"]["fp"] == 61
     assert result["reprocheck"]["fn"] == 0
-    assert result["reprocheck"]["precision"] == pytest.approx(40 / 98)
+    assert result["reprocheck"]["precision"] == pytest.approx(40 / 101)
     assert result["naive_inline_baseline"]["recall"] == 0.2
     assert result["format_aware_baseline"]["recall"] == 1.0
     assert result["paired_claim_recall_delta"]["paired_bootstrap_95"][0] > 0
