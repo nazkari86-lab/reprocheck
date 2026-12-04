@@ -278,3 +278,36 @@ def test_plain_accuracy_evidence_cannot_support_balanced_accuracy(tmp_path: Path
     metrics.write_text('{"accuracy":0.9}', encoding="utf-8")
     audit = run_audit(report_path=report, metrics_path=metrics)
     assert [(c.claim.metric, c.observed) for c in audit.claims] == [("balanced_accuracy", None)]
+
+
+@pytest.mark.parametrize("average", ["auto", "binary", "macro", "weighted"])
+def test_f1_averages_have_separate_recomputed_evidence(tmp_path: Path, average: str):
+    report = tmp_path / "report.md"
+    report.write_text(
+        "Weighted F1: 85.26%.\nMacro F1: 47.37%.\nMicro F1: 90%.\nBinary F1: 94.74%.",
+        encoding="utf-8",
+    )
+    predictions = tmp_path / "predictions.csv"
+    predictions.write_text("y_true,y_pred\n" + "A,A\n" * 9 + "B,A\n", encoding="utf-8")
+    audit = run_audit(
+        report_path=report, predictions_path=predictions, average=average, positive_label="A"
+    )
+    assert audit.status == "passed"
+    assert [(c.claim.metric, c.status) for c in audit.claims] == [
+        ("weighted_f1", "verified"),
+        ("macro_f1", "verified"),
+        ("micro_f1", "verified"),
+        ("binary_f1", "verified"),
+    ]
+
+
+def test_f1_evidence_cannot_verify_a_different_average(tmp_path: Path):
+    report = tmp_path / "report.md"
+    report.write_text("Weighted F1: 47.37%\nBinary F1: 94.74%", encoding="utf-8")
+    predictions = tmp_path / "predictions.csv"
+    predictions.write_text("y_true,y_pred\n" + "A,A\n" * 9 + "B,A\n", encoding="utf-8")
+    result = run_audit(report_path=report, predictions_path=predictions)
+    assert [(c.claim.metric, c.status) for c in result.claims] == [
+        ("weighted_f1", "mismatch"),
+        ("binary_f1", "no_evidence"),
+    ]

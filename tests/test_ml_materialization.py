@@ -276,7 +276,8 @@ def test_rules_and_selection_cover_all_frozen_boundaries(tmp_path: Path) -> None
         {"path": "results.txt", "type": "blob", "sha": "5" * 40, "size": 9_999_999},
     ]
     selected, exclusions = select_tree_artifacts(
-        {"truncated": False, "entries": entries}, {**original, "maximum_artifacts_per_repository": 2}
+        {"truncated": False, "entries": entries},
+        {**original, "maximum_artifacts_per_repository": 2},
     )
     assert len(selected) == 2
     assert {item["reason"] for item in exclusions} == {"artifact_limit", "oversized_blob"}

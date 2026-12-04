@@ -10,6 +10,8 @@ from pathlib import Path
 from typing import Any
 
 from .metric_names import (
+    CLASSIFICATION_AVERAGES,
+    CLASSIFICATION_METRICS,
     canonical_metric,
     is_nonnegative_metric,
     is_unit_interval_metric,
@@ -74,6 +76,7 @@ def metric_evidence_from_predictions(
     average: str = "auto",
     task: str = "classification",
     include_balanced_accuracy: bool = True,
+    declared_averages: frozenset[str] = frozenset(),
 ) -> dict[str, MetricObservation]:
     if task not in PREDICTION_TASKS:
         raise ValueError(f"prediction task must be one of: {', '.join(sorted(PREDICTION_TASKS))}")
@@ -125,32 +128,37 @@ def metric_evidence_from_predictions(
     per_label = {label: _per_label_metrics(pairs, label) for label in labels}
     if include_balanced_accuracy:
         observations.update(_balanced_accuracy_evidence(per_label, path, sample_count))
-    selected: str | None = None
-    if resolved_average == "binary":
-        assert positive_label is not None
-        selected = positive_label
-        values = per_label[selected]
-        method = f"binary; positive_label={selected}"
-    else:
-        weights = (
-            {label: per_label[label]["support"] / sample_count for label in labels}
-            if resolved_average == "weighted"
-            else {label: 1 / len(labels) for label in labels}
-        )
-        values = {
-            metric: sum(per_label[label][metric] * weights[label] for label in labels)
-            for metric in ("precision", "recall", "f1")
-        }
-        method = f"{resolved_average}; labels={len(labels)}"
-
-    for metric in ("precision", "recall", "f1"):
+    values, method = _classification_average(per_label, resolved_average, positive_label, accuracy)
+    for metric in CLASSIFICATION_METRICS:
         observations[metric] = MetricObservation(
-            value=float(values[metric]),
+            value=values[metric],
             source=path.name,
             method=method,
             sample_count=sample_count,
             evidence_level="recomputed",
         )
+    for mode in CLASSIFICATION_AVERAGES:
+        declared = [
+            metric for metric in CLASSIFICATION_METRICS if f"{mode}_{metric}" in declared_averages
+        ]
+        if not declared or (mode == "binary" and (len(labels) != 2 or positive_label is None)):
+            continue
+        named_values, named_method = _classification_average(
+            per_label, mode, positive_label, accuracy
+        )
+        observations.update(
+            {
+                f"{mode}_{metric}": MetricObservation(
+                    value=named_values[metric],
+                    source=path.name,
+                    method=named_method,
+                    sample_count=sample_count,
+                    evidence_level="recomputed",
+                )
+                for metric in declared
+            }
+        )
+    selected = positive_label
     if resolved_average == "binary":
         assert selected is not None
         observations["hard_dice"] = MetricObservation(
@@ -190,6 +198,31 @@ def metrics_from_predictions(
             path, positive_label=positive_label, average=average, task=task
         ).items()
     }
+
+
+def _classification_average(
+    per_label: dict[str, dict[str, float]],
+    mode: str,
+    positive_label: str | None,
+    accuracy: float,
+) -> tuple[dict[str, float], str]:
+    if mode == "binary":
+        assert positive_label is not None
+        return per_label[positive_label], f"binary; positive_label={positive_label}"
+    method = f"{mode}; labels={len(per_label)}"
+    if mode == "micro":
+        # In single-label classification, every mistake contributes one FP and one FN.
+        return dict.fromkeys(CLASSIFICATION_METRICS, accuracy), method
+    support = sum(row["support"] for row in per_label.values())
+    weights = (
+        [row["support"] / support for row in per_label.values()]
+        if mode == "weighted"
+        else [1 / len(per_label)] * len(per_label)
+    )
+    return {
+        metric: sum(row[metric] * weight for row, weight in zip(per_label.values(), weights))
+        for metric in CLASSIFICATION_METRICS
+    }, method
 
 
 def _per_label_metrics(pairs: list[tuple[str, str]], label: str) -> dict[str, float]:

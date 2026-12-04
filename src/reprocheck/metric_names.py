@@ -15,7 +15,18 @@ BALANCED_ACCURACY_ALIASES = {
 }
 
 
+CLASSIFICATION_AVERAGES = ("binary", "macro", "micro", "weighted")
+CLASSIFICATION_METRICS = ("precision", "recall", "f1")
+AVERAGED_CLASSIFICATION_METRICS = frozenset(
+    f"{average}_{metric}"
+    for average in CLASSIFICATION_AVERAGES
+    for metric in CLASSIFICATION_METRICS
+)
+
+
 METRIC_ALIASES = {
+    **{name: name for name in AVERAGED_CLASSIFICATION_METRICS},
+    **{name.replace("_", " "): name for name in AVERAGED_CLASSIFICATION_METRICS},
     **BALANCED_ACCURACY_ALIASES,
     "balanced_accuracy": "balanced_accuracy",
     "balanced_accuracy_score": "balanced_accuracy",
@@ -192,10 +203,6 @@ METRIC_ALIASES = {
     "weighted f1 decline": "weighted_f1_decline",
     "perplexity": "perplexity",
     "pcc": "pcc",
-    "macro f1": "macro_f1",
-    "macro precision": "macro_precision",
-    "macro recall": "macro_recall",
-    "weighted f1": "weighted_f1",
     "finalize time": "finalize_time_seconds",
     "rows/sec": "rows_per_second",
     "rows per second": "rows_per_second",
@@ -229,6 +236,7 @@ METRIC_ALIASES = {
 }
 
 UNIT_INTERVAL_METRICS = {
+    *AVERAGED_CLASSIFICATION_METRICS,
     "balanced_accuracy",
     "accuracy",
     "precision",
@@ -280,10 +288,6 @@ UNIT_INTERVAL_METRICS = {
     "mfu",
     "fragmentation_ratio",
     "optimal_throughput_ratio",
-    "macro_f1",
-    "macro_precision",
-    "macro_recall",
-    "weighted_f1",
     "hit_rate",
     "compression_ratio",
     "search_accuracy",

@@ -12,6 +12,7 @@ from .detection import detection_evidence
 from .evidence_graph import build_evidence_graph
 from .evidence import load_metric_evidence, metric_evidence_from_predictions
 from .leakage import audit_csv_splits
+from .metric_names import AVERAGED_CLASSIFICATION_METRICS
 from .models import AuditReport, MetricObservation
 from .notebook import audit_notebook
 from .provenance import describe_artifact
@@ -110,6 +111,7 @@ def run_audit(
                 positive_label=positive_label,
                 average=average,
                 task=prediction_task,
+                declared_averages=frozenset(declared_metrics & AVERAGED_CLASSIFICATION_METRICS),
                 include_balanced_accuracy=bool(
                     declared_metrics & {"balanced_accuracy", "adjusted_balanced_accuracy"}
                 ),

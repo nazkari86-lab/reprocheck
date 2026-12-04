@@ -43,11 +43,11 @@ def test_silver_pairs_are_balanced_owner_disjoint_and_reproducible() -> None:
     assert sum(row["label"] for row in rows) == 18
     assert (rows, split) == build_silver_pairs(corpus, mapping, seed=7)
     locations = {repo: name for name, values in split["splits"].items() for repo in values}
-    assert all(locations[row["repository_id"]] == locations[row["evidence_repository_id"]] for row in rows)
     assert all(
-        row["repository_id"] == row["evidence_repository_id"]
-        for row in rows
-        if row["label"]
+        locations[row["repository_id"]] == locations[row["evidence_repository_id"]] for row in rows
+    )
+    assert all(
+        row["repository_id"] == row["evidence_repository_id"] for row in rows if row["label"]
     )
 
 

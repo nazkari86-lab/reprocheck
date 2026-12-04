@@ -8,6 +8,7 @@ from typing import Literal
 
 from .metric_names import (
     BALANCED_ACCURACY_ALIASES,
+    CLASSIFICATION_AVERAGES,
     METRIC_ALIASES,
     canonical_metric,
     is_unit_interval_metric,
@@ -36,6 +37,26 @@ def _balanced_metric_tokens(text: str) -> str:
         return BALANCED_ACCURACY_ALIASES[label]
 
     return _BALANCED_LABEL_RE.sub(replace, text)
+
+
+_AVERAGED_LABEL_RE = re.compile(
+    rf"(?<!\w)(?P<label>"
+    rf"(?P<prefix>{'|'.join(CLASSIFICATION_AVERAGES)})(?:[\s_-]+averaged)?[\s_-]+"
+    r"(?P<metric>f1(?:[ -]score)?|precision|recall)"
+    r"|(?P<base>f1(?:[ -]score)?|precision|recall)\s*"
+    rf"(?:\(\s*(?P<suffix>{'|'.join(CLASSIFICATION_AVERAGES)})\s*\)"
+    rf"|[-_](?P<suffix_key>{'|'.join(CLASSIFICATION_AVERAGES)})))(?!\w)",
+    re.I,
+)
+
+
+def _averaged_metric_tokens(text: str) -> str:
+    def replace(match: re.Match[str]) -> str:
+        averaging = match.group("prefix") or match.group("suffix") or match.group("suffix_key")
+        metric = match.group("metric") or match.group("base")
+        return f"{averaging.casefold()}_{canonical_metric(metric)}"
+
+    return _AVERAGED_LABEL_RE.sub(replace, text)
 
 
 _NUMBER = (
@@ -170,7 +191,7 @@ _POSTFIX_METRIC_RE = re.compile(
     re.IGNORECASE,
 )
 _BEST_METRIC_RE = re.compile(
-    rf"(?<![\w_])(?:best\s+)?(?P<metric>F1(?:\s+score)?|(?:adjusted_)?balanced_accuracy|accuracy|precision|recall|"
+    rf"(?<![\w_])(?:best\s+)?(?P<metric>(?:(?:macro|weighted|micro|binary)_)?(?:F1(?:\s+score)?|precision|recall)|(?:adjusted_)?balanced_accuracy|accuracy|"
     rf"specificity|AUC|AUROC|IoU|Dice)(?![\w_])(?:\s+(?:score|coefficient))?\s*"
     rf"(?:achieved[^:;]{{0,80}})?\s*:\s*(?P<value>{_NUMBER})\s*(?P<percent>%)?",
     re.IGNORECASE,
@@ -226,7 +247,7 @@ _CALIBRATION_RE = re.compile(
     re.IGNORECASE,
 )
 _APPROXIMATE_METRIC_RE = re.compile(
-    rf"(?<!\w)(?P<metric>(?:adjusted_)?balanced_accuracy|accuracy|precision|recall|F1|AUC|IoU|Dice)[^.;:]{{0,45}}?"
+    rf"(?<!\w)(?P<metric>(?:adjusted_)?balanced_accuracy|accuracy|(?:(?:macro|weighted|micro|binary)_)?(?:precision|recall|F1)|AUC|IoU|Dice)[^.;:]{{0,45}}?"
     rf"\(?~\s*(?P<value>{_NUMBER})\s*\\?%\)?",
     re.IGNORECASE,
 )
@@ -499,7 +520,7 @@ def extract_claims(text: str) -> list[Claim]:
                         line=line_number,
                     )
                 )
-        metric_line = _balanced_metric_tokens(line)
+        metric_line = _averaged_metric_tokens(_balanced_metric_tokens(line))
         for match in _STRUCTURED_KEY_RE.finditer(metric_line):
             metric = _structured_metric_name(match.group("metric"))
             if metric is None:
@@ -793,6 +814,9 @@ def _portable_header_metric(header: str) -> str | None:
     balanced = _BALANCED_LABEL_RE.search(plain)
     if balanced is not None:
         return _balanced_metric_tokens(balanced.group())
+    averaged = _AVERAGED_LABEL_RE.search(plain)
+    if averaged is not None:
+        return _averaged_metric_tokens(averaged.group())
     if re.search(r"\bmacro\s+f1\b", compact):
         return "macro_f1"
     if re.search(r"\bmacro\s+(?:prec|precision)\b", compact):
@@ -1962,7 +1986,7 @@ def _extract_general_result_claims(text: str) -> list[Claim]:
             claims.append(
                 Claim(metric, _parse_number(match.group("value")) / 100, raw_line, line_number)
             )
-        metric_line = _balanced_metric_tokens(line)
+        metric_line = _averaged_metric_tokens(_balanced_metric_tokens(line))
         for match in _BEST_METRIC_RE.finditer(metric_line):
             metric = canonical_metric(match.group("metric"))
             value = _normalize_value(
@@ -1971,7 +1995,7 @@ def _extract_general_result_claims(text: str) -> list[Claim]:
                 percent=bool(match.group("percent")),
             )
             claims.append(Claim(metric, value, raw_line, line_number))
-        for match in _APPROXIMATE_METRIC_RE.finditer(_balanced_metric_tokens(raw_line)):
+        for match in _APPROXIMATE_METRIC_RE.finditer(metric_line):
             metric = canonical_metric(match.group("metric"))
             claims.append(
                 Claim(metric, _parse_number(match.group("value")) / 100, raw_line, line_number)
@@ -2856,6 +2880,9 @@ def _metric_from_header(header: str) -> str | None:
         return None
     if re.fullmatch(r"pq\s+(?:th|st)", compact):
         return None
+    averaged = _AVERAGED_LABEL_RE.search(plain)
+    if averaged is not None and not re.search(r"\b(?:decline|improvement)\b", compact):
+        return _averaged_metric_tokens(averaged.group())
     detection_metric = _detection_metric_from_header(compact)
     if detection_metric is not None:
         return detection_metric

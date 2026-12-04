@@ -21,14 +21,18 @@ def _fixture(tmp_path: Path):  # type: ignore[no-untyped-def]
     data = path.read_bytes()
     corpus = {
         "corpus_id": "fixture",
-        "repositories": [{
-            "repository_id": "owner/repo",
-            "artifacts": [{
-                "artifact_id": "owner/repo:README.md",
-                "path": "sources/repo/README.md",
-                "sha256": hashlib.sha256(data).hexdigest(),
-            }],
-        }],
+        "repositories": [
+            {
+                "repository_id": "owner/repo",
+                "artifacts": [
+                    {
+                        "artifact_id": "owner/repo:README.md",
+                        "path": "sources/repo/README.md",
+                        "sha256": hashlib.sha256(data).hexdigest(),
+                    }
+                ],
+            }
+        ],
     }
     return corpus, text
 

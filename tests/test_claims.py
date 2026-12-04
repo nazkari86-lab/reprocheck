@@ -1196,3 +1196,18 @@ def test_mape_is_not_misclassified_as_average_precision():
 )
 def test_balanced_metric_keeps_its_qualifier(text: str, expected: list[tuple[str, float]]):
     assert sorted((c.metric, c.value) for c in extract_claims(text)) == sorted(expected)
+
+
+@pytest.mark.parametrize(
+    "report",
+    [
+        "Macro-averaged F1: 47.37%, weighted F1-score: 85.26%",
+        "F1-macro = 47.37%. F1 (weighted) = 85.26%.",
+        "| F1 (macro) | F1 (weighted) |\n| --- | --- |\n| 47.37% | 85.26% |",
+    ],
+)
+def test_qualified_f1_names_survive_extraction(report: str):
+    assert [(claim.metric, claim.value) for claim in extract_claims(report)] == [
+        ("macro_f1", pytest.approx(0.4737)),
+        ("weighted_f1", pytest.approx(0.8526)),
+    ]

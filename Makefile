@@ -26,8 +26,8 @@ test:
 	python3 -m pytest
 
 lint:
-	# Preserve the byte-frozen v19 acquisition script and its registered wheel source.
-	python3 -m ruff format --check . --exclude benchmarks/upstream_discovery_v8 --exclude benchmarks/upstream_discovery_v9 --exclude benchmarks/cross_project_holdout_v10 --exclude benchmarks/evidence_trial_v19/acquire.py --exclude src/reprocheck/evidence_trial.py
+	# Preserve sources that are byte-bound by the v19 and ML experiment registrations.
+	python3 -m ruff format --check . --exclude benchmarks/upstream_discovery_v8 --exclude benchmarks/upstream_discovery_v9 --exclude benchmarks/cross_project_holdout_v10 --exclude benchmarks/evidence_trial_v19/acquire.py --exclude src/reprocheck/evidence_trial.py --exclude src/reprocheck/ml_mutation_experiment.py --exclude src/reprocheck/ml_silver_experiment.py
 	python3 -m ruff check .
 
 type:

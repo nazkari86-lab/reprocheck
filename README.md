@@ -31,7 +31,9 @@ no external ML performance claim yet.
 - Recomputes classification metrics from a `predictions.csv` file. Ordinary
   accuracy, balanced accuracy (mean recall across classes present in the true
   labels), and chance-adjusted balanced accuracy are checked separately.
-  The adjusted metric requires at least two true classes. See the
+  The adjusted metric requires at least two true classes. Explicitly named F1,
+  precision and recall averages are checked against their own calculations.
+  Binary averages require two classes and an explicit positive label. See the
   [worked example with 175 published ArrowHead predictions](examples/balanced-accuracy).
 - Recomputes regression MAE, RMSE, and R² from numeric predictions, including
   valid negative R² values.

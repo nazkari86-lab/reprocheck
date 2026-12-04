@@ -83,8 +83,12 @@ def build_annotation_packets(
                     "numeric_hint": bool(numeric),
                 }
                 (candidates if numeric and record["metric_hint"] else negatives).append(record)
-    candidates.sort(key=lambda item: (item["repository_id"], item["artifact_id"], item["source_start"]))
-    negatives.sort(key=lambda item: (item["repository_id"], item["artifact_id"], item["source_start"]))
+    candidates.sort(
+        key=lambda item: (item["repository_id"], item["artifact_id"], item["source_start"])
+    )
+    negatives.sort(
+        key=lambda item: (item["repository_id"], item["artifact_id"], item["source_start"])
+    )
     rng = random.Random(seed)
     negative_count = min(len(negatives), round(len(candidates) * negative_ratio))
     sampled_negatives = rng.sample(negatives, negative_count)
