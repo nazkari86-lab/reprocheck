@@ -1271,3 +1271,15 @@ def test_expected_chance_level_is_not_an_observed_accuracy():
         "The trained model reached 75% accuracy."
     )
     assert [(claim.metric, claim.value) for claim in claims] == [("accuracy", 0.75)]
+
+
+def test_runtime_error_rate_keeps_unscoped_summary_source_line():
+    claims = extract_claims(
+        "| Area | Scope | Result |\n"
+        "| --- | --- | --- |\n"
+        "| Reliability | 100 predictions | 0% runtime errors |\n\n"
+        "| Model | Runtime error rate |\n"
+        "| --- | --- |\n"
+        "| A | 0% |"
+    )
+    assert [(c.line, c.value) for c in claims if c.metric == "fail_rate"] == [(3, 0), (7, 0)]

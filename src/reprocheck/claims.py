@@ -756,6 +756,7 @@ def extract_claims(text: str) -> list[Claim]:
         for claim in claims
         if claim.context
         or (claim.metric, claim.value) not in structured_pairs
+        or claim.metric == "fail_rate"
         or _WRK_LATENCY_RE.fullmatch(claim.raw_text) is not None
         or not re.search(
             r"\b(?:success|runtime|duration|memory|latency|time)\b", claim.raw_text, re.I
