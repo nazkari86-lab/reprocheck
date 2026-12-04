@@ -35,14 +35,24 @@ identification of a table's intended precision.
 
 ## Reproduction
 
-Use a source checkout with the frozen files in
-`benchmarks/upstream_corrections` and `benchmarks/upstream_discovery_v4`. Use the
-0.30.7 evaluator wheel from the contest package. The runner verifies the wheel,
-input metadata, and source file hashes before it computes the result.
+Use Python 3.11 or newer. Start in the extracted contest package, alongside this
+experiment archive and the pinned 0.30.7 wheel. The checkout below supplies the
+frozen corrections and evidence snapshots at their public revision. The runner
+verifies the wheel, input metadata, and source file hashes before scoring.
 
 ```sh
-WHEEL=/absolute/path/reprocheck-0.30.7-py3-none-any.whl
-PYTHONPATH="$WHEEL:$PWD" python benchmarks/natural_correction_audit/run_pairs.py \
+PACKAGE="$PWD"
+git init reprocheck-audit-replay
+cd reprocheck-audit-replay
+git remote add origin https://github.com/nazkari86-lab/reprocheck.git
+git sparse-checkout set benchmarks/upstream_corrections benchmarks/upstream_discovery_v4
+git fetch --depth 1 --filter=blob:none origin 833de950ccf94a831cf9fec1d1919fa68a27695f
+git checkout --detach FETCH_HEAD
+unzip "$PACKAGE/ReproCheck-Natural-Corrections.zip"
+WHEEL="$PACKAGE/reprocheck-0.30.7-py3-none-any.whl"
+python3 -m venv .replay-env
+.replay-env/bin/python -m pip install "$WHEEL"
+PYTHONPATH="$WHEEL:$PWD" .replay-env/bin/python benchmarks/natural_correction_audit/run_pairs.py \
   --wheel "$WHEEL" --output outputs/natural-correction-audit-v1.json
 cmp outputs/natural-correction-audit-v1.json benchmarks/natural_correction_audit/result-v1.json
 ```
