@@ -1229,3 +1229,45 @@ def test_wrk_stats_keep_original_evidence_even_if_a_table_repeats_it():
     observed = {claim.metric: claim.value for claim in claims if claim.line == 1}
     assert observed["avg_latency_seconds"] == pytest.approx(0.00094)
     assert observed["max_latency_seconds"] == pytest.approx(0.20634)
+
+
+def test_speech_error_rates_keep_their_metric_and_units():
+    claims = extract_claims(
+        "| Model | Word error rate on eval | Phoneme error rate (%) | CER | Runtime error rate |\n"
+        "| --- | --- | --- | --- | --- |\n"
+        "| A | 1.2 | 18 | 5% | 3% |"
+    )
+    assert {claim.metric: claim.value for claim in claims} == {
+        "wer": pytest.approx(1.2),
+        "per": pytest.approx(0.18),
+        "cer": pytest.approx(0.05),
+        "fail_rate": pytest.approx(0.03),
+    }
+
+
+def test_training_time_preserves_hours_minutes_and_context():
+    claims = extract_claims(
+        "| Model | Training time | Requests per second |\n"
+        "| --- | --- | --- |\n"
+        "| A | 1h30min | 52 |\n"
+        "| B | 1 h 20 min | 74 |\n"
+        "| C | 1h10m | 80 |\n"
+        "| D | 32min | 42 |"
+    )
+    assert [
+        (c.context.get("model"), c.value) for c in claims if c.metric == "training_time_seconds"
+    ] == [
+        ("A", 5400),
+        ("B", 4800),
+        ("C", 4200),
+        ("D", 1920),
+    ]
+    assert not {c.metric for c in claims} & {"runtime_seconds", "per"}
+
+
+def test_expected_chance_level_is_not_an_observed_accuracy():
+    claims = extract_claims(
+        "An untrained model will perform at chance levels (~10% accuracy). "
+        "The trained model reached 75% accuracy."
+    )
+    assert [(claim.metric, claim.value) for claim in claims] == [("accuracy", 0.75)]

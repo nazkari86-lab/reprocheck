@@ -3,7 +3,7 @@ UV_VERSION ?= 0.12.1
 LOCKED_DEV_REQUIREMENTS ?= /tmp/reprocheck-dev-lock.txt
 LOCKED_RUNTIME_REQUIREMENTS ?= /tmp/reprocheck-runtime-lock.txt
 
-.PHONY: install lock-check dependency-audit runtime-sbom test lint type coverage benchmark evidence-ablation witness-benchmark witness-source-benchmark upstream-corrections upstream-discovery-v2 upstream-discovery-v2-registration upstream-discovery-v3 upstream-discovery-v3-registration upstream-discovery-v4 upstream-discovery-v4-registration upstream-discovery-v5 upstream-discovery-v7 upstream-discovery-v8 cross-project-holdout-v10-development cross-project-holdout-v11-development cross-project-holdout-v12-development external-holdout-registration human-study-master expanded-experiments near-duplicate-benchmark text-index-benchmark paws-study study challenge challenge-replay holdout holdout-replay holdout-development holdout-v07 holdout-v08-development evidence-trial-v19-local evidence-trial-v19-registration evidence-trial-v19-replay evidence-trial-v19-curator-handoff external external-regenerate build gate demo rknp-demo serve
+.PHONY: install lock-check dependency-audit runtime-sbom test lint type coverage benchmark evidence-ablation witness-benchmark witness-source-benchmark upstream-corrections upstream-discovery-v2 upstream-discovery-v2-registration upstream-discovery-v3 upstream-discovery-v3-registration upstream-discovery-v4 upstream-discovery-v4-registration upstream-discovery-v5 upstream-discovery-v7 upstream-discovery-v8 cross-project-holdout-v10-development cross-project-holdout-v11-development cross-project-holdout-v12-development external-holdout-registration human-study-master expanded-experiments near-duplicate-benchmark text-index-benchmark paws-study study study-replay study-current-report challenge challenge-replay holdout holdout-replay holdout-development holdout-v07 holdout-v08-development evidence-trial-v19-local evidence-trial-v19-registration evidence-trial-v19-replay evidence-trial-v19-curator-handoff external external-regenerate build gate demo rknp-demo serve
 
 install:
 	python3 -m pip install --quiet uv==$(UV_VERSION)
@@ -130,8 +130,17 @@ paws-study:
 study:
 	python3 benchmarks/real_artifacts/fetch_sources.py
 	python3 benchmarks/real_artifacts/build_annotations.py
-	python3 -m reprocheck.cli study --corpus benchmarks/real_artifacts --output outputs/real-study.json --repeats 3 --bootstrap-samples 5000
-	python3 benchmarks/real_artifacts/check_baseline.py --result outputs/real-study.json
+	python3 -m reprocheck.cli study --corpus benchmarks/real_artifacts --output outputs/real-study-current.json --repeats 3 --bootstrap-samples 5000
+
+study-current-report:
+	python3 -m reprocheck.cli study --corpus benchmarks/real_artifacts --output outputs/real-study-current.json --repeats 3 --bootstrap-samples 5000 --report-only
+
+study-replay:
+	python3 benchmarks/real_artifacts/fetch_sources.py
+	python3 benchmarks/real_artifacts/build_annotations.py
+	cd benchmarks/real_artifacts/evaluator && shasum -a 256 -c SHA256SUMS
+	PYTHONPATH=benchmarks/real_artifacts/evaluator/reprocheck-0.16.0-py3-none-any.whl python3 -m reprocheck.cli study --corpus benchmarks/real_artifacts --output outputs/real-study-frozen-0.16.0.json --repeats 3 --bootstrap-samples 5000
+	PYTHONPATH=benchmarks/real_artifacts/evaluator/reprocheck-0.16.0-py3-none-any.whl python3 benchmarks/real_artifacts/check_baseline.py --result outputs/real-study-frozen-0.16.0.json
 
 challenge:
 	python3 benchmarks/challenge_artifacts/fetch_sources.py
@@ -139,7 +148,7 @@ challenge:
 	python3 benchmarks/challenge_artifacts/check_results.py
 
 challenge-replay:
-	python3 benchmarks/challenge_artifacts/replay_wheel.py --wheel benchmarks/challenge_artifacts/evaluator/reprocheck-0.5.0-py3-none-any.whl --expected-result benchmarks/challenge_artifacts/results/frozen-replay-v0.5.json --phase frozen_evaluator_replay --system-site-packages
+	python3 benchmarks/challenge_artifacts/replay_wheel.py --wheel benchmarks/challenge_artifacts/evaluator/reprocheck-0.5.0-py3-none-any.whl --expected-result benchmarks/challenge_artifacts/results/frozen-replay-v0.5.json --phase frozen_evaluator_replay
 	python3 benchmarks/challenge_artifacts/replay_wheel.py --wheel benchmarks/challenge_artifacts/evaluator/reprocheck-0.6.0-py3-none-any.whl --expected-result benchmarks/challenge_artifacts/results/development-v0.6.json --phase development_after_challenge_inspection
 
 holdout:
@@ -181,7 +190,7 @@ external-regenerate:
 build:
 	SOURCE_DATE_EPOCH=$(SOURCE_DATE_EPOCH) python3 -m build
 
-gate: lock-check lint type coverage benchmark evidence-ablation witness-benchmark witness-source-benchmark upstream-corrections upstream-discovery-v2 upstream-discovery-v3 upstream-discovery-v4 upstream-discovery-v5 upstream-discovery-v7 upstream-discovery-v8 cross-project-holdout-v10-development cross-project-holdout-v11-development cross-project-holdout-v12-development external-holdout-registration human-study-master expanded-experiments near-duplicate-benchmark text-index-benchmark paws-study study challenge challenge-replay holdout holdout-replay holdout-development holdout-v07 holdout-v08-development evidence-trial-v19-local demo external build
+gate: lock-check lint type coverage benchmark evidence-ablation witness-benchmark witness-source-benchmark upstream-corrections upstream-discovery-v2 upstream-discovery-v3 upstream-discovery-v4 upstream-discovery-v5 upstream-discovery-v7 upstream-discovery-v8 cross-project-holdout-v10-development cross-project-holdout-v11-development cross-project-holdout-v12-development external-holdout-registration human-study-master expanded-experiments near-duplicate-benchmark text-index-benchmark paws-study study-replay study-current-report challenge challenge-replay holdout holdout-replay holdout-development holdout-v07 holdout-v08-development evidence-trial-v19-local demo external build
 
 evidence-trial-v19-local:
 	python3 -m reprocheck.cli trial-validate-sample --protocol benchmarks/evidence_trial_v19/protocol.json --sample benchmarks/evidence_trial_v19/demo/sample.json --exclusions benchmarks/evidence_trial_v19/exclusions.json

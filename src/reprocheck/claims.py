@@ -10,6 +10,7 @@ from .metric_names import (
     BALANCED_ACCURACY_ALIASES,
     CLASSIFICATION_AVERAGES,
     METRIC_ALIASES,
+    TRANSCRIPTION_RATES,
     canonical_metric,
     is_unit_interval_metric,
     metric_family,
@@ -17,7 +18,11 @@ from .metric_names import (
 from .models import Claim, ClaimCheck
 
 _ALIASES = "|".join(
-    sorted((re.escape(k) for k in METRIC_ALIASES if k != "score"), key=len, reverse=True)
+    sorted(
+        (re.escape(k) for k in METRIC_ALIASES if k not in {"score", "per", "training time"}),
+        key=len,
+        reverse=True,
+    )
 )
 # Keep qualified accuracy labels together across the prose, structured-key and log parsers.
 _BALANCED_LABEL_RE = re.compile(
@@ -285,6 +290,7 @@ _CONTEXT_HEADERS = {
     "serialization type": "system",
     "threshold": "threshold",
     "variant": "variant",
+    "pretrained model": "model",
 }
 
 
@@ -790,6 +796,11 @@ def _extract_extended_benchmark_claims(text: str) -> list[Claim]:
     return claims
 
 
+def _transcription_header_metric(header: str) -> str | None:
+    name = re.sub(r"^(?:eval|test)\s+|\s+on\s+(?:eval|test)$", "", header)
+    return TRANSCRIPTION_RATES.get(name)
+
+
 def _portable_header_metric(header: str) -> str | None:
     """Map common result-table headers to the stable public metric ontology."""
     plain = _plain_cell(header).casefold()
@@ -812,6 +823,11 @@ def _portable_header_metric(header: str) -> str | None:
         return None
     if re.search(r"\btop\s*[15]\b", compact) or "/" in plain:
         return None
+    transcription = _transcription_header_metric(compact)
+    if transcription is not None:
+        return transcription
+    if re.fullmatch(r"training time(?: (?:h|m|min|ms|s|hours?|minutes?|seconds?))?", compact):
+        return "training_time_seconds"
     balanced = _BALANCED_LABEL_RE.search(plain)
     if balanced is not None:
         return _balanced_metric_tokens(balanced.group())
@@ -942,6 +958,9 @@ def _portable_cell_values(metric: str, header: str, cell: str) -> list[tuple[str
                     ),
                 ),
             ]
+    if metric in {"wer", "per", "cer", "training_time_seconds"}:
+        value = _table_value_for_header(metric, header, cell)
+        return [] if value is None else [(metric, value)]
     if metric.endswith("_seconds"):
         duration_match = _UNIT_DURATION_RE.search(plain)
         if duration_match is not None:
@@ -1083,6 +1102,12 @@ def _portable_inline_outcomes(plain: str, nearby: str) -> list[tuple[str, float]
         if re.search(r"\b(?:tuned|threshold|target)\s+at\b", label, re.I):
             continue
         metric = _portable_header_metric(label)
+        if metric == "accuracy" and re.search(
+            r"\b(?:will|would|should)\b[^.;]{0,100}\bchance[ -]levels?\s*[(~≈ ]*$",
+            plain[: match.start()],
+            re.I,
+        ):
+            continue
         if metric is not None:
             outcomes.append(
                 (
@@ -1304,6 +1329,9 @@ def _extended_table_values(metric: str, header: str, cell: str) -> list[float]:
     plain = _plain_cell(cell)
     if not plain or plain in {"—", "-", "Baseline", "baseline"}:
         return []
+    if metric in {"wer", "per", "cer", "training_time_seconds"}:
+        value = _table_value_for_header(metric, header, cell)
+        return [] if value is None else [value]
     if metric.endswith("_seconds"):
         unit = None
         unit_match = re.search(r"\b(us|µs|ms|s)\b", plain, re.I)
@@ -2865,6 +2893,13 @@ def _plain_cell(value: str) -> str:
 def _metric_from_header(header: str) -> str | None:
     plain = _plain_cell(header).casefold().replace("_", " ")
     compact = re.sub(r"[^\w²]+", " ", plain, flags=re.UNICODE).strip()
+    transcription = _transcription_header_metric(compact)
+    if transcription is not None:
+        return transcription
+    if re.fullmatch(r"training time(?: (?:h|m|min|ms|s|hours?|minutes?|seconds?))?", compact):
+        return "training_time_seconds"
+    if compact == "runtime error rate":
+        return "fail_rate"
     ranked = re.search(
         r"\b(?P<family>map|mar|mrr|mndcg|ndcg|precision|recall|p|r)\s*@\s*"
         r"(?P<k>[1-9]\d*|1k)\b",
@@ -2900,6 +2935,8 @@ def _metric_from_header(header: str) -> str | None:
     if compact in {"mean", "mean score"}:
         return "score"
     for alias in sorted(METRIC_ALIASES, key=len, reverse=True):
+        if alias in {"per", "training time"}:
+            continue
         if alias == "score" and compact not in {"score", "mean", "mean score"}:
             continue
         normalized_alias = re.sub(r"[^\w²]+", " ", alias.casefold(), flags=re.UNICODE).strip()
@@ -3463,6 +3500,7 @@ def _table_value(metric: str, cell: str) -> float | None:
 
 def _table_value_for_header(metric: str, header: str, cell: str) -> float | None:
     """Parse a cell while honoring a unit declared once in its column header."""
+    plain_cell = _plain_cell(cell)
     value = _table_value(metric, cell)
     if value is not None:
         plain_header = _plain_cell(header).casefold()
@@ -3471,14 +3509,13 @@ def _table_value_for_header(metric: str, header: str, cell: str) -> float | None
             if unit_match is not None:
                 value_mb = _memory_mb(str(value), unit_match.group("unit"))
                 return value_mb * 1024 if metric == "artifact_size_kb" else value_mb
-        if metric.endswith("_seconds") and not re.search(
-            rf"{_NUMBER}\s*(?:us|µs|ms|s|sec(?:ond)?s?)\b", _plain_cell(cell), re.I
-        ):
+        if metric in {"wer", "per", "cer"} and "%" in plain_header and "%" not in plain_cell:
+            return value / 100
+        if metric.endswith("_seconds") and re.fullmatch(_NUMBER, plain_cell):
             value = None
         else:
             return value
     plain_header = _plain_cell(header).casefold()
-    plain_cell = _plain_cell(cell)
     match = _NUMBER_RE.fullmatch(plain_cell.replace(",", ""))
     if match is None:
         return None
@@ -3488,6 +3525,10 @@ def _table_value_for_header(metric: str, header: str, cell: str) -> float | None
             return number / 1_000_000
         if re.search(r"\b(?:milliseconds?|ms)\b", plain_header):
             return number / 1_000
+        if re.search(r"\b(?:hours?|h)\b", plain_header):
+            return number * 3600
+        if re.search(r"\b(?:minutes?|mins?|min|m)\b", plain_header):
+            return number * 60
         if re.search(r"\b(?:seconds?|secs?|s)\b", plain_header):
             return number
     if metric in {"artifact_size_kb", "artifact_size_mb"}:
@@ -3665,15 +3706,17 @@ def _duration_cell_seconds(cell: str) -> float | None:
         return _duration_seconds(unit_match.group("value"), unit_match.group("unit"))
     plain = readable.replace(" ", "")
     match = re.fullmatch(
+        rf"(?:(?P<hours>{_NUMBER})(?:h|hr|hrs|hour|hours))?"
         rf"(?:(?P<minutes>{_NUMBER})(?:m|min|mins|minute|minutes))?"
         rf"(?:(?P<seconds>{_NUMBER})(?:s|sec|secs|second|seconds)?)?",
         plain,
     )
-    if match is None or not (match.group("minutes") or match.group("seconds")):
+    if match is None or not any(match.group(unit) for unit in ("hours", "minutes", "seconds")):
         return None
+    hours = _parse_number(match.group("hours") or "0")
     minutes = _parse_number(match.group("minutes") or "0")
     seconds = _parse_number(match.group("seconds") or "0")
-    return minutes * 60 + seconds
+    return hours * 3600 + minutes * 60 + seconds
 
 
 def _table_context(

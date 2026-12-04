@@ -311,3 +311,15 @@ def test_f1_evidence_cannot_verify_a_different_average(tmp_path: Path):
         ("weighted_f1", "mismatch"),
         ("binary_f1", "no_evidence"),
     ]
+
+
+def test_speech_error_rate_evidence_cannot_verify_a_different_metric(tmp_path: Path):
+    report = tmp_path / "report.md"
+    report.write_text("Word error rate: 120%.\nPhoneme error rate: 20%.", encoding="utf-8")
+    metrics = tmp_path / "metrics.json"
+    metrics.write_text('{"wer": 1.2, "fail_rate": 0.2}', encoding="utf-8")
+    result = run_audit(report_path=report, metrics_path=metrics)
+    assert [(c.claim.metric, c.status) for c in result.claims] == [
+        ("wer", "supported"),
+        ("per", "no_evidence"),
+    ]

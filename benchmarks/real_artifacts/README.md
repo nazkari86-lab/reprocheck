@@ -16,8 +16,9 @@ license is recorded in `source_manifest.json`.
 python3 benchmarks/real_artifacts/fetch_sources.py --fetch
 python3 benchmarks/real_artifacts/fetch_sources.py
 python3 benchmarks/real_artifacts/build_annotations.py
-reprocheck study --corpus benchmarks/real_artifacts
-python3 benchmarks/real_artifacts/check_baseline.py --result outputs/real-study.json
+make study-replay
+make study
+make study-current-report
 ```
 
 `fetch_sources.py --fetch` is the only networked step and is used only when
@@ -33,9 +34,19 @@ repository `LICENSE` file. Benchmark annotations explicitly record whether
 their labels are rule-derived, internally reviewed, or independently reviewed.
 No internal label is described as external expert ground truth.
 
-The deterministic v3 baseline excludes latency because it depends on hardware
+`make study-replay` checks the released v0.16.0 wheel against its published SHA-256
+and compares its result with the historical v6 baseline. The wheel comes from the
+[ReproCheck v0.16.0 release](https://github.com/nazkari86-lab/reprocheck/releases/tag/v0.16.0).
+`make study` evaluates the current parser against the original criteria, so it
+can exit with a failed research criterion. `make study-current-report` runs
+the same evaluation for inspection and preserves the measured report even when
+the target is unmet. The 40 original annotations cover the metric families
+the study specified. Later parsers recognize additional types of reported
+measurements that this corpus does not comprehensively label.
+
+The deterministic v6 baseline excludes latency because it depends on hardware
 and runtime load. It includes corpus hashes, repository commits, Wilson
 intervals, paired-bootstrap results (5,000 samples, seed 2026), source-wise
 summaries, two extraction baselines, and a 130-case mutation/control matrix.
-`outputs/real-study.json` retains per-file latency and case records for local
+`outputs/real-study-current.json` retains per-file latency and case records for local
 inspection.

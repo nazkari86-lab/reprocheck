@@ -320,6 +320,11 @@ def build_parser() -> argparse.ArgumentParser:
     study.add_argument("--output", type=Path, default=Path("outputs/real-study.json"))
     study.add_argument("--repeats", type=int, default=3)
     study.add_argument("--bootstrap-samples", type=int, default=5_000)
+    study.add_argument(
+        "--report-only",
+        action="store_true",
+        help="write the score without treating unmet research criteria as a command failure",
+    )
 
     ml_corpus = subparsers.add_parser(
         "ml-corpus-validate", help="verify provenance, annotations, and source hashes"
@@ -869,8 +874,10 @@ def main(argv: list[str] | None = None) -> int:
             f"{result['mutation_detection']['reprocheck']['defect_detection_rate']:.1%} "
             f"controls={result['mutation_detection']['reprocheck']['negative_control_correct_rate']:.1%}"
         )
+        passed = study_passed(result)
+        print(f"research_criteria={'met' if passed else 'unmet'}")
         print(f"output={args.output.resolve()}")
-        return 0 if study_passed(result) else 1
+        return 0 if passed or args.report_only else 1
     if args.command == "check":
         try:
             result = run_project_check(args.manifest, args.output_dir, html=args.html)

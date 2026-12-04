@@ -14,6 +14,7 @@ from typing import Any
 
 ROOT = Path(__file__).resolve().parent
 RUNNER = ROOT / "run_study.py"
+CONSTRAINTS = ROOT.parents[1] / "requirements-ci.txt"
 
 
 def _load(path: Path) -> dict[str, Any]:
@@ -57,7 +58,8 @@ def replay(
                 "pip",
                 "--disable-pip-version-check",
                 "install",
-                "--no-deps",
+                "--constraint",
+                str(CONSTRAINTS),
                 str(wheel),
             ],
             check=True,

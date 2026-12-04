@@ -24,7 +24,18 @@ AVERAGED_CLASSIFICATION_METRICS = frozenset(
 )
 
 
+TRANSCRIPTION_RATES = {
+    "word error rate": "wer",
+    "phoneme error rate": "per",
+    "character error rate": "cer",
+    "wer": "wer",
+    "per": "per",
+    "cer": "cer",
+}
+
+
 METRIC_ALIASES = {
+    **TRANSCRIPTION_RATES,
     **{name: name for name in AVERAGED_CLASSIFICATION_METRICS},
     **{name.replace("_", " "): name for name in AVERAGED_CLASSIFICATION_METRICS},
     **BALANCED_ACCURACY_ALIASES,
@@ -145,6 +156,8 @@ METRIC_ALIASES = {
     "swebench": "swebench",
     "swe bench": "swebench",
     "swe-bench": "swebench",
+    "training time": "training_time_seconds",
+    "training_time_seconds": "training_time_seconds",
     "runtime": "runtime_seconds",
     "runtime seconds": "runtime_seconds",
     "processing time": "runtime_seconds",
@@ -296,6 +309,8 @@ UNIT_INTERVAL_METRICS = {
 }
 
 NONNEGATIVE_METRICS = {
+    *TRANSCRIPTION_RATES.values(),
+    "training_time_seconds",
     "hausdorff95",
     "assd",
     "rmse",
@@ -382,6 +397,8 @@ def metric_family(name: object) -> str | None:
     if re.search(r"\bmaph?\b", readable) and re.search(r"\bl[12]\b", readable):
         return "ap"
     for alias in sorted(METRIC_ALIASES, key=len, reverse=True):
+        if alias == "per":
+            continue
         normalized_alias = re.sub(
             r"[^\w²]+", " ", alias.casefold().replace("_", " "), flags=re.UNICODE
         ).strip()
