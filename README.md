@@ -134,6 +134,8 @@ cases are additionally checked against immutable raw evidence. The first 12
 cases are retrospective; five more are the complete accepted subset of a frozen
 25-result GitHub search cohort, with a recorded reason for every exclusion. This
 is not a random sample or an estimate of recall over every repository defect.
+The target replays the committed source snapshot with hash verification, so it
+works even when a historical upstream URL is no longer available.
 
 The stricter prospective study, `make upstream-discovery-v2`, froze its protocol
 and evaluator before retrieval, selected 75 pull requests deterministically

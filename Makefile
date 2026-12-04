@@ -53,7 +53,7 @@ witness-source-benchmark:
 
 upstream-corrections:
 	python3 benchmarks/upstream_corrections/verify_discovery.py
-	python3 benchmarks/upstream_corrections/fetch_sources.py
+	# The benchmark verifies the committed source bytes against the frozen lock.
 	python3 benchmarks/upstream_corrections/run_benchmark.py --output outputs/upstream-corrections.json
 
 upstream-discovery-v2-registration:
