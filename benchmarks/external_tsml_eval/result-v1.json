@@ -1,0 +1,930 @@
+{
+  "by_task": {
+    "classification": {
+      "assessed": 13,
+      "intact": {
+        "raw_agrees_with_reference": 13,
+        "raw_mismatches": 0,
+        "raw_verified": 13,
+        "reference_discrepancies": 0,
+        "reference_matches": 13,
+        "report_only_no_evidence": 13
+      },
+      "mutated": {
+        "raw_agrees_with_reference": 13,
+        "raw_mismatches": 13,
+        "raw_verified": 0,
+        "reference_discrepancies": 13,
+        "reference_matches": 0,
+        "report_only_no_evidence": 13
+      },
+      "predictions": 8209,
+      "selected": 13,
+      "unresolved_files": 0
+    },
+    "regression": {
+      "assessed": 10,
+      "intact": {
+        "raw_agrees_with_reference": 10,
+        "raw_mismatches": 0,
+        "raw_verified": 10,
+        "reference_discrepancies": 0,
+        "reference_matches": 10,
+        "report_only_no_evidence": 10
+      },
+      "mutated": {
+        "raw_agrees_with_reference": 10,
+        "raw_mismatches": 10,
+        "raw_verified": 0,
+        "reference_discrepancies": 10,
+        "reference_matches": 0,
+        "report_only_no_evidence": 10
+      },
+      "predictions": 893,
+      "selected": 10,
+      "unresolved_files": 0
+    }
+  },
+  "cases": [
+    {
+      "absolute_tolerance": "1E-9",
+      "arms": {
+        "intact": {
+          "raw_predictions": {
+            "observed": 0.9737609329446064,
+            "status": "verified"
+          },
+          "reference_status": "verified",
+          "report_only": {
+            "observed": null,
+            "status": "no_evidence"
+          },
+          "reported_value": "0.9737609329446064"
+        },
+        "mutated": {
+          "raw_predictions": {
+            "observed": 0.9737609329446064,
+            "status": "mismatch"
+          },
+          "reference_status": "mismatch",
+          "report_only": {
+            "observed": null,
+            "status": "no_evidence"
+          },
+          "reported_value": "0.9937609329446064"
+        }
+      },
+      "dataset": "Chinatown",
+      "metric": "accuracy",
+      "model": "1NN-DTW",
+      "predictions": 343,
+      "reference_value": "0.97376093294460641399416909620991253644314868804665",
+      "sha256": "e18f6c925b59782b7de1140bd3ee723bcad28022fc7f4cbf64e6c5f74473f319",
+      "source": "tsml_eval/testing/_test_results_files/classification/1NN-DTW/Predictions/Chinatown/testResample0.csv",
+      "task": "classification"
+    },
+    {
+      "absolute_tolerance": "1E-9",
+      "arms": {
+        "intact": {
+          "raw_predictions": {
+            "observed": 0.9504373177842566,
+            "status": "verified"
+          },
+          "reference_status": "verified",
+          "report_only": {
+            "observed": null,
+            "status": "no_evidence"
+          },
+          "reported_value": "0.9504373177842566"
+        },
+        "mutated": {
+          "raw_predictions": {
+            "observed": 0.9504373177842566,
+            "status": "mismatch"
+          },
+          "reference_status": "mismatch",
+          "report_only": {
+            "observed": null,
+            "status": "no_evidence"
+          },
+          "reported_value": "0.9704373177842566"
+        }
+      },
+      "dataset": "ItalyPowerDemand",
+      "metric": "accuracy",
+      "model": "1NN-DTW",
+      "predictions": 1029,
+      "reference_value": "0.95043731778425655976676384839650145772594752186589",
+      "sha256": "3019905e3ee7936797251257bbd5feb3daac50a570a69b4680f40b632532af08",
+      "source": "tsml_eval/testing/_test_results_files/classification/1NN-DTW/Predictions/ItalyPowerDemand/testResample0.csv",
+      "task": "classification"
+    },
+    {
+      "absolute_tolerance": "1E-9",
+      "arms": {
+        "intact": {
+          "raw_predictions": {
+            "observed": 1.0,
+            "status": "verified"
+          },
+          "reference_status": "verified",
+          "report_only": {
+            "observed": null,
+            "status": "no_evidence"
+          },
+          "reported_value": "1.0"
+        },
+        "mutated": {
+          "raw_predictions": {
+            "observed": 1.0,
+            "status": "mismatch"
+          },
+          "reference_status": "mismatch",
+          "report_only": {
+            "observed": null,
+            "status": "no_evidence"
+          },
+          "reported_value": "0.98"
+        }
+      },
+      "dataset": "Trace",
+      "metric": "accuracy",
+      "model": "1NN-DTW",
+      "predictions": 100,
+      "reference_value": "1",
+      "sha256": "03328284ebac2cee7877313d541872fbf4ddc1fabe8fb3b445749b46e0b32493",
+      "source": "tsml_eval/testing/_test_results_files/classification/1NN-DTW/Predictions/Trace/testResample0.csv",
+      "task": "classification"
+    },
+    {
+      "absolute_tolerance": "1E-9",
+      "arms": {
+        "intact": {
+          "raw_predictions": {
+            "observed": 0.9698736637512148,
+            "status": "verified"
+          },
+          "reference_status": "verified",
+          "report_only": {
+            "observed": null,
+            "status": "no_evidence"
+          },
+          "reported_value": "0.9698736637512148"
+        },
+        "mutated": {
+          "raw_predictions": {
+            "observed": 0.9698736637512148,
+            "status": "mismatch"
+          },
+          "reference_status": "mismatch",
+          "report_only": {
+            "observed": null,
+            "status": "no_evidence"
+          },
+          "reported_value": "0.9898736637512148"
+        }
+      },
+      "dataset": "ItalyPowerDemand",
+      "metric": "accuracy",
+      "model": "Arsenal",
+      "predictions": 1029,
+      "reference_value": "0.96987366375121477162293488824101068999028182701652",
+      "sha256": "ddeddf214cdd4738e25fff1bb7a8b8a34f995627fb79d47b2a6cd9dc9d92cbee",
+      "source": "tsml_eval/testing/_test_results_files/classification/Arsenal/Predictions/ItalyPowerDemand/testResample0.csv",
+      "task": "classification"
+    },
+    {
+      "absolute_tolerance": "1E-9",
+      "arms": {
+        "intact": {
+          "raw_predictions": {
+            "observed": 0.9689018464528668,
+            "status": "verified"
+          },
+          "reference_status": "verified",
+          "report_only": {
+            "observed": null,
+            "status": "no_evidence"
+          },
+          "reported_value": "0.9689018464528668"
+        },
+        "mutated": {
+          "raw_predictions": {
+            "observed": 0.9689018464528668,
+            "status": "mismatch"
+          },
+          "reference_status": "mismatch",
+          "report_only": {
+            "observed": null,
+            "status": "no_evidence"
+          },
+          "reported_value": "0.9889018464528668"
+        }
+      },
+      "dataset": "ItalyPowerDemand",
+      "metric": "accuracy",
+      "model": "DrCIF",
+      "predictions": 1029,
+      "reference_value": "0.96890184645286686103012633624878522837706511175899",
+      "sha256": "f94f37c70005d0577fef249bb198b36d5adf613373bf9d2788b4b5d7058f4870",
+      "source": "tsml_eval/testing/_test_results_files/classification/DrCIF/Predictions/ItalyPowerDemand/testResample0.csv",
+      "task": "classification"
+    },
+    {
+      "absolute_tolerance": "1E-9",
+      "arms": {
+        "intact": {
+          "raw_predictions": {
+            "observed": 0.9698736637512148,
+            "status": "verified"
+          },
+          "reference_status": "verified",
+          "report_only": {
+            "observed": null,
+            "status": "no_evidence"
+          },
+          "reported_value": "0.9698736637512148"
+        },
+        "mutated": {
+          "raw_predictions": {
+            "observed": 0.9698736637512148,
+            "status": "mismatch"
+          },
+          "reference_status": "mismatch",
+          "report_only": {
+            "observed": null,
+            "status": "no_evidence"
+          },
+          "reported_value": "0.9898736637512148"
+        }
+      },
+      "dataset": "ItalyPowerDemand",
+      "metric": "accuracy",
+      "model": "ROCKET",
+      "predictions": 1029,
+      "reference_value": "0.96987366375121477162293488824101068999028182701652",
+      "sha256": "7423273380531e2813baa1135b2e7f292ca1748653b58bbe4981fb99de0c06cc",
+      "source": "tsml_eval/testing/_test_results_files/classification/ROCKET/Predictions/ItalyPowerDemand/testResample0.csv",
+      "task": "classification"
+    },
+    {
+      "absolute_tolerance": "1E-9",
+      "arms": {
+        "intact": {
+          "raw_predictions": {
+            "observed": 0.9,
+            "status": "verified"
+          },
+          "reference_status": "verified",
+          "report_only": {
+            "observed": null,
+            "status": "no_evidence"
+          },
+          "reported_value": "0.9"
+        },
+        "mutated": {
+          "raw_predictions": {
+            "observed": 0.9,
+            "status": "mismatch"
+          },
+          "reference_status": "mismatch",
+          "report_only": {
+            "observed": null,
+            "status": "no_evidence"
+          },
+          "reported_value": "0.92"
+        }
+      },
+      "dataset": "MinimalChinatown",
+      "metric": "accuracy",
+      "model": "ROCKET",
+      "predictions": 20,
+      "reference_value": "0.9",
+      "sha256": "c7c101b3b81c4cabea1ea788fc9b99d8a69f920dc836f00b59c1517326ce28e9",
+      "source": "tsml_eval/testing/_test_results_files/classification/ROCKET/Predictions/MinimalChinatown/testResample0.csv",
+      "task": "classification"
+    },
+    {
+      "absolute_tolerance": "1E-9",
+      "arms": {
+        "intact": {
+          "raw_predictions": {
+            "observed": 1.0,
+            "status": "verified"
+          },
+          "reference_status": "verified",
+          "report_only": {
+            "observed": null,
+            "status": "no_evidence"
+          },
+          "reported_value": "1.0"
+        },
+        "mutated": {
+          "raw_predictions": {
+            "observed": 1.0,
+            "status": "mismatch"
+          },
+          "reference_status": "mismatch",
+          "report_only": {
+            "observed": null,
+            "status": "no_evidence"
+          },
+          "reported_value": "0.98"
+        }
+      },
+      "dataset": "Trace",
+      "metric": "accuracy",
+      "model": "ROCKET",
+      "predictions": 100,
+      "reference_value": "1",
+      "sha256": "4df7b87dbb45eae143e30014516cdd2832e58a621dcd6cdfa29f34ce24e3fee3",
+      "source": "tsml_eval/testing/_test_results_files/classification/ROCKET/Predictions/Trace/testResample0.csv",
+      "task": "classification"
+    },
+    {
+      "absolute_tolerance": "1E-9",
+      "arms": {
+        "intact": {
+          "raw_predictions": {
+            "observed": 0.9543245869776482,
+            "status": "verified"
+          },
+          "reference_status": "verified",
+          "report_only": {
+            "observed": null,
+            "status": "no_evidence"
+          },
+          "reported_value": "0.9543245869776482"
+        },
+        "mutated": {
+          "raw_predictions": {
+            "observed": 0.9543245869776482,
+            "status": "mismatch"
+          },
+          "reference_status": "mismatch",
+          "report_only": {
+            "observed": null,
+            "status": "no_evidence"
+          },
+          "reported_value": "0.9743245869776482"
+        }
+      },
+      "dataset": "ItalyPowerDemand",
+      "metric": "accuracy",
+      "model": "STC",
+      "predictions": 1029,
+      "reference_value": "0.95432458697764820213799805636540330417881438289602",
+      "sha256": "831f0f855b957687767c3440aec8216059950f740a75f9e763ba473e0c8758bd",
+      "source": "tsml_eval/testing/_test_results_files/classification/STC/Predictions/ItalyPowerDemand/testResample0.csv",
+      "task": "classification"
+    },
+    {
+      "absolute_tolerance": "1E-9",
+      "arms": {
+        "intact": {
+          "raw_predictions": {
+            "observed": 0.9504373177842566,
+            "status": "verified"
+          },
+          "reference_status": "verified",
+          "report_only": {
+            "observed": null,
+            "status": "no_evidence"
+          },
+          "reported_value": "0.9504373177842566"
+        },
+        "mutated": {
+          "raw_predictions": {
+            "observed": 0.9504373177842566,
+            "status": "mismatch"
+          },
+          "reference_status": "mismatch",
+          "report_only": {
+            "observed": null,
+            "status": "no_evidence"
+          },
+          "reported_value": "0.9704373177842566"
+        }
+      },
+      "dataset": "ItalyPowerDemand",
+      "metric": "accuracy",
+      "model": "TDE",
+      "predictions": 1029,
+      "reference_value": "0.95043731778425655976676384839650145772594752186589",
+      "sha256": "c94e68547074555accc4f78007898406cdc4fdf5ccdde70936d570b829646c67",
+      "source": "tsml_eval/testing/_test_results_files/classification/TDE/Predictions/ItalyPowerDemand/testResample0.csv",
+      "task": "classification"
+    },
+    {
+      "absolute_tolerance": "1E-9",
+      "arms": {
+        "intact": {
+          "raw_predictions": {
+            "observed": 0.9766763848396501,
+            "status": "verified"
+          },
+          "reference_status": "verified",
+          "report_only": {
+            "observed": null,
+            "status": "no_evidence"
+          },
+          "reported_value": "0.9766763848396501"
+        },
+        "mutated": {
+          "raw_predictions": {
+            "observed": 0.9766763848396501,
+            "status": "mismatch"
+          },
+          "reference_status": "mismatch",
+          "report_only": {
+            "observed": null,
+            "status": "no_evidence"
+          },
+          "reported_value": "0.9966763848396501"
+        }
+      },
+      "dataset": "Chinatown",
+      "metric": "accuracy",
+      "model": "TSF",
+      "predictions": 343,
+      "reference_value": "0.97667638483965014577259475218658892128279883381924",
+      "sha256": "b1f623a8b0bba90d787757f3a6f585369653519ff048f87d8c160095c588a669",
+      "source": "tsml_eval/testing/_test_results_files/classification/TSF/Predictions/Chinatown/testResample0.csv",
+      "task": "classification"
+    },
+    {
+      "absolute_tolerance": "1E-9",
+      "arms": {
+        "intact": {
+          "raw_predictions": {
+            "observed": 0.9620991253644315,
+            "status": "verified"
+          },
+          "reference_status": "verified",
+          "report_only": {
+            "observed": null,
+            "status": "no_evidence"
+          },
+          "reported_value": "0.9620991253644315"
+        },
+        "mutated": {
+          "raw_predictions": {
+            "observed": 0.9620991253644315,
+            "status": "mismatch"
+          },
+          "reference_status": "mismatch",
+          "report_only": {
+            "observed": null,
+            "status": "no_evidence"
+          },
+          "reported_value": "0.9820991253644315"
+        }
+      },
+      "dataset": "ItalyPowerDemand",
+      "metric": "accuracy",
+      "model": "TSF",
+      "predictions": 1029,
+      "reference_value": "0.96209912536443148688046647230320699708454810495627",
+      "sha256": "2620589971bc60ca0624ca59bca1405e59a53878e5e73cd7bdab89726ec662c1",
+      "source": "tsml_eval/testing/_test_results_files/classification/TSF/Predictions/ItalyPowerDemand/testResample0.csv",
+      "task": "classification"
+    },
+    {
+      "absolute_tolerance": "1E-9",
+      "arms": {
+        "intact": {
+          "raw_predictions": {
+            "observed": 1.0,
+            "status": "verified"
+          },
+          "reference_status": "verified",
+          "report_only": {
+            "observed": null,
+            "status": "no_evidence"
+          },
+          "reported_value": "1.0"
+        },
+        "mutated": {
+          "raw_predictions": {
+            "observed": 1.0,
+            "status": "mismatch"
+          },
+          "reference_status": "mismatch",
+          "report_only": {
+            "observed": null,
+            "status": "no_evidence"
+          },
+          "reported_value": "0.98"
+        }
+      },
+      "dataset": "Trace",
+      "metric": "accuracy",
+      "model": "TSF",
+      "predictions": 100,
+      "reference_value": "1",
+      "sha256": "ce9758a53d644a90d83671c6e431bf297ccb7c883b0d68ba3fba78dc110c4640",
+      "source": "tsml_eval/testing/_test_results_files/classification/TSF/Predictions/Trace/testResample0.csv",
+      "task": "classification"
+    },
+    {
+      "absolute_tolerance": "1E-8",
+      "arms": {
+        "intact": {
+          "raw_predictions": {
+            "observed": 0.052153604186738346,
+            "status": "verified"
+          },
+          "reference_status": "verified",
+          "report_only": {
+            "observed": null,
+            "status": "no_evidence"
+          },
+          "reported_value": "0.052153604186738342810678925701101676341196384025123"
+        },
+        "mutated": {
+          "raw_predictions": {
+            "observed": 0.052153604186738346,
+            "status": "mismatch"
+          },
+          "reference_status": "mismatch",
+          "report_only": {
+            "observed": null,
+            "status": "no_evidence"
+          },
+          "reported_value": "0.06476128439607525995121287199"
+        }
+      },
+      "dataset": "Covid3Month",
+      "metric": "rmse",
+      "model": "1NN-DTW",
+      "predictions": 61,
+      "reference_value": "0.052153604186738342251519656409005335174302250876875",
+      "sha256": "801dd07e9a82e5f95af08c03a7e03a78332954e94e9e2ffe190cc8e49ad3aa79",
+      "source": "tsml_eval/testing/_test_results_files/regression/1NN-DTW/Predictions/Covid3Month/testResample0.csv",
+      "task": "regression"
+    },
+    {
+      "absolute_tolerance": "1E-8",
+      "arms": {
+        "intact": {
+          "raw_predictions": {
+            "observed": 0.011453954308749906,
+            "status": "verified"
+          },
+          "reference_status": "verified",
+          "report_only": {
+            "observed": null,
+            "status": "no_evidence"
+          },
+          "reported_value": "0.011453954308749906131694586152073851192921215524751"
+        },
+        "mutated": {
+          "raw_predictions": {
+            "observed": 0.011453954308749906,
+            "status": "mismatch"
+          },
+          "reference_status": "mismatch",
+          "report_only": {
+            "observed": null,
+            "status": "no_evidence"
+          },
+          "reported_value": "0.02202665202418740143827931546"
+        }
+      },
+      "dataset": "FloodModeling1",
+      "metric": "rmse",
+      "model": "1NN-DTW",
+      "predictions": 202,
+      "reference_value": "0.011453954308749903486579293538652769714928103857754",
+      "sha256": "d22b89bcac98dbb6969123643f158af838fcf66925578ed1cfbffdf4cade0abe",
+      "source": "tsml_eval/testing/_test_results_files/regression/1NN-DTW/Predictions/FloodModeling1/testResample0.csv",
+      "task": "regression"
+    },
+    {
+      "absolute_tolerance": "1E-8",
+      "arms": {
+        "intact": {
+          "raw_predictions": {
+            "observed": 0.07996039045364581,
+            "status": "verified"
+          },
+          "reference_status": "verified",
+          "report_only": {
+            "observed": null,
+            "status": "no_evidence"
+          },
+          "reported_value": "0.079960390453645816348603810645551025929553491100418"
+        },
+        "mutated": {
+          "raw_predictions": {
+            "observed": 0.07996039045364581,
+            "status": "mismatch"
+          },
+          "reference_status": "mismatch",
+          "report_only": {
+            "observed": null,
+            "status": "no_evidence"
+          },
+          "reported_value": "0.09395840997632810716603400118"
+        }
+      },
+      "dataset": "NaturalGasPricesSentiment",
+      "metric": "rmse",
+      "model": "1NN-DTW",
+      "predictions": 28,
+      "reference_value": "0.079960390453645811007808254980854697211946848952208",
+      "sha256": "8b8676a259e798f700ebceccf1785465a12365a7cd929ab9f25d8b23380b59bb",
+      "source": "tsml_eval/testing/_test_results_files/regression/1NN-DTW/Predictions/NaturalGasPricesSentiment/testResample0.csv",
+      "task": "regression"
+    },
+    {
+      "absolute_tolerance": "1E-8",
+      "arms": {
+        "intact": {
+          "raw_predictions": {
+            "observed": 0.03889301108369884,
+            "status": "verified"
+          },
+          "reference_status": "verified",
+          "report_only": {
+            "observed": null,
+            "status": "no_evidence"
+          },
+          "reported_value": "0.038893011083698837215181214033886399743237989849263"
+        },
+        "mutated": {
+          "raw_predictions": {
+            "observed": 0.03889301108369884,
+            "status": "mismatch"
+          },
+          "reference_status": "mismatch",
+          "report_only": {
+            "observed": null,
+            "status": "no_evidence"
+          },
+          "reported_value": "0.05083766163788377907594027474"
+        }
+      },
+      "dataset": "Covid3Month",
+      "metric": "rmse",
+      "model": "ROCKET",
+      "predictions": 61,
+      "reference_value": "0.038893011083698837355856501993006122519358236856894",
+      "sha256": "d5e234ceb513a1d604b7372fa806dda6a788d5771efd1ea532c736bdcb988d5d",
+      "source": "tsml_eval/testing/_test_results_files/regression/ROCKET/Predictions/Covid3Month/testResample0.csv",
+      "task": "regression"
+    },
+    {
+      "absolute_tolerance": "1E-8",
+      "arms": {
+        "intact": {
+          "raw_predictions": {
+            "observed": 0.013877573872918714,
+            "status": "verified"
+          },
+          "reference_status": "verified",
+          "report_only": {
+            "observed": null,
+            "status": "no_evidence"
+          },
+          "reported_value": "0.013877573872918715254206068991541415663384282955785"
+        },
+        "mutated": {
+          "raw_predictions": {
+            "observed": 0.013877573872918714,
+            "status": "mismatch"
+          },
+          "reference_status": "mismatch",
+          "report_only": {
+            "observed": null,
+            "status": "no_evidence"
+          },
+          "reported_value": "0.02457145256656465101691637244"
+        }
+      },
+      "dataset": "FloodModeling1",
+      "metric": "rmse",
+      "model": "ROCKET",
+      "predictions": 202,
+      "reference_value": "0.013877573872918711175297853212331946711910348759517",
+      "sha256": "59fb9e620e260036d6bec54471c7ea008bb37eb074bcbae028b466672cb9a9e7",
+      "source": "tsml_eval/testing/_test_results_files/regression/ROCKET/Predictions/FloodModeling1/testResample0.csv",
+      "task": "regression"
+    },
+    {
+      "absolute_tolerance": "1E-8",
+      "arms": {
+        "intact": {
+          "raw_predictions": {
+            "observed": 0.10120786111499726,
+            "status": "verified"
+          },
+          "reference_status": "verified",
+          "report_only": {
+            "observed": null,
+            "status": "no_evidence"
+          },
+          "reported_value": "0.10120786111499725790457932252133887368685551206304"
+        },
+        "mutated": {
+          "raw_predictions": {
+            "observed": 0.10120786111499726,
+            "status": "mismatch"
+          },
+          "reference_status": "mismatch",
+          "report_only": {
+            "observed": null,
+            "status": "no_evidence"
+          },
+          "reported_value": "0.1162682541707471207998082886"
+        }
+      },
+      "dataset": "MinimalGasPrices",
+      "metric": "rmse",
+      "model": "ROCKET",
+      "predictions": 20,
+      "reference_value": "0.10120786111499725337805374810355131811624119439232",
+      "sha256": "980dad9f0e2be1d728c1cacb6e5afdb17f483627ca415d77944bbf10b760c292",
+      "source": "tsml_eval/testing/_test_results_files/regression/ROCKET/Predictions/MinimalGasPrices/testResample0.csv",
+      "task": "regression"
+    },
+    {
+      "absolute_tolerance": "1E-8",
+      "arms": {
+        "intact": {
+          "raw_predictions": {
+            "observed": 0.09161089451085873,
+            "status": "verified"
+          },
+          "reference_status": "verified",
+          "report_only": {
+            "observed": null,
+            "status": "no_evidence"
+          },
+          "reported_value": "0.091610894510858734437322232927327831131817384936359"
+        },
+        "mutated": {
+          "raw_predictions": {
+            "observed": 0.09161089451085873,
+            "status": "mismatch"
+          },
+          "reference_status": "mismatch",
+          "report_only": {
+            "observed": null,
+            "status": "no_evidence"
+          },
+          "reported_value": "0.1061914392364016711591883446"
+        }
+      },
+      "dataset": "NaturalGasPricesSentiment",
+      "metric": "rmse",
+      "model": "ROCKET",
+      "predictions": 28,
+      "reference_value": "0.091610894510858723119354045699708951883390083025920",
+      "sha256": "0f92a31efee6634a43642b7e131687b3b9560ea319419a6b2bdd334777c24764",
+      "source": "tsml_eval/testing/_test_results_files/regression/ROCKET/Predictions/NaturalGasPricesSentiment/testResample0.csv",
+      "task": "regression"
+    },
+    {
+      "absolute_tolerance": "1E-8",
+      "arms": {
+        "intact": {
+          "raw_predictions": {
+            "observed": 0.04055280753787738,
+            "status": "verified"
+          },
+          "reference_status": "verified",
+          "report_only": {
+            "observed": null,
+            "status": "no_evidence"
+          },
+          "reported_value": "0.040552807537877371974373225482785202263007302557554"
+        },
+        "mutated": {
+          "raw_predictions": {
+            "observed": 0.04055280753787738,
+            "status": "mismatch"
+          },
+          "reference_status": "mismatch",
+          "report_only": {
+            "observed": null,
+            "status": "no_evidence"
+          },
+          "reported_value": "0.05258044791477124057309188676"
+        }
+      },
+      "dataset": "Covid3Month",
+      "metric": "rmse",
+      "model": "TSF",
+      "predictions": 61,
+      "reference_value": "0.040552807537877375257313159501387835285880597597950",
+      "sha256": "aa7f826d086312811e8276f826981cbe50ffb01e798e2fef3683317a0e9abc79",
+      "source": "tsml_eval/testing/_test_results_files/regression/TSF/Predictions/Covid3Month/testResample0.csv",
+      "task": "regression"
+    },
+    {
+      "absolute_tolerance": "1E-8",
+      "arms": {
+        "intact": {
+          "raw_predictions": {
+            "observed": 0.007085385589663346,
+            "status": "verified"
+          },
+          "reference_status": "verified",
+          "report_only": {
+            "observed": null,
+            "status": "no_evidence"
+          },
+          "reported_value": "0.0070853855896633466139904648786861799388851237168254"
+        },
+        "mutated": {
+          "raw_predictions": {
+            "observed": 0.007085385589663346,
+            "status": "mismatch"
+          },
+          "reference_status": "mismatch",
+          "report_only": {
+            "observed": null,
+            "status": "no_evidence"
+          },
+          "reported_value": "0.01743965486914651394468998812"
+        }
+      },
+      "dataset": "FloodModeling1",
+      "metric": "rmse",
+      "model": "TSF",
+      "predictions": 202,
+      "reference_value": "0.0070853855896633458523823547246422884726891524943969",
+      "sha256": "8c75b664b45ec8c2409865b70af5007bed9051a1e32af56c4a55e65ff38d024b",
+      "source": "tsml_eval/testing/_test_results_files/regression/TSF/Predictions/FloodModeling1/testResample0.csv",
+      "task": "regression"
+    },
+    {
+      "absolute_tolerance": "1E-8",
+      "arms": {
+        "intact": {
+          "raw_predictions": {
+            "observed": 0.0534789837972358,
+            "status": "verified"
+          },
+          "reference_status": "verified",
+          "report_only": {
+            "observed": null,
+            "status": "no_evidence"
+          },
+          "reported_value": "0.053478983797235796017428805148151838531267310285529"
+        },
+        "mutated": {
+          "raw_predictions": {
+            "observed": 0.0534789837972358,
+            "status": "mismatch"
+          },
+          "reference_status": "mismatch",
+          "report_only": {
+            "observed": null,
+            "status": "no_evidence"
+          },
+          "reported_value": "0.06615293298709758581830024541"
+        }
+      },
+      "dataset": "NaturalGasPricesSentiment",
+      "metric": "rmse",
+      "model": "TSF",
+      "predictions": 28,
+      "reference_value": "0.053478983797235796318536270014022314118029135979577",
+      "sha256": "78d03dfb8f6af458b913ae004b4bfd85d6eebd2241741e3cee34057079e0698b",
+      "source": "tsml_eval/testing/_test_results_files/regression/TSF/Predictions/NaturalGasPricesSentiment/testResample0.csv",
+      "task": "regression"
+    }
+  ],
+  "evaluator": {
+    "source_commit": "ce8e97e",
+    "version": "0.30.7",
+    "wheel_sha256": "acd38ca8fcb4aaa8fc39eb88392339937d47db03d625ad6cb25ff946f84124fe"
+  },
+  "protocol_sha256": "bebccd64dbd17a9783d4a33a251b41c732fadb1b3b7da014edec2d558bc829c3",
+  "source_commit": "363ed1cb3961cac7f89bf5e755d65679ae2ac1ab",
+  "summary": {
+    "assessed": 23,
+    "intact": {
+      "raw_agrees_with_reference": 23,
+      "raw_mismatches": 0,
+      "raw_verified": 23,
+      "reference_discrepancies": 0,
+      "reference_matches": 23,
+      "report_only_no_evidence": 23
+    },
+    "mutated": {
+      "raw_agrees_with_reference": 23,
+      "raw_mismatches": 23,
+      "raw_verified": 0,
+      "reference_discrepancies": 23,
+      "reference_matches": 0,
+      "report_only_no_evidence": 23
+    },
+    "predictions": 9102,
+    "selected": 23,
+    "unresolved_files": 0
+  }
+}

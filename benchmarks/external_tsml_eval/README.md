@@ -35,3 +35,25 @@ The experiment is separate from Evidence Trial v19.
 
 [Upstream repository and pinned files](https://github.com/time-series-machine-learning/tsml-eval/tree/363ed1cb3961cac7f89bf5e755d65679ae2ac1ab/tsml_eval/testing/_test_results_files)
 [Official CSV format](https://tsml-eval.readthedocs.io/en/stable/examples/results_format.html)
+
+## Result and reproduction
+
+ReproCheck verified all 23 intact metrics and flagged all 23 modified values.
+The independent reference matched every verdict. The files contained 9,102
+prediction rows across 13 classification and 10 regression runs. No natural
+discrepancy was measured in this cohort, and the report-only arm stayed
+unverified in all 46 comparisons.
+
+Install the current ReproCheck runtime dependencies. Use the exact 0.30.7 wheel
+whose checksum is in the protocol. Original input files are under `sources/`,
+so this command needs no network after the wheel and dependencies are present:
+
+```sh
+PYTHONPATH=/absolute/path/reprocheck-0.30.7-py3-none-any.whl \
+  python benchmarks/external_tsml_eval/run_audit.py \
+  --wheel /absolute/path/reprocheck-0.30.7-py3-none-any.whl \
+  --output outputs/external-tsml-v1.json
+cmp outputs/external-tsml-v1.json benchmarks/external_tsml_eval/result-v1.json
+```
+
+See the upstream license alongside the copied result files.
