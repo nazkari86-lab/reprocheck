@@ -1,0 +1,137 @@
+{
+  "absolute_tolerance_scale": {
+    "classification": "1e-9",
+    "regression": "1e-8"
+  },
+  "commit": "363ed1cb3961cac7f89bf5e755d65679ae2ac1ab",
+  "evaluator": {
+    "source_commit": "ce8e97e",
+    "version": "0.30.7",
+    "wheel_sha256": "acd38ca8fcb4aaa8fc39eb88392339937d47db03d625ad6cb25ff946f84124fe"
+  },
+  "inputs": [
+    {
+      "git_blob_sha1": "b13c07a4f9d228ffac27d511a2c0a3a5263e810d",
+      "path": "tsml_eval/testing/_test_results_files/classification/1NN-DTW/Predictions/Chinatown/testResample0.csv",
+      "size": 4757
+    },
+    {
+      "git_blob_sha1": "86c35fc509db9a1b3a703515f9867eacd9da26dc",
+      "path": "tsml_eval/testing/_test_results_files/classification/1NN-DTW/Predictions/ItalyPowerDemand/testResample0.csv",
+      "size": 13681
+    },
+    {
+      "git_blob_sha1": "0b18e352c9da2234e2e6ade2ec518f92911c3e9a",
+      "path": "tsml_eval/testing/_test_results_files/classification/1NN-DTW/Predictions/Trace/testResample0.csv",
+      "size": 2395
+    },
+    {
+      "git_blob_sha1": "7baa743259b2fc0a232d4acff2f294256d9e0c41",
+      "path": "tsml_eval/testing/_test_results_files/classification/Arsenal/Predictions/ItalyPowerDemand/testResample0.csv",
+      "size": 15039
+    },
+    {
+      "git_blob_sha1": "2d56b21bf54cd159e09353b7ef05c7220ba2c415",
+      "path": "tsml_eval/testing/_test_results_files/classification/DrCIF/Predictions/ItalyPowerDemand/testResample0.csv",
+      "size": 17482
+    },
+    {
+      "git_blob_sha1": "7fe3749d2e80e19f239f2bc2996c4d31387d85b8",
+      "path": "tsml_eval/testing/_test_results_files/classification/ROCKET/Predictions/ItalyPowerDemand/testResample0.csv",
+      "size": 13751
+    },
+    {
+      "git_blob_sha1": "27bf5118ff1eb8dfdbec0d17222a958250feab64",
+      "path": "tsml_eval/testing/_test_results_files/classification/ROCKET/Predictions/MinimalChinatown/testResample0.csv",
+      "size": 611
+    },
+    {
+      "git_blob_sha1": "2bcbb9e618007c3a9f611b241aa7e81dfdf6ebc9",
+      "path": "tsml_eval/testing/_test_results_files/classification/ROCKET/Predictions/Trace/testResample0.csv",
+      "size": 2466
+    },
+    {
+      "git_blob_sha1": "01f7bb4046cab8d8bf0c6d4c807b3a76b53e2763",
+      "path": "tsml_eval/testing/_test_results_files/classification/STC/Predictions/ItalyPowerDemand/testResample0.csv",
+      "size": 16193
+    },
+    {
+      "git_blob_sha1": "786dbff294afb5b02f777cb17f4c716a534fb81b",
+      "path": "tsml_eval/testing/_test_results_files/classification/TDE/Predictions/ItalyPowerDemand/testResample0.csv",
+      "size": 43368
+    },
+    {
+      "git_blob_sha1": "99c8a91e7907587dc653099ff8ee91f983dfdb70",
+      "path": "tsml_eval/testing/_test_results_files/classification/TSF/Predictions/Chinatown/testResample0.csv",
+      "size": 5882
+    },
+    {
+      "git_blob_sha1": "751c8f0bc3145b13693da9e42a0e86f7cd4d53f1",
+      "path": "tsml_eval/testing/_test_results_files/classification/TSF/Predictions/ItalyPowerDemand/testResample0.csv",
+      "size": 16498
+    },
+    {
+      "git_blob_sha1": "f458018d9ed3d9d56bc84828f545d47dfb6a32ad",
+      "path": "tsml_eval/testing/_test_results_files/classification/TSF/Predictions/Trace/testResample0.csv",
+      "size": 2799
+    },
+    {
+      "git_blob_sha1": "0c38775c3a3868a2af8777a5b79a448052ac6ded",
+      "path": "tsml_eval/testing/_test_results_files/regression/1NN-DTW/Predictions/Covid3Month/testResample0.csv",
+      "size": 2211
+    },
+    {
+      "git_blob_sha1": "26d0c461ecac905438a0a5c07fa34df71c8c57fd",
+      "path": "tsml_eval/testing/_test_results_files/regression/1NN-DTW/Predictions/FloodModeling1/testResample0.csv",
+      "size": 4275
+    },
+    {
+      "git_blob_sha1": "ea3ef7f27e8dd9839556530376dbc8d37f224ded",
+      "path": "tsml_eval/testing/_test_results_files/regression/1NN-DTW/Predictions/NaturalGasPricesSentiment/testResample0.csv",
+      "size": 1402
+    },
+    {
+      "git_blob_sha1": "fb116497a41388649d5bc10093714a0016081601",
+      "path": "tsml_eval/testing/_test_results_files/regression/ROCKET/Predictions/Covid3Month/testResample0.csv",
+      "size": 2602
+    },
+    {
+      "git_blob_sha1": "a5a01cfdeb4f59be2af4c2d1b9c817d5b4a83ccd",
+      "path": "tsml_eval/testing/_test_results_files/regression/ROCKET/Predictions/FloodModeling1/testResample0.csv",
+      "size": 6292
+    },
+    {
+      "git_blob_sha1": "b7a0924d6cba23ba0a3608a6fd818d3e1e43a8fd",
+      "path": "tsml_eval/testing/_test_results_files/regression/ROCKET/Predictions/MinimalGasPrices/testResample0.csv",
+      "size": 1156
+    },
+    {
+      "git_blob_sha1": "cabfba16a4469c3b9c1b7d3819d6902e140f89cc",
+      "path": "tsml_eval/testing/_test_results_files/regression/ROCKET/Predictions/NaturalGasPricesSentiment/testResample0.csv",
+      "size": 1502
+    },
+    {
+      "git_blob_sha1": "67697c0f5fff2eafbbdd898844c3edd42550cb3d",
+      "path": "tsml_eval/testing/_test_results_files/regression/TSF/Predictions/Covid3Month/testResample0.csv",
+      "size": 2684
+    },
+    {
+      "git_blob_sha1": "c034dba2af144181ffc101627deeda545c5039c8",
+      "path": "tsml_eval/testing/_test_results_files/regression/TSF/Predictions/FloodModeling1/testResample0.csv",
+      "size": 6263
+    },
+    {
+      "git_blob_sha1": "cb834dcf7047dcc328e14f5f6fc3349981056e1b",
+      "path": "tsml_eval/testing/_test_results_files/regression/TSF/Predictions/NaturalGasPricesSentiment/testResample0.csv",
+      "size": 1587
+    }
+  ],
+  "mutation": {
+    "classification_delta": "0.02",
+    "regression_additive_increase": "0.01",
+    "regression_relative_increase": "0.05"
+  },
+  "repository": "time-series-machine-learning/tsml-eval",
+  "schema": "reprocheck.external-tsml-v1",
+  "selection": "All classification and regression <method>/Predictions/<dataset>/testResample0.csv blobs, excluding ArrowHead and the previously inspected ROCKET/Chinatown run. Sorted by path."
+}
