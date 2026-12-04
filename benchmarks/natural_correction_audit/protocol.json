@@ -1,0 +1,51 @@
+{
+  "description": "Retrospective paired audit on frozen public corrections with a matching published artifact.",
+  "evaluator": {
+    "version": "0.30.7",
+    "wheel_sha256": "acd38ca8fcb4aaa8fc39eb88392339937d47db03d625ad6cb25ff946f84124fe"
+  },
+  "inputs": {
+    "benchmarks/upstream_corrections/manifest.json": "d07dfec9bb9e4c83673f58051bb8108f7219d9a03562db32a0692344e61d3ed0",
+    "benchmarks/upstream_corrections/sources.lock.json": "69845b817894180902a9f630a74d770b83a2c2476942cc3ef06f501b023edac5",
+    "benchmarks/upstream_discovery_v4/cases.json": "5a857d7e85df7f50402925725119e4dea64baf792c22e2d87e55ecedb8e6a344",
+    "benchmarks/upstream_discovery_v4/raw_evidence.lock.json": "5b21fdd4a9a5e99d21d95a4b3ffe10f340940b1a522e90c5fc0602e65a64bd08",
+    "benchmarks/upstream_discovery_v4/sources.lock.json": "c35e32c3a7da649ba66e7e5529f26e38523d8c3a99fe214986ce7d79e1eae45a",
+    "benchmarks/upstream_discovery_v4/verify_raw_evidence.py": "c2156921ee03ce77f4404b9507abcca373d845649cc88d1efd2c641aea8e7d1b"
+  },
+  "outcomes": {
+    "post_correction": "supported by the same artifact",
+    "pre_correction": "mismatch against aligned artifact",
+    "report_alone": "no_evidence",
+    "rules": "Record every selected pre/post pair. Use matching source snippet and metric identity to select the claim, with the recorded value only to validate extraction. Calculation must never use the after value as evidence."
+  },
+  "schema_version": "reprocheck.natural-correction-audit.protocol.v1",
+  "scope": "Known historical corrections, curated with sufficient public evidence. A positive case is a correction record; multiple records from one correction are dependent. No prevalence or recall estimate for arbitrary submissions.",
+  "selection": {
+    "developer_corpus_raw_rows": [
+      "popoto-locomo-gold-blind-scoring",
+      "lore-esbuild-ground-truth-correction",
+      "sestrav-feature-count-label-correction"
+    ],
+    "legacy_rule": "For each correction with an external evidence artifact, bind only the exact metric supported by that artifact. Distinct metrics on the same changed line are not assumed to be covered.",
+    "legacy_upstream": [
+      "mmdet-fpg-box-ap",
+      "mmdet-conditional-detr-box-ap",
+      "mmseg-segmenter-results",
+      "mmseg-swin-result",
+      "mmdet3d-second-waymo-results",
+      "envio-hyperindex-benchmark"
+    ],
+    "row_rule": "Include every registered change in the three selected cases for which the v4 raw artifacts can reconstruct its exact metric and scope."
+  },
+  "tolerances": {
+    "default_comparator": 0.005,
+    "legacy_envio_seconds": "0.5 (integer seconds)",
+    "legacy_openmmlab_box_ap_and_waymo": "0.0005 (rounded percentages with one decimal)",
+    "legacy_openmmlab_miou": "0.00005 (rounded percentages with two decimals)",
+    "lore_count_tokens": "0.5 (integer tokens)",
+    "lore_delta_percent_tool_calls_and_time": "0.05 (one decimal)",
+    "lore_rates": "0.0005 (percentage with one decimal)",
+    "popoto": "0.00005 (four decimals)",
+    "sestrav": "0 (exact count, prediction context)"
+  }
+}
