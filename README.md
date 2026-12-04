@@ -28,7 +28,11 @@ no external ML performance claim yet.
   and Markdown/HTML result tables. Scanned images require external OCR.
 - Preserves scoped table metrics such as `box_ap`, `mask_ap`, `keypoint_ap`,
   `proposal_ar`, and `pq`, while rejecting ambiguous multi-number cells.
-- Recomputes classification metrics from a `predictions.csv` file.
+- Recomputes classification metrics from a `predictions.csv` file. Ordinary
+  accuracy, balanced accuracy (mean recall across classes present in the true
+  labels), and chance-adjusted balanced accuracy are checked separately.
+  The adjusted metric requires at least two true classes. See the
+  [worked example with 175 published ArrowHead predictions](examples/balanced-accuracy).
 - Recomputes regression MAE, RMSE, and R² from numeric predictions, including
   valid negative R² values.
 - Recomputes binary AUROC, AUPRC, log-loss, and Brier score from an optional

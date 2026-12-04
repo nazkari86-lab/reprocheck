@@ -1166,3 +1166,33 @@ def test_mape_is_not_misclassified_as_average_precision():
 | MAPE | 11.95% |
 """
     assert not any(claim.metric == "ap" for claim in extract_claims(text))
+
+
+@pytest.mark.parametrize(
+    ("text", "expected"),
+    [
+        ("Balanced accuracy (BA) was 50%.", [("balanced_accuracy", 0.5)]),
+        ("Сбалансированная точность — 50%", [("balanced_accuracy", 0.5)]),
+        (
+            "Overall accuracy: 90% and balanced accuracy: 50%",
+            [("accuracy", 0.9), ("balanced_accuracy", 0.5)],
+        ),
+        (
+            "Overall accuracy: 90% vs 50% balanced accuracy",
+            [("accuracy", 0.9), ("balanced_accuracy", 0.5)],
+        ),
+        ("Balanced accuracy score: 75%", [("balanced_accuracy", 0.75)]),
+        ("75% balanced accuracy", [("balanced_accuracy", 0.75)]),
+        ("Balanced accuracy was ~75%", [("balanced_accuracy", 0.75)]),
+        ('"balanced_accuracy_score": 0.75', [("balanced_accuracy", 0.75)]),
+        ("Adjusted balanced accuracy: -0.25", [("adjusted_balanced_accuracy", -0.25)]),
+        ("Balanced accuracy (adjusted): -25%", [("adjusted_balanced_accuracy", -0.25)]),
+        (
+            "| Accuracy | Balanced accuracy |\n|---|---|\n| 75% | 75% |",
+            [("accuracy", 0.75), ("balanced_accuracy", 0.75)],
+        ),
+        ("loss: 0.1, balanced accuracy: 0.75", [("balanced_accuracy", 0.75), ("loss", 0.1)]),
+    ],
+)
+def test_balanced_metric_keeps_its_qualifier(text: str, expected: list[tuple[str, float]]):
+    assert sorted((c.metric, c.value) for c in extract_claims(text)) == sorted(expected)

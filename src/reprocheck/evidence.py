@@ -73,6 +73,7 @@ def metric_evidence_from_predictions(
     positive_label: str | None = None,
     average: str = "auto",
     task: str = "classification",
+    include_balanced_accuracy: bool = True,
 ) -> dict[str, MetricObservation]:
     if task not in PREDICTION_TASKS:
         raise ValueError(f"prediction task must be one of: {', '.join(sorted(PREDICTION_TASKS))}")
@@ -122,6 +123,8 @@ def metric_evidence_from_predictions(
     }
 
     per_label = {label: _per_label_metrics(pairs, label) for label in labels}
+    if include_balanced_accuracy:
+        observations.update(_balanced_accuracy_evidence(per_label, path, sample_count))
     selected: str | None = None
     if resolved_average == "binary":
         assert positive_label is not None
@@ -211,6 +214,32 @@ def _per_label_metrics(pairs: list[tuple[str, str]], label: str) -> dict[str, fl
         "fp": float(counts["fp"]),
         "fn": float(counts["fn"]),
     }
+
+
+def _balanced_accuracy_evidence(
+    per_label: dict[str, dict[str, float]], path: Path, sample_count: int
+) -> dict[str, MetricObservation]:
+    recalls = [metrics["recall"] for metrics in per_label.values() if metrics["support"]]
+    class_count = len(recalls)
+    balanced = math.fsum(recalls) / class_count
+    ordinary = MetricObservation(
+        value=balanced,
+        source=path.name,
+        method=f"mean recall over {class_count} observed true classes",
+        sample_count=sample_count,
+        evidence_level="recomputed",
+    )
+    observations = {"balanced_accuracy": ordinary}
+    if class_count > 1:
+        chance = 1 / class_count
+        observations["adjusted_balanced_accuracy"] = MetricObservation(
+            value=(balanced - chance) / (1 - chance),
+            source=path.name,
+            method=f"chance-adjusted mean recall over {class_count} observed true classes",
+            sample_count=sample_count,
+            evidence_level="recomputed",
+        )
+    return observations
 
 
 def _regression_evidence(path: Path, pairs: list[tuple[str, str]]) -> dict[str, MetricObservation]:
@@ -368,6 +397,8 @@ def _clean_metric_items(values: Iterable[tuple[object, object]]) -> dict[str, fl
             value /= 100.0
         if is_unit_interval_metric(name) and not 0 <= value <= 1:
             raise ValueError(f"metric {name} must be between 0 and 1")
+        if name == "adjusted_balanced_accuracy" and not -1 <= value <= 1:
+            raise ValueError(f"metric {name} must be between -1 and 1")
         if name == "r2" and value > 1:
             raise ValueError("metric r2 must be no greater than 1")
         if is_nonnegative_metric(name) and value < 0:

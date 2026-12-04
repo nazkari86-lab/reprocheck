@@ -101,6 +101,7 @@ def test_regression_metrics_are_recomputed(tmp_path: Path):
     path = tmp_path / "predictions.csv"
     path.write_text("y_true,y_pred\n1,1\n2,3\n3,2\n", encoding="utf-8")
     evidence = metric_evidence_from_predictions(path, task="regression")
+    assert "balanced_accuracy" not in evidence and "adjusted_balanced_accuracy" not in evidence
     assert evidence["mae"].value == pytest.approx(2 / 3)
     assert evidence["rmse"].value == pytest.approx((2 / 3) ** 0.5)
     assert evidence["r2"].value == 0.0
@@ -287,3 +288,34 @@ def test_nested_metric_object_is_flattened_without_losing_scope(tmp_path: Path):
         "mean_dice_central_gland": 0.88,
         "mean_dice_peripheral_zone": 0.75,
     }
+
+
+@pytest.mark.parametrize("average", ["binary", "macro", "weighted", "auto"])
+def test_balanced_accuracy_is_independent_of_averaging(tmp_path: Path, average: str):
+    path = tmp_path / "predictions.csv"
+    path.write_text("y_true,y_pred\nA,A\nA,A\nA,B\nB,A\n", encoding="utf-8")
+    metrics = metric_evidence_from_predictions(path, average=average, positive_label="A")
+    assert metrics["balanced_accuracy"].value == pytest.approx(1 / 3)
+    assert metrics["adjusted_balanced_accuracy"].value == pytest.approx(-1 / 3)
+    assert metrics["balanced_accuracy"].sample_count == 4
+
+
+def test_balanced_accuracy_counts_only_true_classes(tmp_path: Path):
+    path = tmp_path / "predictions.csv"
+    path.write_text("y_true,y_pred\nA,C\nA,A\nB,A\n", encoding="utf-8")
+    metrics = metric_evidence_from_predictions(path)
+    assert metrics["balanced_accuracy"].value == 0.25
+    assert metrics["adjusted_balanced_accuracy"].value == -0.5
+    path.write_text("y_true,y_pred\nA,B\nA,A\n", encoding="utf-8")
+    metrics = metric_evidence_from_predictions(path)
+    assert metrics["balanced_accuracy"].value == 0.5
+    assert "adjusted_balanced_accuracy" not in metrics
+
+
+def test_adjusted_balanced_accuracy_allows_negative_evidence(tmp_path: Path):
+    path = tmp_path / "metrics.json"
+    path.write_text('{"adjusted_balanced_accuracy":-0.75}', encoding="utf-8")
+    assert load_metrics(path) == {"adjusted_balanced_accuracy": -0.75}
+    path.write_text('{"adjusted_balanced_accuracy":-1.01}', encoding="utf-8")
+    with pytest.raises(ValueError, match="between -1 and 1"):
+        load_metrics(path)

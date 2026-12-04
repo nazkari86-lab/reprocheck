@@ -254,3 +254,27 @@ def test_audit_rejects_incomplete_splits_negative_tolerance_and_duplicate_artifa
         run_audit(report_path=report, tolerance=-0.1)
     with pytest.raises(ValueError, match="unique"):
         run_audit(report_path=report, extra_artifacts=[("report", report)])
+
+
+@pytest.mark.parametrize(("reported", "expected_status"), [("50", "verified"), ("90", "mismatch")])
+def test_balanced_accuracy_is_checked_against_its_own_evidence(
+    tmp_path: Path, reported: str, expected_status: str
+):
+    report = tmp_path / "report.md"
+    report.write_text(f"Accuracy: 90%. Сбалансированная точность: {reported}%.", encoding="utf-8")
+    predictions = tmp_path / "predictions.csv"
+    predictions.write_text("y_true,y_pred\n" + "A,A\n" * 9 + "B,A\n", encoding="utf-8")
+    audit = run_audit(report_path=report, predictions_path=predictions)
+    assert [(c.claim.metric, c.status, c.observed) for c in audit.claims] == [
+        ("accuracy", "verified", 0.9),
+        ("balanced_accuracy", expected_status, 0.5),
+    ]
+
+
+def test_plain_accuracy_evidence_cannot_support_balanced_accuracy(tmp_path: Path):
+    report = tmp_path / "report.md"
+    report.write_text("Balanced accuracy: 90%", encoding="utf-8")
+    metrics = tmp_path / "metrics.json"
+    metrics.write_text('{"accuracy":0.9}', encoding="utf-8")
+    audit = run_audit(report_path=report, metrics_path=metrics)
+    assert [(c.claim.metric, c.observed) for c in audit.claims] == [("balanced_accuracy", None)]

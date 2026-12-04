@@ -7,6 +7,7 @@ from html.parser import HTMLParser
 from typing import Literal
 
 from .metric_names import (
+    BALANCED_ACCURACY_ALIASES,
     METRIC_ALIASES,
     canonical_metric,
     is_unit_interval_metric,
@@ -17,13 +18,33 @@ from .models import Claim, ClaimCheck
 _ALIASES = "|".join(
     sorted((re.escape(k) for k in METRIC_ALIASES if k != "score"), key=len, reverse=True)
 )
+# Keep qualified accuracy labels together across the prose, structured-key and log parsers.
+_BALANCED_LABEL_RE = re.compile(
+    r"(?<!\w)(?:"
+    + "|".join(
+        re.escape(label).replace(r"\ ", r"[\s_-]+")
+        for label in sorted(BALANCED_ACCURACY_ALIASES, key=len, reverse=True)
+    )
+    + r")(?!\w)",
+    re.I,
+)
+
+
+def _balanced_metric_tokens(text: str) -> str:
+    def replace(match: re.Match[str]) -> str:
+        label = re.sub(r"[\s_-]+", " ", match.group().casefold())
+        return BALANCED_ACCURACY_ALIASES[label]
+
+    return _BALANCED_LABEL_RE.sub(replace, text)
+
+
 _NUMBER = (
     r"[+\-−]?(?:(?:\d{1,3}(?:,\d{3})+)(?:\.\d+)?|"
     r"\d+(?:[.,]\d*)?|[.,]\d+)(?:[eE][+\-−]?\d+)?"
 )
 _CLAIM_RE = re.compile(
     rf"(?<![\w])(?P<metric>{_ALIASES})(?![\w])\s*(?:score|метрика)?\s*"
-    rf"(?:=|:|of|at|составил[аи]?|достигл[аи]?|равна?|на\s+уровне)?"
+    rf"(?:=|:|of|at|is|was|[—–]|составил[аи]?|достигл[аи]?|равна?|на\s+уровне)?"
     rf"\s*(?P<value>{_NUMBER})"
     rf"\s*(?P<percent>%)?",
     flags=re.IGNORECASE,
@@ -149,7 +170,7 @@ _POSTFIX_METRIC_RE = re.compile(
     re.IGNORECASE,
 )
 _BEST_METRIC_RE = re.compile(
-    rf"(?<![\w_])(?:best\s+)?(?P<metric>F1(?:\s+score)?|accuracy|precision|recall|"
+    rf"(?<![\w_])(?:best\s+)?(?P<metric>F1(?:\s+score)?|(?:adjusted_)?balanced_accuracy|accuracy|precision|recall|"
     rf"specificity|AUC|AUROC|IoU|Dice)(?![\w_])(?:\s+(?:score|coefficient))?\s*"
     rf"(?:achieved[^:;]{{0,80}})?\s*:\s*(?P<value>{_NUMBER})\s*(?P<percent>%)?",
     re.IGNORECASE,
@@ -205,7 +226,7 @@ _CALIBRATION_RE = re.compile(
     re.IGNORECASE,
 )
 _APPROXIMATE_METRIC_RE = re.compile(
-    rf"(?P<metric>accuracy|precision|recall|F1|AUC|IoU|Dice)[^.;:]{{0,45}}?"
+    rf"(?<!\w)(?P<metric>(?:adjusted_)?balanced_accuracy|accuracy|precision|recall|F1|AUC|IoU|Dice)[^.;:]{{0,45}}?"
     rf"\(?~\s*(?P<value>{_NUMBER})\s*\\?%\)?",
     re.IGNORECASE,
 )
@@ -478,7 +499,8 @@ def extract_claims(text: str) -> list[Claim]:
                         line=line_number,
                     )
                 )
-        for match in _STRUCTURED_KEY_RE.finditer(line):
+        metric_line = _balanced_metric_tokens(line)
+        for match in _STRUCTURED_KEY_RE.finditer(metric_line):
             metric = _structured_metric_name(match.group("metric"))
             if metric is None:
                 continue
@@ -493,12 +515,12 @@ def extract_claims(text: str) -> list[Claim]:
                 claims.append(
                     Claim(metric=metric, value=value, raw_text=raw_line.strip(), line=line_number)
                 )
-        for match in _CLAIM_RE.finditer(line):
+        for match in _CLAIM_RE.finditer(metric_line):
             alias = match.group("metric").lower()
             metric = METRIC_ALIASES[alias]
             if metric.endswith("_seconds") and duration_matches:
                 continue
-            if metric in {"iou", "hard_iou"} and _is_nms_parameter(line, match.start()):
+            if metric in {"iou", "hard_iou"} and _is_nms_parameter(metric_line, match.start()):
                 continue
             value = _normalize_value(
                 metric,
@@ -768,6 +790,9 @@ def _portable_header_metric(header: str) -> str | None:
         return None
     if re.search(r"\btop\s*[15]\b", compact) or "/" in plain:
         return None
+    balanced = _BALANCED_LABEL_RE.search(plain)
+    if balanced is not None:
+        return _balanced_metric_tokens(balanced.group())
     if re.search(r"\bmacro\s+f1\b", compact):
         return "macro_f1"
     if re.search(r"\bmacro\s+(?:prec|precision)\b", compact):
@@ -1002,8 +1027,10 @@ def _portable_inline_outcomes(plain: str, nearby: str) -> list[tuple[str, float]
     outcomes: list[tuple[str, float]] = []
     for match in re.finditer(
         rf"\b(?:overall|final|test)\s+(?P<label>accuracy|precision|recall|f1(?:\s+score)?)"
-        rf"\s*:\s*(?P<first>{_NUMBER})\s*%[^\n]*?\b(?P<second>{_NUMBER})\s*%",
-        plain,
+        rf"\s*:\s*(?P<first>{_NUMBER})\s*%\s*(?:\([^()%\n]*\)\s*)?"
+        rf"(?:,|/|vs\.?|versus|and)\s*(?P<second>{_NUMBER})\s*%"
+        r"(?!\s+(?:(?:adjusted_)?balanced_accuracy|accuracy|precision|recall|f1)\b)",
+        _balanced_metric_tokens(plain),
         re.I,
     ):
         metric = _portable_header_metric(match.group("label"))
@@ -1023,6 +1050,11 @@ def _portable_inline_outcomes(plain: str, nearby: str) -> list[tuple[str, float]
         re.I,
     ):
         label = match.group("label")
+        # A following metric-value pair owns its number, even after a conjunction.
+        if re.match(
+            rf"\s*(?:[=:—–]|of\b|at\b|is\b|was\b)?\s*{_NUMBER}", plain[match.end() :], re.I
+        ):
+            continue
         if re.search(r"\b(?:tuned|threshold|target)\s+at\b", label, re.I):
             continue
         metric = _portable_header_metric(label)
@@ -1457,7 +1489,7 @@ def _extract_extended_console_claims(lines: list[str]) -> list[Claim]:
         if "ms/step" in plain or "val_" in lower or ("loss:" in lower and "accuracy:" in lower):
             keras = re.findall(
                 rf"(?<![\w])(?P<metric>val_accuracy|val_loss|accuracy|loss):\s*(?P<value>{_NUMBER})",
-                plain,
+                _balanced_metric_tokens(plain),
                 re.I,
             )
         for metric, value in keras:
@@ -1930,7 +1962,8 @@ def _extract_general_result_claims(text: str) -> list[Claim]:
             claims.append(
                 Claim(metric, _parse_number(match.group("value")) / 100, raw_line, line_number)
             )
-        for match in _BEST_METRIC_RE.finditer(line):
+        metric_line = _balanced_metric_tokens(line)
+        for match in _BEST_METRIC_RE.finditer(metric_line):
             metric = canonical_metric(match.group("metric"))
             value = _normalize_value(
                 metric,
@@ -1938,7 +1971,7 @@ def _extract_general_result_claims(text: str) -> list[Claim]:
                 percent=bool(match.group("percent")),
             )
             claims.append(Claim(metric, value, raw_line, line_number))
-        for match in _APPROXIMATE_METRIC_RE.finditer(raw_line):
+        for match in _APPROXIMATE_METRIC_RE.finditer(_balanced_metric_tokens(raw_line)):
             metric = canonical_metric(match.group("metric"))
             claims.append(
                 Claim(metric, _parse_number(match.group("value")) / 100, raw_line, line_number)

@@ -3,7 +3,23 @@ from __future__ import annotations
 import re
 
 
+BALANCED_ACCURACY_ALIASES = {
+    "balanced accuracy": "balanced_accuracy",
+    "balanced accuracy score": "balanced_accuracy",
+    "balanced accuracy (ba)": "balanced_accuracy",
+    "balanced acc": "balanced_accuracy",
+    "сбалансированная точность": "balanced_accuracy",
+    "adjusted balanced accuracy": "adjusted_balanced_accuracy",
+    "balanced accuracy (adjusted)": "adjusted_balanced_accuracy",
+    "скорректированная сбалансированная точность": "adjusted_balanced_accuracy",
+}
+
+
 METRIC_ALIASES = {
+    **BALANCED_ACCURACY_ALIASES,
+    "balanced_accuracy": "balanced_accuracy",
+    "balanced_accuracy_score": "balanced_accuracy",
+    "adjusted_balanced_accuracy": "adjusted_balanced_accuracy",
     "accuracy": "accuracy",
     "acc": "accuracy",
     "точность": "accuracy",
@@ -213,6 +229,7 @@ METRIC_ALIASES = {
 }
 
 UNIT_INTERVAL_METRICS = {
+    "balanced_accuracy",
     "accuracy",
     "precision",
     "recall",

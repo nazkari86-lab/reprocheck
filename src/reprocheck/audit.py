@@ -101,6 +101,7 @@ def run_audit(
             observations=metric_observations,
         )
     if predictions_path:
+        declared_metrics = set(metric_evidence) | {claim.metric for claim in claims}
         artifacts.append(describe_artifact(predictions_path, "predictions"))
         _merge_metric_evidence(
             metric_evidence,
@@ -109,6 +110,9 @@ def run_audit(
                 positive_label=positive_label,
                 average=average,
                 task=prediction_task,
+                include_balanced_accuracy=bool(
+                    declared_metrics & {"balanced_accuracy", "adjusted_balanced_accuracy"}
+                ),
             ),
             tolerance=tolerance,
             conflicts=evidence_conflicts,

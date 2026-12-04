@@ -16,6 +16,8 @@ _NUMBER = re.compile(
 _SUPPORTED_METRICS = frozenset(
     {
         "accuracy",
+        "balanced_accuracy",
+        "adjusted_balanced_accuracy",
         "precision",
         "recall",
         "specificity",

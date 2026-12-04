@@ -1,0 +1,11 @@
+{
+  "schema_version": "reprocheck.project.v1",
+  "experiments": [
+    {
+      "id": "arsenal-arrowhead",
+      "report": "report.md",
+      "predictions": "predictions.csv",
+      "tolerance": 5e-05
+    }
+  ]
+}
