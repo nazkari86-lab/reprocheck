@@ -1,0 +1,7 @@
+{
+  "status": "Exploratory, designed after seeing 9570 distinct labels for the primary 158 separate audits and the main comparison. No holdout.",
+  "question": "When all labels are known to the proof author, how few item labels could a verifier receive to be certain of every unadjusted exact McNemar decision among the first 158? No trust in any unpublished label, fixed scores and frozen policy.",
+  "scope": "All four previously reported panel/policy combinations. No Holm or discovery cost claim. Every remaining item may be excluded or retained independently, shared by all pairs.",
+  "lower": "For every pair and each of retained A-only, retained B-only, excluded A-only, excluded B-only, count how many of that class could be hidden when all other labels are revealed, without losing the decision guarantee. Any proof must hide at most this many in that group. Greedily add groups maximizing new covered items minus this bound while positive. Lower bound is covered union minus sum of allowances. Include largest single-pair minimum.",
+  "upper": "Starting at full truth hide items in ascending row order or fewest discordances among selected pairs first, ties ascending ID. Skip a removal if some possible completion could change any decision. Keep better proof size. Check all endpoints against independent tests. Do not claim optimum unless bounds coincide."
+}
