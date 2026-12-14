@@ -1,0 +1,386 @@
+{
+  "cleanlab-4070": {
+    "anchor_bytes": 11340,
+    "checked_directions": 385,
+    "linked_bytes": 715,
+    "panel_bytes": 4359,
+    "radius": 6,
+    "radius_pin": "830221395c07d00d656a6c789882630be39ace014cf6b58351b893304ea361f1",
+    "reports": {
+      "direct-1": {
+        "bits": 32,
+        "dominated": 0,
+        "file_bytes": 2267,
+        "proof_bytes": 1056,
+        "required": 79,
+        "retained": 79,
+        "universal": 0
+      },
+      "direct-10": {
+        "bits": 32,
+        "dominated": 0,
+        "file_bytes": 2313,
+        "proof_bytes": 1056,
+        "required": 79,
+        "retained": 79,
+        "universal": 0
+      },
+      "direct-5": {
+        "bits": 32,
+        "dominated": 0,
+        "file_bytes": 2287,
+        "proof_bytes": 1056,
+        "required": 79,
+        "retained": 79,
+        "universal": 0
+      },
+      "pruned-1": {
+        "bits": 0,
+        "dominated": 0,
+        "file_bytes": 155,
+        "proof_bytes": 0,
+        "required": 79,
+        "retained": 0,
+        "universal": 79
+      },
+      "pruned-10": {
+        "bits": 8,
+        "dominated": 0,
+        "file_bytes": 1417,
+        "proof_bytes": 608,
+        "required": 79,
+        "retained": 4,
+        "universal": 75
+      },
+      "pruned-5": {
+        "bits": 8,
+        "dominated": 0,
+        "file_bytes": 1135,
+        "proof_bytes": 480,
+        "required": 79,
+        "retained": 1,
+        "universal": 78
+      }
+    }
+  },
+  "cleanlab-5592": {
+    "anchor_bytes": 11340,
+    "checked_directions": 385,
+    "linked_bytes": 715,
+    "panel_bytes": 4359,
+    "radius": 18,
+    "radius_pin": "3c7d46a09597742d2c4778f28e4ff4995e369b8b8948f4a7456dbc08ae41776d",
+    "reports": {
+      "direct-1": {
+        "bits": 32,
+        "dominated": 0,
+        "file_bytes": 2267,
+        "proof_bytes": 1056,
+        "required": 79,
+        "retained": 79,
+        "universal": 0
+      },
+      "direct-10": {
+        "bits": 32,
+        "dominated": 0,
+        "file_bytes": 2313,
+        "proof_bytes": 1056,
+        "required": 79,
+        "retained": 79,
+        "universal": 0
+      },
+      "direct-5": {
+        "bits": 32,
+        "dominated": 0,
+        "file_bytes": 2287,
+        "proof_bytes": 1056,
+        "required": 79,
+        "retained": 79,
+        "universal": 0
+      },
+      "pruned-1": {
+        "bits": 0,
+        "dominated": 0,
+        "file_bytes": 155,
+        "proof_bytes": 0,
+        "required": 79,
+        "retained": 0,
+        "universal": 79
+      },
+      "pruned-10": {
+        "bits": 0,
+        "dominated": 0,
+        "file_bytes": 201,
+        "proof_bytes": 0,
+        "required": 79,
+        "retained": 0,
+        "universal": 79
+      },
+      "pruned-5": {
+        "bits": 0,
+        "dominated": 0,
+        "file_bytes": 175,
+        "proof_bytes": 0,
+        "required": 79,
+        "retained": 0,
+        "universal": 79
+      }
+    }
+  },
+  "human-4070": {
+    "anchor_bytes": 29900,
+    "checked_directions": 385,
+    "linked_bytes": 2026,
+    "panel_bytes": 10578,
+    "radius": 10,
+    "radius_pin": "bcfa48fb69f8f109ceb923cb3936339d38d1d16e23cda0e59b026c3e1b56fc7d",
+    "reports": {
+      "direct-1": {
+        "bits": 32,
+        "dominated": 0,
+        "file_bytes": 2267,
+        "proof_bytes": 1056,
+        "required": 79,
+        "retained": 79,
+        "universal": 0
+      },
+      "direct-10": {
+        "bits": 32,
+        "dominated": 0,
+        "file_bytes": 2313,
+        "proof_bytes": 1056,
+        "required": 79,
+        "retained": 79,
+        "universal": 0
+      },
+      "direct-5": {
+        "bits": 32,
+        "dominated": 0,
+        "file_bytes": 2287,
+        "proof_bytes": 1056,
+        "required": 79,
+        "retained": 79,
+        "universal": 0
+      },
+      "pruned-1": {
+        "bits": 0,
+        "dominated": 0,
+        "file_bytes": 155,
+        "proof_bytes": 0,
+        "required": 79,
+        "retained": 0,
+        "universal": 79
+      },
+      "pruned-10": {
+        "bits": 8,
+        "dominated": 0,
+        "file_bytes": 1545,
+        "proof_bytes": 672,
+        "required": 79,
+        "retained": 5,
+        "universal": 74
+      },
+      "pruned-5": {
+        "bits": 8,
+        "dominated": 0,
+        "file_bytes": 1263,
+        "proof_bytes": 544,
+        "required": 79,
+        "retained": 2,
+        "universal": 77
+      }
+    }
+  },
+  "human-5592": {
+    "anchor_bytes": 29900,
+    "checked_directions": 385,
+    "linked_bytes": 2110,
+    "panel_bytes": 10578,
+    "radius": 54,
+    "radius_pin": "6b73a733404d280c4953d8b541bad30b77317617d3ce10212f307f00fed9494c",
+    "reports": {
+      "direct-1": {
+        "bits": 32,
+        "dominated": 0,
+        "file_bytes": 2267,
+        "proof_bytes": 1056,
+        "required": 79,
+        "retained": 79,
+        "universal": 0
+      },
+      "direct-10": {
+        "bits": 32,
+        "dominated": 0,
+        "file_bytes": 2313,
+        "proof_bytes": 1056,
+        "required": 79,
+        "retained": 79,
+        "universal": 0
+      },
+      "direct-5": {
+        "bits": 32,
+        "dominated": 0,
+        "file_bytes": 2287,
+        "proof_bytes": 1056,
+        "required": 79,
+        "retained": 79,
+        "universal": 0
+      },
+      "pruned-1": {
+        "bits": 0,
+        "dominated": 0,
+        "file_bytes": 155,
+        "proof_bytes": 0,
+        "required": 79,
+        "retained": 0,
+        "universal": 79
+      },
+      "pruned-10": {
+        "bits": 8,
+        "dominated": 0,
+        "file_bytes": 1289,
+        "proof_bytes": 544,
+        "required": 79,
+        "retained": 2,
+        "universal": 77
+      },
+      "pruned-5": {
+        "bits": 0,
+        "dominated": 0,
+        "file_bytes": 175,
+        "proof_bytes": 0,
+        "required": 79,
+        "retained": 0,
+        "universal": 79
+      }
+    }
+  },
+  "mnist": {
+    "anchor_bytes": 7116,
+    "checked_directions": 85,
+    "linked_bytes": 402,
+    "panel_bytes": 1038,
+    "radius": 10,
+    "radius_pin": "fdfcfb20a599869b50e2d1b5a268d43c607564697d4fd69ea38bbb199ba78631",
+    "reports": {
+      "direct-1": {
+        "bits": 32,
+        "dominated": 0,
+        "file_bytes": 2010,
+        "proof_bytes": 928,
+        "required": 19,
+        "retained": 19,
+        "universal": 0
+      },
+      "direct-10": {
+        "bits": 32,
+        "dominated": 0,
+        "file_bytes": 2048,
+        "proof_bytes": 928,
+        "required": 20,
+        "retained": 20,
+        "universal": 0
+      },
+      "direct-5": {
+        "bits": 32,
+        "dominated": 0,
+        "file_bytes": 2026,
+        "proof_bytes": 928,
+        "required": 19,
+        "retained": 19,
+        "universal": 0
+      },
+      "pruned-1": {
+        "bits": 0,
+        "dominated": 0,
+        "file_bytes": 154,
+        "proof_bytes": 0,
+        "required": 19,
+        "retained": 0,
+        "universal": 19
+      },
+      "pruned-10": {
+        "bits": 8,
+        "dominated": 0,
+        "file_bytes": 1280,
+        "proof_bytes": 544,
+        "required": 20,
+        "retained": 2,
+        "universal": 18
+      },
+      "pruned-5": {
+        "bits": 0,
+        "dominated": 0,
+        "file_bytes": 170,
+        "proof_bytes": 0,
+        "required": 19,
+        "retained": 0,
+        "universal": 19
+      }
+    }
+  },
+  "redux": {
+    "anchor_bytes": 11468,
+    "checked_directions": 195,
+    "linked_bytes": 2709,
+    "panel_bytes": 8576,
+    "radius": 3,
+    "radius_pin": "11ed5e4158db7eb6de7ffd1c3775e5d7e8bd2242c2d0da2181be39eb53bcc99f",
+    "reports": {
+      "direct-1": {
+        "bits": 32,
+        "dominated": 0,
+        "file_bytes": 2139,
+        "proof_bytes": 992,
+        "required": 41,
+        "retained": 41,
+        "universal": 0
+      },
+      "direct-10": {
+        "bits": 32,
+        "dominated": 0,
+        "file_bytes": 2183,
+        "proof_bytes": 992,
+        "required": 41,
+        "retained": 41,
+        "universal": 0
+      },
+      "direct-5": {
+        "bits": 32,
+        "dominated": 0,
+        "file_bytes": 2159,
+        "proof_bytes": 992,
+        "required": 41,
+        "retained": 41,
+        "universal": 0
+      },
+      "pruned-1": {
+        "bits": 8,
+        "dominated": 0,
+        "file_bytes": 1243,
+        "proof_bytes": 544,
+        "required": 41,
+        "retained": 2,
+        "universal": 39
+      },
+      "pruned-10": {
+        "bits": 8,
+        "dominated": 0,
+        "file_bytes": 1415,
+        "proof_bytes": 608,
+        "required": 41,
+        "retained": 4,
+        "universal": 37
+      },
+      "pruned-5": {
+        "bits": 8,
+        "dominated": 0,
+        "file_bytes": 1391,
+        "proof_bytes": 608,
+        "required": 41,
+        "retained": 3,
+        "universal": 38
+      }
+    }
+  }
+}

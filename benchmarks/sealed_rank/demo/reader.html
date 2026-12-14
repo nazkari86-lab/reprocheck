@@ -1,0 +1,62 @@
+<section id="sealed" aria-labelledby="srTitle">
+<div class="srLine">
+<span class="srTag">ReproCheck &nbsp; / &nbsp; Проверка рейтинга</span>
+<label id="srPick">Данные <select id="srPanel" aria-label="Панель моделей"></select></label>
+</div>
+<h1 id="srTitle">Можно проверить рейтинг, <br>не видя правильных ответов?</h1>
+<p id="srLead"></p>
+<div class="srCols">
+<div>
+<div class="srLine"><strong>Первые пять мест</strong><span id="srState">До проверки</span></div>
+<ol id="srList"></ol>
+<div class="srButtons">
+<button id="srCheck" type="button">Проверить рейтинг</button>
+<button id="srSwap" type="button" class="secondary" aria-pressed="false">Поменять 1-е и 2-е места</button>
+</div>
+<p id="srResult" role="status" aria-atomic="true"></p>
+</div>
+<div>
+<div class="srLine"><strong>Какие сравнения требуют доказательства?</strong></div>
+<div id="srNumbers"></div>
+<div id="srCells" aria-hidden="true"></div>
+<p id="srExplanation"></p>
+<div class="srLine srSizes"><span>Полное доказательство порядка</span><b id="srOld"></b></div>
+<div class="srLine srSizes"><span>После сокращения</span><b id="srNew"></b></div>
+<p id="srSizeNote" class="srMuted"></p>
+</div>
+</div>
+<div id="srSide">
+<div class="srLine"><h2>Что выдаёт сама пятёрка?</h2><span class="srTag">Опыт с возможными ответами</span></div>
+<p id="srQuestion"></p>
+<div id="srPartial" aria-hidden="true"></div>
+<label id="srCountLabel" for="srRange">Сколько ответов задать <output id="srCount" for="srRange"></output></label>
+<input id="srRange" type="range" min="0" value="0" aria-describedby="srOutcome">
+<div class="srButtons"><button type="button" class="secondary" id="srNext">Задать ещё один</button><button type="button" class="secondary" id="srReset">Вернуться к границе</button></div>
+<p id="srOutcome" role="status" aria-atomic="true"></p>
+<details id="srManual"><summary>Задать свои варианты ответов</summary>
+<p>Выберите любые задания и классы. Прочерк оставляет ответ свободным. Номера классов начинаются с нуля, старый ответ исключён. Для MMLU числа 0, 1, 2 и 3 обозначают A, B, C и D.</p>
+<div id="srChoices"></div>
+<div class="srButtons"><button type="button" id="srFill">Взять пример с ползунка</button><button type="button" class="secondary" id="srClear">Очистить выбор</button></div>
+<p id="srTrial" role="status" aria-atomic="true"></p>
+<details id="srExample"><summary>Показать подходящий полный ключ</summary><p>Один из возможных ключей в порядке строк таблицы. Настоящие ответы в этом расчёте не используются.</p><code id="srVector"></code></details>
+</details>
+<details><summary>Какие ответы взяты для опыта</summary><p id="srChosen"></p><p>Это возможные варианты, построенные по открытой таблице. Их совпадение с настоящими ответами не проверяется. Все остальные ответы разрешено выбирать заново. В опыте используется исходный порядок до перестановки мест.</p></details>
+</div>
+<details id="srHow"><summary>Откуда берётся доверие к результату</summary>
+<p>Организатор фиксирует выбранные ответы в отдельном файле. В нём находятся математические обязательства с независимыми случайными числами и доказательство того, что на каждом задании выбран один новый класс. Для проверки порядка достаточно доказать, что нужные разности баллов с учётом ничьих неотрицательны. Программа проверяет обе части локально через WebAssembly и Bulletproofs.</p>
+<p>Проверяющий доверяет исходным ответам моделей, баллам за остальные задания и контрольной сумме, полученной заранее от организатора. Здесь она встроена для демонстрации. При проверке чужих файлов получите её по независимому каналу. В примерах разметка общедоступна. Её качество и время фиксации программа не устанавливает. Это исследовательский прототип без независимого аудита.</p>
+<p class="srMuted">SHA-256 файла фиксации</p><code id="srPin"></code>
+</details>
+<details id="srOwn"><summary>Проверить свой файл с рейтингом</summary>
+<p>Приготовьте открытые файлы из команды reprocheck-rank. Закрытый файл и правильные ответы здесь не нужны. Файлы остаются на вашем устройстве.</p>
+<div class="srFiles">
+<label>Панель · panel.json<input type="file" id="srInputPanel" accept=".json"></label>
+<label>Фиксация · anchor.json<input type="file" id="srInputAnchor" accept=".json"></label>
+<label>Доказательство порядка<input type="file" id="srInputReport" accept=".json"></label>
+</div>
+<label>Ожидаемая контрольная сумма SHA-256<input type="text" id="srExpected" maxlength="64" autocomplete="off" spellcheck="false"></label>
+<label>Число мест<input type="number" min="1" max="128" id="srTop" value="5"></label>
+<button type="button" id="srFilesCheck">Проверить три файла</button>
+<p id="srExternal" role="status" aria-atomic="true"></p>
+</details>
+</section>
