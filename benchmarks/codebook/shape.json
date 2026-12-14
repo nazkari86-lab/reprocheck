@@ -1,0 +1,16 @@
+{
+  "chronology": "Exploratory. The pinned ModelPicker ImageNet predictions.csv is 10000 by 80 with values 0..9, incompatible with the 50000-row oracle and 102-row overview in its directory. Do not link to that oracle for accuracy. Before comparing its contents, pin two shape-matched matrices already used by ReproCheck. This is a post-discovery fingerprint search, not a holdout.",
+  "test": "Require exact equality of all 800000 integers in original order. Report match counts for both candidates and no relabeling, row or column permutation.",
+  "sources": {
+    "cifar5592_predictions.npy": {
+      "url": "https://raw.githubusercontent.com/DS3Lab/online-active-model-selection/b56c7386e240f220600b3e1559b47993c8632c91/resources/datasets/cifar10_5592/predictions.npy",
+      "bytes": 6400128,
+      "git_blob": "8db5867b76c4da3c16d18b15bbdb4e491e4d7df3"
+    },
+    "cifar4070_predictions.npy": {
+      "url": "https://raw.githubusercontent.com/DS3Lab/online-active-model-selection/b56c7386e240f220600b3e1559b47993c8632c91/resources/datasets/cifar10_4070/predictions.npy",
+      "bytes": 6400128,
+      "git_blob": "8a868dae44dd2f2c6add779e673acef08113eff3"
+    }
+  }
+}
