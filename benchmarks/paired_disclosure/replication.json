@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "source": "https://www.timeseriesclassification.com/results/HC2/FullMultivariateResults.zip",
+  "expected_size": 262620857,
+  "study": "Replication across 26 multivariate UEA classification datasets, using the same decision and row cost measures as protocol.json. Separate publisher, no model tuning.",
+  "selection": "All 9 classifiers and every exact testFold0.csv under FullMultivariateResults/<method>/Predictions/<dataset>/. Expect 234 files and 936 within-dataset pairs. Report missing or malformed files and any discrepant pair without filtering by score. Use all files with a valid ordered test split. A valid pair requires equal lengths and equal true-label sequences. Identity is the documented test item position. This cannot exclude within-label shuffles.",
+  "aggregate_check": "Compare field one on line 3 with exact accuracy from the remaining rows at absolute tolerance 1e-9. Count all discrepancies separately. Use actual counts in the paired comparison.",
+  "reference": "https://www.timeseriesclassification.com/resultsFile.php",
+  "permutation": "As in protocol.json, with dataset name and zero-based test row index as decimal string ID.",
+  "analysis": "Same alpha levels, baseline permutations, comparison and primary gain threshold. Report separately from LLM data."
+}
