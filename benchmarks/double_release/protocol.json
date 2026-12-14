@@ -1,0 +1,40 @@
+{
+  "study": "ReproCheck / two public rankings for one hidden set of edits",
+  "status": "Local freeze before joining, scoring or computing bounds. Public retrospective data. File lists, first lines, upstream descriptions, label map and checksums inspected. No independent registration or enrollment.",
+  "repository": "https://github.com/jsbaan/calibration-on-disagreement-data",
+  "revision": "990e81cacadac5d0268160d1c02bad19d4ddb9a3",
+  "sources": {
+    "data/predictions/MNLI_dev_roberta-base_0.json": "f997c4193f3a096c9b13b4f0c9c20783f2a5a74f2f5066b92c28ff2b482c5b39",
+    "data/predictions/MNLI_dev_roberta-base_1.json": "2cd02b212b94c19f7194273d448e914fb512b437cf76724311792c8211155c7f",
+    "data/predictions/MNLI_dev_roberta-base_2.json": "a5f51f73545b8e0492e73a83cafda136d216866b6b2a1e408d93e8f77c1c90b5",
+    "data/predictions/MNLI_test_roberta-base_0.json": "018c5e6cb26eac1a939a43aa1e37b7f3c1d6ae3c15f3eef105c10df57abd906d",
+    "data/predictions/MNLI_test_roberta-base_1.json": "5940d87a1f3b6227b66409bdc7398254fd231014c9158ffb373ec62b57d8634f",
+    "data/predictions/MNLI_test_roberta-base_2.json": "a401be52ccb504c5858c3d5417b6d12d32364a47cc68428c3da8c24ae2773cc0",
+    "data/predictions/SNLI_dev_bert-base-uncased_0.json": "47e5f1ec4d64e5f360ca1da59e97bb78c961a15312c98ebbda6063a029a71b65",
+    "data/predictions/SNLI_dev_bert-base-uncased_1.json": "9efa02a2d3ef6f3605fab984d7bc11ec0e32416456f57fc5ab72dc7e1435da4f",
+    "data/predictions/SNLI_dev_roberta-base_0.json": "5cc1fca739a738c360e5398c930ed93180d60888ee707f72859c715bde94c14d",
+    "data/predictions/SNLI_dev_roberta-base_1.json": "00f296c2ea1bcf6b33b085c3b1acd516cc7bce7f4e2419fdc0e29145c5bb32c3",
+    "data/predictions/SNLI_dev_roberta-base_2.json": "d93284fcfe5a4acf701cbf4b9650a7b8bb49aad0df3674d6572430acba029b1e",
+    "data/predictions/SNLI_test_bert-base-uncased_0.json": "c35285f16904c20f0bc4ab08fb4e236d1dfd9da372df680d089224b3aabae226",
+    "data/predictions/SNLI_test_bert-base-uncased_1.json": "f039c321ff0ec013483c57c1865504e283afaaea53af27dc4eacd8dec58e6c7f",
+    "data/predictions/SNLI_test_roberta-base_0.json": "39fcdf6d1411a1e93efc0ab850ee120e4320eca4ed39bbe166e7c92a355102bb",
+    "data/predictions/SNLI_test_roberta-base_1.json": "ee1ecdb0ee206f288aed3ad7b64130d36679042a356144b70df353ef83dd0cf4",
+    "data/predictions/SNLI_test_roberta-base_2.json": "015111c4f7b6a0ed404aaeb4afd2b075d051ed401152f29a3d3139fde9eaa5d3",
+    "data/chaosNLI_v1.0/chaosNLI_mnli_m.jsonl": "8eb49b589488e7b1a9ec95fb8a864bd50f0509b4f808eed0aed3f8167617664d",
+    "data/chaosNLI_v1.0/chaosNLI_snli.jsonl": "99f9015ddda7d85f66a087452bc30d53974314fe27e7d589e2f41ad44bd509c1",
+    "data_utils.py": "a96b39943ce05b6f1b284f7740ac7048e75cc2bb82101e4bb8240ef2b2ee25e3"
+  },
+  "inputs": [
+    "SNLI and matched MNLI, each split exactly as published by the prediction authors (dev and test separately). Do not pool splits. Test is primary, dev a parallel check. These are subdivisions of development data.",
+    "Use every published run: SNLI bert-base-uncased seeds 0,1 then roberta-base seeds 0,1,2. MNLI roberta-base seeds 0,1,2. Run order as listed. These are related runs, not independent model families.",
+    "Require identical unique UID and true-key maps across runs per split, disjoint UIDs across splits within corpus. Join the matching ChaosNLI file by exact UID, require consistent old label. Report unjoined items. No imputation. Stop and document contradictions.",
+    "Map prediction-file true and pred codes 0,1,2 to e,c,n. Chaos label_count in e,n,c order must total 100. Public old key is true. Regrade only if one class has >50 votes and differs from old. Keep original on all other rows. Revisions under a declared rule, not established errors.",
+    "Make two tables sharing the very same set of changed rows, run columns, original keys and responses. A scores all rows of that split, B scores the exact ChaosNLI intersection including unresolved votes. Only fixed (unchanged) hits differ. Report old and new totals and rankings, using integer hits, all ties included."
+  ],
+  "analyses": [
+    "Primary cutoffs k=1 and k=run count, on both tables. For A, B and their conjunction AB, count exactly how many complete choices of non-old labels agree with the public prefix. Each changed row admits the other two labels. Do not use private votes, individual labels or total scores as constraints. Only unchanged scores, IDs, old labels, responses and prefix are public inputs.",
+    "Primary question: does the pair of released full rankings rule out additional keys compared to the stricter individual table? Report AB vs min(A,B) for every split, equalities and failures included. A strict reduction is required on both test splits for consistent transfer at this cutoff. No hypothesis tests or extrapolation. Bits = log2(min(A,B) / AB) describe set sizes only. No distributional privacy claim.",
+    "Compare winner-only and full rankings. Report the old center-free per-comparison upper bound and a valid center lower bound for each single full ranking. Compute exact individual-label supports or improved bounds if feasible, marked secondary. Try existing sealed protocol for each single table and cutoff within limits, enroll once per table. This checks single statements separately, not commitment equality across tables.",
+    "Resource ceiling 4 GiB per count, 15 minutes per split per attempt. Retain unsupported or incomplete results. Never replace exact counts by sampling. Cross-check with an independent computation and exhaustive small cases. Do not tune splits or vote thresholds in response to outcomes."
+  ]
+}
