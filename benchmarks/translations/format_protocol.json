@@ -1,0 +1,21 @@
+{
+  "parent": "b059fc4",
+  "version": "translations-format-1",
+  "motivation": "Observed aggregate invalid-response counts, exact scores, six configured regexes and multilingual edit radii before this follow-up. Primary JSON traces already acquired and machine-processed. No examination of raw generated answer text for the selected runs during design. Earlier held-out table summaries are present together with main summaries. This is a local retrospective study, without blinding.",
+  "new_subjects": [
+    "psychology",
+    "other"
+  ],
+  "selection": "Use the same prediction snapshot, model list, six languages and exact join checks. Add two complete subject slots for transfer before scoring raw generation traces. Do not substitute tasks. No accuracy-based tuning. Keep previous four panels as discovery. Original custom-extract output remains primary. Use matching first occurrence of supplied literal language marker with exactly one space and optional opening parenthesis before ASCII capital A–J as configured in the publisher metadata. Check every filtered prediction. Stop on drift.",
+  "markers": {
+    "en": "answer is",
+    "ru": "Ответ -",
+    "zh": "答案是",
+    "ar": "الإجابة هي",
+    "es": "La respuesta es",
+    "sw": "Jibu ni"
+  },
+  "policy": "Among previously invalid outputs, search only the configured language marker after dropping the final hyphen of the Russian marker. Ignore case of the marker and permit whitespace runs between marker words. After that allow zero to 24 whitespace or punctuation/format characters from whitespace, ASCII colon/hyphen, full-width colon, en/em dashes, asterisk, underscore, equals, (, [, backtick or dollar sign, then one uppercase ASCII A-J not followed by an ASCII alphanumeric or underscore. Also accept a LaTeX boxed uppercase A-J or a final line consisting of one uppercase A-J, optionally enclosed in parentheses, followed by an optional period. Accept only when all detected candidates agree. Otherwise keep the invalid result. Retain all original valid letters. Never consult a reference to select a candidate.",
+  "controls": "(1) Keep only exact archived regex matches with ASCII word boundary after the letter, selecting the first such match, allowing a previous match to be removed. (2) Revisit invalid outputs only with the original case-sensitive literal marker and zero or more whitespace before the optional opening parenthesis. Accept only unanimous matches. Record both regardless of results.",
+  "endpoint": "Report target matches vs publisher, recovered counts and hits, top sets and strict/tie pair sign changes for each policy and the original. Discovery and transfer separate, per subject and pooled within split. Main follow-up target is at least one unordered pair changing sign status among 12 subject-pair cases on new subjects under the main policy, with ties and strict reversals reported separately. Evaluate sensitivity of the entire four-model top subject to choosing any single global rule combined with d=0 or 1% individual overrides. These are different scoring conventions, no assertion of recovering latent intent."
+}
