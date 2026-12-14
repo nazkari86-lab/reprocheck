@@ -32,7 +32,9 @@ def program(m, q, odd, radius=False):
     unit = 1 if radius else 100
     scale = 1 if radius else 99
     for h, w in enumerate(coeffs(m, q)):
-        for j in range(-K, (m - odd) // 2 + 1):
+        # For odd d the first gap at j=-K is 2K-1. Include the next
+        # shift to represent a support entirely inside the constant tail.
+        for j in range(-K - odd, (m - odd) // 2 + 1):
             c = [v * scale for v in histogram(w, odd, j)[1:]]
             rows.append(
                 Constraint(f"{h}/{j}/min", tuple([-v for v in c] + [0, unit * total, 0]), 0)
@@ -77,7 +79,7 @@ def baseline(m, q, odd):
         return dict(raw_lower=str(a), raw_upper=str(b), scale=str(f), floor=str(f * a))
 
     direct = scaled(
-        [q**m - histogram(w, odd, j)[0] for w in coeffs(m, q) for j in range(-1, m + 1)]
+        [q**m - histogram(w, odd, j)[0] for w in coeffs(m, q) for j in range(-1 - odd, m + 1)]
     )
     options = {}
     for k in range(2, 17):

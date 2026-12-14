@@ -16,7 +16,7 @@ import secrets
 
 from .public_review import encode, read_object, require
 
-PROFILE_SHA = "c92f591a8b030fc470fe01f06f76322e8ee47285408d2cc5637c73621c9f72f5"
+PROFILE_SHA = "5045619fb3b6a0f972422c67bace32d13a91911f49316ef3ec613a256242ba95"
 SETTINGS = {"main": (16, 6), "smaller": (12, 6), "example": (4, 3)}
 
 

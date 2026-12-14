@@ -6,7 +6,8 @@ import json
 from pathlib import Path
 
 from inputs import PAIRS, PLAN, ROOT, TASKS, encode, freeze, need, sha, views
-from design import DEST
+
+DEST = ROOT / "locked_profiles.json"
 
 PINS = {
     "protocol": "b95e45335601b14cdfe015c24f928ee4147085206e468542faf0a35920dbf235",

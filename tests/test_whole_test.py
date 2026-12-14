@@ -18,6 +18,11 @@ def test_all_profile_corners():
             item = _profiles()[name + "/" + str(odd)]
             assert (item["m"], item["q"]) == (m, q)
             rule = item["protected"]
+            margin = item["margin"]
+            # An all-tail offset is reachable for either parity. In the odd
+            # case the preceding offset still touches the next smaller gap.
+            assert F(margin["lower"]) <= F(margin["p"][-1]) <= F(margin["upper"])
+            assert item["reference"]["direct"]["raw_upper"] == "1"
             p = list(map(F, rule["p"]))
             lo, hi = F(rule["lower"]), F(rule["upper"])
             assert len(p) == 9 and p[0] == 0 and min(p) >= 0 and max(p) <= 1
