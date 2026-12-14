@@ -1,0 +1,49 @@
+#coin{padding:30px 0 22px;border-bottom:1px solid #142720;font-variant-numeric:tabular-nums;scroll-margin-top:12px}
+#coin .pcKicker{font-size:13px;color:#97381c;text-transform:uppercase;letter-spacing:.09em;font-weight:650}
+#coin h2{font:500 clamp(34px,4.3vw,50px)/1.06 Georgia,serif;letter-spacing:-.04em;margin:9px 0 14px;text-wrap:balance}
+#coin p{max-width:84ch;margin:8px 0;line-height:1.45}
+#coin .pcIntro{max-width:67ch;font-size:clamp(17px,1.6vw,20px)}
+#coin .pcChoose,#coin .pcResults{display:grid;grid-template-columns:minmax(0,1.36fr) minmax(0,1fr);gap:12px 25px;margin-top:22px}
+#coin label,#coin .pcLimit>div,#pcBase{font:600 15px/1.35 -apple-system,BlinkMacSystemFont,Arial,sans-serif}
+#coin label{display:block;min-width:0}
+#coin select,#coin button{display:block;min-height:45px;padding:9px 11px;line-height:1.3;border-radius:4px;cursor:pointer;font:inherit;margin:5px 0 0;color:#142720;background:#fffdf6;border:1px solid #647467}
+#coin select{width:100%;font-size:16px;font-weight:400;max-width:100%;text-overflow:ellipsis}
+#coin select:disabled{color:#435449;opacity:1;background:#eceadd;cursor:default}
+#coin button{color:#fffdf6;background:#155e4b;border-color:#155e4b;font-size:16px;font-weight:600;padding:10px 15px}
+#coin button:hover{background:#103e33}
+#coin :is(button,select,summary):focus-visible{outline:3px solid #ad431a;outline-offset:3px}
+#coin #pcRule,#coin #pcFair,#coin #pcVerification{font-size:15px;color:#435449}
+#coin .pcPlot{padding:16px 0 4px;border-top:2px solid}
+#pcRows>div{display:flex;align-items:baseline;justify-content:space-between;gap:6px;margin:14px 0 4px;font-size:16px}
+#pcRows>div>b{white-space:nowrap}
+#pcRows>div:nth-of-type(2),#pcDelta{font-weight:700;color:#125a46}
+#pcRows i{display:block;height:10px;background:#dfdfd0}
+#pcRows span{display:block;height:100%;background:#607369}
+#pcRows i:nth-of-type(2) span{background:#147557}
+#pcRows i:nth-of-type(3) span{background:#995033}
+#coin #pcDelta{margin-top:14px}
+#coin .pcLimit{display:flex;flex-direction:column;justify-content:center;background:#123c32;color:#fcf9ef;padding:clamp(17px,2.5vw,28px)}
+#coin .pcLimit b{font:normal clamp(39px,4vw,54px)/1.2 Georgia,serif;letter-spacing:-.04em;color:#f8d39b;margin-top:6px}
+#coin #pcVerdict{margin-top:18px;max-width:83ch}
+#coin .pcActions{display:flex;gap:5px 12px;flex-wrap:wrap;margin:10px 0 20px}
+#coin #pcAgain{background:transparent;color:#104c3b}
+#coin #pcAgain:hover{background:#e0e8dc}
+#coin details{border:0;border-top:1px solid #adb4a9;margin:0;padding:0;background:transparent}
+#coin summary{font:600 17px/1.45 -apple-system,BlinkMacSystemFont,Arial,sans-serif;color:#155e4b;cursor:pointer;padding:13px 0}
+#coin details[open]{padding-bottom:15px}
+#coin #pcGap{max-width:220px}
+#pcCells{display:grid;grid-template-columns:repeat(23,1fr);gap:3px;max-width:520px;margin:17px 0 10px}
+#pcCells span{background:#deded0;height:23px}
+#pcCells .pcYes{background:#147557}
+#pcOdds{font-weight:650}
+#coin #pcChange{max-width:365px}
+#coin #pcReveal{border-left:4px solid #155e4b;padding:2px 0 2px 14px;margin:15px 0}
+#coin #pcReveal[data-bad="true"]{border-color:#a9341d;color:#852b18}
+#pcRatio{font-weight:650}
+@media(max-width:780px){
+  #coin .pcChoose,#coin .pcResults{grid-template-columns:minmax(0,1fr);margin-top:18px}
+  #coin .pcActions button{width:100%}
+  #coin select{padding-left:5px;padding-right:2px;font-size:15px}
+  #coin .pcPlot{padding-bottom:0}
+  #pcRows>div{font-size:15px}
+}
