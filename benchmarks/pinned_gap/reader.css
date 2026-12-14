@@ -1,0 +1,16 @@
+#gpSeal{background:#e7eee3;border:1px solid #b8cbb7;border-left:4px solid #126449;border-radius:3px 9px 9px 3px;padding:15px 19px 2px;margin-top:20px}
+#gap #gpSeal h2{margin:0;font:600 20px/1.2 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;letter-spacing:-.02em}
+#gpSlot{font-size:14px;color:#345949;font-weight:600}
+#gap #gpArchive{font-size:15px;margin:7px 0;max-width:none}
+#gap #gpSeal .gpButtons{margin:10px 0}
+#gap #gpCheck,#gap #gpBatch,#gap #gpInspect{background:#155e4b;color:#fff;border-color:#155e4b}
+#gap #gpSeal [role="status"]:not(:empty){border-left:3px solid #366751;padding:7px 10px;margin:12px 0;font-size:15px;background:#f9fbf4}
+#gap #gpSeal [data-state="error"]:not(:empty){border-color:#ac371c;color:#842912;background:#fff3e7}
+#gap #gpSeal summary{font-size:14px;padding:11px 0}
+#gap #gpSeal details{border-color:#b8cbb7}
+#gap #gpSeal code{font:14px/1.4 monospace;overflow-wrap:anywhere}
+#gpProgress{display:block;width:100%;height:12px;accent-color:#155e4b}
+#gpProgress[hidden]{display:none}
+#gpImport label{display:block;font-weight:600;white-space:normal}
+#gpUpload,#gpExpected{display:block;width:100%;min-width:0;font-size:16px;border:1px solid #839883;margin:5px 0 12px;background:#fffef9;padding:9px;border-radius:4px}
+@media(max-width:550px){#gap #gpSeal{padding:14px 13px 2px}#gpSeal button{flex:auto}}

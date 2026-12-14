@@ -28,21 +28,40 @@ def gap(output):
         totals={s: v["total"] for s, v in scores.items()},
     )
     payload = b64encode(json.dumps(data, separators=(",", ":")).encode()).decode()
-    css = (HERE / "reader.css").read_text()
-    html = (HERE / "reader.html").read_text()
+    proof = HERE.parent / "pinned_gap"
+    roster = (proof / "roster.txt").read_bytes()
+    root = sha256(roster).hexdigest()
+    packets = (proof / "packets.json").read_bytes()
+    if (
+        root != "df710b8eefae91dc95538e0cd5aa2fe151d412db66d8aada522a3bb086ad001c"
+        or sha256(packets).hexdigest()
+        != "38ca9b0ff110d49f029357c83b0c74ee53030e38046b49f80c582d2e6a99f14d"
+    ):
+        raise ValueError("pinned gap archive drift")
+    wasm = b64encode((output / "sealed-example/reprocheck_rank.wasm").read_bytes()).decode()
+    css = (HERE / "reader.css").read_text() + (proof / "reader.css").read_text()
+    html = (
+        (HERE / "reader.html")
+        .read_text()
+        .replace("<!-- pinned-gap -->", (proof / "reader.html").read_text())
+    )
     js = (
+        f'<script type="application/octet-stream" id="gpPackets" data-root="{root}">{b64encode(packets).decode()}</script>'
         f'<script type="application/octet-stream" id="gpData">{payload}</script><script>'
-        + (HERE / "reader.js").read_text()
+        + (HERE / "reader.js")
+        .read_text()
+        .replace("// pinned-gap", (proof / "reader.js").read_text())
         + "</script>"
     )
     target = output / "gap"
     target.mkdir(exist_ok=True)
     (target / "GAP.html").write_text(
-        HEAD.replace("Проверка рейтинга без ключа", "Один известный ответ")
+        HEAD.replace("Проверка рейтинга без ключа", "Как проверить судью")
         + css
         + "</style><main><noscript>Включите JavaScript для проверки.</noscript>"
         + html
+        + f'<script type="application/wasm" id="srModule">{wasm}</script>'
         + js
-        + "<footer>ReproCheck 0.50.0 · OpenML-CC18 · Архивные прогнозы · Работа без сети</footer></main></html>"
+        + '<footer>ReproCheck 0.50.0 · OpenML-CC18 · <a href="THIRD-PARTY.txt">Лицензии библиотек</a></footer></main></html>'
     )
     return dict(gap_css=css, gap_html=html, gap_js=js)

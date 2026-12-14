@@ -112,6 +112,7 @@ function show(gap){
     "Если всегда сообщать, достигла ли разница двух баллов, читатель может узнать слишком много. "+(v.optimal.gaps.length?"Алгоритм заранее выбирает, при каких разрывах дать подтверждение.":"Здесь допустимо только воздержаться от ответа."):
     "Здесь по прогнозам уже ясно, что нужная разница невозможна. Сообщение не меняет шансы.";
   el("Message").dataset.state="ok";
+  pinned();
 }
 function load(restore){
   const [,d,,actual]=rows[pick.value],v=verify(d,known());
@@ -221,5 +222,6 @@ el("Issue").onclick=()=>{
   el("Receipt").disabled=false;
 };
 el("Receipt").onclick=()=>{if(receipt)save("report.json",receipt);};
+// pinned-gap
 pick.value=start;load(true);
 })();

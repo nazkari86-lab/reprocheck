@@ -1,0 +1,25 @@
+<div id="gpSeal" role="region" aria-labelledby="gpSealTitle">
+<div class="gpLine"><h2 id="gpSealTitle">Проверка судьи</h2><span id="gpSlot"></span></div>
+<p id="gpArchive"></p>
+<div class="gpButtons"><button id="gpCheck" type="button">Проверить квитанцию</button><button id="gpFlip" type="button">Подменить решение</button></div>
+<p id="gpProof" role="status"></p>
+<details id="gpList"><summary>Проверить весь список и найти пропуск</summary>
+<p>Сначала судья фиксирует спорные ответы для каждого теста. Читатель сохраняет один отпечаток списка из 346 тестов. Затем для каждого места нужен проверяемый результат, даже если судья воздержался.</p>
+<div class="gpButtons"><button id="gpBatch" type="button">Проверить все 346</button><button id="gpOmit" type="button">Убрать один отказ</button></div>
+<progress id="gpProgress" value="0" max="346" aria-label="Проверено квитанций" hidden></progress>
+<p id="gpBatchResult" role="status"></p>
+<p class="gpFoot">Отпечаток списка SHA-256<br><code id="gpRoot"></code></p>
+<p class="gpFoot">В демонстрации все файлы лежат рядом. Для реальной проверки отпечаток нужно получить заранее из независимого источника. Пропуск виден только после фиксации списка. Судья мог выбрать неверные исходные ответы.</p>
+</details>
+<details id="gpImport"><summary>Проверить файл со своим отпечатком</summary>
+<p>Скачайте архивный пример или загрузите файл из четырёх строк JSON в массиве. Проверяющий использует только прогнозы, зафиксированные значения в скрытом виде и доказательство. Ключ не нужен.</p>
+<div class="gpButtons"><button type="button" id="gpExport">Скачать пример</button></div>
+<p class="gpFoot">Отпечаток выбранного примера<br><code id="gpPin"></code></p>
+<label for="gpUpload">Файл проверки</label>
+<input type="file" id="gpUpload" accept=".json">
+<label for="gpExpected">Сохранённый отпечаток SHA-256</label>
+<input type="text" id="gpExpected" spellcheck="false" autocomplete="off" maxlength="64" placeholder="64 символа">
+<div class="gpButtons"><button id="gpInspect" type="button">Проверить файл</button></div>
+<p id="gpExternal" role="status"></p>
+</details>
+</div>
