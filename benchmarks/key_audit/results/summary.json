@@ -862,41 +862,29 @@
       }
     }
   },
-  "items":5653,
-  "pairs":861,
-  "percent":[
-    0,
-    1,
-    2,
-    5,
-    10,
-    20,
-    50,
-    100
-  ],
-  "rekey":{
+  "exploratory_integral_floats":{
     "admissible_counts":{
-      "1":72,
-      "2":12,
-      "3":22
+      "1":82,
+      "2":18,
+      "3":6
     },
     "excluded":0,
     "items":5653,
     "marked":106,
     "point":{
       "holm":{
-        "after":739,
+        "after":737,
         "before":738,
-        "changed":5,
+        "changed":7,
         "gained":3,
-        "lost":2
+        "lost":4
       },
       "including_ties":4,
       "individual":{
-        "after":797,
+        "after":798,
         "before":796,
-        "changed":3,
-        "gained":2,
+        "changed":4,
+        "gained":3,
         "lost":1
       },
       "strict_leader_reversals":3
@@ -911,12 +899,75 @@
       },
       "suggested":{
         "forced":1,
-        "gap_outside":415,
+        "gap_outside":524,
         "reject":790,
         "retain":59,
         "undetermined":12
       }
     }
+  },
+  "items":5653,
+  "pairs":861,
+  "percent":[
+    0,
+    1,
+    2,
+    5,
+    10,
+    20,
+    50,
+    100
+  ],
+  "rekey":{
+    "admissible_counts":{
+      "1":73,
+      "2":12,
+      "3":21
+    },
+    "excluded":0,
+    "items":5653,
+    "marked":106,
+    "point":{
+      "holm":{
+        "after":736,
+        "before":738,
+        "changed":6,
+        "gained":2,
+        "lost":4
+      },
+      "including_ties":4,
+      "individual":{
+        "after":799,
+        "before":796,
+        "changed":5,
+        "gained":4,
+        "lost":1
+      },
+      "strict_leader_reversals":3
+    },
+    "scenarios":{
+      "any_other":{
+        "forced":0,
+        "gap_outside":0,
+        "reject":770,
+        "retain":47,
+        "undetermined":44
+      },
+      "suggested":{
+        "forced":1,
+        "gap_outside":438,
+        "reject":790,
+        "retain":59,
+        "undetermined":12
+      }
+    }
+  },
+  "suggestion_types":{
+    "NoneType":5,
+    "digit_string":29,
+    "float":15,
+    "int":2,
+    "letter":55
   },
   "target_models":42
 }

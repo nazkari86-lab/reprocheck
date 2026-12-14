@@ -19,7 +19,7 @@ def project(raw, cache):
     scores = data["scores"][:, data["targets"]]
     orders = data["orders"]
     require([fingerprint(r.tolist()) for r in orders] == frozen["orders_sha256"], "orders changed")
-    _, bad, _, _ = annotations(raw, index, data["answer"])
+    _, bad, *_ = annotations(raw, index, data["answer"])
     original = paired(scores)
     report = {}
     for name, order in zip(METHODS, orders[: len(METHODS)], strict=True):

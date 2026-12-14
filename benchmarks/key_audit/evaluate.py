@@ -98,9 +98,12 @@ def transitions(original, new):
     }
 
 
-def candidates(row):
+def candidates(row, integral_floats=False):
     old = row["answer"]
-    value = str(row["correct_answer"] or "").strip()
+    raw = row["correct_answer"]
+    if integral_floats and isinstance(raw, float) and raw.is_integer():
+        raw = int(raw)
+    value = "" if raw is None else str(raw).strip()
     poss = set()
     if len(value) == 1 and value.upper() in LETTERS:
         poss.add(LETTERS.index(value.upper()))
@@ -130,7 +133,25 @@ def annotations(raw, index, answers):
     possible = [
         candidates(r) if wrong else [r["answer"]] for r, wrong in zip(rows, bad, strict=True)
     ]
-    return dict(Counter(kinds)), bad, broader, possible
+    extra = [
+        candidates(r, True) if wrong else [r["answer"]] for r, wrong in zip(rows, bad, strict=True)
+    ]
+    encoding = Counter()
+    for r, wrong in zip(rows, bad, strict=True):
+        if wrong:
+            val = r["correct_answer"]
+            if isinstance(val, str):
+                category = (
+                    "letter"
+                    if len(val.strip()) == 1 and val.strip().upper() in LETTERS
+                    else "other_text"
+                )
+                if len(val.strip()) == 1 and val.strip() in "01234":
+                    category = "digit_string"
+            else:
+                category = type(val).__name__
+            encoding[category] += 1
+    return dict(Counter(kinds)), bad, broader, possible, extra, dict(encoding)
 
 
 def exclusion(scores, flag, orders, subjects):
@@ -295,11 +316,14 @@ def run(raw, cache):
     from acquire import MODELS
 
     require([MODELS[i][1] for i in targets] == lock["targets"], "target models changed")
-    labels, bad, broader, possible = annotations(raw, index, answer)
+    labels, bad, broader, possible, extra, encoding = annotations(raw, index, answer)
     target = scores[:, targets]
     dropped, rnd, original, after = exclusion(target, bad, orders, [r[1] for r in index])
     all_removed = state(*paired(target[~broader]), True)
     replacement, limits, literal, point = rekey(target, decoded[:, targets], answer, bad, possible)
+    exploratory, other_limits, _, extra_point = rekey(
+        target, decoded[:, targets], answer, bad, extra
+    )
     pairs = []
 
     def evidence(entry, j):
@@ -321,6 +345,8 @@ def run(raw, cache):
                 "point": evidence(point, j),
                 "any_other": limits[0][j],
                 "suggested": limits[1][j],
+                "exploratory_point": evidence(extra_point, j),
+                "exploratory_suggested": other_limits[1][j],
             }
         )
     result = {
@@ -335,6 +361,8 @@ def run(raw, cache):
             "outcomes": transitions(original, all_removed),
         },
         "rekey": replacement,
+        "suggestion_types": encoding,
+        "exploratory_integral_floats": exploratory,
     }
     return {"summary": result, "pairs": pairs, "random": rnd}
 

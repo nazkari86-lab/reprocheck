@@ -15,6 +15,7 @@ def run(script, *args):
 
 
 def replay(raw, fetch):
+    run("check_encoding.py")
     if fetch:
         run("acquire.py", "--raw", raw)
     with tempfile.TemporaryDirectory() as cache:

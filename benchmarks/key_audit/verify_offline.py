@@ -115,7 +115,7 @@ def verify(folder):
     )
     expect(set(counts) == set(drop["methods"]), "method inventory")
     outcomes = {}
-    for key in ("original", "removed", "literal", "point", "non_ok_removed"):
+    for key in ("original", "removed", "literal", "point", "exploratory_point", "non_ok_removed"):
         values = [p[key] for p in pairs]
         individual, holm = decisions(values, n)
         for i, (x, y, left, right) in enumerate(values):
@@ -126,9 +126,10 @@ def verify(folder):
         ("removed", drop),
         ("non_ok_removed", summary["all_non_ok"]),
         ("point", summary["rekey"]["point"]),
+        ("exploratory_point", summary["exploratory_integral_floats"]["point"]),
     ):
-        expected = ref["outcomes"] if key != "point" else ref
-        base = "literal" if key == "point" else "original"
+        expected = ref if key.endswith("point") else ref["outcomes"]
+        base = "literal" if key.endswith("point") else "original"
         for j, mode in enumerate(("individual", "holm")):
             old, new = outcomes[base][j], outcomes[key][j]
             expect(
