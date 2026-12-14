@@ -39,6 +39,23 @@ impl Request {
 }
 
 #[no_mangle]
+pub extern "C" fn verify_gap_request(len: usize) -> u32 {
+    if !(1..=1_500_000).contains(&len) {
+        return 0;
+    }
+    let mut raw = vec![0u8; len];
+    // SAFETY: the bundled host copies exactly len bytes into this allocation.
+    unsafe { read_request(raw.as_mut_ptr(), len) };
+    let Ok([p, a, pin, r]) = parse::<[String; 4]>(&raw) else {
+        return 0;
+    };
+    match gap::verify(p.as_bytes(), a.as_bytes(), &pin, r.as_bytes()) {
+        Ok(checked) => 1 + u32::from(checked.certified),
+        Err(_) => 0,
+    }
+}
+
+#[no_mangle]
 pub extern "C" fn verify_pair_request(len: usize) -> u32 {
     if !(1..=3_000_000).contains(&len) {
         return 0;

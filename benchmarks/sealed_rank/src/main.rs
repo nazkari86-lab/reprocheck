@@ -37,6 +37,20 @@ fn top(raw: &str) -> Result<usize> {
 
 fn run(args: &[String]) -> Result<()> {
     match args{
+        [cmd,p,y,slot,a,s] if cmd=="gap-enroll" => {
+            let (anchor,secret)=reprocheck_rank::gap::enroll(&read(p)?,&read(y)?,slot)?;
+            write(s,&secret)?;
+            write(a,&anchor)?;
+            println!("{}",sha(&anchor));
+        },
+        [cmd,p,a,pin,s,f] if cmd=="gap-issue" => {
+            let result=reprocheck_rank::gap::issue(&read(p)?,&read(a)?,pin,&read(s)?)?;
+            write(f,&result)?;
+        },
+        [cmd,p,a,pin,f] if cmd=="gap-verify" => {
+            let result=reprocheck_rank::gap::verify(&read(p)?,&read(a)?,pin,&read(f)?)?;
+            println!("{}",serde_json::to_string(&result).map_err(|_|"output")?);
+        },
         [cmd,p,q,r,a,s,b,t] if cmd=="enroll-pair" => {
             let ((left,x),(right,y))=enroll_pair(&read(p)?,&read(q)?,&read(r)?)?;
             write(s,&x)?;

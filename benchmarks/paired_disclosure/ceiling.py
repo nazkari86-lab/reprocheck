@@ -55,6 +55,6 @@ def ceiling(output):
         + "</style><main><noscript>Включите JavaScript для проверки.</noscript>"
         + html
         + js
-        + "<footer>ReproCheck 0.49.0 · UCR и HIVE-COTE 2.0 · Пересчёт без сети</footer></main></html>"
+        + "<footer>ReproCheck 0.50.0 · UCR и HIVE-COTE 2.0 · Пересчёт без сети</footer></main></html>"
     )
     return dict(ceiling_css=css, ceiling_html=html, ceiling_js=js)

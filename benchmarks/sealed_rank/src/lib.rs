@@ -1,5 +1,6 @@
 //! Verify a corrected prefix against an independently pinned enrollment.
 //! This is research software. It does not validate label quality or provenance.
+pub mod gap;
 #[cfg(not(target_arch = "wasm32"))]
 mod holder;
 pub mod model;

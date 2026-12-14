@@ -9,6 +9,22 @@ It checks the individual scores, examines the split and the notebook, and can
 certify a paired comparison without releasing the entire prediction table.
 Uploaded code is inspected statically.
 
+## Did the judge apply the rule, even when declining to certify?
+
+Version 0.50.0 adds a pinned check for the default single-bit policy below.
+For each test the judge commits to the binary answers on the rows where
+the two models disagree. A public proof covers either answer, including
+abstention. A separately pinned list of tests makes omissions detectable.
+The Rust tool and the offline WebAssembly reader share the verifier.
+The Python command below remains a planner and a reachability check.
+
+See the [technical replay and CLI](benchmarks/pinned_gap/README.md).
+This experiment uses previously published OpenML runs. The judge can still
+enroll incorrect answers. Obtain the expected digest independently. The
+one-bit odds calculation concerns the message alone. Hiding additional
+information in the proof relies on cryptographic assumptions and honest
+randomness. This research prototype has no independent security audit.
+
 ## What if the reader already knows a test answer?
 
 Version 0.49.0 can publish a single bit confirming an absolute difference
@@ -27,7 +43,7 @@ reprocheck order-gap --panel examples/gap.json --check result.json
 Choose the threshold, panel, prior bound and rule before seeing the
 labels. Publish at most one receipt. True certifies the stated gap
 under honest execution. False means no claim. Both outcomes convey
-information. Verification checks reachability only. The claim has
+information. This Python command checks reachability only. The claim has
 no direction and gives no test of significance. Other disclosures,
 correlated beliefs and other sources of information are out of scope.
 The [OpenML audit](benchmarks/conditional_gap/README.md) checks the

@@ -43,6 +43,6 @@ def gap(output):
         + "</style><main><noscript>Включите JavaScript для проверки.</noscript>"
         + html
         + js
-        + "<footer>ReproCheck 0.49.0 · OpenML-CC18 · Архивные прогнозы · Работа без сети</footer></main></html>"
+        + "<footer>ReproCheck 0.50.0 · OpenML-CC18 · Архивные прогнозы · Работа без сети</footer></main></html>"
     )
     return dict(gap_css=css, gap_html=html, gap_js=js)
