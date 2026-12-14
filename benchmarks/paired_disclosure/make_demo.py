@@ -67,6 +67,7 @@ def joint_evidence():
     table = json.loads((results / "clarifications.json").read_text())
     summary = json.loads((results / "joint.json").read_text())
     rows = json.loads((results / "joint-pairs.json").read_text())
+    review = json.loads((results / "review.json").read_text())
     data = {"groups": summary["groups"]}
     for mode in ("individual", "holm"):
         sub = table[mode]
@@ -81,6 +82,7 @@ def joint_evidence():
             "clarify": sub["minimum_reveal_masks"],
             "example": summary[mode]["most_change_assignment"],
             "pairs": rules,
+            "review": review[mode],
         }
         assert len(sub["difference_masks"]) == 1024
     return data
@@ -155,6 +157,7 @@ def write(output: Path):
         encoded=base64.b64encode(evidence.encode()).decode(),
         verifier=(reader / "check.js").read_text(),
         logic=(reader / "demo.js").read_text(),
+        review=(reader / "review.js").read_text(),
         digest=anchor["certificate_sha256"],
     )
     (output / "OPEN.html").write_text(html, encoding="utf-8")

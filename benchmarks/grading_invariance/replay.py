@@ -23,6 +23,7 @@ def replay(raw, fetch):
         out = Path(dest) / "results"
         for name in ("audit_sources.py", "joint.py"):
             run(name, "--raw", raw, "--output", out)
+        run("review_order.py", "--results", out, "--write")
         expected = ROOT / "results"
         if sorted(p.name for p in out.glob("*.json")) != sorted(
             p.name for p in expected.glob("*.json")

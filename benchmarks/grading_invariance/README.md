@@ -37,7 +37,7 @@ reprocheck grade-audit --rows outputs/grades.csv --pair Llama-3.3-70B-Instruct c
 Requires curl and about 272 MiB of input files. For offline reuse omit
 `--fetch` and supply the local input directory. Acquisition verifies
 [44 SHA-256 digests](files.lock.json) and seven [publisher LFS digests](majority.json).
-The replay compares six regenerated result files byte for byte and then
+The replay compares seven regenerated result files byte for byte and then
 runs the standard-library check with third-party imports disabled.
 The raw inputs are data only. No downloaded project code is run.
 
@@ -184,6 +184,71 @@ known assignment, not a guaranteed optimal order of questions to ask.
 that the decision at the j-th entry of columns changed. Column numbers index
 the joint pair array. Group bit numbers are listed in the joint summary.
 
+## Which question should the reviewer ask first?
+
+The offline certificates use knowledge of a complete grade assignment.
+The [review planner](review_order.py) sees only grades that have been
+revealed so far. Its input is a table of possible decision vectors.
+There are ten binary queries with unit cost. Assignments have equal
+weight by design. This is an exploratory application of optimal decision
+trees and [stochastic Boolean function evaluation](https://arxiv.org/abs/2208.03810)
+to a vector of test decisions. No new general decision tree algorithm
+or prior on human judgments is claimed.
+
+Each state is a partial assignment. A constant vector across its completions
+means stop. Otherwise a query costs one per completion, plus the totals
+of its two children. Minimize that sum over unasked coordinates. Ties
+go to the lowest group index. A separate minimax calculation minimizes
+one plus the larger child depth. The browser recomputes the average-cost
+tree directly from the vectors without using the offline certificates.
+With g groups the Python solver uses 3^g states and O(g 3^g) work to
+plan a single target. Its input and exhaustive path checks are bounded
+to ten groups here.
+
+For the best fixed order, charge the next question to every assignment
+whose output is undetermined given the preceding set. The stronger
+baseline skips a question whenever flipping it cannot change the output
+under any completion. A skipped bit remains irrelevant after further
+restrictions. Including its hypothetical value in the prefix therefore
+does not affect the cost of later questions. Both baseline costs depend
+only on the prefix set and proposed query, so a second dynamic program
+minimizes their sums over permutations. Each selected order is replayed
+with skipped bits kept unknown.
+
+| Total questions over 1,024 assignments for all 1,326 pairs | Individual | Holm |
+|---|---:|---:|
+| Always ask all ten | 10,240 | 10,240 |
+| Best fixed order with early stopping | 8,440 | 9,426 |
+| Best fixed order also skipping irrelevant queries | 7,960 | 9,118 |
+| Best adaptive order | 7,812 | 8,980 |
+| Offline minimum certificates with foreknowledge | 7,560 | 8,713 |
+
+All strategies that always identify the complete vector need ten queries
+in the worst case. With separate tests, all 18 variable single-pair
+targets tie their best fixed order in mean cost. Under Holm, only one
+of the 16 variable targets benefits from adaptation on its own. For that
+pair (Mistral Large and Mistral Small), the three online totals are
+4,126, 4,078 and 3,942. Holm still uses the full family of 1,326 tests.
+These are counts of questions, with no human timing or field study.
+
+All ten groups share a number formatting issue. If the reviewer can
+impose a common grade on all ten, there are just two assignments.
+They differ in ten decisions individually and eight with Holm. One
+global question suffices in either mode. This changes the admissible
+set and the unit of cost. It is a reason to check for shared rules
+before asking for individual adjudications.
+
+Run the following from the extracted package root after verify_joint.py.
+The [plan report](results/review.json) contains per-pair costs and exact
+root choices. Each column indexes the corresponding mode's columns in
+clarifications.json. The second command checks all 256 Boolean functions
+on three inputs plus two vector outputs against brute force.
+
+```sh
+python3 -I -S source/benchmarks/grading_invariance/review_order.py
+python3 -S source/benchmarks/grading_invariance/check_order.py
+```
+
 ## Development record
 
 Codex (GPT-6) designed, implemented, documented and ran this extension.
@@ -196,3 +261,7 @@ check. Independent code reproduced the external replay and the joint
 extrema under both decision rules. All these checks were performed within
 the same project. They do not constitute external human validation or
 document independent student research.
+The same GPT-6.1-sol reviewer also checked the adaptive, fixed early-stop
+and offline totals from clarifications.json via inline Python. The reviewer
+compared all 3,628,800 fixed orders per mode. Conditional skipping was
+tested separately with exhaustive three-bit cases.

@@ -101,6 +101,88 @@ def inspect(browser, directory, width, snapshots):
     page.get_by_text("Какие оценки достаточно уточнить").click()
     expect(page.locator("#changedList li")).to_have_count(11)
     fits()
+    method = page.get_by_role("combobox", name="Как проверять значимость")
+    target = page.get_by_role("combobox", name="Какие сравнения проверить")
+    prompt = page.locator("#reviewPrompt")
+    expect(prompt).to_contain_text("id7978")
+    expect(page.locator("#settled")).to_have_text("1 308 из 1 326")
+    yes = page.get_by_role("button", name="Засчитать · 1", exact=True)
+    yes.press("Enter")
+    expect(page.locator("#reviewPath")).to_contain_text("id7978 → 1")
+    button("Назад на шаг")
+    expect(prompt).to_contain_text("id7978")
+    button("Не засчитать · 0")
+    button("Сначала")
+    common = page.get_by_role("checkbox", name="Одно решение для всех десяти групп")
+    common.check()
+    expect(page.locator("#settled")).to_have_text("1 316 из 1 326")
+    button("Не засчитать · 0")
+    expect(page.locator("#reviewList li")).to_have_count(5)
+    button("Назад на шаг")
+    yes.click()
+    expect(page.locator("#reviewList li")).to_have_count(11)
+    common.uncheck()
+    fits()
+    if snapshots:
+        page.locator("#review").screenshot(path=snapshots / f"review-{width}.png")
+    target.select_option("1")
+    expect(prompt).to_have_text("Проверка завершена")
+    expect(page.locator("#reviewStatus")).to_contain_text("разница значима")
+    expect(page.locator("#giveZero")).to_be_hidden()
+    target.select_option("8")
+    expect(prompt).to_contain_text("id7978")
+    yes.press("Space")
+    expect(prompt).to_have_text("Проверка завершена")
+    expect(page.locator("#reviewUndo")).to_be_focused()
+    method.select_option("holm")
+    expect(prompt).to_contain_text("id8113")
+    expect(page.locator("#settled")).to_have_text("1 310 из 1 326")
+    common.check()
+    expect(page.locator("#settled")).to_have_text("1 318 из 1 326")
+    button("Не засчитать · 0")
+    expect(page.locator("#reviewList li")).to_have_count(3)
+    common.uncheck()
+    target.select_option("17")
+    expect(target.locator("option:checked")).to_have_text("18. Mistral-Large / Mistral Small 3.1")
+    page.get_by_text("Сколько уточнений потребуется").click()
+    expect(page.locator("#reviewCost")).to_contain_text("3,85")
+    for _ in range(10):
+        if not yes.is_visible():
+            break
+        yes.click()
+    expect(prompt).to_have_text("Проверка завершена")
+    fits()
+    if snapshots:
+        page.locator("#review").screenshot(path=snapshots / f"completed-{width}.png")
+    button("Сначала")
+    if width == 1400:
+        paths = page.evaluate("""() => {
+          let paths = 0;
+          for (const mode of ["individual", "holm"]) {
+            const table = policies[mode];
+            for (let j=-1; j<table.pairs.length; j++) {
+              const filter = j<0 ? (1<<table.pairs.length)-1 : 1<<j;
+              const tree = reviewTree(table.changes,filter);
+              const ref = j<0 ? table.review.adaptive.sum : table.review.single[j].adaptive;
+              let tally = 0;
+              for (const [i,code] of table.changes.entries()) {
+                let node = tree, asked = 0;
+                while (node.bit) {
+                  if (node.bit & asked) throw Error("Repeated query");
+                  asked |= node.bit;
+                  node = i & node.bit ? node.one : node.zero;
+                  tally++;
+                }
+                if (node.unresolved || node.always !== (code & filter)) throw Error("Wrong leaf");
+                paths++;
+              }
+              if (tree.total !== ref || tally !== ref) throw Error("Wrong cost");
+            }
+          }
+          return paths;
+        }""")
+        assert paths == 42 * 1024
+        print(paths, "offline paths reproduce decision vectors and Python totals")
     expect(page.locator("#conditional")).to_have_text("0,0478038")
     button("15 побед")
     expect(page.locator("#conditional")).to_have_text("0,0545090")

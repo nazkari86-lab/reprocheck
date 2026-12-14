@@ -35,6 +35,11 @@ separates natural observations from controlled edits and includes a negative
 control. Label consistency, equivalence of numbers and correctness under a
 published rubric are three different questions.
 
+The [review planner](benchmarks/grading_invariance/README.md#which-question-should-the-reviewer-ask-first)
+asks which grade to check next when the correct grades are unknown. It
+supports one comparison or the whole family. The offline demo also lets
+the reviewer test whether a single common rule resolves all ten groups.
+
 ## Can a reviewer check a comparison from five rows?
 
 In a published BoolQ score matrix, two models got 894 and 863 of the same

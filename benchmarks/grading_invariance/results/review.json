@@ -1,0 +1,658 @@
+{
+  "holm": {
+    "adaptive": {
+      "histogram": {
+        "6": 16,
+        "7": 88,
+        "8": 272,
+        "9": 388,
+        "10": 260
+      },
+      "sum": 8980
+    },
+    "assignments": 1024,
+    "fixed": {
+      "histogram": {
+        "6": 16,
+        "7": 40,
+        "8": 132,
+        "9": 366,
+        "10": 470
+      },
+      "order": [
+        0,
+        3,
+        4,
+        6,
+        7,
+        9,
+        2,
+        5,
+        1,
+        8
+      ],
+      "sum": 9426
+    },
+    "minimum_worst": 10,
+    "optimal_first": [
+      4,
+      6,
+      9
+    ],
+    "oracle_sum": 8713,
+    "shared_rule": {
+      "changed_at_both_endpoints": 3,
+      "different_between_endpoints": 8
+    },
+    "single": [
+      {
+        "adaptive": 2928,
+        "column": 0,
+        "fixed": 2928,
+        "minimum_worst": 7,
+        "optimal_first": [
+          2
+        ],
+        "relevant": 7,
+        "skip": 2928
+      },
+      {
+        "adaptive": 2816,
+        "column": 1,
+        "fixed": 2816,
+        "minimum_worst": 6,
+        "optimal_first": [
+          6
+        ],
+        "relevant": 6,
+        "skip": 2816
+      },
+      {
+        "adaptive": 1792,
+        "column": 2,
+        "fixed": 1792,
+        "minimum_worst": 3,
+        "optimal_first": [
+          2
+        ],
+        "relevant": 3,
+        "skip": 1792
+      },
+      {
+        "adaptive": 3200,
+        "column": 3,
+        "fixed": 3200,
+        "minimum_worst": 4,
+        "optimal_first": [
+          0,
+          4,
+          5,
+          9
+        ],
+        "relevant": 4,
+        "skip": 3200
+      },
+      {
+        "adaptive": 2560,
+        "column": 4,
+        "fixed": 2560,
+        "minimum_worst": 3,
+        "optimal_first": [
+          1,
+          3,
+          9
+        ],
+        "relevant": 3,
+        "skip": 2560
+      },
+      {
+        "adaptive": 1024,
+        "column": 5,
+        "fixed": 1024,
+        "minimum_worst": 1,
+        "optimal_first": [
+          6
+        ],
+        "relevant": 1,
+        "skip": 1024
+      },
+      {
+        "adaptive": 3808,
+        "column": 6,
+        "fixed": 3808,
+        "minimum_worst": 6,
+        "optimal_first": [
+          0,
+          2,
+          4,
+          6,
+          7,
+          9
+        ],
+        "relevant": 6,
+        "skip": 3808
+      },
+      {
+        "adaptive": 5688,
+        "column": 7,
+        "fixed": 5688,
+        "minimum_worst": 8,
+        "optimal_first": [
+          0,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          9
+        ],
+        "relevant": 8,
+        "skip": 5688
+      },
+      {
+        "adaptive": 3392,
+        "column": 8,
+        "fixed": 3392,
+        "minimum_worst": 5,
+        "optimal_first": [
+          1,
+          6,
+          9
+        ],
+        "relevant": 5,
+        "skip": 3392
+      },
+      {
+        "adaptive": 1920,
+        "column": 9,
+        "fixed": 1920,
+        "minimum_worst": 4,
+        "optimal_first": [
+          4,
+          6,
+          7,
+          9
+        ],
+        "relevant": 4,
+        "skip": 1920
+      },
+      {
+        "adaptive": 4128,
+        "column": 10,
+        "fixed": 4128,
+        "minimum_worst": 6,
+        "optimal_first": [
+          0,
+          4,
+          5,
+          7,
+          8,
+          9
+        ],
+        "relevant": 6,
+        "skip": 4128
+      },
+      {
+        "adaptive": 0,
+        "column": 11,
+        "fixed": 0,
+        "minimum_worst": 0,
+        "optimal_first": [],
+        "relevant": 0,
+        "skip": 0
+      },
+      {
+        "adaptive": 0,
+        "column": 12,
+        "fixed": 0,
+        "minimum_worst": 0,
+        "optimal_first": [],
+        "relevant": 0,
+        "skip": 0
+      },
+      {
+        "adaptive": 0,
+        "column": 13,
+        "fixed": 0,
+        "minimum_worst": 0,
+        "optimal_first": [],
+        "relevant": 0,
+        "skip": 0
+      },
+      {
+        "adaptive": 3770,
+        "column": 14,
+        "fixed": 3770,
+        "minimum_worst": 10,
+        "optimal_first": [
+          0,
+          4,
+          5,
+          8,
+          9
+        ],
+        "relevant": 10,
+        "skip": 3770
+      },
+      {
+        "adaptive": 2040,
+        "column": 15,
+        "fixed": 2040,
+        "minimum_worst": 8,
+        "optimal_first": [
+          0,
+          2,
+          9
+        ],
+        "relevant": 8,
+        "skip": 2040
+      },
+      {
+        "adaptive": 1792,
+        "column": 16,
+        "fixed": 1792,
+        "minimum_worst": 3,
+        "optimal_first": [
+          2,
+          6,
+          7
+        ],
+        "relevant": 3,
+        "skip": 1792
+      },
+      {
+        "adaptive": 3942,
+        "column": 17,
+        "fixed": 4126,
+        "minimum_worst": 10,
+        "optimal_first": [
+          3,
+          4,
+          5
+        ],
+        "relevant": 10,
+        "skip": 4078
+      },
+      {
+        "adaptive": 2570,
+        "column": 18,
+        "fixed": 2570,
+        "minimum_worst": 10,
+        "optimal_first": [
+          0
+        ],
+        "relevant": 10,
+        "skip": 2570
+      }
+    ],
+    "skip": {
+      "histogram": {
+        "6": 16,
+        "7": 56,
+        "8": 244,
+        "9": 402,
+        "10": 306
+      },
+      "order": [
+        0,
+        3,
+        4,
+        6,
+        7,
+        9,
+        2,
+        1,
+        5,
+        8
+      ],
+      "sum": 9118
+    }
+  },
+  "individual": {
+    "adaptive": {
+      "histogram": {
+        "5": 32,
+        "6": 176,
+        "7": 272,
+        "8": 280,
+        "9": 188,
+        "10": 76
+      },
+      "sum": 7812
+    },
+    "assignments": 1024,
+    "fixed": {
+      "histogram": {
+        "5": 32,
+        "6": 64,
+        "7": 192,
+        "8": 304,
+        "9": 200,
+        "10": 232
+      },
+      "order": [
+        2,
+        3,
+        6,
+        7,
+        9,
+        0,
+        4,
+        1,
+        5,
+        8
+      ],
+      "sum": 8440
+    },
+    "minimum_worst": 10,
+    "optimal_first": [
+      2,
+      3,
+      7,
+      9
+    ],
+    "oracle_sum": 7560,
+    "shared_rule": {
+      "changed_at_both_endpoints": 3,
+      "different_between_endpoints": 10
+    },
+    "single": [
+      {
+        "adaptive": 1792,
+        "column": 0,
+        "fixed": 1792,
+        "minimum_worst": 3,
+        "optimal_first": [
+          2,
+          6,
+          7
+        ],
+        "relevant": 3,
+        "skip": 1792
+      },
+      {
+        "adaptive": 0,
+        "column": 1,
+        "fixed": 0,
+        "minimum_worst": 0,
+        "optimal_first": [],
+        "relevant": 0,
+        "skip": 0
+      },
+      {
+        "adaptive": 2560,
+        "column": 2,
+        "fixed": 2560,
+        "minimum_worst": 3,
+        "optimal_first": [
+          2,
+          7,
+          9
+        ],
+        "relevant": 3,
+        "skip": 2560
+      },
+      {
+        "adaptive": 0,
+        "column": 3,
+        "fixed": 0,
+        "minimum_worst": 0,
+        "optimal_first": [],
+        "relevant": 0,
+        "skip": 0
+      },
+      {
+        "adaptive": 0,
+        "column": 4,
+        "fixed": 0,
+        "minimum_worst": 0,
+        "optimal_first": [],
+        "relevant": 0,
+        "skip": 0
+      },
+      {
+        "adaptive": 1792,
+        "column": 5,
+        "fixed": 1792,
+        "minimum_worst": 3,
+        "optimal_first": [
+          0,
+          3,
+          7
+        ],
+        "relevant": 3,
+        "skip": 1792
+      },
+      {
+        "adaptive": 2560,
+        "column": 6,
+        "fixed": 2560,
+        "minimum_worst": 3,
+        "optimal_first": [
+          2,
+          3,
+          7
+        ],
+        "relevant": 3,
+        "skip": 2560
+      },
+      {
+        "adaptive": 1920,
+        "column": 7,
+        "fixed": 1920,
+        "minimum_worst": 4,
+        "optimal_first": [
+          2,
+          3,
+          6,
+          7
+        ],
+        "relevant": 4,
+        "skip": 1920
+      },
+      {
+        "adaptive": 1024,
+        "column": 8,
+        "fixed": 1024,
+        "minimum_worst": 1,
+        "optimal_first": [
+          2
+        ],
+        "relevant": 1,
+        "skip": 1024
+      },
+      {
+        "adaptive": 1792,
+        "column": 9,
+        "fixed": 1792,
+        "minimum_worst": 3,
+        "optimal_first": [
+          0,
+          6,
+          9
+        ],
+        "relevant": 3,
+        "skip": 1792
+      },
+      {
+        "adaptive": 1792,
+        "column": 10,
+        "fixed": 1792,
+        "minimum_worst": 3,
+        "optimal_first": [
+          1,
+          6,
+          9
+        ],
+        "relevant": 3,
+        "skip": 1792
+      },
+      {
+        "adaptive": 3584,
+        "column": 11,
+        "fixed": 3584,
+        "minimum_worst": 5,
+        "optimal_first": [
+          2,
+          3,
+          4,
+          6,
+          7
+        ],
+        "relevant": 5,
+        "skip": 3584
+      },
+      {
+        "adaptive": 1920,
+        "column": 12,
+        "fixed": 1920,
+        "minimum_worst": 4,
+        "optimal_first": [
+          2,
+          3,
+          6,
+          8
+        ],
+        "relevant": 4,
+        "skip": 1920
+      },
+      {
+        "adaptive": 2032,
+        "column": 13,
+        "fixed": 2032,
+        "minimum_worst": 7,
+        "optimal_first": [
+          0,
+          3,
+          4,
+          5,
+          6,
+          8,
+          9
+        ],
+        "relevant": 7,
+        "skip": 2032
+      },
+      {
+        "adaptive": 2016,
+        "column": 14,
+        "fixed": 2016,
+        "minimum_worst": 6,
+        "optimal_first": [
+          0,
+          2,
+          4,
+          5,
+          7,
+          9
+        ],
+        "relevant": 6,
+        "skip": 2016
+      },
+      {
+        "adaptive": 3936,
+        "column": 15,
+        "fixed": 3936,
+        "minimum_worst": 7,
+        "optimal_first": [
+          0,
+          2,
+          3,
+          4,
+          5,
+          7,
+          8
+        ],
+        "relevant": 7,
+        "skip": 3936
+      },
+      {
+        "adaptive": 1920,
+        "column": 16,
+        "fixed": 1920,
+        "minimum_worst": 4,
+        "optimal_first": [
+          2,
+          4,
+          7,
+          9
+        ],
+        "relevant": 4,
+        "skip": 1920
+      },
+      {
+        "adaptive": 1792,
+        "column": 17,
+        "fixed": 1792,
+        "minimum_worst": 3,
+        "optimal_first": [
+          3,
+          4,
+          5
+        ],
+        "relevant": 3,
+        "skip": 1792
+      },
+      {
+        "adaptive": 1536,
+        "column": 18,
+        "fixed": 1536,
+        "minimum_worst": 2,
+        "optimal_first": [
+          2,
+          6
+        ],
+        "relevant": 2,
+        "skip": 1536
+      },
+      {
+        "adaptive": 3776,
+        "column": 19,
+        "fixed": 3776,
+        "minimum_worst": 5,
+        "optimal_first": [
+          2,
+          7
+        ],
+        "relevant": 5,
+        "skip": 3776
+      },
+      {
+        "adaptive": 1536,
+        "column": 20,
+        "fixed": 1536,
+        "minimum_worst": 2,
+        "optimal_first": [
+          1,
+          9
+        ],
+        "relevant": 2,
+        "skip": 1536
+      }
+    ],
+    "skip": {
+      "histogram": {
+        "5": 32,
+        "6": 128,
+        "7": 256,
+        "8": 308,
+        "9": 224,
+        "10": 76
+      },
+      "order": [
+        2,
+        3,
+        6,
+        7,
+        9,
+        1,
+        4,
+        0,
+        5,
+        8
+      ],
+      "sum": 7960
+    }
+  }
+}

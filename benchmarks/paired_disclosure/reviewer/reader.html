@@ -55,6 +55,20 @@ input[type=checkbox],input[type=radio]{accent-color:var(--green);height:20px;wid
 #tally{align-items:baseline;font-variant-numeric:tabular-nums}
 #changedList{overflow-wrap:anywhere;padding-left:22px;font-size:15px}
 #changedList li{margin:8px 0}
+#review select{min-width:0;max-width:100%;text-overflow:ellipsis}
+#review select,#review .grid{width:100%}
+#review .grid{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}
+#review .track{display:flex;gap:5px;margin:15px 0}
+#review .track span{height:9px;background:#d9d7ca;flex:1;border-radius:2px}
+#review .track span.done{background:var(--green)}
+#review .track span.next{background:var(--rust)}
+#review .track span.unneeded{background:transparent;border:1px solid var(--line)}
+#review h3{font-size:clamp(23px,3vw,32px)}
+#review button[hidden]{display:none}
+#review .secondary:disabled{cursor:default}
+#reviewList{overflow-wrap:anywhere;padding-left:20px;font-size:15px}
+#reviewList li{margin:6px 0}
+@media(max-width:700px){ #review .grid{grid-template-columns:minmax(0,1fr)}}
 #replica th{font-size:15px}
 #replica td{vertical-align:top}
 @media(max-width:520px){ #replica table,#replica th{font-size:13px}#replica table{table-layout:fixed}#replica th:first-child{width:31%}#replica th{overflow-wrap:anywhere}.choices label{padding:9px 6px}}
@@ -75,7 +89,7 @@ th:first-child,td:first-child{text-align:left;padding-left:0}
 @media(max-width:720px){body{font-size:16px}.grid,.files{grid-template-columns:1fr}.grid{gap:20px}.metrics{font-size:14px}section{padding:25px 0}.row{gap:5px 13px}nav{gap:8px 16px}table{font-size:14px}th,td{padding:8px 3px}.value{font-size:34px}}
 </style>
 <main>
-<header><div class="brand">Repro<span>Check</span></div><nav aria-label="Разделы"><a href="#proof">Файлы</a><a href="#scoring">Оценки</a><a href="#policies">Правила</a><a href="#replica">Проверка</a><a href="#gaps">Пропуски</a><a href="#study">Итоги</a></nav></header>
+<header><div class="brand">Repro<span>Check</span></div><nav aria-label="Разделы"><a href="#proof">Файлы</a><a href="#scoring">Оценки</a><a href="#policies">Правила</a><a href="#review">Разбор</a><a href="#replica">Проверка</a><a href="#gaps">Пропуски</a><a href="#study">Итоги</a></nav></header>
 <noscript>Для расчётов в этом файле нужен JavaScript. Отчёт без скриптов доступен в boolq/review.html.</noscript>
 <section id="boolq">
 <div class="over">01 &nbsp; / &nbsp; BoolQ &nbsp; · &nbsp; 1 000 вопросов</div>
@@ -173,6 +187,38 @@ th:first-child,td:first-child{text-align:left;padding-left:0}
 <details><summary>Что именно здесь посчитано</summary><p>Уровень значимости 0,05. В каждом варианте поправку Холма заново применили к одной группе из всех 1 326 сравнений. Она учитывает число тестов. Наблюдения зависимы, выборки задач фиксированы. Этот перебор исследует чувствительность результатов, а не вероятность правильности каждой оценки.</p>
 <p>Ни один из 1 024 вариантов не меняет баллы за пределами десяти спорных групп. Если разрешить менять и другие ответы или учитывать ход решения, границы могут измениться. В браузере показаны проверенные результаты перебора из пакета, формулы и код доступны в каталоге source.</p></details>
 </section>
+<section id="review">
+<div class="over">04 Б &nbsp; / &nbsp; Пошаговая проверка</div>
+<h2>С какой оценки начать?</h2>
+<p>Представьте, что оценки десяти групп ещё неизвестны. После каждого ответа ReproCheck выбирает следующий вопрос и останавливается, когда остальные баллы уже не влияют на вывод.</p>
+<div class="grid">
+<div class="panel">
+<label for="reviewMethod">Как проверять значимость</label>
+<select id="reviewMethod"><option value="individual">Отдельные тесты</option><option value="holm">Поправка Холма по всем 1 326 парам</option></select>
+<label for="reviewTarget">Какие сравнения проверить</label>
+<select id="reviewTarget"></select>
+<small>При смене цели разбор начнётся заново. В списке есть все пары, у которых хотя бы раз изменился вывод.</small>
+<label class="options"><input type="checkbox" id="commonRule">Одно решение для всех десяти групп</label>
+<div id="reviewBars" class="track" aria-hidden="true"></div>
+<div aria-live="polite" aria-atomic="true">
+<small id="reviewStep"></small><h3 id="reviewPrompt"></h3><p id="reviewNote"></p>
+</div>
+<div class="actions"><button id="giveZero">Не засчитать · 0</button><button id="giveOne">Засчитать · 1</button></div>
+<div class="actions"><button id="reviewUndo" class="secondary">Назад на шаг</button><button id="reviewReset" class="secondary">Сначала</button></div>
+</div>
+<div class="panel">
+<b>Сравнения с однозначным выводом</b>
+<div id="settled" class="value ink"></div>
+<p id="reviewStatus" class="output"></p>
+<p id="reviewPath"></p>
+<details><summary>Что изменилось относительно исходных баллов</summary><ol id="reviewList"></ol></details>
+<details><summary>Сколько уточнений потребуется</summary><p id="reviewCost"></p>
+<p id="reviewAssumptions">Все 1 024 сценария имеют одинаковый вес. Первый способ выбирает следующий вопрос с учётом ответов. Два других идут по заранее рассчитанному порядку. Все останавливаются при однозначном выводе. Вариант с пропусками ещё и пропускает вопросы, которые уже ничего не изменят.</p>
+<p>Это расчёт числа вопросов. Длительность работы эксперта и реальные вероятности оценок неизвестны. Если все разногласия разрешает одно общее правило, его можно обсудить сразу.</p></details>
+</div>
+</div>
+<small>Этот разбор не использует переключатели из раздела «Правила». Вы задаёте возможную оценку для всей группы. Результат описывает чувствительность выводов к этой оценке.</small>
+</section>
 <section id="replica">
 <div class="over">05 &nbsp; / &nbsp; GSM8K &nbsp; · &nbsp; Три источника</div>
 <h2>Повторился ли эффект?</h2>
@@ -235,4 +281,5 @@ th:first-child,td:first-child{text-align:left;padding-left:0}
 <script>{{ verifier | safe }}</script>
 <script id="evidence" type="application/octet-stream">{{ encoded }}</script>
 <script>{{ logic | safe }}</script>
+<script>{{ review | safe }}</script>
 </html>
