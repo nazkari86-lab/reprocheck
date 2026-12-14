@@ -29,8 +29,56 @@ def inspect(browser, directory, width, snapshots):
     fits()
     if snapshots:
         page.screenshot(path=snapshots / f"reader-{width}.png")
+        page.locator("#vision").screenshot(path=snapshots / f"vision-{width}.png")
         page.locator("#sampling").screenshot(path=snapshots / f"risk-{width}.png")
         page.locator("#external").screenshot(path=snapshots / f"external-{width}.png")
+    chooser = page.get_by_role("slider", name="Первые пары в очереди")
+    models = page.get_by_role("combobox", name="Группа моделей DS3Lab")
+    exclusion = page.get_by_role("combobox", name="Исключить изображение")
+    expect(page.locator("#visionFound")).to_have_text("21 из 21")
+    expect(page.locator("#visionDots .flip")).to_have_count(21)
+    expect(page.locator("#visionDots .missed")).to_have_count(0)
+    button("Первые 32")
+    expect(page.locator("#visionFound")).to_have_text("16 из 21")
+    expect(page.locator("#visionDots .missed")).to_have_count(5)
+    chooser.press("Home")
+    expect(chooser).to_have_value("1")
+    chooser.press("End")
+    expect(chooser).to_have_value("400")
+    button("5% всех пар")
+    page.locator("#visionExamples summary").click()
+    example = page.get_by_role("combobox", name="Место в очереди")
+    for panel, rule, found, total in (
+        ("5592", "majority", "21 из 21", 8983),
+        ("5592", "agreement", "41 из 44", 9026),
+        ("4070", "majority", "25 из 25", 9544),
+        ("4070", "agreement", "59 из 78", 9505),
+    ):
+        models.select_option(panel)
+        exclusion.select_option(rule)
+        expect(page.locator("#visionFound")).to_have_text(found)
+        assert int("".join(page.locator("#visionMinLabel").inner_text().split())) == total
+        example.press("End")
+        expect(example).to_have_value("399")
+        button("Следующая смена вывода")
+        expect(example).not_to_have_value("399")
+        fits()
+        assert page.evaluate("""() => {
+            const pick=byId("visionExample");
+            const key=byId("visionPanel").value+"-"+byId("visionRule").value;
+            return demo.vision.rankings[key].every((r,k)=>{
+                pick.selectedIndex=k;
+                pick.dispatchEvent(new Event("change"));
+                const vals=Array.from(byId("visionCosts").rows,v=>Number(v.cells[1].textContent.replace(/\\s/g,"")));
+                return JSON.stringify(vals)===JSON.stringify([r[10],r[11],r[12],r[13],r[9]]);
+            });
+        }""")
+    page.get_by_text("Почему в статье и файлах разные числа оценок?").click()
+    expect(page.locator("#visionStress")).to_contain_text("решения — 91.")
+    expect(page.locator("#visionControls")).to_contain_text("59 из 78")
+    fits()
+    if snapshots:
+        page.locator("#vision").screenshot(path=snapshots / f"vision-open-{width}.png")
     trial = page.get_by_role("slider", name="Номер выборки")
     method = page.get_by_role("combobox", name="Как ограничить число пропусков")
     mode = page.get_by_role("combobox", name="Что должно сохраниться")
@@ -292,7 +340,7 @@ def inspect(browser, directory, width, snapshots):
     assert not errors, errors
     print(
         width,
-        "PASS offline, sampling, invalid control, keyboard, p bounds, modified proof, wrong pin, valid files, missing rows, viewport, console",
+        "PASS offline, vision, 1600 examples, sampling, invalid control, keyboard, p bounds, modified proof, wrong pin, valid files, missing rows, viewport, console",
     )
     page.close()
 

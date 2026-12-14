@@ -123,13 +123,106 @@ th:first-child,td:first-child{text-align:left;padding-left:0}
 #riskDelta{font-weight:650}
 #riskTruth{border-left:3px solid currentColor;padding-left:12px;margin-top:10px}
 @media(max-width:720px){ #sampling .grid{grid-template-columns:minmax(0,1fr)}}
+#vision .grid{grid-template-columns:minmax(0,1fr) minmax(0,1.13fr);gap:22px 5%}
+#vision .row{align-items:baseline}
+#vision h1{max-width:880px}
+#vision small{display:block}
+#vision .caption{font-size:15px;line-height:1.45;margin:10px 0}
+#vision .count{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+#vision .count small{font:17px Georgia,serif}
+#vision .actions{margin:4px 0 14px}
+#vision .actions button{font-size:14px;padding:7px 10px}
+#visionDots{display:grid;grid-template-columns:repeat(25,1fr);gap:4px 6px;margin:14px 0 10px}
+#visionDots i{height:8px;background:#d6d4ca;border-radius:2px}
+#visionDots .chosen{background:#769489}
+#visionDots .flip{background:var(--rust);border-radius:50%;outline:1px solid var(--rust)}
+#visionDots .missed{background:transparent;border:1px solid var(--rust);outline:0}
+#vision .legend{display:flex;gap:5px 14px;flex-wrap:wrap;align-items:center;font-size:14px}
+#vision .legend span{display:flex;align-items:center;gap:6px}
+#vision .legend i{width:10px;height:10px;border-radius:50%;background:var(--rust)}
+#vision .legend .past{border-radius:1px;background:#769489}
+#vision .legend .further{background:transparent;border:1px solid var(--rust)}
+#vision .scale{height:15px;background:#dedbcc;margin:5px 0 10px}
+#vision .scale i{height:100%;display:block;background:var(--green)}
+#vision .scale i.other{background:#856347}
+#vision .scale i.short{background:var(--rust)}
+#vision .barname{font-size:15px}
+#vision .value{font-size:clamp(32px,3.8vw,48px)}
+#vision .row b{font-variant-numeric:tabular-nums}
+#vision .measure{border-top:1px solid var(--line);padding-top:12px}
+#visionCase{border-left:3px solid var(--green);padding-left:12px}
+@media(max-width:720px){ #vision .grid{grid-template-columns:minmax(0,1fr)}#visionDots{gap:4px}#visionDots i{height:7px}}
 </style>
 <main>
-<header><div class="brand">Repro<span>Check</span></div><nav aria-label="Разделы"><a href="#sampling">Выборка</a><a href="#external">MMLU</a><a href="#boolq">BoolQ</a><a href="#proof">Файлы</a><a href="#scoring">Оценки</a><a href="#policies">Правила</a><a href="#review">Разбор</a><a href="#replica">Проверка</a><a href="#gaps">Пропуски</a></nav></header>
+<header><div class="brand">Repro<span>Check</span></div><nav aria-label="Разделы"><a href="#vision">CIFAR</a><a href="#sampling">Выборка</a><a href="#external">MMLU</a><a href="#boolq">BoolQ</a><a href="#proof">Файлы</a><a href="#scoring">Оценки</a><a href="#policies">Правила</a><a href="#review">Разбор</a><a href="#replica">Проверка</a><a href="#gaps">Пропуски</a></nav></header>
 <noscript>Для расчётов в этом файле нужен JavaScript. Отчёт без скриптов доступен в boolq/review.html.</noscript>
+<section id="vision">
+<div class="over">CIFAR-10H &nbsp; · &nbsp; 80 моделей &nbsp; / &nbsp; 3 160 пар</div>
+<h1>Какие сравнения стоит проверить первыми?</h1>
+<p>Сначала расставим пары моделей по тому, как легко изменить вывод теста. Затем откроем голоса людей по 10 000 изображениям, исключим спорные примеры и проверим, какие выводы действительно изменились.</p>
+<div class="grid">
+<div class="panel">
+<label for="visionPanel">Группа моделей DS3Lab</label>
+<select id="visionPanel"><option value="5592">Основная · CIFAR-10</option><option value="4070">Дополнительная · CIFAR-10 V2</option></select>
+<label for="visionRule">Исключить изображение, если за исходный класс</label>
+<select id="visionRule"><option value="majority">Меньше 50% голосов</option><option value="agreement">Меньше 80% голосов</option></select>
+<div class="row"><label for="visionBudget">Первые пары в очереди</label><output class="big" id="visionSize" for="visionBudget"></output></div>
+<input id="visionBudget" type="range" min="1" max="400" value="158">
+<div class="actions"><button id="visionOne" class="secondary">Первые 32</button><button id="visionFive">5% всех пар</button><button id="visionAll" class="secondary">Первые 400</button></div>
+<p class="caption" id="visionWhat"></p>
+<p class="caption">Для каждой пары находим минимум исключений, способных изменить значимость различия. Чем он меньше, тем раньше проверяем пару. На этом шаге голоса людей скрыты.</p>
+</div>
+<div class="panel" aria-live="polite">
+<small>Изменившиеся выводы в выбранной части очереди</small>
+<div class="count"><b class="value ink" id="visionFound"></b><small id="visionRate"></small></div>
+<div id="visionDots" aria-hidden="true"></div>
+<div class="legend" aria-hidden="true"><span><i></i>Найдено</span><span><i class="further"></i>Пропущено</span><span><i class="past"></i>Без изменения</span></div>
+<p class="caption" id="visionReadout"></p>
+<small>Первые 400 пар по порядку слева направо, 25 в каждой строке. Во всех четырёх опытах остальные 2 760 пар сохранили вывод.</small>
+</div>
+</div>
+<div class="measure"><h3>Какова цена доказательства для первых 158 пар?</h3>
+<p>Зафиксируем 5% пар. Один раз раскрытая метка пригодится всем сравнениям. Сколько меток всё же надо показать, чтобы при любом решении по скрытым изображениям все 158 выводов сохранились?</p></div>
+<div class="grid">
+<div>
+<div class="row barname"><span>Минимум для всех 158 пар</span><b id="visionMinLabel"></b></div>
+<div class="scale"><i id="visionMinBar"></i></div>
+<div class="row barname"><span>По отдельности, без повторов</span><b id="visionUnionLabel"></b></div>
+<div class="scale"><i class="other" id="visionUnionBar"></i></div>
+<div class="row barname"><span>Самая требовательная пара</span><b id="visionSingleLabel"></b></div>
+<div class="scale"><i class="short" id="visionSingleBar"></i></div>
+<small>Длина шкалы соответствует 10 000 изображениям.</small>
+</div>
+<div>
+<div class="value ink" id="visionMin"></div>
+<p id="visionProof" class="caption"></p>
+</div>
+</div>
+<details id="visionExamples"><summary>Разобрать отдельную пару и сравнить очереди</summary>
+<div class="grid">
+<div><label for="visionExample">Место в очереди</label><select id="visionExample"></select>
+<button id="visionNext" class="secondary">Следующая смена вывода</button>
+<p id="visionCase" class="caption" aria-live="polite"></p></div>
+<div><b>Проверено изображений для одной пары</b>
+<table><thead><tr><th>Порядок</th><th>Эта пара</th><th>Медиана</th></tr></thead>
+<tbody id="visionCosts"></tbody></table><small id="visionExtra"></small></div>
+</div>
+<p class="caption">Медианы по всем 3 160 парам. Исходный порядок следует номерам изображений. Очередь по направлению выбирает сторону один раз. Адаптивная пересматривает выбор после каждой проверки. При учёте голосов моделей первыми на выбранной стороне идут изображения, где больше остальных моделей согласны с исходным классом.</p>
+</details>
+<details><summary>Сравнить с сортировкой по p и проверить границы вывода</summary>
+<p id="visionControls"></p>
+<p>Здесь проверяется решение отдельного двустороннего точного теста Мак-Немара при уровне 0,05. Смена решения означает переход через порог значимости. Она сама по себе не означает смены лидера. Условия общей проверки с поправкой Холма разобраны в следующем разделе.</p>
+<p>Минимум относится к размеру доказательства. Его составитель уже видит все метки. Нижняя граница получена суммированием ограничений на число скрытых меток. Для верхней границы найден конкретный набор, который оставляет все 158 результатов неизменными. В двух группах используются одни и те же изображения.</p>
+</details>
+<details><summary>Почему в статье и файлах разные числа оценок?</summary>
+<p>В <a href="https://arxiv.org/pdf/1908.07086">статье CIFAR-10H</a> указаны 511 400 оценок. В <a href="https://github.com/jcpeterson/cifar-10h">опубликованной таблице</a> их 511 000. После применения порога 75% по контрольным вопросам из 2 571 серии исключаются 16. В статье указаны 14. Пересчёт воспроизвёл все 100 000 ячеек опубликованной таблицы.</p>
+<p id="visionStress"></p>
+<p>Это проверка чувствительности к возможной разнице версий. Она не устанавливает, какие данные были у авторов. Подробности в <a href="source/benchmarks/certificate_cost/README.md">технической записи</a>.</p>
+</details>
+</section>
 <section id="sampling">
 <div class="over">MMLU &nbsp; · &nbsp; 42 модели &nbsp; / &nbsp; 861 пара</div>
-<h1>Сколько сравнений можно подтвердить по выборке?</h1>
+<h2>Сколько сравнений можно подтвердить по выборке?</h2>
 <p>Проверяем часть из 5 653 заданий и исключаем спорные вопросы для всех моделей. Сначала оцените, сколько решений сохранится при полной проверке. Затем откройте оставшиеся метки экспертов MMLU-Redux.</p>
 <div class="grid">
 <div class="panel">
@@ -426,7 +519,7 @@ th:first-child,td:first-child{text-align:left;padding-left:0}
 </details>
 </section>
 <footer>
-<p>ReproCheck 0.34.0 · Локальный проверяющий модуль. Примеры выбраны после анализа. Авторы источников предоставили данные, сравнения выполнил ReproCheck.</p>
+<p>ReproCheck 0.35.0 · Локальный проверяющий модуль. Примеры выбраны после анализа. Авторы источников предоставили данные, сравнения выполнил ReproCheck.</p>
 <p><a href="https://huggingface.co/datasets/madesai/what-ai-benchmarks-actually-measure/tree/312b2fc765628cadbdc6117afee77f76803f2ba1">Desai и соавторы</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · <a href="https://www.timeseriesclassification.com/HC2.php">HIVE-COTE 2.0</a> · <a href="README-RU.md">Инструкция</a></p>
 </footer>
 </main>
@@ -436,4 +529,5 @@ th:first-child,td:first-child{text-align:left;padding-left:0}
 <script>{{ review | safe }}</script>
 <script>{{ external | safe }}</script>
 <script>{{ risk | safe }}</script>
+<script>{{ vision | safe }}</script>
 </html>

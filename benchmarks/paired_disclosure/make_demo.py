@@ -88,6 +88,23 @@ def joint_evidence():
     return data
 
 
+def vision_evidence():
+    results = ROOT.parent / "certificate_cost/results"
+    data = {
+        key: json.loads((results / (key + ".json")).read_text())
+        for key in ("alignment", "diagnostics", "exact", "shared", "stress", "summary")
+    }
+    data["rankings"] = {}
+    for key in data["summary"]:
+        source = json.loads((results / (key + ".json")).read_text())
+        data["rankings"][key] = [source["values"][j] for j in source["ranked"][:400]]
+        assert (
+            sum(row[6] != row[7] for row in data["rankings"][key])
+            == data["summary"][key]["changed"]["count"]
+        )
+    return data
+
+
 def external_evidence():
     results = ROOT.parent / "key_audit/results"
     summary = json.loads((results / "summary.json").read_text())
@@ -175,6 +192,7 @@ def write(output: Path):
             "scoring": scoring_examples(),
             "joint": joint_evidence(),
             "external": external_evidence(),
+            "vision": vision_evidence(),
             "risk": {
                 name: json.loads((ROOT.parent / "review_risk" / f"{name}.json").read_text())
                 for name in ("summary", "trials", "crosscheck", "followup")
@@ -203,6 +221,7 @@ def write(output: Path):
         review=(reader / "review.js").read_text(),
         external=(reader / "external.js").read_text(),
         risk=(reader / "risk.js").read_text(),
+        vision=(reader / "vision.js").read_text(),
         digest=anchor["certificate_sha256"],
     )
     (output / "OPEN.html").write_text(html, encoding="utf-8")
