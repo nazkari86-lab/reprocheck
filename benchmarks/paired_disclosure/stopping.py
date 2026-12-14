@@ -22,12 +22,21 @@ def stopping(output):
     table = full["summary"]["support"]
     pool = json.loads((HERE / "pool-results.json").read_bytes())
     table["pool"] = pool["results"]["support"]["summary"]
+    transfer = (HERE / "transfer-counts.json").read_bytes()
+    if (
+        sha256(transfer).hexdigest()
+        != "7d54d2f87aa027300820d5c933830ce2ccf001fa834aab93af20a77363dd3f08"
+    ):
+        raise ValueError("transfer frequencies changed")
+    repeated = json.loads((HERE / "transfer-results.json").read_bytes())["summary"]
     toy = [[0, 0] for _ in range(8)]
     rows = json.loads((HERE.parents[1] / "examples/stop.json").read_bytes())["rows"]
     bits = json.loads((HERE.parents[1] / "examples/stop-key.json").read_bytes())["labels"]
     for r, b in zip(rows, bits, strict=True):
         toy[int(r, 2)][int(b)] += 1
     data = dict(
+        transfer={name: x[0] for name, x in json.loads(transfer).items()},
+        again={p: [100 * float(Fraction(v["coverage"])), v["forced"]] for p, v in repeated.items()},
         hist=json.loads(raw),
         toy=toy,
         models=json.loads((HERE / "protocol.json").read_bytes())["models"],

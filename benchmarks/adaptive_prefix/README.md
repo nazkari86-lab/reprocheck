@@ -217,3 +217,52 @@ checks all five headline totals from the anonymous counts.
 ```sh
 python3 smoke.py "$PACKAGE" --snapshots "$D" --chromium "$CHROMIUM"
 ```
+
+## Transfer to different tasks and models
+
+The [transfer lock](transfer.json) at local commit `664e090` predates retrieval
+of the next 48 input files. It uses a different set of twelve task names
+and four different archived classifiers. The source archive and methodology
+are shared. These are three-class tasks converted to a binary indicator
+for class ID 0 versus the other classes. The rankings were computed on
+that indicator. They do not represent original multiclass performance.
+Class 0 is an archive convention with no shared semantic interpretation.
+No threshold, class or method was chosen using these prediction outcomes.
+
+[Input digests](transfer-inputs.json) and [forecast digests](transfer-forecast.json)
+were fixed at `9b939fc` before checking the truth column. All 48 original
+multiclass accuracies and ordered label vectors matched, with the same
+positional caveat as above. The [results](transfer-results.json) at
+`f58cdf7` cover 15,229 rows and 480 panels, with 4,308 attainable orders.
+The [separate checker](verify_transfer.py) reuses the grouped counter on
+[folded counts and policy digits](transfer-counts.json), checks the
+optimum and reconstructs every per-task result including the tie ranges.
+
+| Method | Mean pair coverage | Observed forced labels | Extra hits with half credit | Tie envelope |
+|---|---:|---:|---:|---:|
+| Full | 100.00% | 565 | 357 | 155 to 559 |
+| Local | 53.34% | 13 | 183 | 38 to 328 |
+| Fixed | 44.47% | 0 | 75.5 | −1 to 152 |
+| Tree | 46.18% | 0 | 79.5 | 3 to 156 |
+| Pool | 51.36% | 0 | 182 | 38 to 326 |
+
+Pool passes the new two-part criterion. All attainable outputs retain
+both alternatives for each label. The macro increase over Fixed is
+3199/46440, or 6.89 percentage points, above five points. Six tasks
+improve and six tie. The +182 hits are compared with withholding the
+ranking, using the same per-row vote prior. Even the lower tie endpoint
+is positive. This is a loss of information about individual labels
+under a probabilistic measure, despite an absence of forced labels.
+The hard support test cannot be substituted for confidentiality.
+The transfer does not change the first outcome on the original 38 tasks.
+
+From this directory run the first command offline without the application.
+The remaining commands need the installed wheel. The second uses the
+registered archive, optionally reusing the first study's cache.
+
+```sh
+python3 -B -S verify_transfer.py
+D=$(mktemp -d)
+python -B transfer.py "$D/raw" --fetch
+python -B score_transfer.py "$D/raw"
+```

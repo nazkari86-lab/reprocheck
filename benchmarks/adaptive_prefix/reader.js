@@ -135,7 +135,7 @@ function displaySide(group,j){
     const cell=tag(grid,"i",value==="?"?"":"spKnown",value);
     cell.setAttribute("aria-label","Задание "+(idx+1)+", "+(value==="?"?"оба варианта":value));
   }
-  tag(target,"div","spDesc","Возможных ключей — "+fmt(group.n)+" из "+fmt(group.alone)+" ответов");
+  tag(target,"div","spDesc","Наборов для спорных заданий — "+fmt(group.n)+" из "+fmt(group.alone));
 }
 const example=$("Example");
 example.replaceChildren();
@@ -190,11 +190,11 @@ $("Save").onclick=()=>{
   a.href=URL.createObjectURL(new Blob([JSON.stringify(payload,null,2)+"\n"],{type:"application/json"}));
   a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
 };
-function bars(data){
-  $("Bars").replaceChildren();
+function bars(data,target="Bars"){
+  $(target).replaceChildren();
   methods.forEach((method,i)=>{
     const [cov,num]=data[method];
-    const line=tag($("Bars"),"div","spBar");
+    const line=tag($(target),"div","spBar");
     tag(line,"span","",titles[i]);
     const bar=tag(tag(line,"i",""),"em","");
     bar.style.width=cov+"%";if(num)bar.style.background="#a63a21";
@@ -202,31 +202,35 @@ function bars(data){
     tag(line,"span","",fmt(num)+" "+word(num,"точный ответ","точных ответа","точных ответов"));
   });
 }
-$("Run").onclick=async()=>{
-  const button=$("Run");button.disabled=true;
+async function replay(second){
+  const msg=$(second?"Again":"Replay"),expected=second?src.again:src.summary;
+  const button=$(second?"RunMore":"Run");button.disabled=true;msg.dataset.state="running";
   try{
     const sums={},bads=Object.fromEntries(methods.map(m=>[m,0]));
     let count=0,orders=0,leaks=0;
-    for(const [name,counts] of Object.entries(src.hist)){
+    for(const [name,counts] of Object.entries(second?src.transfer:src.hist)){
       const c=compute(counts),report=c.lookup(c.truth);
       orders+=c.orders;leaks+=+(report.local.known>0);
       const task=name.split("/")[0];
       if(!sums[task])sums[task]={n:0,...Object.fromEntries(methods.map(m=>[m,0]))};
       sums[task].n++;
       for (const p of methods){sums[task][p]+=report[p].shown;bads[p]+=report[p].known}
-      if(++count%50===0){text($("Replay"),"Проверено "+count);await new Promise(r=>setTimeout(r,0))}
+      if(++count%50===0){text(msg,"Проверено "+count);await new Promise(r=>setTimeout(r,0))}
     }
     const tasks=Object.values(sums),stats={};
     for(const m of methods){
       const cov=100*tasks.reduce((s,r)=>s+r[m]/(6*r.n),0)/tasks.length;
       stats[m]=[cov,bads[m]];
-      if(Math.abs(cov-src.summary[m][0])>1e-8||bads[m]!==src.summary[m][1])throw Error("Ошибка сверки");
+      if(Math.abs(cov-expected[m][0])>1e-8||bads[m]!==expected[m][1])throw Error("Ошибка сверки");
     }
-    if(count!==883||orders!==13331||leaks!==21||tasks.length!==38)throw Error("Ошибка числа групп");
-    bars(stats);
-    text($("Replay"),"Совпали все 5 итогов. Проверено "+fmt(orders)+" возможных порядков. Тестов с раскрытием при локальной проверке — "+leaks+".");
-    $("Replay").dataset.state="ok";
-  }catch(err){text($("Replay"),err.message);$("Replay").dataset.state="error"}finally{button.disabled=false}
+    if(second?(count!==480||orders!==4308||leaks!==5||tasks.length!==12||tasks.filter(x=>x.pool>x.fixed).length!==6):(count!==883||orders!==13331||leaks!==21||tasks.length!==38))throw Error("Ошибка числа групп");
+    bars(stats,second?"OtherBars":"Bars");
+    text(msg,"Совпали все 5 итогов. Проверено "+fmt(orders)+" возможных порядков. Тестов с раскрытием при локальной проверке — "+leaks+".");
+    msg.dataset.state="ok";
+  }catch(err){text(msg,err.message);msg.dataset.state="error"}finally{button.disabled=false}
 };
+$("Run").onclick=()=>replay(false);
+$("RunMore").onclick=()=>replay(true);
+bars(src.again,"OtherBars");
 bars(src.summary);select();
 })();

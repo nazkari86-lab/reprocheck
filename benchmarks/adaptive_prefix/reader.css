@@ -11,7 +11,7 @@
 #stop #spMeta,#stop .spSmall,#stop #spFactors{font-size:14px;color:#40534a;margin:10px 0}
 #stop button,#stop select{font-family:inherit;font-weight:600;font-size:14px;line-height:1.35;border:1px solid #72867c;border-radius:5px;padding:9px 11px;min-width:0;max-width:100%;cursor:pointer;color:#114c40;background:#fffdf6}
 #stop select{max-width:310px}
-#stop #spRun,#stop #spFlip{background:var(--spGreen);color:white;border-color:var(--spGreen)}
+#stop #spRun,#stop #spRunMore,#stop #spFlip{background:var(--spGreen);color:white;border-color:var(--spGreen)}
 #stop button:hover{box-shadow:0 0 0 2px #bfaa82}
 #stop :focus-visible{outline:3px solid var(--spRed);outline-offset:3px}
 #spCompare{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin:18px 0 14px}
@@ -32,7 +32,7 @@
 #stop #spRows{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
 #stop #spRows button{min-width:37px;padding:7px 9px}
 #stop #spRows [aria-pressed=true]{color:white;background:#174b3f}
-#stop #spBars{margin:17px 0;font-variant-numeric:tabular-nums}
+#stop #spBars,#stop #spOtherBars{margin:17px 0;font-variant-numeric:tabular-nums}
 #stop .spBar{display:grid;grid-template-columns:210px minmax(0,1fr) 75px 140px;align-items:center;gap:12px;margin:11px 0;font-size:14px}
 #stop .spBar b,#stop .spBar span:last-child{text-align:right}
 #stop .spBar i{background:#dedfd3;display:block;height:10px;border-radius:5px;overflow:hidden}

@@ -71,6 +71,12 @@ def check(browser, root, out, width, single):
         page.locator("#spRun").press("Enter")
         expect(page.locator("#spReplay")).to_have_attribute("data-state", "ok", timeout=35000)
         snap("replay")
+        page.locator("#spStudy summary").press("Space")
+        page.locator("#spTransfer summary").press("Enter")
+        page.locator("#spRunMore").press("Enter")
+        expect(page.locator("#spAgain")).to_have_attribute("data-state", "ok", timeout=35000)
+        expect(page.locator("#spOtherBars")).to_contain_text("51,36")
+        snap("transfer")
         if single and width == 1400:
             entries = page.evaluate("""() => {
               const input=document.getElementById('spExample'),res={};
