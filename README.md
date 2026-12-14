@@ -9,6 +9,31 @@ It checks the individual scores, examines the split and the notebook, and can
 certify a paired comparison without releasing the entire prediction table.
 Uploaded code is inspected statically.
 
+## Can the reader check that a proof is the shortest possible?
+
+Version 0.36.0 adds a verifier for a whole family of individual comparisons.
+Give a reviewer the trusted binary scores, selected exclusion flags and an
+independently pinned digest. The reviewer recomputes which comparisons were
+selected, checks that every completion gives the same decisions and bounds
+the number of labels **any** compatible proof must disclose.
+
+```sh
+reprocheck review-share --scores examples/public-scores.csv --top 1 \
+  --labels examples/public-flags.csv --hide examples/public-hide.txt \
+  --policy "test exclusion rule" --folder proof
+reprocheck review-verify --scores examples/public-scores.csv --folder proof \
+  --sha256 <replace-with-the-trusted-anchor-digest>
+```
+
+In this nine-row example eight openings force the decision. Seven might
+suffice under a different value of the one hidden label. The verifier
+reports the interval and leaves `verified_minimum` empty. Omitting `--hide`
+asks for a greedy disclosure. Optional `--weights` can strengthen the
+bound. The [public proof study](benchmarks/public_proof) tests this limit
+on 158 simultaneous comparisons from each of four CIFAR-10H settings.
+The hash detects changes after pinning. The issuer remains responsible
+for the original scores and labels.
+
 ## Which comparison should a reviewer check first?
 
 Version 0.35.0 ranks pairs by the smallest number of arbitrary exclusions
@@ -120,7 +145,7 @@ The publisher uses all rows. The reviewer verifies a short proof against a
 separately trusted commitment. The authors of the dataset supplied scores.
 This comparison is our illustration.
 
-From an installed 0.35.0 build, run `reprocheck serve` and open
+From an installed 0.36.0 build, run `reprocheck serve` and open
 [the interactive BoolQ example](http://127.0.0.1:8000/compare/demo).
 The repository also includes the [source and attribution](src/reprocheck/demo_data/paired-boolq-LICENSE.md).
 
@@ -201,7 +226,7 @@ no external ML performance claim yet.
 ## Quick start
 
 To use the comparison features, install the local source checkout with
-`python3 -m pip install -e .` or use the 0.35.0 wheel in the research package.
+`python3 -m pip install -e .` or use the 0.36.0 wheel in the research package.
 The earlier published 0.28.0 release below supports the original audit demo.
 
 ```bash

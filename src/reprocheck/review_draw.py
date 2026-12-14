@@ -23,11 +23,11 @@ def _matrix(raw: bytes) -> tuple[list[str], list[str], Evidence]:
     names = head[1:]
     if (
         head[:1] != ["item_id"]
-        or not 2 <= len(names) <= 64
+        or not 2 <= len(names) <= 128
         or len(set(head)) != len(head)
         or any(not v or v.strip() != v for v in names)
     ):
-        raise ValueError("expected item_id and 2 to 64 distinct system names")
+        raise ValueError("expected item_id and 2 to 128 distinct system names")
     items: dict[str, int] = {}
     columns = [0] * len(names)
     for i, row in enumerate(rows):

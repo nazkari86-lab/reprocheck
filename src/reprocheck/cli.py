@@ -59,6 +59,19 @@ def build_parser() -> argparse.ArgumentParser:
 
     triage = subparsers.add_parser("review-triage", help="rank sensitive paired comparisons")
     triage.add_argument("--scores", type=Path, required=True)
+    share = subparsers.add_parser("review-share", help="open just enough exclusion flags")
+    verify_review = subparsers.add_parser(
+        "review-verify", help="verify opened flags and a public lower bound"
+    )
+    for command in (share, verify_review):
+        command.add_argument("--scores", type=Path, required=True)
+        command.add_argument("--folder", type=Path, required=True)
+    share.add_argument("--labels", type=Path, required=True)
+    share.add_argument("--policy", required=True)
+    share.add_argument("--top", type=int, required=True)
+    share.add_argument("--hide", type=Path, help="optional list of IDs to withhold, one per line")
+    verify_review.add_argument("--sha256", required=True)
+    verify_review.add_argument("--weights", type=Path)
     minimum = subparsers.add_parser("review-minimum", help="ask for a row or emit a minimum proof")
     minimum.add_argument("--scores", type=Path, required=True)
     minimum.add_argument("--pair", nargs=2, required=True, metavar=("A", "B"))
@@ -463,12 +476,24 @@ def main(argv: list[str] | None = None) -> int:
         "review-check",
         "review-minimum",
         "review-triage",
+        "review-share",
+        "review-verify",
     ):
         from .paired import Margins
         from .paired_certificate import audit_inputs, load_outcomes, summarize, verify, write_bundle
 
         try:
-            if args.command == "review-triage":
+            if args.command == "review-share":
+                from .public_review import publish
+
+                result = publish(
+                    args.scores, args.labels, args.top, args.policy, args.folder, args.hide
+                )
+            elif args.command == "review-verify":
+                from .public_review import verify_public
+
+                result = verify_public(args.scores, args.folder, args.sha256, args.weights)
+            elif args.command == "review-triage":
                 from .review_minimum import triage as rank_reviews
 
                 result = rank_reviews(args.scores)
