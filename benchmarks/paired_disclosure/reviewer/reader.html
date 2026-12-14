@@ -306,17 +306,102 @@ header .jump{display:flex;align-items:center;gap:8px 20px;flex-wrap:wrap}
  #repair .entry{font-size:14px}
  #repair .entry b{font-size:16px}
 }
+#keys h1{font-size:clamp(38px,4.65vw,59px);max-width:900px}
+#keys .ksHead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px}
+#keys .ksHead label{font-size:14px;color:var(--dim)}
+#keys select{width:auto;max-width:100%;font-size:15px;margin:0 0 0 6px;padding:8px 6px}
+#keys .ksNote{font-size:15px;line-height:1.45;color:var(--dim)}
+#keys .grid{grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:25px 5%;margin:21px 0 16px}
+#keys .ksModes{display:flex;flex-wrap:wrap;gap:6px;margin:19px 0 0}
+#keys .ksModes button{font-size:15px;padding:8px 13px}
+#keys .ksModes button[aria-pressed=false]{background:transparent;border-color:#a2ada0;color:var(--ink)}
+#keys .ksModes button[aria-pressed=false]:hover{background:#e5e5d8}
+#ksGrid{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:5px;margin:11px 0}
+#ksGrid button{font:600 15px/1 ui-monospace,monospace;border:1px solid #a6b3a6;background:#eeede4;color:#476256;min-height:32px;border-radius:4px;padding:6px 0}
+#ksGrid button.new{background:#a9341d;color:white;border-color:#a9341d}
+#ksGrid button.known{background:#4e5b58;border-color:#4e5b58;color:white}
+#ksGrid button.selected{background:#155e4b;color:white;border-color:#155e4b}
+#ksGrid button[aria-pressed=true]{outline:2px solid var(--green);outline-offset:1px}
+#ksGrid button:hover{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+#ksGrid button:focus-visible{outline:3px dashed #161312;outline-offset:1px}
+#keys .legend{display:flex;gap:7px 14px;flex-wrap:wrap;color:var(--dim);font-size:13px;font-weight:550}
+#keys .legend span:before{content:"";width:10px;height:10px;margin-right:6px;display:inline-block;background:var(--tone);border-radius:2px}
+#ksStats{margin:6px 0 8px;font-variant-numeric:tabular-nums}
+#ksQuestion{margin:12px 0 2px;font-weight:600;font-size:16px}
+#ksStory{margin:10px 0 14px}
+#keys .output{margin:10px 0;padding-block:3px;font-size:16px}
+#keys .ksInfo{margin:0;padding-top:12px}
+#ksCombined{border-block:1px solid #b5b9ad;padding-bottom:12px}
+#ksCombined label{display:block;margin:14px 0 8px;font-size:15px}
+#ksCombined select{display:block;margin:5px 0 0;max-width:100%}
+#ksBundle{color:var(--green);font-weight:650;margin:12px 0 4px}
+#ksRanks{font-size:15px;overflow-wrap:anywhere}
+#ksRanks li{padding:3px}
+#ksWorlds{overflow-wrap:anywhere}
+#ksTry{font-weight:550;font-size:15px;margin-top:18px}
+@media(max-width:720px){
+ #keys .grid{grid-template-columns:minmax(0,1fr);gap:15px;margin-top:14px}
+ #keys .ksHead label{width:100%} #keys select{display:block;width:100%;margin:5px 0 0}
+ #keys .ksModes{gap:5px;margin-top:14px}#keys .ksModes button{font-size:14px;padding:7px 10px}
+ #ksGrid{gap:4px} #ksGrid button{min-height:30px}
+ #keys .over{font-size:12px}
+}
 </style>
 <main>
 <header><div class="brand">Repro<span>Check</span></div><div class="jump">
-<nav aria-label="Начало"><a href="#repair">Исправления</a><a href="#live">Аудит задач</a><a href="#lvReview">Свой CSV</a></nav>
+<nav aria-label="Начало"><a href="#keys">Ключи теста</a><a href="#repair">Пересчёт</a><a href="#live">Аудит задач</a><a href="#lvReview">Свой CSV</a></nav>
 <details id="sections"><summary>Другие опыты</summary>
 <nav aria-label="Разделы"><a href="#order">Группы</a><a href="#codes">ImageNet</a><a href="#links">Связи</a><a href="#vision">CIFAR</a><a href="#public">Минимум</a><a href="#sampling">Выборка</a><a href="#external">MMLU</a><a href="#boolq">BoolQ</a><a href="#scoring">Оценки</a><a href="#review">Разбор</a></nav></details>
 </div></header>
 <noscript>Для расчётов в этом файле нужен JavaScript. Отчёт без скриптов доступен в boolq/review.html.</noscript>
+<section id="keys">
+<div class="ksHead"><div class="over">ReproCheck &nbsp; / &nbsp; Рейтинг без полного ключа</div>
+<label>Набор данных<select id="ksData">
+<option value="human-4070">CIFAR-10H · 4070</option><option value="human-5592">CIFAR-10H · 5592</option>
+<option value="cleanlab-4070">Cleanlab · CIFAR 4070</option><option value="cleanlab-5592">Cleanlab · CIFAR 5592</option>
+<option value="mnist">Cleanlab · MNIST</option><option value="redux">MMLU-Redux</option></select></label></div>
+<h1>Может ли один ответ раскрыть весь ключ?</h1>
+<p id="ksIntro"></p>
+<div class="ksModes" role="group" aria-label="Как показать возможные ответы">
+<button id="ksJoint">Два полных ключа</button><button id="ksLinked">Связанные пары</button><button id="ksPairs">По два варианта</button><button id="ksOpen">Всё или ничего</button><button id="ksExtended" hidden>Три полных ключа</button>
+</div>
+<div class="grid">
+<div class="panel">
+<div class="row"><small>Исправленные задания</small><small id="ksSelected"></small></div>
+<div id="ksGrid" role="group" aria-label="Выбор одного задания"></div>
+<div class="legend"><span style="--tone:#4e5b58">Известно сразу</span><span style="--tone:#155e4b">Открыли</span><span style="--tone:#a9341d">Следует из ответа</span></div>
+<p class="ksNote" id="ksQuestion"></p>
+<div class="actions"><button id="ksReveal">Открыть один ответ</button><button id="ksUndo" class="secondary">Сбросить</button></div>
+</div>
+<div class="panel">
+<small>Можно определить однозначно</small>
+<div aria-live="polite" aria-atomic="true">
+<div class="value ink" id="ksStats"></div>
+<p id="ksStory"></p>
+<p id="ksRelation" class="ksNote" style="margin-bottom:10px"></p>
+<p id="ksWorlds" class="ksNote"></p></div>
+<p class="output ink" id="ksStatus"></p>
+<details class="ksInfo"><summary>Как проверены пять мест</summary>
+<ol id="ksRanks"></ol><p id="ksGap" class="ksNote"></p>
+<p class="ksNote">Для каждой пары моделей берём наихудшую разницу баллов в каждом блоке и складываем. Если лидер всё равно впереди, порядок доказан для всех сочетаний. Для ничьей проверяем оба направления.</p></details>
+</div></div>
+<details class="ksInfo" id="ksCombined"><summary>Что выдадут две публикации вместе?</summary>
+<label>Сопоставить два способа проверки<select id="ksMerge"></select></label>
+<div aria-live="polite" aria-atomic="true"><p id="ksSeparate" class="ksNote"></p>
+<p id="ksBundle"></p></div>
+<p class="ksNote">Здесь мы не открываем ни одного ответа. Оставляем только ключи, которые подходят под оба описания одновременно. Эталон и выбор в сетке выше на расчёт не влияют.</p>
+</details>
+<details class="ksInfo"><summary>Правила эксперимента и ограничения</summary>
+<p id="ksSource"></p>
+<p>Ключ — список правильных ответов. Все модели, назвавшие один и тот же класс, получают одинаковый балл. Проверяющий видит ответы моделей, баллы за остальные задания и допустимые варианты новых ключей. Он доверяет тому, что реальный ключ есть среди вариантов. Программа не проверяет правильность разметки.</p>
+<p>Альтернативы подобраны для проверки логических гарантий. Часть может быть неправдоподобной. Число вариантов не измеряет вероятность угадывания или конфиденциальность. В демонстрации есть эталонные ответы для имитации открытия. Отдельный комплект проверки их не содержит.</p>
+<p>Кнопки показывают разные разрешённые наборы. При переключении меняется способ раскрытия. Если выбранный ответ уже следует из условий, выбирается другой вопрос. В полном архиве для своих данных доступна команда order-keys.</p>
+</details>
+<p id="ksTry"><a href="#repair">Как пересчёт меняет места Gemini и DeepSeek ↓</a></p>
+</section>
 <section id="repair">
 <div class="over">Проверка рейтинга &nbsp; · &nbsp; Данные Stanford HELM</div>
-<h1>Кто впереди, если исправить ответы в тесте?</h1>
+<h2>Кто впереди, если исправить ответы в тесте?</h2>
 <p class="lead">Модели прошли тест, а потом в ключах нашли ошибки. Сравните удаление спорных задач с повторной оценкой ответов. Сколько новых оценок нужно показать, чтобы подтвердить места?</p>
 <div class="tools">
 <label>Данные и правило исправления<select id="rkData">
@@ -1044,7 +1129,7 @@ header .jump{display:flex;align-items:center;gap:8px 20px;flex-wrap:wrap}
 </details>
 </section>
 <footer>
-<p>ReproCheck 0.42.0 · Локальный проверяющий модуль. Примеры выбраны после анализа. Авторы источников предоставили данные, сравнения выполнил ReproCheck.</p>
+<p>ReproCheck 0.43.0 · Локальный проверяющий модуль. Примеры выбраны после анализа. Авторы источников предоставили данные, сравнения выполнил ReproCheck.</p>
 <p><a href="https://huggingface.co/datasets/madesai/what-ai-benchmarks-actually-measure/tree/312b2fc765628cadbdc6117afee77f76803f2ba1">Desai и соавторы</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · <a href="https://www.timeseriesclassification.com/HC2.php">HIVE-COTE 2.0</a> · <a href="README-RU.md">Инструкция</a></p>
 </footer>
 </main>
@@ -1061,4 +1146,5 @@ header .jump{display:flex;align-items:center;gap:8px 20px;flex-wrap:wrap}
 <script>{{ ranking | safe }}</script>
 <script>{{ live | safe }}</script>
 <script>{{ rekey | safe }}</script>
+<script>{{ keysets | safe }}</script>
 </html>

@@ -142,6 +142,23 @@ def external_evidence():
     }
 
 
+def key_sets(output: Path):
+    studies = ROOT.parent / "key_sets"
+    panels = json.loads((studies / "panels.json").read_bytes())
+    diagnostic = json.loads((studies / "one.json").read_bytes())
+    return {
+        name: {
+            "panel": data["panel"],
+            "reference": data["reference"],
+            "methods": {
+                mode: json.loads((output / "keys-example" / name / (mode + ".json")).read_bytes())
+                for mode in diagnostic[name]
+            },
+        }
+        for name, data in panels.items()
+    }
+
+
 def write(output: Path):
     demo = output / "boolq"
     anchor, witness = [
@@ -197,6 +214,7 @@ def write(output: Path):
             "vision": vision_evidence(),
             "lineage": lineage_evidence(),
             "linkage": linkage_evidence(),
+            "keysets": key_sets(output),
             "rekey": {
                 name: json.loads((ROOT.parent / "rekey" / f"{name}.json").read_bytes())
                 for name in ("fixtures", "report", "supplement-results")
@@ -250,6 +268,7 @@ def write(output: Path):
         ranking=(reader / "ranking.js").read_text(),
         live=(reader / "live.js").read_text(),
         rekey=(reader / "rekey.js").read_text(),
+        keysets=(reader / "keysets.js").read_text(),
         digest=anchor["certificate_sha256"],
     )
     (output / "OPEN.html").write_text(html, encoding="utf-8")

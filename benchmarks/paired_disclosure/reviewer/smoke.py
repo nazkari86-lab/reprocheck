@@ -8,6 +8,101 @@ from pathlib import Path
 from playwright.sync_api import expect, sync_playwright
 
 
+def keys_check(page, directory, width, snapshots):
+    ui = page.locator("#keys")
+    choose = ui.get_by_role("combobox", name="Набор данных")
+    reveal = ui.get_by_role("button", name="Открыть один ответ")
+    undo = ui.get_by_role("button", name="Сбросить", exact=True)
+    grid = ui.locator("#ksGrid")
+    expect(choose).to_have_value("human-4070")
+    expect(ui.locator("#ksStats")).to_have_text("0 из 54")
+    expect(grid.locator("button")).to_have_count(54)
+    if snapshots:
+        page.screenshot(path=snapshots / f"keys-{width}.png")
+    row = grid.get_by_role("button", name="№3231 · неизвестно")
+    row.press("ArrowLeft")
+    expect(row).to_have_attribute("aria-pressed", "false")
+    grid.locator("button[aria-pressed=true]").press("ArrowRight")
+    expect(row).to_be_focused()
+    reveal.press("Enter")
+    expect(undo).to_be_focused()
+    expect(ui.locator("#ksStats")).to_have_text("54 из 54")
+    expect(grid.locator(".new")).to_have_count(53)
+    if snapshots:
+        ui.screenshot(path=snapshots / f"joint-{width}.png")
+    ui.get_by_role("button", name="Связанные пары", exact=True).press("Space")
+    expect(ui.locator("#ksStats")).to_have_text("2 из 54")
+    expect(ui.locator("#ksRelation")).to_contain_text("№3231 и №4740")
+    expect(grid.locator(".new")).to_have_count(1)
+    expect(ui.locator("#ksWorlds")).to_have_attribute("data-count", str(2**50))
+    if snapshots:
+        ui.screenshot(path=snapshots / f"local-{width}.png")
+    undo.press("Enter")
+    expect(reveal).to_be_focused()
+    ui.locator("summary").first.press("Space")
+    expect(ui.locator("#ksRanks li")).to_have_count(5)
+    expect(ui.locator("#ksGap")).to_contain_text("сравнений — 385")
+    ui.locator("summary").first.press("Enter")
+    data = json.loads((directory / "source/benchmarks/key_sets/one.json").read_bytes())
+    intersections = json.loads(
+        (directory / "source/benchmarks/key_sets/composition.json").read_bytes()
+    )
+    methods = probes = merges = 0
+    combo = ui.get_by_role("combobox", name="Сопоставить два способа проверки")
+    bundle = ui.locator("#ksBundle")
+    summary = ui.locator("#ksCombined summary")
+    summary.press("Enter")
+    for panel, cases in data.items():
+        choose.select_option(panel)
+        expect(combo).to_have_value("joint+linked")
+        expect(bundle).to_have_text(
+            f"Вместе определено {grid.locator('button').count()} из {grid.locator('button').count()} ответов. Подходит ровно один ключ."
+        )
+        if snapshots and panel == "human-4070":
+            ui.screenshot(path=snapshots / f"merge-{width}.png")
+        table = intersections[panel]["intersections"]
+        for pair in combo.locator("option").evaluate_all("os=>os.map(o=>o.value)"):
+            combo.select_option(pair)
+            expected = table["+".join(sorted(pair.split("+")))]
+            expect(bundle).to_have_attribute("data-worlds", expected["worlds"])
+            expect(bundle).to_have_attribute("data-fixed", str(expected["fixed"]))
+            assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
+            merges += 1
+        for method, case in cases.items():
+            choose.select_option(panel)
+            button = ui.locator("#ks" + method.title())
+            button.press("Space")
+            expect(button).to_have_attribute("aria-pressed", "true")
+            expect(ui.locator("#ksWorlds")).to_have_attribute("data-count", case["worlds"])
+            expect(ui.locator("#ksStats")).to_have_attribute("data-count", str(len(case["fixed"])))
+            expect(ui.locator("#ksStatus")).to_contain_text("подтверждён")
+            result = ui.evaluate("""section=>{
+              const get=id=>section.querySelector("#ks"+id);
+              const questions=Array.from(get("Grid").children);
+              let most=-1, n=0;
+              for(const b of questions) {
+                if(b.getAttribute("aria-disabled")==="true") continue;
+                b.click();
+                get("Reveal").click();
+                if(get("Grid").querySelectorAll(".selected").length!==1) throw Error("missing probe");
+                most=Math.max(most,get("Grid").querySelectorAll(".new").length);
+                n++;
+                get("Undo").click();
+              }
+              return [most,n];
+            }""")
+            assert result[0] == case["observed"]["others"]
+            assert result[1] + len(case["fixed"]) == grid.locator("button").count()
+            assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
+            methods += 1
+            probes += result[1]
+    summary.press("Space")
+    assert merges == 40
+    print(width, "PASS publication pairs", merges, flush=True)
+    choose.select_option("human-4070")
+    print(width, "PASS public keys", methods, "cases", probes, "openings", flush=True)
+
+
 def repair_check(page, directory, width, snapshots):
     section = page.locator("#repair")
     choose = section.get_by_role("combobox", name="Данные и правило исправления")
@@ -244,6 +339,7 @@ def inspect(browser, directory, width, snapshots, issued):
     expect(page.locator("#status")).to_contain_text("Проверка пройдена")
     expect(page.locator("#upper")).to_have_text("0,0501179")
     fits()
+    keys_check(page, directory, width, snapshots)
     repair_check(page, directory, width, snapshots)
     live_check(page, directory, width, snapshots)
     order = page.locator("#order")
