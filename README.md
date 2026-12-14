@@ -11,6 +11,13 @@ Uploaded code is inspected statically.
 
 ## What if the answer key is disputed?
 
+The [MMLU audit](benchmarks/key_audit/README.md) matches 79 Stanford HELM
+systems with 5,653 questions annotated by MMLU-Redux. It compares review
+orders and shows how many paired decisions are stable under any further
+exclusions up to a given limit. At a 5% review budget the combined heuristic
+beat consensus on its two planned endpoints but had higher gap error than
+no review and 30 of 32 random orders. All controls are retained.
+
 Version 0.33.0 checks a paired comparison when each question can have more
 than one plausible answer key. Both models must use the same key on each
 question. Different questions may be resolved independently. The command
@@ -149,7 +156,7 @@ no external ML performance claim yet.
 ## Quick start
 
 To use the comparison features, install the local source checkout with
-`python3 -m pip install -e .` or use the 0.32.0 wheel in the research package.
+`python3 -m pip install -e .` or use the 0.33.0 wheel in the research package.
 The earlier published 0.28.0 release below supports the original audit demo.
 
 ```bash
