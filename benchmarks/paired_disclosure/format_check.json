@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "scope": "Exploratory follow-up to the paired disclosure study. Occurs after inspecting score matrices, missingness, raw field counts and the ten GSM8K target-label variants. The raw numeric response matches and paired effects have not yet been counted. Not a blind holdout.",
+  "source": "https://huggingface.co/datasets/madesai/what-ai-benchmarks-actually-measure/resolve/312b2fc765628cadbdc6117afee77f76803f2ba1/data/{task}/data.parquet",
+  "sha256": {
+    "gsm8k": "b604795718688451bbd4acea37c636d4caee4c71fe3f8466fa3440e9b553afd7",
+    "lsat": "0a2854814410a7aac291e32f50b3b8f7050b219a1207b1df6683bf9c853943d5"
+  },
+  "alignment": "Match every matrix entry to model_id and :: plus item_id in the raw release. Distinguish absent model-item records from present records with null scores. Confirm or refute concentration of deletion-sensitive pairs by benchmark and missingness origin.",
+  "rule": "On all GSM8K rows with published score 0, consider only different label and cleaned_response strings that both match ASCII nonnegative integers, ungrouped with no leading zeros except 0 itself, or conventional comma groups of exactly three digits with no leading zero. No trimming or rounding. If stripping commas yields identical strings, change the score to 1 in an alternative scoring policy. No other changes. Retain every published score separately. Record each affected position, model, label, cleaned integer and original score.",
+  "measurement": "Count affected rows, items, model columns. Across every complete GSM8K pair at alpha 0.05 report exact paired decision changes, direction changes including ties, and minimum cost changes using the original and the alternative scores. Exclude incomplete columns from paired effects. Zero matches or zero flips are valid outcomes. Treat any effects as scoring sensitivity rather than publisher error, which would require knowledge of the intended scoring policy."
+}
