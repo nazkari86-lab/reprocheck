@@ -57,6 +57,9 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--version", action="version", version=f"%(prog)s {__version__}")
     subparsers = parser.add_subparsers(dest="command", required=True)
 
+    keys = subparsers.add_parser("key-bounds", help="bound paired decisions over shared keys")
+    keys.add_argument("--rows", type=Path, required=True, help="CSV with possible A-D keys")
+    keys.add_argument("--alpha", default="0.05")
     grades = subparsers.add_parser("grade-audit", help="check consistency of item-level scoring")
     grades.add_argument(
         "--rows", type=Path, required=True, help="item_id,model_id,answer,score CSV"
@@ -438,12 +441,17 @@ def main(argv: list[str] | None = None) -> int:
         "compare-missing",
         "verify-comparison",
         "grade-audit",
+        "key-bounds",
     ):
         from .paired import Margins
         from .paired_certificate import audit_inputs, load_outcomes, summarize, verify, write_bundle
 
         try:
-            if args.command == "grade-audit":
+            if args.command == "key-bounds":
+                from .key_bounds import key_audit
+
+                result = key_audit(args.rows, args.alpha)
+            elif args.command == "grade-audit":
                 from .grading import read_grades
                 from .paired import significance_level
 

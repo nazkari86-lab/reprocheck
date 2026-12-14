@@ -9,6 +9,23 @@ It checks the individual scores, examines the split and the notebook, and can
 certify a paired comparison without releasing the entire prediction table.
 Uploaded code is inspected statically.
 
+## What if the answer key is disputed?
+
+Version 0.33.0 checks a paired comparison when each question can have more
+than one plausible answer key. Both models must use the same key on each
+question. Different questions may be resolved independently. The command
+gives sharp limits on the success-count difference and exact two-sided
+McNemar p, including attainable counts of discordant answers.
+
+```bash
+reprocheck key-bounds --rows examples/disputed-keys.csv
+```
+
+The CSV header is `item_id,pred_a,pred_b,key,allowed_keys`. Use A–D, or
+`-` for a prediction that cannot receive credit. The original key is a
+single letter. List the possible keys as distinct letters, e.g. `BD`.
+An omitted original key must change. The example is synthetic.
+
 ## Does the same answer receive the same grade?
 
 Version 0.32.0 audits published grades before testing a difference in accuracy.
@@ -51,7 +68,7 @@ The publisher uses all rows. The reviewer verifies a short proof against a
 separately trusted commitment. The authors of the dataset supplied scores.
 This comparison is our illustration.
 
-From an installed 0.32.0 build, run `reprocheck serve` and open
+From an installed 0.33.0 build, run `reprocheck serve` and open
 [the interactive BoolQ example](http://127.0.0.1:8000/compare/demo).
 The repository also includes the [source and attribution](src/reprocheck/demo_data/paired-boolq-LICENSE.md).
 

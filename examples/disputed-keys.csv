@@ -1,0 +1,9 @@
+item_id,pred_a,pred_b,key,allowed_keys
+q1,A,B,A,A
+q2,A,B,A,A
+q3,B,C,B,B
+q4,D,A,D,D
+q5,C,A,C,C
+q6,A,B,A,BC
+q7,C,C,B,AC
+q8,-,-,D,D
