@@ -6,7 +6,7 @@ import argparse
 import json
 from pathlib import Path
 
-from forecast import PINS, pinned
+from assign import PINS, pinned
 from inputs import PAIRS, PLAN, ROOT, TASKS, PREV, encode, freeze, need, sha, views
 from outcomes import answers
 
