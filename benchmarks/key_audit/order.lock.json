@@ -1,0 +1,567 @@
+{
+  "by_subject": {
+    "abstract_algebra": 100,
+    "anatomy": 100,
+    "astronomy": 100,
+    "business_ethics": 100,
+    "clinical_knowledge": 100,
+    "college_biology": 100,
+    "college_chemistry": 100,
+    "college_computer_science": 100,
+    "college_mathematics": 100,
+    "college_medicine": 100,
+    "college_physics": 78,
+    "computer_security": 100,
+    "conceptual_physics": 100,
+    "econometrics": 100,
+    "electrical_engineering": 100,
+    "elementary_mathematics": 99,
+    "formal_logic": 100,
+    "global_facts": 96,
+    "high_school_biology": 100,
+    "high_school_chemistry": 100,
+    "high_school_computer_science": 100,
+    "high_school_european_history": 100,
+    "high_school_geography": 100,
+    "high_school_government_and_politics": 100,
+    "high_school_macroeconomics": 99,
+    "high_school_mathematics": 100,
+    "high_school_microeconomics": 99,
+    "high_school_physics": 100,
+    "high_school_psychology": 95,
+    "high_school_statistics": 99,
+    "high_school_us_history": 100,
+    "high_school_world_history": 100,
+    "human_aging": 100,
+    "human_sexuality": 100,
+    "international_law": 99,
+    "jurisprudence": 100,
+    "logical_fallacies": 100,
+    "machine_learning": 100,
+    "management": 100,
+    "marketing": 100,
+    "medical_genetics": 100,
+    "miscellaneous": 100,
+    "moral_disputes": 100,
+    "moral_scenarios": 99,
+    "nutrition": 100,
+    "philosophy": 100,
+    "prehistory": 100,
+    "professional_accounting": 100,
+    "professional_law": 98,
+    "professional_medicine": 100,
+    "professional_psychology": 99,
+    "public_relations": 96,
+    "security_studies": 100,
+    "sociology": 99,
+    "us_foreign_policy": 98,
+    "virology": 100,
+    "world_religions": 100
+  },
+  "decoded_sha256": "0dea5923cc6cb950550c82109b2afd4404226dec1b34119dc62350edb956e261",
+  "index_sha256": "43ebe94a15619ddbfc9b707154bf743586cffd3bc61a0d2f2f71d496272be708",
+  "invalid_letters": 2890,
+  "item_sha256": "fac1c89fc281678af65b5fea99c81916b73939722d225721f4dcb76c51bb6516",
+  "items_with_mismatch": 0,
+  "matched": 5653,
+  "matching_original": 5656,
+  "mismatched_scores": 0,
+  "mixed_groups": 0,
+  "mmlu_rows": 14042,
+  "mmlu_unique": 13988,
+  "orders_sha256": [
+    "f0ec691a0c69d2d339e7a2cebbbdf95ec3c8d6ff0d7c91cd8a92b2e4a8aeed8b",
+    "df87a369750d5ff473b3bff68e232df7ec4d689a597851649555bfc04aec0f54",
+    "9cee7baa8885f06488312ccb6a035e0feeea4494d2347d4559619b255536094e",
+    "dc5649d7d3c4de9a2929ead9f0537feaa24f60420ee1e674505d4644f8d031dc",
+    "3deb419754f30e23fa32b069ecb15623f73d2cb2c51cf07061e34240c7304dc8",
+    "9d1abac28a5d10235c8fa3a3f63540312f9cf5b25e0d595ef260bc3da5bd833e",
+    "c42d7c4cda8219c99aa98b9ccfa746a619b1433c888f1301770515ab090bbc3e",
+    "2cdd1fc34179b5b7b19e28cbed230ec9c3a8379715a2cb50ab834e7a9138227f",
+    "c080d9328a645974fd821ce65e9be49d44d9d824288a4a233f583a4b3d57e5cd",
+    "9e65913edeb0f2cc7c23eef25660ce5827b0621cff385ab23144f3dd3f0144ce",
+    "0c6f01865603f4d3c9e01181cda9234347ce4746deb3123317915c7a65663b75",
+    "82ba55b6b6fccfcf5aefa00f0f2dcff1df03d1ce746851338209bbd3fcbb7996",
+    "a59026e6c53865b05f10303968df3eb0bb9f85e39f24cb4abd76387fd0c5e97a",
+    "da38d41f078def9954575583aafba77ab714ac884e1de13abcdbddcca371b04b",
+    "835d307e8babb3ee9f5e4de33adc6176ef4473cd3fdb8a3e2a3b6ff2d6bf17aa",
+    "7d4eebf9734f7e11d06c33b1891fdc6095e5bc1149cb1c6c02c03d7a5b8cb37d",
+    "b27ffb18ab397146e6fd99787cd24e444c92161e85638b09b7bf3689ed2f94e7",
+    "e53e41fd64c3272eed67be195e66ad164d93b8f9ef477d4fefa18eebb44303e7",
+    "f23b99f54f944bf0cb552bcaf8c8b200140b9e37651aad32e5e4cf8aed19378b",
+    "c5584c6a42ab5b4818dc91a2a17837ddde5c43a451010ee7b359cc954a08f66f",
+    "8732b9a616f2837445d9caa595c8c6c051df8960268f65ea01e823cc0ff1ed3a",
+    "4b7e5c558191a17405c23f032419f0663649bf057c796ed28d40c91b9c40b856",
+    "be2aa98a1ac0ec7a37e4d9a5c24996692bdd5b58da8ef11a915684d8471ffd8a",
+    "9d43265930472873c6b91a6892007dce3301317091f85e6ca40584896e8eda36",
+    "96f193d051ee75bbebb76502eabb254e6792be11295fa6b21fc6a85bfb202e4a",
+    "92cdac50fca7a732f8ab04e45bb1b5df462f63a1e11049e568d1e64bdfdc06b4",
+    "09855353c2a3831189ac3a6d434adfac6c2d0943d1a5270c6def6d262ea91c53",
+    "9197df8c6d37e0eb13df221ee7f8ca5922b6bd3f90ab7d114a61b8e4ae9f8a51",
+    "72e4e13b5089cfea7efd5a0be387064b28832ca5fefe6d61ec0fe953462656df",
+    "2c4b89951c47ef46188025a16046e41968007911ca469f0d631bbfbfd431ef14",
+    "e95c7f30e211ba162bba7afcac16476d0e3233c554a0213695c820494c193577",
+    "4bec7dc356f7742dd0ad1e826dc9da0562fe9d08435cf2b0cadef0b4d8d6cbf5",
+    "a39c1d020967af008edebfc34be448f3ecfb47b91e27f633c4e07d240fce3b99",
+    "7deacf1395376c7e282fb8e06748a01f0ffcf3b1fa0649893ab51e9727a9c753",
+    "7c9bbe29e6bbd18b77d46f3ad5a4b1805cdbc004591f91d4eb4a90a7d13701fa",
+    "034f40e965d522461422461f0253756efc35cd1679342de8b893028e7f75929b"
+  ],
+  "redux_rows": 5700,
+  "redux_unique": 5674,
+  "repeated_groups": 14891,
+  "runs": [
+    [
+      "01-ai_yi-34b",
+      14042,
+      5653
+    ],
+    [
+      "01-ai_yi-6b",
+      14042,
+      5653
+    ],
+    [
+      "anthropic_claude-2.1",
+      14042,
+      5653
+    ],
+    [
+      "anthropic_claude-3-haiku-20240307",
+      14042,
+      5653
+    ],
+    [
+      "anthropic_claude-3-opus-20240229",
+      14042,
+      5653
+    ],
+    [
+      "anthropic_claude-3-sonnet-20240229",
+      14042,
+      5653
+    ],
+    [
+      "anthropic_claude-instant-1.2",
+      14042,
+      5653
+    ],
+    [
+      "google_gemini-1.0-pro-001",
+      14042,
+      5653
+    ],
+    [
+      "google_text-bison@001",
+      14042,
+      5653
+    ],
+    [
+      "google_text-unicorn@001",
+      14042,
+      5653
+    ],
+    [
+      "meta_llama-2-13b",
+      14042,
+      5653
+    ],
+    [
+      "meta_llama-2-70b",
+      14042,
+      5653
+    ],
+    [
+      "meta_llama-2-7b",
+      14042,
+      5653
+    ],
+    [
+      "microsoft_phi-2",
+      14042,
+      5653
+    ],
+    [
+      "mistralai_mistral-7b-v0.1",
+      14042,
+      5653
+    ],
+    [
+      "mistralai_mixtral-8x7b-32kseqlen",
+      14042,
+      5653
+    ],
+    [
+      "openai_gpt-3.5-turbo-0613",
+      14042,
+      5653
+    ],
+    [
+      "openai_gpt-4-0613",
+      14042,
+      5653
+    ],
+    [
+      "openai_gpt-4-1106-preview",
+      14042,
+      5653
+    ],
+    [
+      "qwen_qwen1.5-14b",
+      14042,
+      5653
+    ],
+    [
+      "qwen_qwen1.5-72b",
+      14042,
+      5653
+    ],
+    [
+      "qwen_qwen1.5-7b",
+      14042,
+      5653
+    ],
+    [
+      "allenai_olmo-7b",
+      14042,
+      5653
+    ],
+    [
+      "google_gemma-7b",
+      14042,
+      5653
+    ],
+    [
+      "meta_llama-3-70b",
+      14042,
+      5653
+    ],
+    [
+      "meta_llama-3-8b",
+      14042,
+      5653
+    ],
+    [
+      "mistralai_mixtral-8x22b",
+      14042,
+      5653
+    ],
+    [
+      "qwen_qwen1.5-32b",
+      14042,
+      5653
+    ],
+    [
+      "databricks_dbrx-instruct",
+      14042,
+      5653
+    ],
+    [
+      "deepseek-ai_deepseek-llm-67b-chat",
+      14042,
+      5653
+    ],
+    [
+      "google_gemini-1.5-pro-preview-0409",
+      14042,
+      5653
+    ],
+    [
+      "mistralai_mistral-large-2402",
+      14042,
+      5653
+    ],
+    [
+      "mistralai_mistral-small-2402",
+      14042,
+      5653
+    ],
+    [
+      "snowflake_snowflake-arctic-instruct",
+      14042,
+      5653
+    ],
+    [
+      "google_gemini-1.5-flash-preview-0514",
+      14042,
+      5653
+    ],
+    [
+      "openai_gpt-4o-2024-05-13",
+      14042,
+      5653
+    ],
+    [
+      "writer_palmyra-x-v3",
+      14042,
+      5653
+    ],
+    [
+      "01-ai_yi-large-preview",
+      14042,
+      5653
+    ],
+    [
+      "allenai_olmo-1.7-7b",
+      14042,
+      5653
+    ],
+    [
+      "cohere_command-r",
+      14042,
+      5653
+    ],
+    [
+      "cohere_command-r-plus",
+      14042,
+      5653
+    ],
+    [
+      "google_gemini-1.5-flash-001",
+      14042,
+      5653
+    ],
+    [
+      "google_gemini-1.5-pro-001",
+      14042,
+      5653
+    ],
+    [
+      "mistralai_mistral-7b-instruct-v0.3",
+      14042,
+      5653
+    ],
+    [
+      "openai_gpt-4-turbo-2024-04-09",
+      14042,
+      5653
+    ],
+    [
+      "qwen_qwen1.5-110b-chat",
+      14042,
+      5653
+    ],
+    [
+      "qwen_qwen2-72b-instruct",
+      14042,
+      5653
+    ],
+    [
+      "anthropic_claude-3-5-sonnet-20240620",
+      14042,
+      5653
+    ],
+    [
+      "ai21_jamba-instruct",
+      14042,
+      5653
+    ],
+    [
+      "google_gemma-2-27b",
+      14042,
+      5653
+    ],
+    [
+      "google_gemma-2-9b",
+      14042,
+      5653
+    ],
+    [
+      "microsoft_phi-3-medium-4k-instruct",
+      14042,
+      5653
+    ],
+    [
+      "microsoft_phi-3-small-8k-instruct",
+      14042,
+      5653
+    ],
+    [
+      "meta_llama-3.1-405b-instruct-turbo",
+      14042,
+      5653
+    ],
+    [
+      "meta_llama-3.1-70b-instruct-turbo",
+      14042,
+      5653
+    ],
+    [
+      "meta_llama-3.1-8b-instruct-turbo",
+      14042,
+      5653
+    ],
+    [
+      "mistralai_mistral-large-2407",
+      14042,
+      5653
+    ],
+    [
+      "mistralai_open-mistral-nemo-2407",
+      14042,
+      5653
+    ],
+    [
+      "openai_gpt-4o-mini-2024-07-18",
+      14042,
+      5653
+    ],
+    [
+      "ai21_jamba-1.5-large",
+      14042,
+      5653
+    ],
+    [
+      "nvidia_nemotron-4-340b-instruct",
+      14042,
+      5653
+    ],
+    [
+      "writer_palmyra-x-004",
+      14042,
+      5653
+    ],
+    [
+      "meta_llama-3.2-11b-vision-instruct-turbo",
+      14042,
+      5653
+    ],
+    [
+      "meta_llama-3.2-90b-vision-instruct-turbo",
+      14042,
+      5653
+    ],
+    [
+      "qwen_qwen2.5-72b-instruct-turbo",
+      14042,
+      5653
+    ],
+    [
+      "qwen_qwen2.5-7b-instruct-turbo",
+      14042,
+      5653
+    ],
+    [
+      "anthropic_claude-3-5-sonnet-20241022",
+      14042,
+      5653
+    ],
+    [
+      "google_gemini-1.5-flash-002",
+      14042,
+      5653
+    ],
+    [
+      "google_gemini-1.5-pro-002",
+      14042,
+      5653
+    ],
+    [
+      "openai_gpt-3.5-turbo-0125",
+      14042,
+      5653
+    ],
+    [
+      "openai_gpt-4o-2024-08-06",
+      14042,
+      5653
+    ],
+    [
+      "meta_llama-3.3-70b-instruct-turbo",
+      14042,
+      5653
+    ],
+    [
+      "upstage_solar-pro-241126",
+      14042,
+      5653
+    ],
+    [
+      "anthropic_claude-3-5-haiku-20241022",
+      14042,
+      5653
+    ],
+    [
+      "google_gemini-2.0-flash-exp",
+      14042,
+      5653
+    ],
+    [
+      "amazon_nova-lite-v1:0",
+      14042,
+      5653
+    ],
+    [
+      "amazon_nova-micro-v1:0",
+      14042,
+      5653
+    ],
+    [
+      "amazon_nova-pro-v1:0",
+      14042,
+      5653
+    ],
+    [
+      "deepseek-ai_deepseek-v3",
+      14042,
+      5653
+    ]
+  ],
+  "score_sha256": "9ac54e1a4b2c2986676e2b3c0332d679d58f400edef83b4fdac57283f3e5fc3a",
+  "targets": [
+    "01-ai_yi-large-preview",
+    "allenai_olmo-1.7-7b",
+    "cohere_command-r",
+    "cohere_command-r-plus",
+    "google_gemini-1.5-flash-001",
+    "google_gemini-1.5-pro-001",
+    "mistralai_mistral-7b-instruct-v0.3",
+    "openai_gpt-4-turbo-2024-04-09",
+    "qwen_qwen1.5-110b-chat",
+    "qwen_qwen2-72b-instruct",
+    "anthropic_claude-3-5-sonnet-20240620",
+    "ai21_jamba-instruct",
+    "google_gemma-2-27b",
+    "google_gemma-2-9b",
+    "microsoft_phi-3-medium-4k-instruct",
+    "microsoft_phi-3-small-8k-instruct",
+    "meta_llama-3.1-405b-instruct-turbo",
+    "meta_llama-3.1-70b-instruct-turbo",
+    "meta_llama-3.1-8b-instruct-turbo",
+    "mistralai_mistral-large-2407",
+    "mistralai_open-mistral-nemo-2407",
+    "openai_gpt-4o-mini-2024-07-18",
+    "ai21_jamba-1.5-large",
+    "nvidia_nemotron-4-340b-instruct",
+    "writer_palmyra-x-004",
+    "meta_llama-3.2-11b-vision-instruct-turbo",
+    "meta_llama-3.2-90b-vision-instruct-turbo",
+    "qwen_qwen2.5-72b-instruct-turbo",
+    "qwen_qwen2.5-7b-instruct-turbo",
+    "anthropic_claude-3-5-sonnet-20241022",
+    "google_gemini-1.5-flash-002",
+    "google_gemini-1.5-pro-002",
+    "openai_gpt-3.5-turbo-0125",
+    "openai_gpt-4o-2024-08-06",
+    "meta_llama-3.3-70b-instruct-turbo",
+    "upstage_solar-pro-241126",
+    "anthropic_claude-3-5-haiku-20241022",
+    "google_gemini-2.0-flash-exp",
+    "amazon_nova-lite-v1:0",
+    "amazon_nova-micro-v1:0",
+    "amazon_nova-pro-v1:0",
+    "deepseek-ai_deepseek-v3"
+  ],
+  "voters": [
+    "anthropic_claude-3-opus-20240229",
+    "openai_gpt-4o-2024-05-13",
+    "openai_gpt-4-0613",
+    "google_gemini-1.5-pro-preview-0409",
+    "openai_gpt-4-1106-preview",
+    "meta_llama-3-70b",
+    "google_text-unicorn@001",
+    "writer_palmyra-x-v3",
+    "google_gemini-1.5-flash-preview-0514",
+    "mistralai_mixtral-8x22b"
+  ]
+}
