@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "chronology": "New evaluation using public previously unseen prediction and vote outcomes. Prior to locking, read source docs, public aggregate accuracy ranges, file sizes, the original 5592 oracle shape, marginal class counts and first 15 class IDs. Prior design informed by MMLU. Local freeze only.",
+  "sources": {
+    "oracle.npy": "https://raw.githubusercontent.com/DS3Lab/online-active-model-selection/b56c7386e240f220600b3e1559b47993c8632c91/resources/datasets/cifar10_5592/oracle.npy",
+    "predictions.npy": "https://raw.githubusercontent.com/DS3Lab/online-active-model-selection/b56c7386e240f220600b3e1559b47993c8632c91/resources/datasets/cifar10_5592/predictions.npy",
+    "other_oracle.npy": "https://raw.githubusercontent.com/DS3Lab/online-active-model-selection/b56c7386e240f220600b3e1559b47993c8632c91/resources/datasets/cifar10_4070/oracle.npy",
+    "other_predictions.npy": "https://raw.githubusercontent.com/DS3Lab/online-active-model-selection/b56c7386e240f220600b3e1559b47993c8632c91/resources/datasets/cifar10_4070/predictions.npy",
+    "votes.npy": "https://raw.githubusercontent.com/jcpeterson/cifar-10h/389f22d9d300ec71a4c44735d46f550c94b957ab/data/cifar10h-counts.npy",
+    "annotations.zip": "https://raw.githubusercontent.com/jcpeterson/cifar-10h/389f22d9d300ec71a4c44735d46f550c94b957ab/data/cifar10h-raw.zip"
+  },
+  "alignment": "Use standard test row indices 0-9999, non-attention rows of CIFAR-10H. Verify true_label vs each oracle at every index, counts and chosen_label reconciliation. Do not force an unmatched join. Require 10000x80 integer-valued DS3 predictions in classes 0..9.",
+  "panels": "cifar10_5592 primary, cifar10_4070 transport on same images only. Each within-panel pair once in column order (3160 comparisons). Keep duplicates and ties.",
+  "rules": {
+    "majority": "primary. Exclude across systems if the original label gets strictly less than half the votes.",
+    "agreement": "sensitivity. Exclude across systems if original gets strictly less than 80 percent."
+  },
+  "assumptions": "The review returns the binary exclusion decision for the original item. No labels used for ordering or policy calibration. Costs in reviewed items per separate comparison, not people, minutes or shared total. No model truth or Holm claim.",
+  "test": "two-sided exact McNemar at .05 on discordances, equality rejects. Every tested stop must match the full outcome for ALL possible completions of unseen labels.",
+  "reference": "Minimum sufficient individual proof knowing the labels, no order constraint. Brute-force small-case cross-check. Report median and totals, and absolute/relative overhead above this floor. No assumption of access to labels when running the search.",
+  "strategies": {
+    "index": "increasing index of discordant items",
+    "direction": "previous 0.34 direction-first. Inspect leading side first for initial rejection, trailing otherwise, then remaining side. Tie leader left column. Ascending item index within side.",
+    "adaptive": "Assume unreviewed items kept for scheduling only, recalculate after each response. On provisional rejection check a win on the current leading side. Otherwise check first a win on trailing side if leader can still reject, then the opposite if required. If that side exhausted use the other. Tie leader left. Ascending index within side.",
+    "committee": "Same adaptive rule, but within side check the most other systems agreeing with the original class first, then ascending index."
+  },
+  "primary": "Ratio of total inspections committee / direction for primary panel under majority. Improvement if below 1 with no premature stop. Incremental value of committee order assessed separately against adaptive. Compare without discarding losses. Aggregate paired costs across this fixed panel, no independence assumption.",
+  "hard_cases": "Report outcomes where individual rejection status differs before and after, matched costs and wins/ties/losses. Separate preliminary triage task ranks pairs by fewest arbitrary discordant exclusions that can change the original test decision, then zero-based pair index. Measure changed decisions among first 5% of pairs (158), vs all-pairs rate. No labels used in ranking.",
+  "release": "Do not redistribute raw datasets. Save derived per-pair results, descriptive tables, mathematical argument, scripts and anonymized small examples. Mark any protocol changes."
+}
