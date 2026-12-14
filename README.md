@@ -9,6 +9,25 @@ It checks the individual scores, examines the split and the notebook, and can
 certify a paired comparison without releasing the entire prediction table.
 Uploaded code is inspected statically.
 
+## What can someone deduce from the ranking alone?
+
+Version 0.44.0 adds a check for arbitrary partial answer assignments. If
+the lower bound is d, any allowed choices for any d edits can be completed
+to the same ordered prefix. Other answers may change. A reported upper
+bound below the panel size comes with an incompatible partial assignment.
+For this toy tie any one of the two edits can take either label. Giving
+both questions the same label breaks the tie. The first center proves
+only a lower bound of zero. Inspect the gap before interpreting a result.
+
+```sh
+reprocheck order-radius --panel examples/key-panel.json --witness examples/key-center.json --top 1
+```
+
+The optional [Rust and WebAssembly experiment](benchmarks/sealed_rank/README.md)
+checks an actual prefix against a previously pinned set of hidden labels.
+It uses aggregated range proofs. The Python command studies the public
+order and a hypothetical completion, independently of that protocol.
+
 ## Can an evaluator check the ranking without identifying every answer?
 
 Version 0.43.0 handles known responses and a list of changed single-answer
