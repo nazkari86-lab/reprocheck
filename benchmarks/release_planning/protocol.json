@@ -1,0 +1,23 @@
+{
+  "name": "ReproCheck / before publishing two rankings",
+  "phase": "Local design checkpoint. Retrospective on previously scored data, prior votes and actual rank groups available in 0.45.0, no new or blind test. No ex ante guess gains or realized conditional guess accuracy measured yet. Thresholds are demo choices, not standards.",
+  "source": "../double_release/protocol.json",
+  "source_commit": "4e6502de977ea6c81fa4c61c06de4270cfad2be4",
+  "raw_reconstruction_sha256": "8d434b2df4b872d3ba337abff97d72c5bb36ab0da4d5c6e9197ebd18cf238dd1",
+  "tables_sha256": "2d67aa4afc7ca886c0777327fe8060843dcf3ce42e1eac0d2e27fbf3092ddc31",
+  "scope": [
+    "Exactly SNLI_test, MNLI_test, SNLI_dev and MNLI_dev from double_release. Never pool. Test splits primary, dev secondary. These are subdivisions of development data selected for human disagreement. Use the frozen >50 votes change rule. No outcome-dependent exclusion.",
+    "tables.json = the public normalized panels from 0.45, tables A and B with shared ternary rows and two fixed-hit vectors only. Class 2 is old. Sort by response tuple only. No rank group, vote histogram, revised hit, reference or ID from the original data may enter the planning function."
+  ],
+  "rules": [
+    "Each row can take either non-old label. Use two positive product models, uniform and votes. Each label weight equals 1 under uniform, or 1 plus the number of runs predicting that alternative under votes. Other responses abstain. These are illustrative priors, not calibrated frequencies. Marginal guesses maximize each item's hit probability, ties score 1/2. No requirement that marginal guesses form a feasible complete key.",
+    "Public schedule (kA,kB) in 0..m-1 for m runs. 0 means silent. Positive publishes the first k places with entire boundary tie. m-1 determines the full order. Include every possible resulting order, even unlikely ones. Fixed hits for BOTH tables are given under every schedule. Use full-precision rational comparisons.",
+    "Calculate expected number of extra correct answers from the publication vs silent under each prior, and the largest number of individually forced answers for any possible observation. Also report unconditional probability of at least one forced answer and the number of possible outcomes. Count all raw keys of corrected answers, no sampling.",
+    "Base policy: expected extra correct answers <= 1 under BOTH priors and 0 individually forced for every possible outcome. Secondary: same expected cap only. Utility = sum k*(2*m-k-1)/2 for A and B, a lower bound on number of reported pair relations counted per table including ties. No claim of independent information. Maximize utility, break ties by lower maximum expected gain then larger kA then larger kB. No observed ranking used to select. Keep the possibility of recommending silence."
+  ],
+  "evaluation": [
+    "Record and hash the ex ante outputs before comparing guessed probabilities to previously public reference answers. Primary measured question: for full A+B under votes, do posterior marginal guesses beat the same smoothed-vote baseline on BOTH test splits (positive tie-adjusted hit difference in each)? Secondary: Brier loss for the higher of the two non-old labels, uniform prior, winners only, A alone full, B alone full, selected schedules, and dev splits.",
+    "Compute realized marginal predictions only from fixed public tables, assumed prior and released ranking(s). Score against the exact 0.45 reference from the 100-vote rule. Report negative and zero changes, shifts due to tie breaking, and both directions of changes. Differences are descriptive, not p-values. Do not optimize against revised answers.",
+    "Cross-check every schedule and every achievable outcome on small cases via exhaustive enumeration. Seek an independent implementation at least on MNLI. Report incompleteness and stop exact calculations on resource exhaustion. No theorem of anonymity, external registration, attack against a service, or human validation."
+  ]
+}
