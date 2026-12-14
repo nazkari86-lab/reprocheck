@@ -1,0 +1,43 @@
+{
+  "question": "How many corrected labels must be fixed to certify the ordered top k under three different ways of describing admissible keys? Responses are public. Models giving the same response on a row must receive the same grade. Only one new class can win that row.",
+  "sequence": "Local design record. Historic MMLU outcomes, DS3Lab prediction panels and CIFAR-10H votes have already been used. Previously saw Cleanlab repository metadata, general findings and a schema sample of MNIST with vote counts for one item. No new panel outputs yet. No external time stamp or blind human review.",
+  "scope": "Single-answer classification with a known list of corrected rows, known original keys and fixed scores elsewhere. Each correction can use any class except its published old key. A disclosed possibility set must contain the selected reference. Possible alternatives test logical ambiguity, not the plausibility of corrections. Query cost, cryptographic secrecy, bytes, realistic attacks, side information, correlated model quality and statistical inference out of scope.",
+  "methods": [
+    "full-or-open: per changed item give either the exact class or the entire non-original alphabet. All combinations must work.",
+    "pairs: each changed item either fixed or given its reference plus one different non-original class. All combinations across items must work. For minimizing fixed coordinates any larger allowed set can be reduced to this case.",
+    "joint: provide the reference and one complete alternate corrected key. Both yield the same ordered prefix with ties. Minimize their equal coordinates. This is a two-vector experiment. It is not a lower bound for an unrestricted number of alternatives."
+  ],
+  "outcomes": [
+    "Number of singleton corrections and log2(number of possible key vectors) for each method; include actual number of edited rows. The two possible full keys can differ at many coordinates but encode at most one bit of uncertainty.",
+    "For k=5 report if pairs reduce singleton count relative to full-or-open, and if joint improves on pairs. No directional guarantee of strict improvement. k=1 and 10 are sensitivity analyses. For each panel include original versus corrected order, ties, all failed optimizations and responsible uncertainties. Seek exact integer proofs and use explicit bounds when gaps remain.",
+    "Contrast alternative methods on the same ranking with the independent-grade certificate of version 0.42 where comparable. Grade disclosure and label disclosure have different units."
+  ],
+  "panels": {
+    "redux": "Existing 42 target HELM MMLU models. Use the primary 73 distinct replacements under benchmarks/rekey, drop the other 33 flagged items. Fixed invalid predictions remain misses.",
+    "CIFAR-10H": "Both 80-column DS3Lab panels without filtering. Use previously verified vote counts. Replace only where a different class receives strictly more than half the archived valid votes. Keep every other original label. This is a policy sensitivity on previously seen data.",
+    "Cleanlab CIFAR-10": "New vote file on the same two prediction matrices if and only if all 10000 published oracle labels and all indexed original labels match. Use strict majority of all responses for guessed only; keep all other original labels.",
+    "Cleanlab MNIST": "New digit test. Require 10000 matches against published original label array and all indexed original labels. Same strict majority. Predictions generated locally on all 10000 digits using all 60000 train items. Precommitted KNN design. No tuning or exclusion."
+  },
+  "digits": {
+    "features": "Non-overlapping 2x2 and 4x4 pixel blocks averaged by floor then integer divided by 8. For each resolution use gray levels 0..31 and threshold >=12. Four feature maps ordered 2-gray, 2-binary, 4-gray, 4-binary.",
+    "neighbors": [
+      1,
+      3,
+      5,
+      9,
+      15
+    ],
+    "tie": "Squared Euclidean distance, earliest training index first. Plurality vote, lowest digit first. 20 dependent runs. Exact integer distances through float32 products bounded below 2^24, one BLAS thread. No test labels used in inference."
+  },
+  "sources": {
+    "mnist-votes.json": "https://raw.githubusercontent.com/cleanlab/label-errors/6d5d6b31a13216290afc40e5c6319399c4d15c06/mturk/mnist_mturk.json",
+    "mnist-labels.npy": "https://raw.githubusercontent.com/cleanlab/label-errors/6d5d6b31a13216290afc40e5c6319399c4d15c06/original_test_labels/mnist_test_set_original_labels.npy",
+    "cifar10-votes.json": "https://raw.githubusercontent.com/cleanlab/label-errors/6d5d6b31a13216290afc40e5c6319399c4d15c06/mturk/cifar10_mturk.json",
+    "cifar10-labels.npy": "https://raw.githubusercontent.com/cleanlab/label-errors/6d5d6b31a13216290afc40e5c6319399c4d15c06/original_test_labels/cifar10_test_set_original_labels.npy",
+    "t10k-images-idx3-ubyte.gz": "https://storage.googleapis.com/cvdf-datasets/mnist/t10k-images-idx3-ubyte.gz",
+    "t10k-labels-idx1-ubyte.gz": "https://storage.googleapis.com/cvdf-datasets/mnist/t10k-labels-idx1-ubyte.gz",
+    "train-images-idx3-ubyte.gz": "https://storage.googleapis.com/cvdf-datasets/mnist/train-images-idx3-ubyte.gz",
+    "train-labels-idx1-ubyte.gz": "https://storage.googleapis.com/cvdf-datasets/mnist/train-labels-idx1-ubyte.gz",
+    "LICENSE-Cleanlab.txt": "https://raw.githubusercontent.com/cleanlab/label-errors/6d5d6b31a13216290afc40e5c6319399c4d15c06/LICENSE"
+  }
+}
