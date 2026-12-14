@@ -18,6 +18,7 @@ from stopping import stopping
 from ceiling import ceiling
 from gap import gap
 from coin import coin
+from whole import whole
 
 from reprocheck.paired import exact_p
 from reprocheck.paired_certificate import read_partial, verify
@@ -269,6 +270,7 @@ def write(output: Path):
         **ceiling(output),
         **gap(output),
         **coin(output),
+        **whole(output),
         encoded=base64.b64encode(evidence.encode()).decode(),
         verifier=(reader / "check.js").read_text(),
         logic=(reader / "demo.js").read_text(),
