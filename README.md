@@ -9,6 +9,32 @@ It checks the individual scores, examines the split and the notebook, and can
 certify a paired comparison without releasing the entire prediction table.
 Uploaded code is inspected statically.
 
+## Does the same answer receive the same grade?
+
+Version 0.32.0 audits published grades before testing a difference in accuracy.
+For each item it checks whether the same parsed answer ever receives both
+binary grades. It counts the fewest grade edits needed for consistency and
+bounds the result of a paired test over **all** consistent assignments to
+disputed groups. It can also show the effect of accepting strictly equivalent
+unsigned integer spellings with and without thousands separators.
+
+```bash
+reprocheck grade-audit --rows grades.csv --pair A B
+```
+
+Use CSV columns `item_id,model_id,answer,score,reference`. The last field
+is optional. The aliases `cleaned_response` and `label` are accepted.
+Use already processed answers and one row per system and item. Empty answers
+retain their scores but are excluded from grouping. The selected systems must
+cover all items. Use the same dataset split and a common grading policy.
+If graders consider intermediate reasoning, a matching final answer need not
+imply an identical score. The report can contain text from the input.
+
+The [three-source GSM8K evaluation](benchmarks/grading_invariance/README.md)
+separates natural observations from controlled edits and includes a negative
+control. Label consistency, equivalence of numbers and correctness under a
+published rubric are three different questions.
+
 ## Can a reviewer check a comparison from five rows?
 
 In a published BoolQ score matrix, two models got 894 and 863 of the same
@@ -20,7 +46,7 @@ The publisher uses all rows. The reviewer verifies a short proof against a
 separately trusted commitment. The authors of the dataset supplied scores.
 This comparison is our illustration.
 
-From an installed 0.31.0 build, run `reprocheck serve` and open
+From an installed 0.32.0 build, run `reprocheck serve` and open
 [the interactive BoolQ example](http://127.0.0.1:8000/compare/demo).
 The repository also includes the [source and attribution](src/reprocheck/demo_data/paired-boolq-LICENSE.md).
 
@@ -101,7 +127,7 @@ no external ML performance claim yet.
 ## Quick start
 
 To use the comparison features, install the local source checkout with
-`python3 -m pip install -e .` or use the 0.31.0 wheel in the research package.
+`python3 -m pip install -e .` or use the 0.32.0 wheel in the research package.
 The earlier published 0.28.0 release below supports the original audit demo.
 
 ```bash

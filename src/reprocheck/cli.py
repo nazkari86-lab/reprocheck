@@ -57,6 +57,12 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--version", action="version", version=f"%(prog)s {__version__}")
     subparsers = parser.add_subparsers(dest="command", required=True)
 
+    grades = subparsers.add_parser("grade-audit", help="check consistency of item-level scoring")
+    grades.add_argument(
+        "--rows", type=Path, required=True, help="item_id,model_id,answer,score CSV"
+    )
+    grades.add_argument("--pair", nargs=2, metavar=("A", "B"))
+    grades.add_argument("--alpha", default="0.05")
     compare = subparsers.add_parser("compare", help="certify a paired accuracy test")
     compare.add_argument("--left", type=Path, help="A predictions with item_id, y_true, y_pred")
     compare.add_argument("--right", type=Path, help="B predictions on the same item IDs")
@@ -426,12 +432,27 @@ def build_parser() -> argparse.ArgumentParser:
 
 def main(argv: list[str] | None = None) -> int:
     args = build_parser().parse_args(argv)
-    if args.command in ("compare", "compare-bounds", "compare-missing", "verify-comparison"):
+    if args.command in (
+        "compare",
+        "compare-bounds",
+        "compare-missing",
+        "verify-comparison",
+        "grade-audit",
+    ):
         from .paired import Margins
         from .paired_certificate import audit_inputs, load_outcomes, summarize, verify, write_bundle
 
         try:
-            if args.command == "compare-bounds":
+            if args.command == "grade-audit":
+                from .grading import read_grades
+                from .paired import significance_level
+
+                significance_level(args.alpha)
+                grades = read_grades(args.rows)
+                result = grades.summary()
+                if args.pair:
+                    result["comparison"] = grades.compare(*args.pair, alpha=args.alpha)
+            elif args.command == "compare-bounds":
                 counts = Margins(args.items, args.correct_a, args.correct_b)
                 result = summarize(counts, args.alpha)
             elif args.command == "compare-missing":
