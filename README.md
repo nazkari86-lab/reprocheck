@@ -9,6 +9,25 @@ It checks the individual scores, examines the split and the notebook, and can
 certify a paired comparison without releasing the entire prediction table.
 Uploaded code is inspected statically.
 
+## Decide what to publish before seeing the leaderboard
+
+Version 0.46.0 computes the expected number of additional correct guesses
+and the maximum number of individually determined answers over all attainable
+rankings. The planner uses only model responses, old labels, the list of
+changed items and two vectors of unchanged scores. It rejects input containing
+the actual ranking or the revised answer key.
+
+```sh
+reprocheck order-plan --tables examples/release.json --max-extra-milli 1000 --max-forced 0
+```
+
+Depth zero withholds a ranking. The default allows one additional expected
+hit under each of two illustrative priors and requires every individual
+answer to remain ambiguous in every outcome. These limits are configurable.
+The [planning experiment](benchmarks/release_planning/README.md) compares
+the forecasts with actual gains on four public splits, including ties and
+negative results. An expected budget does not cap the realized gain.
+
 ## What changes when two rankings are published together?
 
 Version 0.45.0 counts the possible answer keys behind two rankings of the same
@@ -409,7 +428,7 @@ no external ML performance claim yet.
 ## Quick start
 
 To use the comparison features, install the local source checkout with
-`python3 -m pip install -e .` or use the 0.41.0 wheel in the research package.
+`python3 -m pip install -e .` or use the 0.46.0 wheel in the research package.
 The earlier published 0.28.0 release below supports the original audit demo.
 
 ```bash

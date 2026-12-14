@@ -115,6 +115,23 @@ def build_parser() -> argparse.ArgumentParser:
     )
     overlap.add_argument("--views", type=Path, required=True)
     overlap.add_argument("--sha256")
+    planner = subparsers.add_parser(
+        "order-plan", help="choose two publication depths before seeing their rankings"
+    )
+    planner.add_argument("--tables", type=Path, required=True)
+    planner.add_argument(
+        "--max-extra-milli",
+        type=int,
+        default=1000,
+        help="expected extra guesses in thousandths of one hit, under both priors",
+    )
+    planner.add_argument(
+        "--max-forced",
+        type=int,
+        default=0,
+        help="maximum forced answers over all possible rankings",
+    )
+    planner.add_argument("--sha256", help="expected SHA-256 of public input bytes")
     for name, help_text in (
         ("link-bounds", "certify hit differences under unknown within-block row matching"),
         ("link-verify", "check both matching bounds without optimization"),
@@ -554,6 +571,7 @@ def main(argv: list[str] | None = None) -> int:
         "order-keys",
         "order-radius",
         "order-overlap",
+        "order-plan",
         "link-bounds",
         "link-verify",
         "table-match",
@@ -570,7 +588,13 @@ def main(argv: list[str] | None = None) -> int:
         from .paired_certificate import audit_inputs, load_outcomes, summarize, verify, write_bundle
 
         try:
-            if args.command == "order-overlap":
+            if args.command == "order-plan":
+                from .release_planner import inspect_plan
+
+                result = inspect_plan(
+                    args.tables, args.sha256, args.max_extra_milli, args.max_forced
+                )
+            elif args.command == "order-overlap":
                 from .order_overlap import inspect_overlap
 
                 result = inspect_overlap(args.views, args.sha256)
