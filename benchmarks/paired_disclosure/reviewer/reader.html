@@ -87,13 +87,82 @@ table{border-collapse:collapse;width:100%;margin:15px 0;font-variant-numeric:tab
 th,td{padding:9px 6px;text-align:right;border-bottom:1px solid var(--line)}
 th:first-child,td:first-child{text-align:left;padding-left:0}
 @media(max-width:720px){body{font-size:16px}.grid,.files{grid-template-columns:1fr}.grid{gap:20px}.metrics{font-size:14px}section{padding:25px 0}.row{gap:5px 13px}nav{gap:8px 16px}table{font-size:14px}th,td{padding:8px 3px}.value{font-size:34px}}
+#external h1{max-width:860px}
+#external .grid{grid-template-columns:minmax(0,1fr) minmax(0,1.16fr);gap:24px 5%}
+#external .metrics{margin:14px 0 9px;padding:13px 0}
+#external .metrics b{font:500 30px/1.1 Georgia,serif}
+#external .row{align-items:baseline}
+#external .bars{margin-top:4px;display:grid;gap:12px}
+#external .method{font-size:15px;display:grid;gap:5px;font-variant-numeric:tabular-nums}
+#external .track{height:11px;background:#e1ded2;border-radius:2px}
+#external .track i{display:block;height:100%;background:#96a399;border-radius:2px}
+#external .selected .track i{background:var(--green)}
+#external .selected .row{font-weight:bold;color:var(--green)}
+#external .output{font-size:16px}
+#external .budgetLabels{display:flex;justify-content:space-between;font-size:13px;color:var(--dim);margin-inline:8px}
+#external .budgetLabels span{display:flex;justify-content:center;width:0}
+#external .budgetLabels span:last-child{justify-content:flex-end;position:relative;left:8px}
+#external .budgetLabels span.active{color:var(--green);font-weight:750;text-decoration:underline;text-underline-offset:3px}
+#external .cap{padding-top:16px;border-top:1px solid var(--line)}
+#external .cap p{margin-top:8px}
+#external .cap .value{white-space:nowrap}
+#external details p{font-size:16px}
+@media(max-width:720px){ #external .grid{grid-template-columns:minmax(0,1fr)}}
 </style>
 <main>
-<header><div class="brand">Repro<span>Check</span></div><nav aria-label="Разделы"><a href="#proof">Файлы</a><a href="#scoring">Оценки</a><a href="#policies">Правила</a><a href="#review">Разбор</a><a href="#replica">Проверка</a><a href="#gaps">Пропуски</a><a href="#study">Итоги</a></nav></header>
+<header><div class="brand">Repro<span>Check</span></div><nav aria-label="Разделы"><a href="#external">MMLU</a><a href="#boolq">BoolQ</a><a href="#proof">Файлы</a><a href="#scoring">Оценки</a><a href="#policies">Правила</a><a href="#review">Разбор</a><a href="#replica">Проверка</a><a href="#gaps">Пропуски</a></nav></header>
 <noscript>Для расчётов в этом файле нужен JavaScript. Отчёт без скриптов доступен в boolq/review.html.</noscript>
+<section id="external">
+<div class="over">MMLU &nbsp; · &nbsp; 57 предметов &nbsp; / &nbsp; Внешняя разметка</div>
+<h1>Может ли частичная проверка ухудшить результат?</h1>
+<p>Из 5 653 заданий эксперты MMLU-Redux отметили <b>106 неверных ключей</b>. Мы сравнили 42 модели в 861 паре. Выберите, сколько заданий проверить и как их отобрать. Если эксперты указали на неверный ключ, исключаем задание для всех моделей.</p>
+<div class="grid">
+<div class="panel">
+<div class="row"><label for="auditBudget">Доля заданий для проверки</label><output class="big" id="auditPercent" for="auditBudget"></output></div>
+<input id="auditBudget" type="range" min="0" max="7" step="1" value="3">
+<div class="budgetLabels" aria-hidden="true"><span>0</span><span>1%</span><span>2%</span><span>5%</span><span>10%</span><span>20%</span><span>50%</span><span>100%</span></div>
+<label for="auditMethod" style="margin-top:17px">Как выбрать задания</label>
+<select id="auditMethod">
+<option value="impact">Согласие и влияние на сравнения</option>
+<option value="consensus">Только согласие моделей</option>
+<option value="influence">Только влияние на сравнения</option>
+<option value="discordance">Число разногласий в оценках</option>
+</select>
+<p id="auditHow"></p>
+<div class="metrics"><div><small>Проверено заданий</small><b id="auditReviewed"></b></div><div><small>Неверных ключей</small><b id="auditFound"></b></div></div>
+<div id="auditVerdict" class="output" aria-live="polite"></div>
+</div>
+<div class="panel">
+<label for="auditMetric">Сравнить способы отбора</label>
+<select id="auditMetric"><option value="gap_error">Суммарная ошибка разниц баллов</option><option value="hits">Найдено неверных ключей</option><option value="captured_events">Затронутые сравнения по заданиям</option></select>
+<small id="auditMeaning"></small>
+<div id="auditBars" class="bars"></div>
+<p id="auditBase" class="output"></p>
+</div>
+</div>
+<div class="cap">
+<h3>Какие выводы уже устойчивы?</h3>
+<p>Задайте верхнюю границу числа заданий, которые ещё придётся исключить. Счётчик покажет, сколько решений теста сохранятся при любом таком выборе из непроверенных заданий.</p>
+<div class="grid">
+<div><div class="row"><label for="auditCap">Ещё исключить не более</label><output for="auditCap" class="big" id="capNumber"></output></div>
+<input id="auditCap" type="range" min="0" max="106" step="1" value="10">
+<button id="actualCap" class="secondary">Взять остаток по разметке</button></div>
+<div aria-live="polite"><div class="value ink" id="auditStable"></div><p id="auditLimit"></p></div>
+</div>
+</div>
+<details><summary>Почему можно найти больше ошибок и получить худшую оценку</summary>
+<p>Если две модели одинаково справились с заданием, его исключение не изменит разницу их баллов. Ошибки на разных вопросах могут компенсировать друг друга. Исправив только одну из них, можно отдалиться от результата полной проверки.</p>
+<p>При проверке 283 заданий комбинированный метод превзошёл отбор по согласию на двух заранее выбранных показателях. Суммарная ошибка разниц составила 2 976 против 3 097. Без проверки она была ниже — 2 838. Из 32 случайных порядков только два дали большую ошибку, чем комбинированный метод.</p>
+<p>Метод выбирает вопросы по исходным данным. В голосовании участвуют десять лучших по исходным баллам моделей из 37 ранних запусков. Другие 42 модели сравниваются между собой. Все они решали одни и те же вопросы. Связанные модели могут ошибаться вместе.</p></details>
+<details><summary>Что меняется при замене ключа вместо исключения вопроса</summary>
+<p>У AI21 Jamba Instruct и GPT-3.5 Turbo 0125 исходное p равно 0,05565. Если исключить 106 отмеченных заданий, получится 0,04313. При замене каждого отмеченного ключа любым другим диапазон p составляет 0,00676–0,15709. Если дополнительно учесть предложенные разметчиками варианты по правилам исследования, диапазон сужается до 0,01460–0,03393.</p>
+<p>Это отдельный точный двусторонний тест Мак-Немара при пороге 0,05. После поправки Холма по всем 861 парам исходная разница и разница после исключения остаются незначимыми. Три решения меняются при полном исключении 106 заданий и без поправки, и с ней. В каждом режиме это разные пары. Лидер не сменился ни в одной.</p>
+<p>Разбор предложенных ответов зависит от принятой интерпретации. Без неё ни одна из 861 пар не вынуждена изменить решение при всех заменах. Полная проверка здесь означает применение правила к опубликованным меткам, которые тоже могут содержать ошибки.</p></details>
+<p style="margin-top:18px"><small><a href="source/benchmarks/key_audit/README.md">Метод и пересчёт</a> · <a href="https://crfm.stanford.edu/helm/mmlu/">Stanford HELM</a> · <a href="https://huggingface.co/datasets/edinburgh-dawg/mmlu-redux-2.0">MMLU-Redux 2.0</a> · <a href="#study">Другие эксперименты</a></small></p>
+</section>
 <section id="boolq">
 <div class="over">01 &nbsp; / &nbsp; BoolQ &nbsp; · &nbsp; 1 000 вопросов</div>
-<h1>Что доказывают пять общих ошибок?</h1>
+<h2>Что доказывают пять общих ошибок?</h2>
 <p>Две модели отвечали на одни и те же вопросы. Llama 3.3 получила <b>894</b> правильных ответа, o1-mini — <b>863</b>. Хватит ли этих чисел, чтобы признать разницу статистически значимой?</p>
 <div class="grid">
 <div class="panel">
@@ -274,7 +343,7 @@ th:first-child,td:first-child{text-align:left;padding-left:0}
 </details>
 </section>
 <footer>
-<p>ReproCheck 0.32.0 · Локальный проверяющий модуль. Примеры выбраны после анализа. Авторы источников предоставили данные, сравнения выполнил ReproCheck.</p>
+<p>ReproCheck 0.33.0 · Локальный проверяющий модуль. Примеры выбраны после анализа. Авторы источников предоставили данные, сравнения выполнил ReproCheck.</p>
 <p><a href="https://huggingface.co/datasets/madesai/what-ai-benchmarks-actually-measure/tree/312b2fc765628cadbdc6117afee77f76803f2ba1">Desai и соавторы</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · <a href="https://www.timeseriesclassification.com/HC2.php">HIVE-COTE 2.0</a> · <a href="README-RU.md">Инструкция</a></p>
 </footer>
 </main>
@@ -282,4 +351,5 @@ th:first-child,td:first-child{text-align:left;padding-left:0}
 <script id="evidence" type="application/octet-stream">{{ encoded }}</script>
 <script>{{ logic | safe }}</script>
 <script>{{ review | safe }}</script>
+<script>{{ external | safe }}</script>
 </html>

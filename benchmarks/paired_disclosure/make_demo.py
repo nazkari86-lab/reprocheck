@@ -88,6 +88,41 @@ def joint_evidence():
     return data
 
 
+def external_evidence():
+    results = ROOT.parent / "key_audit/results"
+    summary = json.loads((results / "summary.json").read_text())
+    random = json.loads((results / "random.json").read_text())
+    stability = json.loads((results / "stability.json").read_text())
+    primary = summary["drop"]["methods"]
+    assert len(random) == 32 and summary["pairs"] == 861
+    assert primary["impact"][3]["gap_error"] == 2976
+    controls = [
+        {
+            key: sum(row[i][key] for row in random) / len(random)
+            for key in ("hits", "gap_error", "captured_events")
+        }
+        for i in range(len(summary["percent"]))
+    ]
+    protected = {}
+    for name, series in stability.items():
+        protected[name] = []
+        for entry in series:
+            histogram = entry["minimum_exclusions"]
+            running = summary["pairs"]
+            values = []
+            for limit in range(107):
+                running -= histogram.get(str(limit), 0)
+                values.append(running)
+            assert values[entry["remaining"]] == entry["protected_at_actual_count"]
+            protected[name].append(values)
+    return {
+        "percent": summary["percent"],
+        "primary": primary,
+        "random": controls,
+        "protected": protected,
+    }
+
+
 def write(output: Path):
     demo = output / "boolq"
     anchor, witness = [
@@ -139,6 +174,7 @@ def write(output: Path):
             "missing": missing,
             "scoring": scoring_examples(),
             "joint": joint_evidence(),
+            "external": external_evidence(),
             "matched": [
                 [
                     c["item"],
@@ -158,6 +194,7 @@ def write(output: Path):
         verifier=(reader / "check.js").read_text(),
         logic=(reader / "demo.js").read_text(),
         review=(reader / "review.js").read_text(),
+        external=(reader / "external.js").read_text(),
         digest=anchor["certificate_sha256"],
     )
     (output / "OPEN.html").write_text(html, encoding="utf-8")
