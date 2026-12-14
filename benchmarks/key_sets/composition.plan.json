@@ -1,0 +1,6 @@
+{
+  "sequence": "Follow-up motivated by preparing a limited distribution. All individual certificate results were known, intersections not computed. This is a release-specific diagnostic.",
+  "question": "Do two or more public views about the same underlying labels reveal more than either view in isolation?",
+  "selection": "All nonempty subsets of the top-five methods in each of the six panels. Use exactly the archived alternatives, no optimization after observing intersections.",
+  "outputs": "How many complete keys satisfy all published alternatives? How many edited answers become logically determined? Count the minimum number of releases to reach one remaining key, if possible. Separately report joint + linked under every panel. Require true reference membership in each. Intersections here assume no other public sources or side information. Every exposed reference is already public or reconstructed from public data. This is not a deployed privacy test."
+}
