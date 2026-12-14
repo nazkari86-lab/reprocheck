@@ -9,6 +9,27 @@ It checks the individual scores, examines the split and the notebook, and can
 certify a paired comparison without releasing the entire prediction table.
 Uploaded code is inspected statically.
 
+## Can a judge certify more results without losing any earlier confirmations?
+
+Version 0.51.0 computes the best expected confirmation rate under uniform
+binary keys, with an exact upper bound even for rules using private coins.
+The preserving policy keeps every confirmation from the deterministic
+rule at the selected prior width. The unrestricted policy can trade them
+away. An optimum under fair keys can lose coverage on real predictions.
+
+```sh
+reprocheck order-gap --panel examples/gap.json --private-coin preserve
+reprocheck order-gap --panel examples/gap.json --private-coin unrestricted --prior-denominator 6
+```
+
+These commands plan without labels. For one experimental release add
+`--release examples/gap-key.json`. Keep the draw private. Never reroll,
+publish both results, or give the reader a seed. The odds calculation covers
+the bit under the stated independent prior model. No authentication of
+the sampling is provided. The pinned verifier below still checks only its
+original deterministic policy. See the [exact bounds, separated TabRepo
+inputs and failed transfer target](benchmarks/private_coin/README.md).
+
 ## Did the judge apply the rule, even when declining to certify?
 
 Version 0.50.0 adds a pinned check for the default single-bit policy below.
