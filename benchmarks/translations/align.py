@@ -5,17 +5,18 @@ from collections import Counter
 import json
 from pathlib import Path
 
-from fetch import HERE, KEYS, LANGS, MODELS, PROTOCOL, SUBJECTS, encode, need, pin, raw_file, sha
+from fetch import HERE, KEYS, LANGS, MODELS, design, encode, need, pin, raw_file, sha
 
 LETTERS = "ABCDEFGHIJ"
 
 
-def align(folder, record):
-    files = json.loads((HERE / "files.json").read_bytes())
-    need(sha(PROTOCOL.read_bytes()) == files["protocol"], "changed design")
+def align(folder, record, transfer=False):
+    suffix, plan, subjects = design(transfer)
+    files = json.loads((HERE / (suffix + "files.json")).read_bytes())
+    need(sha(plan.read_bytes()) == files["protocol"], "changed design")
     rows = {}
     report = {}
-    for subject in SUBJECTS:
+    for subject in subjects:
         reference = None
         traces = {}
         for lang, i in KEYS:
@@ -118,13 +119,14 @@ def align(folder, record):
         "metrics",
         len(report),
     )
-    pin("panels", rows, record)
-    pin("alignment", report, record)
+    pin(suffix + "panels", rows, record)
+    pin(suffix + "alignment", report, record)
 
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("folder", type=Path)
     ap.add_argument("--record", action="store_true")
+    ap.add_argument("--transfer", action="store_true")
     args = ap.parse_args()
-    align(args.folder, args.record)
+    align(args.folder, args.record, args.transfer)

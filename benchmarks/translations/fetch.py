@@ -91,7 +91,7 @@ def prefix(lang, i):
     return f"mmlu_prox_{lang}/{MODELS[i]}"
 
 
-def list_files(key, folder):
+def list_files(key, folder, subjects):
     lang, i = key
     path = folder / f"{lang}-{i}.json.gz"
     base = prefix(lang, i)
@@ -103,7 +103,7 @@ def list_files(key, folder):
         write(path, raw)
     items = json.loads(raw)
     result = {}
-    for subject in [*SUBJECTS, "results"]:
+    for subject in [*subjects, "results"]:
         tag = "results_" if subject == "results" else f"samples_mmlu_prox_{lang}_{subject}_"
         matches = [x for x in items if x["path"].startswith(base + "/" + tag)]
         need(len(matches) == 1, "non-unique slot " + base + " " + subject)
@@ -141,7 +141,15 @@ def raw_file(folder, name, meta):
     return raw
 
 
-def run(folder, record):
+def design(transfer):
+    if transfer:
+        plan = HERE / "format_protocol.json"
+        return "transfer_", plan, json.loads(plan.read_bytes())["new_subjects"]
+    return "", PROTOCOL, SUBJECTS
+
+
+def run(folder, record, transfer=False):
+    suffix, plan, subjects = design(transfer)
     need(SPEC["source"] == REPO and SPEC["revision"] == REV, "archive")
     folder.mkdir(exist_ok=True, parents=True)
 
@@ -161,23 +169,24 @@ def run(folder, record):
     with ThreadPoolExecutor(max_workers=4) as pool:
         files = {
             k: v
-            for result in pool.map(lambda k: list_files(k, folder), KEYS)
+            for result in pool.map(lambda k: list_files(k, folder, subjects), KEYS)
             for k, v in result.items()
         }
         total = sum(x["size"] for x in files.values())
         print(len(files), "objects", total, "bytes", flush=True)
-        need(len(files) == 120 and total <= 1300000000, "size budget")
+        need(len(files) == len(KEYS) * (1 + len(subjects)) and total <= 1300000000, "size budget")
         receipts = {}
         for j, (k, v) in enumerate(pool.map(fetch, files.items()), 1):
             receipts[k] = v
             if j % 10 == 0:
                 print("verified", j, flush=True)
-    pin("files", dict(protocol=sha(PROTOCOL.read_bytes()), objects=receipts), record)
+    pin(suffix + "files", dict(protocol=sha(plan.read_bytes()), objects=receipts), record)
 
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("folder", type=Path)
     ap.add_argument("--record", action="store_true")
+    ap.add_argument("--transfer", action="store_true")
     args = ap.parse_args()
-    run(args.folder, args.record)
+    run(args.folder, args.record, args.transfer)

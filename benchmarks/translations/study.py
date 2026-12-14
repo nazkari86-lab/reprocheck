@@ -13,7 +13,7 @@ def views(panels):
     for k in [*SUBJECTS, "all"]:
         items = [r for s in SUBJECTS if k in (s, "all") for r in panels[s]["items"]]
         for missing in ["none", *LANGS]:
-            cols = [i for i, l in enumerate(LANGS) if l != missing]
+            cols = [i for i, language in enumerate(LANGS) if language != missing]
             langs = [LANGS[i] for i in cols]
             data = [[idx, y, [rows[i] for i in cols]] for idx, y, rows in items]
             yield k + "/" + missing, dict(models=MODELS, languages=langs, items=data)
@@ -139,9 +139,9 @@ def main(record):
         print(
             "Without",
             [
-                (l, results[k + "/" + l]["top"])
-                for l in LANGS
-                if results[k + "/" + l]["top"] != base["top"]
+                (language, results[k + "/" + language]["top"])
+                for language in LANGS
+                if results[k + "/" + language]["top"] != base["top"]
             ],
         )
     pin("results", results, record)
