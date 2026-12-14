@@ -1,0 +1,73 @@
+<section id="translations" aria-labelledby="trHeading">
+  <div class="trLabel">ReproCheck &nbsp; / &nbsp; Аудит рейтинга &nbsp; · &nbsp; <span style="white-space:nowrap">MMLU-ProX</span></div>
+  <h2 id="trHeading">Один вопрос на шести языках</h2>
+  <p class="trLead">Модели уже ответили. Может ли смениться победитель, если иначе прочитать букву ответа? Сравните два способа подсчёта на одних и тех же текстах.</p>
+  <div class="trGrid">
+    <div>
+      <label for="trSubject">Набор вопросов</label>
+      <select id="trSubject">
+        <optgroup label="Основная проверка">
+          <option value="economics">Экономика</option><option value="computer_science">Информатика</option>
+          <option value="philosophy">Философия</option><option value="business">Бизнес</option>
+          <option value="primary">Все четыре предмета</option>
+        </optgroup>
+        <optgroup label="Дополнительная проверка">
+          <option value="psychology">Психология</option><option value="other">Прочие темы</option>
+          <option value="transfer">Оба дополнительных предмета</option>
+        </optgroup>
+      </select>
+      <label for="trRule">Правило оценки или состав языков</label>
+      <select id="trRule">
+        <option value="published">Исходная оценка</option><option value="flex">Распознать дополнительные форматы</option>
+        <option value="space">Разрешить пропуски пробелов</option><option value="boundary">Отделить букву от слова</option>
+        <optgroup id="trLeave" label="Исходная оценка без одного языка">
+          <option value="en">Без английского</option><option value="ru">Без русского</option><option value="es">Без испанского</option>
+          <option value="ar">Без арабского</option><option value="zh">Без китайского</option><option value="sw">Без суахили</option>
+        </optgroup>
+      </select>
+      <button id="trTry">Изменить правило подсчёта</button>
+      <p class="trSmall" id="trSize"></p>
+    </div>
+    <div aria-live="polite">
+      <div class="trLabel" id="trState">Первое место</div>
+      <div id="trFirst">…</div>
+      <div id="trBars" aria-label="Баллы моделей"></div>
+      <p class="trSmall" id="trNote"></p>
+    </div>
+  </div>
+  <div class="trCall">
+    <b id="trResult"></b>
+    <p>В экономике более гибкое правило вывело Phi-4 из ничьей. На двух дополнительных предметах оно не изменило ни одного из 12 парных сравнений.</p>
+  </div>
+  <div class="trActions"><button id="trCase">Разобрать 5 общих и 24 локальные правки</button><button id="trExtra">Проверить на новых предметах</button></div>
+  <details id="trAudit">
+    <summary>Сколько исправлений изменят результат пары?</summary>
+    <p>Исправление общего ключа меняет правильную букву во всех языках вопроса. Локальная правка меняет её только в одном переводе. Такие правки можно совмещать. Ниже разобран гипотетический сценарий.</p>
+    <div class="trGrid">
+      <div>
+        <label for="trPair">Пара моделей</label><select id="trPair"></select>
+        <label for="trRate">Допустимые локальные правки</label>
+        <select id="trRate"><option value="0">Без локальных правок</option><option value="1" selected>До 1 % переводов</option><option value="2">До 2 % переводов</option></select>
+        <p class="trSmall" id="trBudget"></p>
+      </div>
+      <div><b id="trBound"></b><p id="trExplain"></p><p class="trSmall" id="trAlternative"></p></div>
+    </div>
+    <div class="trTimeline">
+      <label for="trMove">Применить правки по шагам</label>
+      <input id="trMove" type="range" min="0" max="1" value="0">
+      <div aria-live="polite"><b id="trDiff"></b><p id="trStep"></p></div>
+      <div class="trActions"><button id="trNext">Следующий шаг</button><button id="trEnd">Применить все</button><button id="trBack">Сбросить правки</button></div>
+    </div>
+    <p class="trSmall">В 14 из 24 основных сравнений общий ключ потребовал больше исправлений, чем отдельные ключи для каждого языка. При лимите 1 % на общие и 1 % на локальные правки вывод изменился в одном сравнении.</p>
+  </details>
+  <details id="trMethods">
+    <summary>Как устроена проверка и где её предел</summary>
+    <p>В основной части 2 542 вопроса, в дополнительной ещё 1 722. Английский, русский, испанский, арабский, китайский и суахили дают шесть версий каждого вопроса. Языки сопоставлены по идентификаторам и букве ключа. Смысловое равенство переводов отдельно не проверялось.</p>
+    <p>Исходное правило ищет в тексте конкретную фразу на языке задания и следующую за ней букву. Например, для русского это «Ответ - (A)». Дополнительный вариант оставляет все принятые буквы и проверяет только пропуски. Он допускает другую пунктуацию, отдельную букву в последней строке или запись в математической рамке. При противоречии вариантов ответ остаётся незасчитанным.</p>
+    <p>Такой пересчёт показывает зависимость от формата. Он не устанавливает, что модель имела в виду. Сценарий исключения языка доступен для четырёх основных предметов. Модели повторно не запускались.</p>
+    <p>Сравниваются Aya Expanse 8B, Gemma 3 4B IT, Llama 3.1 8B Instruct и Phi-4 mini instruct. У моделей разные способы оформления ответа. Новый вариант подсчёта заранее определён для всех четырёх.</p>
+    <p>Источник данных — gililior/mmlu-prox-eval-predictions, лицензия CC BY 4.0. Показаны вычисления ReproCheck по публичным данным. Загружаемый JSON содержит открытые прогнозы и ключ. Полный аудит проверит каждого соперника лидера.</p>
+    <button id="trSave">Скачать таблицу для ReproCheck</button>
+    <code id="trCmd"></code><p id="trStatus" role="status" class="trSmall"></p>
+  </details>
+</section>

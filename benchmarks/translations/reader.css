@@ -1,0 +1,37 @@
+#translations{--trPine:#155e4b;--trClay:#a2331b;padding:30px 0 22px;color:#142720;border-bottom:1px solid #142720;font:17px/1.47 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;font-variant-numeric:tabular-nums}
+#translations h2{font:500 clamp(35px,4.9vw,58px)/1.06 Georgia,serif;letter-spacing:-.037em;margin:12px 0 16px;text-wrap:balance}
+#translations p{max-width:81ch;margin:10px 0 0;overflow-wrap:anywhere}
+#translations .trLead{font-size:clamp(17px,2vw,20px);max-width:75ch}
+#translations .trLabel{font-size:13px;text-transform:uppercase;letter-spacing:.08em;font-weight:700;color:var(--trClay)}
+#translations .trGrid{display:grid;grid-template-columns:1fr 1.12fr;gap:19px 5%;margin:22px 0 14px}
+#translations .trGrid>div{min-width:0;border-top:2px solid #142720;padding-top:13px}
+#translations label{display:block;font-size:15px;font-weight:650}
+#translations select,#translations input{display:block;width:100%;margin:7px 0 15px;min-width:0;font:inherit;font-size:16px;accent-color:var(--trPine)}
+#translations select{padding:10px 7px;border:1px solid #52635a;color:inherit;background:#fffef9;border-radius:5px}
+#translations input{height:26px}
+#translations .trSmall{font-size:15px;color:#42574c}
+#translations button{font:600 15px/1.32 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;cursor:pointer;background:var(--trPine);border:1px solid var(--trPine);color:#fff;padding:10px 14px;border-radius:5px;max-width:100%}
+#translations button:hover{background:#142720}
+#translations button:disabled{opacity:.55;cursor:default}
+#translations :focus-visible{outline:3px solid var(--trClay);outline-offset:3px}
+#trFirst{font:500 clamp(32px,3.6vw,45px)/1.06 Georgia,serif;letter-spacing:-.032em;color:var(--trPine);margin:6px 0 16px}
+#translations .trBar{display:grid;grid-template-columns:104px 1fr 48px;align-items:center;gap:8px;line-height:2;font-size:15px}
+#translations .trBar b{text-align:right}
+#translations .trBar div{background:#dddfd5;height:11px;border-radius:2px}
+#translations .trBar i{display:block;background:#799187;height:100%;border-radius:2px}
+#translations .trTop i{background:var(--trPine)}
+#translations .trTop{font-weight:700}
+#translations .trCall{background:#e1ebdf;padding:13px 17px;border-left:4px solid var(--trPine);margin:18px 0 16px}
+#translations .trCall p{max-width:none;margin-top:5px}
+#translations .trActions{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 20px}
+#translations .trActions button+button{background:transparent;color:var(--trPine)}
+#translations .trActions button+button:hover{color:white;background:var(--trPine)}
+#translations details{margin:0;border-top:1px solid #abb5a8;padding:14px 0}
+#translations summary{font-weight:650;cursor:pointer;color:var(--trPine)}
+#translations .trTimeline{background:#fffdf6;padding:14px 18px;border:1px solid #c3c8bb;border-radius:6px}
+#translations .trTimeline .trActions{margin-bottom:0}
+#trDiff{color:#8e331e}
+#trSave{margin:15px 0 10px}
+#trCmd{display:block;overflow-wrap:anywhere;white-space:normal;font-size:14px}
+@media(max-width:770px){#translations{font-size:16px;padding-top:22px}#translations .trGrid{grid-template-columns:1fr}#translations select{font-size:14px}#translations .trBar{grid-template-columns:93px 1fr 42px;font-size:14px}#translations .trActions button{font-size:14px}#translations .trCall{padding:12px}}
+@media(max-width:360px){#translations select{font-size:13px}}
