@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "source": "madesai/what-ai-benchmarks-actually-measure",
+  "revision": "312b2fc765628cadbdc6117afee77f76803f2ba1",
+  "benchmarks": [
+    "boolq",
+    "gsm8k",
+    "hellaswag",
+    "imdb",
+    "lsat",
+    "mmlu",
+    "openbook_qa",
+    "truthful_qa"
+  ],
+  "license": "CC-BY-4.0",
+  "selection": "Use every unordered pair of different model columns with complete binary item scores on the same unique item IDs in each named score matrix. Preserve counts and reasons for all exclusions. Check the separate model_scores table for agreement wherever it has a same-name unambiguous scalar. Report deviations without adjusting the numbers. No sampling by performance.",
+  "assumptions": "The full paired decisions are arithmetic references, conditional on these items. Comparisons share models and tasks. Test decisions are descriptive targets, not discoveries about relative model quality.",
+  "question": "Given trusted exact success totals and sample size, how many committed paired outcomes must a reviewer inspect to force the same exact two-sided McNemar decision as the complete data?",
+  "alpha": "0.05",
+  "rule": "Reject at p <= alpha using twice the smaller binomial tail capped at one, p=1 on zero discordance. Use all rows to resolve the actual decision. Independently cross-check with scipy.stats.binomtest.",
+  "conditions": [
+    "exact margins alone",
+    "full table",
+    "minimum number of individual paired outcomes selected by a holder with all scores",
+    "first decisive prefix of a model-independent SHA256 item permutation for each of 8 seeds"
+  ],
+  "permutation": "Sort by SHA256 of UTF8 JSON [benchmark,seed,item_id] with compact separators, ensure_ascii=True, seeds 0 through 7. Break ties by item ID.",
+  "primary": "For pairs whose decision is ambiguous under exact margins, compare required fractions of rows for the shortest certificate and the average over seeded prefixes. Report the unweighted mean of within-task mean differences for tasks with ambiguous cases. Hypothesis: gain >= 0.25 of the test size, with zero wrong certified decisions or minimality violations.",
+  "secondary": "Count marginal decisions, ambiguous pairs in each direction, all pair costs and failures. Show sensitivity at alpha=0.01. Keep the information model explicit. One trusted additional joint count also suffices when available.",
+  "checks": [
+    "Brute force all small binary tables and openings through N=12, alpha=0.05 and 0.01",
+    "Audit every case against the full paired decision and verify that one fewer row fails for each nonempty minimal witness.",
+    "Test membership and tampering on an authenticated example. Performance denominators describe pairs, not independent trials."
+  ]
+}
