@@ -9,6 +9,24 @@ It checks the individual scores, examines the split and the notebook, and can
 certify a paired comparison without releasing the entire prediction table.
 Uploaded code is inspected statically.
 
+## Can two releases contain the same predictions?
+
+Version 0.38.0 checks provenance before score sensitivity. It can recover a
+candidate correspondence without row IDs, column names or label dictionaries.
+An independent verifier checks every cell against both input files. A match
+means equal partitions up to permutations and per-model code changes. It does
+not identify the underlying images or establish the meaning of a label.
+
+```sh
+reprocheck table-match --left examples/match-left.csv --right examples/match-right.csv --proof witness.json
+reprocheck table-verify --left examples/match-left.csv --right examples/match-right.csv --proof witness.json
+```
+
+Use a new proof path. Inspect the JSON status. A successful search command
+can report `distinct` or `unresolved` and leave no proof. See the
+[external release audit](benchmarks/codebook/README.md) for the protocol,
+controls, interpretation and input limits.
+
 ## Are the model and reference using the same class codes?
 
 Version 0.37.0 checks the code dictionaries before asking which comparisons
@@ -167,7 +185,7 @@ The publisher uses all rows. The reviewer verifies a short proof against a
 separately trusted commitment. The authors of the dataset supplied scores.
 This comparison is our illustration.
 
-From an installed 0.37.0 build, run `reprocheck serve` and open
+From an installed 0.38.0 build, run `reprocheck serve` and open
 [the interactive BoolQ example](http://127.0.0.1:8000/compare/demo).
 The repository also includes the [source and attribution](src/reprocheck/demo_data/paired-boolq-LICENSE.md).
 
@@ -248,7 +266,7 @@ no external ML performance claim yet.
 ## Quick start
 
 To use the comparison features, install the local source checkout with
-`python3 -m pip install -e .` or use the 0.37.0 wheel in the research package.
+`python3 -m pip install -e .` or use the 0.38.0 wheel in the research package.
 The earlier published 0.28.0 release below supports the original audit demo.
 
 ```bash

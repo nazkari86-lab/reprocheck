@@ -64,6 +64,13 @@ def build_parser() -> argparse.ArgumentParser:
     )
     codes.add_argument("--rows", type=Path, required=True)
     codes.add_argument("--classes", type=int, required=True)
+    for name, help_text in (
+        ("table-match", "find a correspondence between prediction matrices"),
+        ("table-verify", "verify a correspondence against both original files"),
+    ):
+        table_parser = subparsers.add_parser(name, help=help_text)
+        for option in ("--left", "--right", "--proof"):
+            table_parser.add_argument(option, type=Path, required=True)
     rescore = subparsers.add_parser(
         "review-rescore", help="certify a pair under revised label sets"
     )
@@ -482,6 +489,8 @@ def main(argv: list[str] | None = None) -> int:
         "grade-audit",
         "key-bounds",
         "class-audit",
+        "table-match",
+        "table-verify",
         "review-rescore",
         "review-draw",
         "review-check",
@@ -494,7 +503,13 @@ def main(argv: list[str] | None = None) -> int:
         from .paired_certificate import audit_inputs, load_outcomes, summarize, verify, write_bundle
 
         try:
-            if args.command == "class-audit":
+            if args.command in ("table-match", "table-verify"):
+                from .table_match import compare_csv
+
+                result = compare_csv(
+                    args.left, args.right, args.proof, checking=args.command == "table-verify"
+                )
+            elif args.command == "class-audit":
                 from .class_audit import audit_csv
 
                 result = audit_csv(args.rows, args.classes)
