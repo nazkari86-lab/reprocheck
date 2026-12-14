@@ -1,0 +1,66 @@
+{
+  "version": 1,
+  "trial": "External-transfer test on ILSVRC-2012 validation, 50000 images. Fixed procedure before loading any of these files. Public upstream documentation, examples of the CSV schema, file sizes, repository listings and Git blob identifiers seen. No independently managed blinding or public timestamp. Prior CIFAR study used the same DS3Lab provider on a different dataset.",
+  "sources": {
+    "oracle.npy": {
+      "url": "https://raw.githubusercontent.com/DS3Lab/online-active-model-selection/b56c7386e240f220600b3e1559b47993c8632c91/resources/datasets/imagenet/oracle.npy",
+      "bytes": 400128,
+      "git_blob": "fba1fa60281717f7d73d6590f575fcac77370515"
+    },
+    "predictions.npy": {
+      "url": "https://raw.githubusercontent.com/DS3Lab/online-active-model-selection/b56c7386e240f220600b3e1559b47993c8632c91/resources/datasets/imagenet/predictions.npy",
+      "bytes": 40800128,
+      "git_blob": "aebbee04406da5e17cae4a2d257af181be38912b"
+    },
+    "DINO.csv": {
+      "url": "https://raw.githubusercontent.com/facebookresearch/imagenetx/df7fd54e8379f916b8fca793069a011ead0164bb/model_predictions/base/DINO.csv",
+      "bytes": 2381387,
+      "git_blob": "828890cab8b8efe6b9f1d90824d73aca87376ad2"
+    },
+    "ResNet50.csv": {
+      "url": "https://raw.githubusercontent.com/facebookresearch/imagenetx/df7fd54e8379f916b8fca793069a011ead0164bb/model_predictions/base/ResNet50.csv",
+      "bytes": 2381983,
+      "git_blob": "4815ea899b5d9430ab2c91ffc9b16b3325d0e306"
+    },
+    "SimCLR.csv": {
+      "url": "https://raw.githubusercontent.com/facebookresearch/imagenetx/df7fd54e8379f916b8fca793069a011ead0164bb/model_predictions/base/SimCLR.csv",
+      "bytes": 2358863,
+      "git_blob": "3aa972e016f09be2067e89d784d758e55cc7baa4"
+    },
+    "ViT.csv": {
+      "url": "https://raw.githubusercontent.com/facebookresearch/imagenetx/df7fd54e8379f916b8fca793069a011ead0164bb/model_predictions/base/ViT.csv",
+      "bytes": 2382599,
+      "git_blob": "67b047c09eaff301481aba61c9744c76e45918fd"
+    },
+    "imagenet_2012_validation_synset_labels.txt": {
+      "url": "https://raw.githubusercontent.com/tensorflow/models/f87a58cd96d45de73c9a8330a06b2ab56749a7fa/research/slim/datasets/imagenet_2012_validation_synset_labels.txt",
+      "bytes": 500000,
+      "git_blob": "0fc3467857e94859b933e805e54571a8d8eb459f"
+    },
+    "imagenet_lsvrc_2015_synsets.txt": {
+      "url": "https://raw.githubusercontent.com/tensorflow/models/f87a58cd96d45de73c9a8330a06b2ab56749a7fa/research/slim/datasets/imagenet_lsvrc_2015_synsets.txt",
+      "bytes": 10000,
+      "git_blob": "88aa58f966b3c4b7264a52bb71dcb25e856f6c1f"
+    },
+    "real.json": {
+      "url": "https://raw.githubusercontent.com/google-research/reassessed-imagenet/bcd006fe12e929f055e0ec7fe39dbf4d64a6881a/real.json",
+      "bytes": 388478,
+      "git_blob": "2818c1f2f6113756498b40de12de3fafd05b7c05"
+    }
+  },
+  "identity": [
+    "Build 0-based original classes by indexing TensorFlow validation synsets in sorted 1000-synset vocabulary. Require 50 rows/class. Join the four ImageNet-X files by explicit full validation file names without any use of ReaL data. Require exact coverage and valid 0..999 predictions.",
+    "DS3Lab oracle must match either filename order or stable sort by original class then filename in its entirety, no fitting or permutation search. Predictions must be 50000 by 102, 0-based classes. No DS3Lab item IDs assumed. For an empirical gate require class-centered Pearson correlation of per-image fraction correct (DS3Lab vs four named models) >0.45 and greater than all 19 within-class random reorders by at least 0.40. RandomState(20271214) produces 19 consecutive permutations by shuffling each class separately, ascending class and original file order. Report whether any single prediction column matches a named system exactly. Passing this check supports but cannot prove the mapping. Always label DS3Lab results conditional. If it fails, report no primary result, no alternate DS3 ordering. Keep only the four named systems with six pairs descriptive.",
+    "Require a committed ranking hash and source checks before acquiring ReaL real.json. Align it in validation filename order per release documentation. Require 50000 lists of distinct 0..999 labels. Empty sets mean no labels accepted. Halt on unexplained discrepancies and record any amendments separately."
+  ],
+  "families": "Primary all 5151 unordered pairs of DS3Lab columns. Keep duplicates. Explicit-ID ImageNet-X panel of four predictors separate. Tie-break by ascending zero-based input column pair, named predictors alphabetically.",
+  "test": "Individual exact two-sided McNemar per pair, threshold .05 inclusive. No multiplicity or inferential population claim. Baseline correct iff predicted original class.",
+  "policies": {
+    "empty": "Primary, only exclude rows with an empty ReaL set. Score other rows on original label.",
+    "full": "Secondary, exclude rows with empty set, accept any ReaL label for each other row. New discordances allowed. A row with equal predictions cannot be discordant."
+  },
+  "primary": "Rank by minimum arbitrary row exclusions to flip the original decision (same as 0.35, impossible last). Use first ceil(5% of pairs). Success requires recovering >=90% of ALL changed empty-policy decisions (10*hits>=9*changed). No changes means inconclusive. Report precision, changes in both directions and missed counts. Record failure without revising the rule.",
+  "comparators": "Same budget. Use absolute p distance from .05, absolute natural log p distance from log .05 (zero from underflow last for log), absolute raw correct-count gap, input order, random expected hits. P values from SciPy binomial CDF, two-sided capped at 1. No claim of superiority unless exceeding all these deterministic comparators, report ties. For both policies also try minimum arbitrary revisions with fixed model predictions. No tuning.",
+  "revision": "Secondary ranking assumes each revised set arbitrary, independent across rows. For original discordance counts a>=b, m=a+b, k=largest significant minority count at m, D=number of unequal predictions. If rejecting, b needs k+1-b flips to prevent rejection. Else b-k flips if m>=6, else 6-a changes if D>=6, otherwise impossible. Compare changes in top 5% for both policies. Report median exact minimum number of reviewed rows per pair for the full policy, under arbitrary unreviewed sets, for all pairs and top exclusion queue. This is a hindsight certificate cost, not a review-time gain.",
+  "verification": "Use exact integer thresholds, independent SciPy check of original and revised decisions. Verify small cases of minimum certificates and revision radii exhaustively. Save primary rank order and result hashes. No redistribution of downloaded predictions, labels or images."
+}
