@@ -37,7 +37,7 @@ function compute(name) {
   const patterns = pairs.map((_,i)=>records.map(x=>x.answer[i]).join(""));
   const variable = pairs.map((_,i)=>i).filter(i=>patterns[i].includes("1") && patterns[i].includes("0"));
   const subsets=variable.reduce((a,j)=>a.concat(a.map(x=>x.concat(j))),[[]]);
-  subsets.sort((a,b)=>b.length-a.length || (a.join("")<b.join("")?-1:1));
+  subsets.sort((a,b)=>b.length-a.length || a.join("").localeCompare(b.join(""),"en"));
   const found=[];
   for(const qs of subsets) {
     const groups=new Map();
@@ -94,8 +94,8 @@ function render(reset) {
   el("Status").textContent=idx===archive?"По ответам архива":"Возможный исход · симуляция";
   el("Next").disabled=states.length===1;
   el("Original").disabled=idx===archive;
-  el("Scope").textContent=show(n)+" заданий · "+show(states.length)+" вар. публикации";
-  el("Badge").textContent=show(pairs.length-variable.length)+" известно заранее";
+  el("Scope").textContent="Заданий "+show(n)+" · Возможных исходов "+show(states.length);
+  el("Badge").textContent="Известно заранее "+show(pairs.length-variable.length);
   el("Pairs").replaceChildren(...pairs.map(([a,b],i)=>{
     const j=qs.indexOf(i),known=!variable.includes(i);
     const li=text("li","");
@@ -109,10 +109,10 @@ function render(reset) {
     return li;
   }));
   el("Fraction").textContent=variable.length?qs.length+" из "+variable.length:"—";
-  el("Summary").textContent=variable.length?"Ответы на вопросы о равенстве, которые нельзя решить по одним прогнозам.":"Все равенства и различия уже следуют из прогнозов.";
-  el("Bound").textContent="Макс. прибавка по голосам   +"+risk;
+  el("Summary").textContent=variable.length?"Столько пар с заранее неизвестным результатом можно проверить на равенство баллов.":"Все равенства и различия уже следуют из прогнозов.";
+  el("Bound").textContent="Максимум по голосам моделей   +"+risk;
   el("Size").textContent="При равных шансах   +0. Совместимых ключей   "+show(keys)+".";
-  el("Hint").textContent="«Разные» скрывает направление. Серые пары известны по прогнозам. Лимит действует на один тест и одну публикацию для двух описанных ниже способов угадывания. Повторная выдача или дополнительные сведения могут изменить результат.";
+  el("Hint").textContent="«Разные» означает, что баллы различаются, но кто впереди, неизвестно. Лимит действует на один тест и одну публикацию для двух описанных ниже способов угадывания. Повторная выдача или дополнительные сведения могут изменить результат.";
   el("Fraction").dataset.state="ok";
 }
 function change(){current=compute(pick.value);render(true);}
