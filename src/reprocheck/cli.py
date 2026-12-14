@@ -65,6 +65,13 @@ def build_parser() -> argparse.ArgumentParser:
     codes.add_argument("--rows", type=Path, required=True)
     codes.add_argument("--classes", type=int, required=True)
     for name, help_text in (
+        ("link-bounds", "certify hit differences under unknown within-block row matching"),
+        ("link-verify", "check both matching bounds without optimization"),
+    ):
+        links = subparsers.add_parser(name, help=help_text)
+        links.add_argument("--rows", type=Path, required=True)
+        links.add_argument("--proof", type=Path, required=True)
+    for name, help_text in (
         ("table-match", "find a correspondence between prediction matrices"),
         ("table-verify", "verify a correspondence against both original files"),
     ):
@@ -489,6 +496,8 @@ def main(argv: list[str] | None = None) -> int:
         "grade-audit",
         "key-bounds",
         "class-audit",
+        "link-bounds",
+        "link-verify",
         "table-match",
         "table-verify",
         "review-rescore",
@@ -503,7 +512,11 @@ def main(argv: list[str] | None = None) -> int:
         from .paired_certificate import audit_inputs, load_outcomes, summarize, verify, write_bundle
 
         try:
-            if args.command in ("table-match", "table-verify"):
+            if args.command in ("link-bounds", "link-verify"):
+                from .link_bounds import link_csv
+
+                result = link_csv(args.rows, args.proof, checking=args.command == "link-verify")
+            elif args.command in ("table-match", "table-verify"):
                 from .table_match import compare_csv
 
                 result = compare_csv(

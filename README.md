@@ -9,6 +9,25 @@ It checks the individual scores, examines the split and the notebook, and can
 certify a paired comparison without releasing the entire prediction table.
 Uploaded code is inspected statically.
 
+## Which comparisons survive missing row IDs?
+
+Version 0.39.0 certifies the smallest and largest hit difference when only
+the original class of a revised reference is known. Both predictors must
+use the same row matching. On the 102-column ModelSelector ImageNet panel
+with Google ReaL labels, 1,622 of 5,151 pairs retain a strict order under
+every within-class permutation. Subtracting separate score ranges certifies
+774. These are deterministic order guarantees conditional on the data,
+without a probability or significance interpretation.
+
+```sh
+reprocheck link-bounds --rows examples/linkage.csv --proof links.json
+reprocheck link-verify --rows examples/linkage.csv --proof links.json
+```
+
+The second command checks both attaining permutations and integer lower
+bounds without optimization. The [linkage audit](benchmarks/linkage/README.md)
+explains the input schema, exact guarantees and their limits.
+
 ## Can two releases contain the same predictions?
 
 Version 0.38.0 checks provenance before score sensitivity. It can recover a
@@ -185,7 +204,7 @@ The publisher uses all rows. The reviewer verifies a short proof against a
 separately trusted commitment. The authors of the dataset supplied scores.
 This comparison is our illustration.
 
-From an installed 0.38.0 build, run `reprocheck serve` and open
+From an installed 0.39.0 build, run `reprocheck serve` and open
 [the interactive BoolQ example](http://127.0.0.1:8000/compare/demo).
 The repository also includes the [source and attribution](src/reprocheck/demo_data/paired-boolq-LICENSE.md).
 
@@ -266,7 +285,7 @@ no external ML performance claim yet.
 ## Quick start
 
 To use the comparison features, install the local source checkout with
-`python3 -m pip install -e .` or use the 0.38.0 wheel in the research package.
+`python3 -m pip install -e .` or use the 0.39.0 wheel in the research package.
 The earlier published 0.28.0 release below supports the original audit demo.
 
 ```bash
