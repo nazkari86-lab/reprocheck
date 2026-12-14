@@ -230,6 +230,7 @@ def inspect_stop(
     release: Path | None,
     check: Path | None,
     pool: bool = False,
+    max_gain: int | None = None,
 ) -> dict:
     raw = path.read_bytes()
     require(len(raw) <= MAX_BYTES, "panel too large")
@@ -238,6 +239,11 @@ def inspect_stop(
     try:
         obj = read_object(raw, {"models", "rows"})
         rows = obj["rows"]
+        if max_gain is not None and isinstance(rows, list) and rows and isinstance(rows[0], str):
+            require(
+                len(rows) <= 32 and len(rows[0]) <= 4,
+                "gain cap supports at most 4 models and 32 rows",
+            )
         events = channel(rows)
         models = obj["models"]
         m = len(rows[0])
@@ -249,11 +255,25 @@ def inspect_stop(
             "invalid model names",
         )
         plans = policies(events, half)
-        if pool:
+        if pool or max_gain is not None:
             plans["pool"] = pooled(events, half)
         policy = "pool" if pool else "tree"
+        observer = None
+        if max_gain is not None:
+            from .hit_ceiling import Ceiling
+
+            observer = Ceiling(rows, events)
+            policy = "capped"
+            plans[policy] = observer.optimize(max_gain, half)
+            plans["fixed_capped"] = observer.fixed(max_gain, half)
         tree = plans[policy]
-        common = {"panel_sha256": digest, "rule": "half" if half else "support", "policy": policy}
+        common: dict = {
+            "panel_sha256": digest,
+            "rule": "half" if half else "support",
+            "policy": policy,
+        }
+        if observer is not None:
+            common.update(max_gain=max_gain, observer="votes-map-coupled-v1")
         if release is not None:
             key = read_object(release.read_bytes(), {"labels"})["labels"]
             require(
@@ -276,14 +296,29 @@ def inspect_stop(
                 "allowed": True,
                 "scope": "Reachable tree leaf only. Actual labels and model performance not authenticated.",
             }
+        details = {}
+        limits = {}
+        if observer is not None:
+            limits = observer.bounds(tree)
+            details = {
+                "worst_extra_hits": {p: max(observer.bounds(x).values()) for p, x in plans.items()},
+                "uniform_sensitivity": max(observer.bounds(tree, 0).values()),
+                "gain_scope": "Per panel for marginal MAP before and after release under independent smoothed votes. All keys and per-item tie choices, unchanged ties coupled. Uniform MAP is a separate diagnostic outside this limit.",
+            }
         return {
             **common,
+            **details,
             "models": models,
             "items": len(rows),
             "possible_orders": len(events),
             "policies": {p: x.summary() for p, x in plans.items()},
             "outputs": [
-                {"depth": k, "ranks": list(v), "keys": str(x[0][0])}
+                {
+                    "depth": k,
+                    "ranks": list(v),
+                    "keys": str(x[0][0]),
+                    **({"worst_extra_hits": limits[k, v]} if limits else {}),
+                }
                 for (k, v), x in sorted(tree.groups.items())
             ],
             "scope": "One release with known binary predictions. Rank equals the number of better models, clipped at depth. Equal to depth means hidden. No guarantee for auxiliary information or repeat releases.",

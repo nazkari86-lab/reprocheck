@@ -141,6 +141,11 @@ def build_parser() -> argparse.ArgumentParser:
     )
     stop.add_argument("--sha256", help="expected SHA-256 of public input bytes")
     stop.add_argument(
+        "--max-gain",
+        type=int,
+        help="pool with a worst-case cap on extra vote-MAP hits (2-4 models, 1-32 rows)",
+    )
+    stop.add_argument(
         "--half", action="store_true", help="retain at least half of each prior label probability"
     )
     action = stop.add_mutually_exclusive_group()
@@ -611,7 +616,13 @@ def main(argv: list[str] | None = None) -> int:
                 from .stopping import inspect_stop
 
                 result = inspect_stop(
-                    args.panel, args.sha256, args.half, args.release, args.check, args.pool
+                    args.panel,
+                    args.sha256,
+                    args.half,
+                    args.release,
+                    args.check,
+                    args.pool,
+                    args.max_gain,
                 )
             elif args.command == "order-plan":
                 from .release_planner import inspect_plan
