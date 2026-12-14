@@ -9,6 +9,26 @@ It checks the individual scores, examines the split and the notebook, and can
 certify a paired comparison without releasing the entire prediction table.
 Uploaded code is inspected statically.
 
+## How much can a reviewer conclude from one random sample?
+
+Version 0.34.0 freezes a score table, exclusion policy, method and review sample.
+After review it bounds how many flagged questions might remain and reports which
+paired decisions must agree with a complete review within a 5% audit risk.
+This applies jointly to all pairs, including a recomputed Holm correction.
+It assumes fixed labels and one honest draw of predetermined size.
+
+```bash
+reprocheck review-draw --scores examples/review.csv --policy "Exclude invalid keys" \
+  --budget 8 --folder outputs/draw
+# Save the printed digest separately before filling every exclude field with 0 or 1.
+reprocheck review-check --scores examples/review.csv --folder outputs/draw --sha256 "$DIGEST"
+```
+
+The [sampling experiment, proof and offline replay](benchmarks/review_risk/README.md)
+include an adverse primary result. At 5% review, splitting the risk budget
+across directions certified fewer Holm decisions on average than a single
+global bound. Results depend on review size and the exclusion rule.
+
 ## What if the answer key is disputed?
 
 The [MMLU audit](benchmarks/key_audit/README.md) matches 79 Stanford HELM
@@ -75,7 +95,7 @@ The publisher uses all rows. The reviewer verifies a short proof against a
 separately trusted commitment. The authors of the dataset supplied scores.
 This comparison is our illustration.
 
-From an installed 0.33.0 build, run `reprocheck serve` and open
+From an installed 0.34.0 build, run `reprocheck serve` and open
 [the interactive BoolQ example](http://127.0.0.1:8000/compare/demo).
 The repository also includes the [source and attribution](src/reprocheck/demo_data/paired-boolq-LICENSE.md).
 
@@ -156,7 +176,7 @@ no external ML performance claim yet.
 ## Quick start
 
 To use the comparison features, install the local source checkout with
-`python3 -m pip install -e .` or use the 0.33.0 wheel in the research package.
+`python3 -m pip install -e .` or use the 0.34.0 wheel in the research package.
 The earlier published 0.28.0 release below supports the original audit demo.
 
 ```bash

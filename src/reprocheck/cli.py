@@ -57,6 +57,17 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--version", action="version", version=f"%(prog)s {__version__}")
     subparsers = parser.add_subparsers(dest="command", required=True)
 
+    draw = subparsers.add_parser("review-draw", help="freeze a random exclusion audit")
+    draw.add_argument("--scores", type=Path, required=True)
+    draw.add_argument("--budget", type=int, required=True)
+    draw.add_argument("--policy", required=True, help="fixed rule for excluding a question")
+    draw.add_argument("--priority", type=Path, help="fixed list of IDs, one per line")
+    draw.add_argument("--method", choices=("global", "joint"), default="global")
+    draw.add_argument("--folder", type=Path, required=True, help="new output directory")
+    check = subparsers.add_parser("review-check", help="certify against one complete review")
+    check.add_argument("--scores", type=Path, required=True)
+    check.add_argument("--folder", type=Path, required=True)
+    check.add_argument("--sha256", required=True, help="trusted plan digest saved before review")
     keys = subparsers.add_parser("key-bounds", help="bound paired decisions over shared keys")
     keys.add_argument("--rows", type=Path, required=True, help="CSV with possible A-D keys")
     keys.add_argument("--alpha", default="0.05")
@@ -442,12 +453,24 @@ def main(argv: list[str] | None = None) -> int:
         "verify-comparison",
         "grade-audit",
         "key-bounds",
+        "review-draw",
+        "review-check",
     ):
         from .paired import Margins
         from .paired_certificate import audit_inputs, load_outcomes, summarize, verify, write_bundle
 
         try:
-            if args.command == "key-bounds":
+            if args.command == "review-draw":
+                from .review_draw import draw_review
+
+                result = draw_review(
+                    args.scores, args.budget, args.policy, args.folder, args.priority, args.method
+                )
+            elif args.command == "review-check":
+                from .review_draw import check_review
+
+                result = check_review(args.scores, args.folder, args.sha256)
+            elif args.command == "key-bounds":
                 from .key_bounds import key_audit
 
                 result = key_audit(args.rows, args.alpha)
