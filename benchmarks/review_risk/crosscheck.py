@@ -21,14 +21,14 @@ def require(value, detail):
 @lru_cache(maxsize=None)
 def limit(N, n, k, risk):
     # Find the first rejected K, unlike the integer engine's last accepted K.
-    l, r = k, N - n + k + 1
-    while l < r:
-        m = (l + r) // 2
+    low, high = k, N - n + k + 1
+    while low < high:
+        m = (low + high) // 2
         if hypergeom.logcdf(k, N, m, n) <= -np.log(risk):
-            r = m
+            high = m
         else:
-            l = m + 1
-    return l - 1 - k
+            low = m + 1
+    return low - 1 - k
 
 
 def exact_failure(N, n, K, risk):

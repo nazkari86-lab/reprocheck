@@ -29,7 +29,68 @@ def inspect(browser, directory, width, snapshots):
     fits()
     if snapshots:
         page.screenshot(path=snapshots / f"reader-{width}.png")
+        page.locator("#sampling").screenshot(path=snapshots / f"risk-{width}.png")
         page.locator("#external").screenshot(path=snapshots / f"external-{width}.png")
+    trial = page.get_by_role("slider", name="Номер выборки")
+    method = page.get_by_role("combobox", name="Как ограничить число пропусков")
+    mode = page.get_by_role("combobox", name="Что должно сохраниться")
+    design = page.get_by_role("combobox", name="Откуда брать выборку")
+    policy = page.get_by_role("combobox", name="Какие задания исключать")
+    size = page.get_by_role("combobox", name="Бюджет проверки")
+    expect(page.locator("#riskCount")).to_have_text("601 из 861")
+    expect(page.locator("#riskLimit")).to_have_text("116")
+    expect(page.locator("#riskGlobal")).to_have_text("580,4")
+    button("Сверить с полной проверкой")
+    expect(page.locator("#riskTruth")).to_contain_text("Осталось 66")
+    expect(page.locator("#riskTruth")).to_contain_text("для 3 пар")
+    method.select_option("joint")
+    expect(page.locator("#riskTruth")).to_be_hidden()
+    expect(page.locator("#riskCount")).to_have_text("594 из 861")
+    mode.select_option("individual")
+    expect(page.locator("#riskCount")).to_have_text("640 из 861")
+    mode.select_option("sign")
+    expect(page.locator("#riskCount")).to_have_text("705 из 861")
+    trial.press("End")
+    expect(page.locator("#riskIndex")).to_have_text("128 из 128")
+    for choice in ("all", "hybrid", "uniform"):
+        design.select_option(choice)
+        for pct in ("10", "20", "5"):
+            size.select_option(pct)
+            fits()
+    policy.select_option("all_issues")
+    design.select_option("invalid")
+    expect(trial).to_be_disabled()
+    expect(page.locator("#riskStatus")).to_contain_text("без гарантии")
+    button("Сверить с полной проверкой")
+    expect(page.locator("#riskTruth")).to_contain_text("занижена на 57")
+    fits()
+    if snapshots:
+        page.locator("#sampling").screenshot(path=snapshots / f"control-{width}.png")
+    design.select_option("uniform")
+    expect(trial).to_be_enabled()
+    page.get_by_text("Откуда берётся граница и что означает риск 5%").click()
+    pair = page.get_by_role("combobox", name="Какую пару проверить дальше")
+    expect(page.locator("#focusTarget")).to_have_text("464")
+    pair.press("End")
+    button("Показать смену вывода")
+    expect(page.locator("#focusDecision")).to_contain_text("После проверки различие значимо")
+    button("Показать смену вывода")
+    expect(page.locator("#focusDecision")).to_contain_text("После проверки различие незначимо")
+    expect(page.locator("#focusTarget")).to_have_text("844")
+    if snapshots:
+        page.locator("#focused").screenshot(path=snapshots / f"focus-{width}.png")
+    button("Показать смену вывода")
+    expect(page.locator("#focusNames")).to_contain_text("mistralai")
+    assert page.evaluate("""() => {
+        const el=byId("focusPair");
+        return demo.risk.followup.cases.every((r,i)=>{
+          el.selectedIndex=i;
+          el.dispatchEvent(new Event("change"));
+          return ["Target","Index","All"].every((key,j)=>
+            Number(byId("focus"+key).textContent.replace(/\\s/g,""))===[r.targeted,r.index,r.all][j]);
+        });
+    }""")
+    fits()
     budget = page.get_by_role("slider", name="Доля заданий для проверки")
     strategy = page.get_by_role("combobox", name="Как выбрать задания")
     metric = page.get_by_role("combobox", name="Сравнить способы отбора")
@@ -231,7 +292,7 @@ def inspect(browser, directory, width, snapshots):
     assert not errors, errors
     print(
         width,
-        "PASS offline, keyboard, p bounds, modified proof, wrong pin, valid files, missing rows, viewport, console",
+        "PASS offline, sampling, invalid control, keyboard, p bounds, modified proof, wrong pin, valid files, missing rows, viewport, console",
     )
     page.close()
 

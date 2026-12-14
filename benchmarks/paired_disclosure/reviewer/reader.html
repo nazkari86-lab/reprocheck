@@ -108,13 +108,96 @@ th:first-child,td:first-child{text-align:left;padding-left:0}
 #external .cap .value{white-space:nowrap}
 #external details p{font-size:16px}
 @media(max-width:720px){ #external .grid{grid-template-columns:minmax(0,1fr)}}
+#sampling .grid{grid-template-columns:minmax(0,1fr) minmax(0,1.22fr);gap:22px 5%}
+#sampling .row{align-items:baseline}
+#sampling .metrics{margin:12px 0;padding:11px 0}
+#sampling .value{font-size:clamp(32px,3.4vw,44px)}
+#sampling .track{height:13px;background:#dedbcc;margin:6px 0 14px}
+#sampling .track i{display:block;height:100%;background:var(--green)}
+#sampling .track.alt i{background:#9b482d}
+#sampling small{display:block;margin-top:7px}
+#sampling .caption{font-size:16px;margin:9px 0 15px}
+#sampling [hidden]{display:none}
+#riskTrial{margin:3px 0}
+#riskReveal{margin:3px 0 7px}
+#riskDelta{font-weight:650}
+#riskTruth{border-left:3px solid currentColor;padding-left:12px;margin-top:10px}
+@media(max-width:720px){ #sampling .grid{grid-template-columns:minmax(0,1fr)}}
 </style>
 <main>
-<header><div class="brand">Repro<span>Check</span></div><nav aria-label="Разделы"><a href="#external">MMLU</a><a href="#boolq">BoolQ</a><a href="#proof">Файлы</a><a href="#scoring">Оценки</a><a href="#policies">Правила</a><a href="#review">Разбор</a><a href="#replica">Проверка</a><a href="#gaps">Пропуски</a></nav></header>
+<header><div class="brand">Repro<span>Check</span></div><nav aria-label="Разделы"><a href="#sampling">Выборка</a><a href="#external">MMLU</a><a href="#boolq">BoolQ</a><a href="#proof">Файлы</a><a href="#scoring">Оценки</a><a href="#policies">Правила</a><a href="#review">Разбор</a><a href="#replica">Проверка</a><a href="#gaps">Пропуски</a></nav></header>
 <noscript>Для расчётов в этом файле нужен JavaScript. Отчёт без скриптов доступен в boolq/review.html.</noscript>
+<section id="sampling">
+<div class="over">MMLU &nbsp; · &nbsp; 42 модели &nbsp; / &nbsp; 861 пара</div>
+<h1>Сколько сравнений можно подтвердить по выборке?</h1>
+<p>Проверяем часть из 5 653 заданий и исключаем спорные вопросы для всех моделей. Сначала оцените, сколько решений сохранится при полной проверке. Затем откройте оставшиеся метки экспертов MMLU-Redux.</p>
+<div class="grid">
+<div class="panel">
+<label for="riskPolicy">Какие задания исключать</label>
+<select id="riskPolicy"><option value="wrong_groundtruth">Только неверный ключ</option><option value="all_issues">Все замечания экспертов</option></select>
+<label for="riskDesign">Откуда брать выборку</label>
+<select id="riskDesign"><option value="uniform">Из заданий с разными баллами</option><option value="all">Из всех заданий</option><option value="hybrid">Сначала по приоритету, затем случайно</option><option value="invalid">Контроль с нарушением случайности</option></select>
+<label for="riskSize">Бюджет проверки</label>
+<select id="riskSize"><option value="5">5% · 283 задания</option><option value="10">10% · 566 заданий</option><option value="20">20% · 1 131 задание</option></select>
+<div class="row"><label for="riskTrial">Номер выборки</label><output for="riskTrial" id="riskIndex"></output></div>
+<input id="riskTrial" type="range" min="1" max="128" value="1">
+<p class="caption" id="riskFrame"></p>
+<label for="riskBound">Как ограничить число пропусков</label>
+<select id="riskBound"><option value="global">Общая граница</option><option value="joint">Общая и по направлениям</option></select>
+</div>
+<div class="panel">
+<label for="riskMode">Что должно сохраниться</label>
+<select id="riskMode"><option value="holm">Решение с поправкой Холма</option><option value="individual">Решение отдельного теста</option><option value="sign">Лидер или ничья</option></select>
+<div id="riskReadout" aria-live="polite" aria-atomic="true">
+<div class="metrics"><div><small>Найдено в выборке</small><b class="value" id="riskHits"></b></div><div><small>Может остаться до</small><b class="value" id="riskLimit"></b></div></div>
+<small id="riskStatus"></small><div class="value ink" id="riskCount"></div>
+</div>
+<button id="riskReveal" aria-controls="riskTruth" aria-expanded="false">Сверить с полной проверкой</button>
+<div id="riskTruth" hidden><p class="caption" id="riskActual"></p><p class="caption" id="riskChanged"></p></div>
+<h3 id="riskAverage">В среднем за 128 выборок</h3>
+<div class="row"><span>Общая граница</span><b id="riskGlobal"></b></div>
+<div class="track" aria-hidden="true"><i id="riskGlobalBar"></i></div>
+<div class="row"><span>С учётом направлений</span><b id="riskJoint"></b></div>
+<div class="track alt" aria-hidden="true"><i id="riskJointBar"></i></div>
+<p id="riskDelta" class="caption"></p>
+<small id="riskFails"></small>
+</div>
+</div>
+<details><summary>Откуда берётся граница и что означает риск 5%</summary>
+<p>Для всех заданий заранее фиксируем баллы, правило исключения и размер проверки. В случайной части каждое задание имеет одинаковый шанс попасть в выборку. Перебираем возможное число ошибок во всей этой группе и отбрасываем значения, при которых так мало ошибок встретилось бы слишком редко. Из верхнего предела вычитаем уже найденные.</p>
+<p>Общий метод отводит все 5% риска на один предел. Второй метод тратит половину на общий предел и делит остальное между 1 722 направлениями. Для каждой пары отдельно ограничиваем случаи, когда балл получила только первая или только вторая модель. Проверяем крайние варианты, каждый раз пересчитывая поправку Холма для всей группы.</p>
+<p>Вероятность хотя бы одного ошибочного подтверждения ограничена 5% при одной заранее выбранной процедуре и верных метках. Значимость теста Мак-Немара 0,05 решает отдельную задачу. Защита касается совпадения с полной проверкой и не доказывает превосходство модели. Переключение примеров здесь показывает уже рассчитанные опыты. Выбор лучшего результата задним числом лишает гарантии.</p>
+</details>
+</section>
+<section id="focused">
+<div class="over">Второй этап &nbsp; · &nbsp; Одна спорная пара</div>
+<h2>Когда можно остановить проверку?</h2>
+<p>В первой выборке из 283 заданий общая граница оставила открытыми 197 отдельных тестов. Для каждой пары продолжим проверку отдельно, пока ни одно решение об исключении оставшихся заданий уже не сможет изменить результат. Здесь учитываем только неверные ключи, без поправки Холма.</p>
+<div class="grid">
+<div class="panel">
+<label for="focusPair">Какую пару проверить дальше</label>
+<select id="focusPair"></select>
+<p id="focusNames" style="overflow-wrap:anywhere"></p>
+<div class="actions"><button id="focusChange" class="secondary">Показать смену вывода</button></div>
+<p id="focusDecision" class="output" aria-live="polite"></p>
+</div>
+<div class="panel">
+<b>Дополнительно проверено заданий</b>
+<table><thead><tr><th scope="col">Порядок</th><th scope="col">Эта пара</th><th scope="col">Медиана</th></tr></thead>
+<tbody>
+<tr><th scope="row">По влиянию на тест</th><td id="focusTarget"></td><td>464</td></tr>
+<tr><th scope="row">По номеру</th><td id="focusIndex"></td><td>755</td></tr>
+<tr><th scope="row">Все разногласия</th><td id="focusAll"></td><td>844</td></tr>
+</tbody></table>
+<p id="focusCost" class="caption"></p>
+</div>
+</div>
+<p>По сравнению с исходным порядком заданий очередь по влиянию сократила работу в 169 парах, в 27 увеличила, в одной дала тот же результат. В трёх парах, где вывод изменился, пришлось проверить почти все разногласия. Медианы посчитаны по 197 отдельным проверкам. Одно задание может встречаться в нескольких парах. Это дополнительный анализ после основного опыта.</p>
+<details><summary>Как строится очередь</summary><p>Если разница уже значима, сначала проверяем задания, где балл получила только лидирующая модель. Если нет, начинаем с тех, где балл получила только отстающая. Остальные задания с разными баллами идут следом. Внутри группы сохраняется исходный порядок. Правило остановки рассматривает все варианты исключения оставшихся заданий и предполагает, что проверенные метки верны. Указано самое раннее место остановки для данного порядка.</p></details>
+</section>
 <section id="external">
 <div class="over">MMLU &nbsp; · &nbsp; 57 предметов &nbsp; / &nbsp; Внешняя разметка</div>
-<h1>Может ли частичная проверка ухудшить результат?</h1>
+<h2>Может ли частичная проверка ухудшить результат?</h2>
 <p>Из 5 653 заданий эксперты MMLU-Redux отметили <b>106 неверных ключей</b>. Мы сравнили 42 модели в 861 паре. Выберите, сколько заданий проверить и как их отобрать. Если эксперты указали на неверный ключ, исключаем задание для всех моделей.</p>
 <div class="grid">
 <div class="panel">
@@ -343,7 +426,7 @@ th:first-child,td:first-child{text-align:left;padding-left:0}
 </details>
 </section>
 <footer>
-<p>ReproCheck 0.33.0 · Локальный проверяющий модуль. Примеры выбраны после анализа. Авторы источников предоставили данные, сравнения выполнил ReproCheck.</p>
+<p>ReproCheck 0.34.0 · Локальный проверяющий модуль. Примеры выбраны после анализа. Авторы источников предоставили данные, сравнения выполнил ReproCheck.</p>
 <p><a href="https://huggingface.co/datasets/madesai/what-ai-benchmarks-actually-measure/tree/312b2fc765628cadbdc6117afee77f76803f2ba1">Desai и соавторы</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · <a href="https://www.timeseriesclassification.com/HC2.php">HIVE-COTE 2.0</a> · <a href="README-RU.md">Инструкция</a></p>
 </footer>
 </main>
@@ -352,4 +435,5 @@ th:first-child,td:first-child{text-align:left;padding-left:0}
 <script>{{ logic | safe }}</script>
 <script>{{ review | safe }}</script>
 <script>{{ external | safe }}</script>
+<script>{{ risk | safe }}</script>
 </html>

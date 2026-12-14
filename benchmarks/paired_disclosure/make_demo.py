@@ -175,6 +175,13 @@ def write(output: Path):
             "scoring": scoring_examples(),
             "joint": joint_evidence(),
             "external": external_evidence(),
+            "risk": {
+                name: json.loads((ROOT.parent / "review_risk" / f"{name}.json").read_text())
+                for name in ("summary", "trials", "crosscheck", "followup")
+            },
+            "risk_names": json.loads((ROOT.parent / "key_audit/order.lock.json").read_text())[
+                "targets"
+            ],
             "matched": [
                 [
                     c["item"],
@@ -195,6 +202,7 @@ def write(output: Path):
         logic=(reader / "demo.js").read_text(),
         review=(reader / "review.js").read_text(),
         external=(reader / "external.js").read_text(),
+        risk=(reader / "risk.js").read_text(),
         digest=anchor["certificate_sha256"],
     )
     (output / "OPEN.html").write_text(html, encoding="utf-8")
