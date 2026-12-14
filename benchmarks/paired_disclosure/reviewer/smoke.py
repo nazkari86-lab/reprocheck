@@ -31,12 +31,60 @@ def inspect(browser, directory, width, snapshots, issued):
     expect(code.locator("#codeAcc")).to_have_text("1,112%")
     expect(code.locator("#codeRank")).to_have_text("102")
     expect(code.locator("#codeChart .active")).to_have_count(1)
+    expect(code.locator("#codeMatch")).to_contain_text("5 050 000")
     expect(code.locator("#codeWinner")).to_have_text("Впереди соперник")
     if snapshots:
         code.screenshot(path=snapshots / f"codes-{width}.png")
     code.get_by_role("button", name="Прибавить 1").press("Enter")
     expect(code.locator("#codeAcc")).to_have_text("74,774%")
     expect(code.locator("#codeRank")).to_have_text("36")
+    expect(code.locator("#codeMatch")).to_contain_text("5 100 000 из 5 100 000")
+    copies = code.locator("#codeCopies")
+    copies.locator("summary").press("Enter")
+    expect(copies.locator("#codeRanks")).to_have_text("102 → 36 из 102")
+    count = copies.get_by_role("combobox", name="Как учитывать совпадающие столбцы")
+    for variant in ("collapsed_fixed", "collapsed_reduced"):
+        count.select_option(variant)
+        expect(copies.locator("#codeRanks")).to_have_text("92 → 27 из 92")
+        expect(copies.locator("#codeFlips")).to_contain_text("65 из 91")
+    twins = copies.get_by_role("combobox", name="Десять пар с одинаковыми прогнозами")
+    for i in range(10):
+        twins.select_option(str(i))
+        expect(copies.locator("#codeNames")).not_to_be_empty()
+    twins.select_option("3")
+    expect(copies.locator("#codeNames")).to_contain_text("Inception V3 (tf2-preview)")
+    fits()
+    if snapshots:
+        copies.screenshot(path=snapshots / f"copies-{width}.png")
+    copies.locator("summary").press("Space")
+    print(width, "PASS column multiplicity and two family corrections")
+    trace = code.locator("#codeTrace")
+    trace.locator("summary").press("Enter")
+    source = trace.get_by_role("combobox", name="С чем сверить файл ImageNet из ModelPicker")
+    expect(trace.locator("#codeFile")).to_contain_text("800 000 из 800 000")
+    source.select_option("4070")
+    expect(trace.locator("#codeFile")).to_contain_text("451 711")
+    panel = trace.get_by_role("combobox", name="Где перемешать строки, модели и коды")
+    for value, count in [
+        ("pacs", "3 794"),
+        ("imagenet_v2_top-images", "6 714"),
+        ("imagenet_v2_threshold-0.7", "7 318"),
+        ("imagenet_v2_matched-frequency", "7 960"),
+    ]:
+        panel.select_option(value)
+        expect(trace.locator("#codeForced")).to_contain_text(count)
+    trial = trace.get_by_role("combobox", name="Проверить соответствие строк")
+    trial.select_option("twins")
+    expect(trace.locator("#codeProof")).to_contain_text("двойников")
+    trial.select_option("break")
+    expect(trace.locator("#codeProof")).to_contain_text("Противоречие в столбце D")
+    fits()
+    if snapshots:
+        trace.screenshot(path=snapshots / f"trace-{width}.png")
+    trial.select_option("valid")
+    expect(trace.locator("#codeProof")).to_contain_text("40 пар")
+    trace.locator("summary").press("Space")
+    print(width, "PASS lineage, four panels, mapping and tamper")
     expect(code.locator("#codeWinner")).to_have_text("Впереди ResNet 50")
     peer = code.get_by_role("combobox", name="Соперник для сравнения")
     peer.select_option("56")

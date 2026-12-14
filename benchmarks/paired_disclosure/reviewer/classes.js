@@ -5,6 +5,59 @@
   const el=id=>byId("code"+id), put=(id,value)=>write("code"+id,value);
   const fmt=n=>n.toLocaleString("ru-RU"), percent=(x,n)=>(100*x/n).toFixed(3).replace(".",",")+"%";
   const data=demo.reassessment, d=data.diagnostic, c=d.audit.candidates[0], peers=c.comparisons;
+  const trace=demo.lineage, released=trace.comparison.selector;
+  const multiplicity=trace.multiplicity;
+  multiplicity.raw_groups.forEach((g,i)=>{
+    el("Twin").add(new Option("Столбцы "+g.columns.join(" и "),String(i)));
+  });
+  function collapse(){
+    const analysis=multiplicity.sensitivity[el("Count").value];
+    put("Ranks",analysis.rank.join(" → ")+" из "+analysis.models);
+    put("Flips","Смена значимого лидера при сдвиге кода ResNet 50 в "+
+        analysis.reversals+" из "+(analysis.models-1)+" сравнений.");
+    put("Names",multiplicity.raw_groups[Number(el("Twin").value)].names.join(" и ")+".");
+  }
+  function sources(){
+    const panel=trace.comparison.picker.cifar[el("Source").value];
+    const [n,m]=panel.shape;
+    put("File",fmt(panel.same_cells)+" из "+fmt(n*m));
+    el("Share").style.width=(100*panel.same_cells/(n*m))+"%";
+    put("Columns","Совпали целиком "+panel.same_columns+" из "+m+" столбцов и "+
+        fmt(panel.same_rows)+" из "+fmt(n)+" строк.");
+    const test=trace.stress.stress[el("Panel").value], stats=test.permuted;
+    const unique=stats.forced_rows_lower, total=test.shape[0];
+    put("Forced",fmt(unique)+" из "+fmt(total));
+    el("Fraction").style.width=(100*unique/total)+"%";
+    put("Twins","Сошлись все "+fmt(stats.verified_cells)+" ячеек. У "+fmt(total-unique)+
+        " строк есть двойники с теми же ответами всех моделей.");
+  }
+  function illustrate(){
+    const {left,right,example:{rows,columns}}=trace, order=rows.slice();
+    const mode=el("Trial").value, twin=mode==="twins", start=twin?2:0;
+    if(mode!=="valid") [order[start],order[start+1]]=[order[start+1],order[start]];
+    const tbody=el("Mapping");
+    tbody.replaceChildren();
+    const forward=columns.map(()=>new Map()), reverse=columns.map(()=>new Map());
+    let conflict="";
+    left.forEach((row,i)=>{
+      const tr=tbody.insertRow();
+      if(mode!=="valid" && (i===start || i===start+1)) tr.className=twin?"hit":"miss";
+      tr.insertCell().textContent=(i+1)+"→"+(order[i]+1);
+      columns.forEach((k,j)=>{
+        const a=row[j], b=right[order[i]][k], f=forward[j], r=reverse[j];
+        tr.insertCell().textContent=a+"→"+b;
+        if(!conflict && ((f.has(a)&&f.get(a)!==b)||(r.has(b)&&r.get(b)!==a))){
+          conflict="Противоречие в столбце "+String.fromCharCode(65+j)+
+            ". "+(f.has(a)?"Коду "+a+" соответствуют и "+f.get(a)+", и "+b+".":
+            "Два разных кода переходят в "+b+".");
+        }
+        f.set(a,b); r.set(b,a);
+      });
+    });
+    el("Proof").classList.toggle("alert",!!conflict);
+    put("Proof",conflict || "Проверены все 40 пар кодов. "+
+      (twin?"Перестановка двойников тоже допустима.":"Каждая замена обратима."));
+  }
   const bars=d.totals.map(()=>el("Chart").appendChild(document.createElement("i")));
   const lines=peers.map((q,i)=>{
     el("Peer").add(new Option((q.peer+1)+". "+d.models[q.peer],String(i)));
@@ -48,6 +101,11 @@
       bars[j].className=i===c.index?"active":"";
     });
     put("Acc",percent(hits,d.audit.rows));
+    const total=d.audit.rows*d.totals.length;
+    const same=alt?released.matches_after_shift:total-released.changed_cells;
+    put("Match",fmt(same)+" из "+fmt(total)+" совпадений");
+    put("Compare",alt?"После сдвига SHA-256 файла совпал с ModelSelector. Абсолютно все значения совпадают в исходном порядке.":
+        "Различаются только "+fmt(total-same)+" ответов ResNet 50. Нажмите «Прибавить 1», чтобы проверить гипотезу.");
     put("Rank",1+totals.filter(v=>v>hits).length);
     put("Story",fmt(hits)+" из "+fmt(d.audit.rows)+" верных ответов. "+
       (alt?"Это результат пробного сдвига. Предсказания модели не пересчитывались.":
@@ -89,5 +147,10 @@
   el("Level").onchange=compare;
   el("Rule").onchange=transfer;
   el("Group").onchange=transfer;
-  show(false); transfer();
+  el("Source").onchange=sources;
+  el("Count").onchange=collapse;
+  el("Twin").onchange=collapse;
+  el("Panel").onchange=sources;
+  el("Trial").onchange=illustrate;
+  show(false); transfer(); sources(); illustrate(); collapse();
 })();

@@ -195,6 +195,16 @@ th:first-child,td:first-child{text-align:left;padding-left:0}
 #codes summary{line-height:1.35}
 #codes td,#codes th{font-size:15px}
 @media(max-width:720px){ #codes .grid{grid-template-columns:minmax(0,1fr)}#codeChart{height:92px}#codes .strip{gap:1px}#codes td,#codes th{font-size:13px}}
+#codeTrace .grid{margin:16px 0;gap:18px 4%}
+#codeTrace .value{font-size:clamp(26px,3vw,34px);line-height:1.25}
+#codeTrace .rail{height:12px;background:#dcc9b6;margin:12px 0}
+#codeTrace .rail div{background:var(--green);height:100%}
+#codeMini{font-variant-numeric:tabular-nums}
+#codeMini td,#codeMini th{text-align:center;padding:5px 2px;font-size:14px}
+#codeMini tr.hit{background:#e2eddf}
+#codeMini tr.miss{background:#f5d4c5}
+#codeMini td:first-child{font-weight:700}
+#codeMatch{color:var(--green)}
 </style>
 <main>
 <header><div class="brand">Repro<span>Check</span></div><nav aria-label="Разделы"><a href="#codes">ImageNet</a><a href="#vision">CIFAR</a><a href="#public">Минимум</a><a href="#sampling">Выборка</a><a href="#external">MMLU</a><a href="#boolq">BoolQ</a><a href="#scoring">Оценки</a><a href="#review">Разбор</a></nav></header>
@@ -232,7 +242,53 @@ th:first-child,td:first-child{text-align:left;padding-left:0}
 <select id="codeLevel"><option value="1">0,05 для каждой пары</option><option value="5151">Бонферрони для 5 151 пары</option><option value="10302">Бонферрони для обеих версий таблицы</option></select>
 </div>
 </div>
-<p><strong>Что установлено.</strong> Исходный расчёт точно воспроизводит все 102 опубликованные оценки. Сдвиг — проверяемая гипотеза о нумерации. Только авторы данных могут подтвердить, какой словарь они применяли. Исходный файл сохранён без изменений.</p>
+<div class="callout" aria-live="polite">
+<small>Те же прогнозы в другом репозитории · ModelSelector</small>
+<b id="codeMatch"></b>
+<p class="compact" id="codeCompare"></p>
+</div>
+<p class="compact">Все 102 исходные оценки DS3Lab воспроизводятся. После сдвига совпадает даже файл NPY целиком. Это две публикации общих прогнозов. Причину расхождения может подтвердить автор данных. Исходные файлы сохранены.</p>
+<details id="codeCopies">
+<summary>Что меняется, если убрать повторяющиеся прогнозы?</summary>
+<div class="grid">
+<div class="panel">
+<label for="codeCount">Как учитывать совпадающие столбцы</label>
+<select id="codeCount"><option value="all">Все модели · 5 151 пара</option><option value="collapsed_fixed">По одному экземпляру · порог для 5 151 пары</option><option value="collapsed_reduced">По одному экземпляру · порог для 4 186 пар</option></select>
+<div class="callout" aria-live="polite"><b id="codeRanks"></b><p class="compact" id="codeFlips"></p></div>
+<small>Повторный анализ после обнаружения совпадений. Здесь для каждого набора пар применяется поправка Бонферрони с указанным числом проверок.</small>
+</div>
+<div class="panel">
+<label for="codeTwin">Десять пар с одинаковыми прогнозами</label>
+<select id="codeTwin"></select>
+<div class="callout" aria-live="polite"><p id="codeNames" class="compact"></p></div>
+<small>У каждой пары совпадают ответы на всех 50 000 изображениях. Этого недостаточно, чтобы утверждать, что у моделей одинаковые веса или код.</small>
+</div>
+</div>
+</details>
+<details id="codeTrace">
+<summary>Как узнать таблицу без названий и номеров строк?</summary>
+<div class="grid">
+<div class="panel">
+<label for="codeSource">С чем сверить файл ImageNet из ModelPicker</label>
+<select id="codeSource"><option value="5592">CIFAR-10 · 5592</option><option value="4070">CIFAR-10 · 4070</option></select>
+<div aria-live="polite"><b class="value" id="codeFile"></b><div class="rail" aria-hidden="true"><div id="codeShare"></div></div>
+<p id="codeColumns" class="compact"></p></div>
+<small>В каталоге указаны 50 000 меток и 102 модели. В файле прогнозов 10 000 строк и 80 столбцов. Точность для этой комбинации не определена. Мы проверили два файла подходящего размера в исходном порядке.</small>
+</div>
+<div class="panel">
+<label for="codePanel">Где перемешать строки, модели и коды</label>
+<select id="codePanel"><option value="pacs">PACS</option><option value="imagenet_v2_matched-frequency">ImageNetV2 · Matched frequency</option><option value="imagenet_v2_top-images">ImageNetV2 · Top images</option><option value="imagenet_v2_threshold-0.7">ImageNetV2 · Threshold 0.7</option></select>
+<div aria-live="polite"><b class="value" id="codeForced"></b><div class="rail" aria-hidden="true"><div id="codeFraction"></div></div>
+<p id="codeTwins" class="compact"></p></div>
+<small>Искусственный тест на опубликованных прогнозах. Зелёным показаны строки с единственным возможным соответствием. Перестановка двух разных прогнозов в одном столбце нарушила совпадение во всех четырёх тестах.</small>
+</div>
+</div>
+<p class="compact">Выше показаны результаты экспериментов из архива. Ниже браузер сам проверяет 40 пар кодов на учебном примере. В каждом столбце одному коду слева должен соответствовать один код справа и наоборот.</p>
+<label for="codeTrial">Проверить соответствие строк</label>
+<select id="codeTrial"><option value="valid">Найденная перестановка</option><option value="twins">Поменять местами одинаковые строки 3 и 4</option><option value="break">Поменять местами разные строки 1 и 2</option></select>
+<table id="codeMini"><thead><tr><th>Строки</th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th></tr></thead><tbody id="codeMapping"></tbody></table>
+<p class="output" id="codeProof" aria-live="polite"></p>
+</details>
 <details id="codeReview">
 <summary>Проверить на пересмотренных метках Google ReaL</summary>
 <div class="grid">

@@ -14,6 +14,7 @@ from jinja2 import Environment, FileSystemLoader
 
 from reprocheck.paired import exact_p
 from reprocheck.paired_certificate import read_partial, verify
+from reprocheck.table_match import match
 
 BOOLQ = ("Llama-3.3-70B-Instruct", "o1-mini_2024-09-12")
 GSM = ("Mixtral-8x7B-Instruct-v0.1", "meta-llama_Llama-2-70b-chat-hf")
@@ -194,6 +195,7 @@ def write(output: Path):
             "joint": joint_evidence(),
             "external": external_evidence(),
             "vision": vision_evidence(),
+            "lineage": lineage_evidence(),
             "reassessment": {
                 key: json.loads(
                     (ROOT.parent / "reassessment/results" / (key + ".json")).read_bytes()
@@ -234,6 +236,24 @@ def write(output: Path):
         digest=anchor["certificate_sha256"],
     )
     (output / "OPEN.html").write_text(html, encoding="utf-8")
+
+
+def lineage_evidence():
+    folder = ROOT.parent / "codebook/results"
+    data = {
+        k: json.loads((folder / f"{k}.json").read_bytes())
+        for k in ("comparison", "stress", "multiplicity")
+    }
+    for name in ("left", "right"):
+        with (ROOT.parents[1] / f"examples/match-{name}.csv").open() as f:
+            rows = csv.reader(f)
+            next(rows)
+            data[name] = [list(map(int, row)) for row in rows]
+    facts, proof = match(list(zip(*data["left"])), list(zip(*data["right"])))
+    if not proof or facts["verified_cells"] != 40:
+        raise ValueError("missing demo correspondence")
+    data["example"] = proof
+    return data
 
 
 if __name__ == "__main__":
