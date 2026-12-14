@@ -1,0 +1,6 @@
+{
+  "timing":"Exploratory after seeing the initial, later and shuffled audit costs and full-information minima. Before testing compression on the observed subset.",
+  "question":"After the online process stops, what is the least number of already opened decisions a reader needs to certify the same prefix? How close does that get to an ideal proof selected with every flag available?",
+  "scope":"All 12 canonical pivot traces in online.json. Only public scores and the flags in the trace are allowed inside the subset optimizer. Freeze the order by treating unknown rows as retained, check certification, build demand and gains with columns restricted to the inspected rows, solve integer cover. Verify the witness and exact integer lower bound or record any gap. Reveal the primary later proof and the entire later trace separately from the full-label research archive. No external review or confidentiality guarantee.",
+  "checks":"Verify every reported subset using exact integer arithmetic. Provide a separate standard-library checker recomputing requests, the last ambiguity, restricted optimum and the final claim using only the released partial information. Do not infer the full-information optimum from a restricted lower bound."
+}
