@@ -132,6 +132,19 @@ def build_parser() -> argparse.ArgumentParser:
         help="maximum forced answers over all possible rankings",
     )
     planner.add_argument("--sha256", help="expected SHA-256 of public input bytes")
+    gap = subparsers.add_parser(
+        "order-gap", help="bound conditional odds for one undirected hit-gap claim"
+    )
+    gap.add_argument("--panel", type=Path, required=True)
+    gap.add_argument("--known", type=int, default=1, help="maximum number of known truth bits")
+    gap.add_argument(
+        "--min-gap", type=int, default=2, help="minimum certified absolute difference in hits"
+    )
+    gap.add_argument("--factor", default="5/4", help="maximum multiplier of odds, for example 5/4")
+    gap.add_argument("--sha256", help="expected SHA-256 of public input bytes")
+    mode = gap.add_mutually_exclusive_group()
+    mode.add_argument("--release", type=Path, help="read private labels and emit one bit")
+    mode.add_argument("--check", type=Path, help="check whether a receipt is reachable")
     stop = subparsers.add_parser(
         "order-stop", help="account for information in the decision to shorten a ranking"
     )
@@ -604,6 +617,7 @@ def main(argv: list[str] | None = None) -> int:
         "order-overlap",
         "order-plan",
         "order-stop",
+        "order-gap",
         "link-bounds",
         "link-verify",
         "table-match",
@@ -620,7 +634,19 @@ def main(argv: list[str] | None = None) -> int:
         from .paired_certificate import audit_inputs, load_outcomes, summarize, verify, write_bundle
 
         try:
-            if args.command == "order-stop":
+            if args.command == "order-gap":
+                from .conditional_gap import inspect_gap
+
+                result = inspect_gap(
+                    args.panel,
+                    args.sha256,
+                    args.known,
+                    args.min_gap,
+                    args.factor,
+                    args.release,
+                    args.check,
+                )
+            elif args.command == "order-stop":
                 from .stopping import inspect_stop
 
                 result = inspect_stop(

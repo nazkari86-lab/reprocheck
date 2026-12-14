@@ -1,0 +1,221 @@
+"""Exact model-conditional odds bounds for a single absolute score-gap claim."""
+
+from __future__ import annotations
+
+from dataclasses import dataclass
+from fractions import Fraction
+from functools import lru_cache
+from math import comb
+from pathlib import Path
+import re
+
+from .public_review import encode, read_object, require
+from .review_draw import _digest
+
+Vector = tuple[int, ...]
+
+
+def subset_sums(v: Vector) -> list[int]:
+    out = [0]
+    for x in v:
+        out += [y + x for y in out]
+    return out
+
+
+@dataclass(frozen=True)
+class Corner:
+    fixed_first: int
+    upper_priors: int
+    zero: Vector
+    one: Vector
+
+
+def corners(d: int, known: int, levels: Vector) -> list[Corner]:
+    """Enumerate extreme priors on unknown disagreements except the target."""
+    if not d:
+        return []
+    s = min(known, d - 1)
+    n = d - 1 - s
+    result = []
+    for u in range(n + 1):
+        # Product (2+x)^(n-u) (1+2x)^u. Denominator 3^n cancels.
+        w = [1]
+        for i in range(n):
+            a, b = (1, 2) if i < u else (2, 1)
+            w = [a * x + b * y for x, y in zip(w + [0], [0] + w, strict=True)]
+        for j in range(s + 1):
+            # Complementing the entire key reverses the ratio.
+            if (j, u) > (s - j, n - u):
+                continue
+            columns = []
+            for bit in (0, 1):
+                counts = [0] * (d + 1)
+                for t, mass in enumerate(w):
+                    counts[abs(2 * (t + j + bit) - d)] += mass
+                columns.append(tuple(counts[g] for g in levels))
+            result.append(Corner(j, u, *columns))
+    return result
+
+
+@dataclass(frozen=True)
+class Rule:
+    d: int
+    known: int
+    minimum: int
+    factor: Fraction
+    levels: Vector
+    choices: dict[str, int]
+    weights: Vector
+    cases: tuple[Corner, ...]
+
+    def gaps(self, method: str) -> list[int]:
+        return [g for j, g in enumerate(self.levels) if (self.choices[method] >> j) & 1]
+
+    def report(self, method: str) -> dict:
+        hits = self.gaps(method)
+        active = [j for j, g in enumerate(self.levels) if g in hits]
+        weight = sum(self.weights[j] for j in active)
+        top, bottom = 1, 1
+        witness = None
+        total = 3 ** max(0, self.d - 1 - self.known)
+        for c in self.cases:
+            a, b = (sum(v[i] for i in active) for v in (c.zero, c.one))
+            for bit, x, y in [(True, a, b), (False, total - a, total - b)]:
+                high, low = max(x, y), min(x, y)
+                if high * bottom > low * top:
+                    top, bottom = high, low
+                    witness = dict(
+                        known_favor_first=c.fixed_first,
+                        other_upper_priors=c.upper_priors,
+                        issued=bit,
+                        likelihood_numerators=[x, y],
+                        denominator=total,
+                    )
+        return dict(
+            gaps=hits,
+            fair_keys=weight,
+            fair_probability=str(Fraction(weight, 2**self.d)),
+            worst_odds_factor=str(Fraction(top, bottom)) if bottom else "infinite",
+            admissible=top * self.factor.denominator <= bottom * self.factor.numerator,
+            example=witness,
+        )
+
+
+@lru_cache(maxsize=128, typed=True)
+def plan(d: int, known: int = 1, minimum: int = 2, factor: Fraction = Fraction(5, 4)) -> Rule:
+    require(type(d) is int and 0 <= d <= 32, "expected 0 to 32 disagreements")
+    require(type(known) is int and 0 <= known <= 32, "expected 0 to 32 known answers")
+    require(type(minimum) is int and 1 <= minimum <= 32, "expected a minimum gap of 1 to 32")
+    require(factor >= 1, "odds factor must be at least one")
+    levels = tuple(g for g in range(d % 2, d + 1, 2) if g >= minimum)
+    weights = tuple(2 * comb(d, (d - g) // 2) for g in levels)
+    cases = tuple(corners(d, known, levels))
+    p, q = factor.numerator, factor.denominator
+    # Each possible outcome requires p*a >= q*b and p*b >= q*a.
+    # The complement of the positive message gives the upper bound.
+    limit = (p - q) * 3 ** max(0, d - 1 - known)
+    split = len(levels) // 2
+    test = []
+    for c in cases:
+        for a, b in [(c.zero, c.one), (c.one, c.zero)]:
+            coeff = tuple(p * x - q * y for x, y in zip(a, b, strict=True))
+            test.append((subset_sums(coeff[:split]), subset_sums(coeff[split:])))
+
+    def allowed(m: int) -> bool:
+        low, high = m & ((1 << split) - 1), m >> split
+        return all(0 <= x[low] + y[high] <= limit for x, y in test)
+
+    def modular(k: int) -> int:
+        bad = {t % k for t in range(d + 1) if abs(2 * t - d) < minimum}
+        mask = sum(1 << j for j, g in enumerate(levels) if ((d - g) // 2) % k not in bad)
+        return mask if allowed(mask) else 0
+
+    mass = subset_sums(weights)
+
+    def objective(m: int) -> tuple[int, int]:
+        return -mass[m], m
+
+    optimum = next(m for m in sorted(range(len(mass)), key=objective) if allowed(m))
+    choices = dict(
+        silent=0,
+        direct=len(mass) - 1,
+        parity=modular(2),
+        modular=min((modular(k) for k in range(2, max(2, d) + 1)), key=objective),
+        optimal=optimum,
+    )
+    return Rule(d, known, minimum, factor, levels, choices, weights, cases)
+
+
+def inspect_gap(
+    path: Path,
+    pin: str | None,
+    known: int,
+    minimum: int,
+    multiplier: str,
+    release: Path | None,
+    check: Path | None,
+) -> dict:
+    require(
+        re.fullmatch(r"[1-9][0-9]{0,5}(?:/[1-9][0-9]{0,5})?", multiplier) is not None,
+        "expected a positive integer or fraction like 5/4",
+    )
+    factor = Fraction(multiplier)
+    raw = path.read_bytes()
+    require(len(raw) <= 262144, "public panel too large")
+    digest = _digest(raw)
+    require(pin is None or pin == digest, "public inputs changed")
+    try:
+        obj = read_object(raw, {"models", "rows"})
+        names, rows = obj["models"], obj["rows"]
+        require(
+            type(names) is list
+            and len(names) == 2
+            and all(type(s) is str and s.strip() == s and 1 <= len(s) <= 80 for s in names)
+            and names[0] != names[1],
+            "expected two distinct model names",
+        )
+        require(
+            type(rows) is list
+            and 1 <= len(rows) <= 20000
+            and all(type(r) is str and r in ("00", "01", "10", "11") for r in rows),
+            "expected 1 to 20000 binary prediction pairs",
+        )
+        d = sum(r in ("01", "10") for r in rows)
+        rule = plan(d, known, minimum, factor)
+        allowed = rule.gaps("optimal")
+        common = dict(
+            schema="reprocheck.gap.v1",
+            panel_sha256=digest,
+            known=known,
+            min_gap=minimum,
+            odds_factor=str(factor),
+        )
+        if release is not None:
+            labels = read_object(release.read_bytes(), {"labels"})["labels"]
+            require(
+                type(labels) is str and len(labels) == len(rows) and set(labels) <= set("01"),
+                "invalid private labels",
+            )
+            diff = sum((r[0] == y) - (r[1] == y) for r, y in zip(rows, labels, strict=True))
+            return {**common, "certified": abs(diff) in allowed}
+        if check is not None:
+            msg = read_object(check.read_bytes(), set(common) | {"certified"})
+            possible = {
+                encode({**common, "certified": g in allowed}) for g in range(d % 2, d + 1, 2)
+            }
+            require(encode(msg) in possible, "unreachable gap report")
+            return {
+                **common,
+                "allowed": True,
+                "scope": "Reachability only. No authentication of labels or scores.",
+            }
+        return {
+            **common,
+            "models": names,
+            "rows": len(rows),
+            "disagreements": d,
+            "methods": {k: rule.report(k) for k in rule.choices},
+            "scope": "One precommitted bit. True certifies the minimum absolute hit difference. False is inconclusive. Independent binary truths with each probability between 1/3 and 2/3 before observing up to the stated number of exact labels. No repeated releases or other side information.",
+        }
+    except RecursionError as exc:
+        raise ValueError("excessive nesting") from exc
