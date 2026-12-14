@@ -1,0 +1,61 @@
+#plan{padding:24px 0 27px;border-bottom:1px solid #142720;font-size:16px;line-height:1.5;color:#142720;--plR:#9e321c;--plG:#155e4b;--plLine:#b1b6a8}
+#plan [hidden]{display:none!important}
+#plan .plRow{display:flex;align-items:center;justify-content:space-between;gap:8px 14px;flex-wrap:wrap}
+#plan .plTag{font-size:12px;letter-spacing:.09em;font-weight:650;text-transform:uppercase;color:var(--plR)}
+#plTitle,#plChoice,#plMetrics strong{font:500 clamp(36px,4.5vw,56px)/1.08 "Iowan Old Style",Georgia,serif;letter-spacing:-.033em;margin:10px 0 13px;text-wrap:balance}
+#plan p{max-width:79ch;margin:0;overflow-wrap:anywhere}
+#plan #plIntro{font-size:18px;line-height:1.45}
+#plInfo{font-size:14px;color:#4b594f;padding-top:8px}
+#plan .plColumns{display:grid;grid-template-columns:1fr 1fr;gap:25px 6%;margin:24px 0 21px}
+#plan label,#plan strong{font-weight:600}
+#plan button,#plan select{background:#fffdf6;color:#164d3f;border:1px solid #768578;border-radius:5px;font:600 15px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;cursor:pointer;padding:8px 12px;min-height:40px}
+#plan input,#plan button,#plan select{min-width:0;max-width:100%}
+#plan button:hover:not(:disabled){box-shadow:0 0 0 2px #b28255}
+#plan :focus-visible{outline:3px solid #ac381d;outline-offset:3px}
+#plSource{margin-left:6px}
+#plCap{margin:5px 0 0;padding:0;width:100%;height:25px;accent-color:var(--plG)}
+#plAmount{color:var(--plG);font:700 22px ui-monospace,monospace}
+#plan .plTicks{font-size:13px;margin:-5px 0 6px;color:#47554b}
+#plan .plSwitch{display:flex;align-items:flex-start;gap:9px;font-weight:500;font-size:15px;cursor:pointer}
+#plStrict{height:20px;width:20px;flex-shrink:0;accent-color:var(--plG);margin:2px 0 0}
+#plPick{border-left:4px solid #155e4b;background:#e2ecdf;margin:15px 0 13px;padding:14px 18px 15px}
+#plChoice{font-size:clamp(24px,2.85vw,33px);margin:6px 0 8px}
+#plan #plQuality{font-size:15px}
+#plan .plBtns{gap:8px;justify-content:flex-start}
+#plan #plBest,#plan #plExample{color:#fff;background:var(--plG);border-color:var(--plG)}
+#plan .plTiny{font-size:14px;line-height:1.43;color:#46564d}
+#plMatrix{display:grid;grid-template-columns:33px repeat(var(--plSize),1fr);gap:5px;align-items:center;text-align:center;margin:12px 0 10px}
+#plMatrix span{font-size:13px;font-weight:600;color:#4b584d;padding:3px 0}
+#plan #plMatrix button{height:44px;position:relative;padding:0 2px;line-height:1.1;font:600 17px/1 ui-monospace,monospace;color:#653320;background:#f0e2d6;border:1px solid #c9afa2}
+#plan #plMatrix button[data-ok="yes"]{background:#d8e8da;color:#164d3f;border-color:#8da799}
+#plMatrix button[data-ok="yes"]:before{content:'✓';position:absolute;left:3px;top:2px;font-size:12px}
+#plan #plMatrix button[aria-pressed="true"]{outline:2px solid #142720;outline-offset:0;background:#163f35;color:white}
+#plan #plMatrix button:focus-visible{outline-offset:2px;outline-color:#b14322;z-index:1}
+#plan #plInspect,#plan #plActual{border-top:1px solid var(--plLine);padding:15px 0}
+#plOption{color:#142720;font-size:17px;font-weight:600}
+#plMetrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:13px 0;gap:15px}
+#plMetrics div{border-left:1px solid var(--plLine);padding-left:18px}
+#plMetrics div:first-child{border-left:none;padding-left:0}
+#plMetrics span{font-size:14px;display:block;color:#435449}
+#plMetrics strong{font-size:32px;display:block;margin:5px 0 0;color:#155e4b}
+#plMetrics #plWorst{color:#9e321c}
+#plan #plProb,#plan #plTies,#plan #plResult,#plan #plGo{margin-top:7px}
+#plan details{font-size:15px;border-top:1px solid var(--plLine);padding:13px 0;margin:0}
+#plan summary{font-size:16px;font-weight:650;cursor:pointer;color:var(--plG)}
+#plan details p,#plan details .plBtns,#plFile,#plCommand{margin:12px 0;display:block}
+#plan details .plBtns{display:flex}
+#plFile{padding:8px 0}
+#plCommand{overflow-wrap:anywhere;background:#e8e8dc;color:#142720;padding:13px;font-size:14px;line-height:1.55}
+#plan [data-state="bad"]{color:#9e321c}
+@media(max-width:790px){
+ #plan .plColumns{grid-template-columns:1fr;gap:19px;margin:17px 0}
+ #plan .plBtns button{flex-grow:1}
+ #plMetrics{gap:6px}
+ #plMetrics div{padding-left:8px;display:flex;flex-direction:column;justify-content:space-between}
+ #plMetrics span{font-size:13px}
+ #plMetrics strong{font-size:26px}
+ #plan #plIntro{font-size:16px}
+ #plan .plTag{font-size:11px}
+ #plMatrix{grid-template-columns:30px repeat(var(--plSize),1fr);gap:5px}
+}
+@media(max-width:450px){#plMetrics strong{font-size:22px}#plan #plMatrix button{font-size:15px}#plMatrix button[data-ok="yes"]:before{font-size:10px}#plan #plAmount{font-size:17px}#plan .plRow{column-gap:5px}}

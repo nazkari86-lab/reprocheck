@@ -358,14 +358,16 @@ header .jump{display:flex;align-items:center;gap:8px 20px;flex-wrap:wrap}
 }
 {{ sealed_css | safe }}
 {{ double_css | safe }}
+{{ planning_css | safe }}
 </style>
 <main>
 <header><div class="brand">Repro<span>Check</span></div><div class="jump">
-<nav aria-label="Начало"><a href="#double">Две таблицы</a><a href="#sealed">Рейтинг</a><a href="#keys">Ключи</a><a href="#repair">Пересчёт</a><a href="#live">Аудит</a><a href="#lvReview">CSV</a></nav>
+<nav aria-label="Начало"><a href="#plan">Публикация</a><a href="#double">Две таблицы</a><a href="#sealed">Рейтинг</a><a href="#keys">Ключи</a><a href="#live">Аудит</a><a href="#lvReview">CSV</a></nav>
 <details id="sections"><summary>Другие опыты</summary>
 <nav aria-label="Разделы"><a href="#order">Группы</a><a href="#codes">ImageNet</a><a href="#links">Связи</a><a href="#vision">CIFAR</a><a href="#public">Минимум</a><a href="#sampling">Выборка</a><a href="#external">MMLU</a><a href="#boolq">BoolQ</a><a href="#scoring">Оценки</a><a href="#review">Разбор</a></nav></details>
 </div></header>
 <noscript>Для расчётов в этом файле нужен JavaScript. Отчёт без скриптов доступен в boolq/review.html.</noscript>
+{{ planning_html | safe }}
 {{ double_html | safe }}
 {{ sealed_html | safe }}
 <p style="margin-top:18px"><a href="#keys">Сравните с проверкой, в которой видны варианты ответов ↓</a></p>
@@ -1153,7 +1155,7 @@ header .jump{display:flex;align-items:center;gap:8px 20px;flex-wrap:wrap}
 </details>
 </section>
 <footer>
-<p>ReproCheck 0.45.0 · Локальная проверка. Источники опубликованы сторонними авторами. Сравнения выполнены в ReproCheck. Правила отбора описаны для каждого опыта отдельно.</p>
+<p>ReproCheck 0.46.0 · Локальная проверка. Источники опубликованы сторонними авторами. Сравнения выполнены в ReproCheck. Правила отбора описаны для каждого опыта отдельно.</p>
 <p><a href="https://huggingface.co/datasets/madesai/what-ai-benchmarks-actually-measure/tree/312b2fc765628cadbdc6117afee77f76803f2ba1">Desai и соавторы</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · <a href="https://www.timeseriesclassification.com/HC2.php">HIVE-COTE 2.0</a> · <a href="README-RU.md">Инструкция</a></p>
 </footer>
 </main>
@@ -1173,4 +1175,5 @@ header .jump{display:flex;align-items:center;gap:8px 20px;flex-wrap:wrap}
 <script>{{ keysets | safe }}</script>
 {{ sealed_js | safe }}
 {{ double_js | safe }}
+{{ planning_js | safe }}
 </html>

@@ -1,0 +1,63 @@
+<section id="plan" aria-labelledby="plTitle">
+<div class="plRow">
+<span class="plTag">ReproCheck &nbsp; / &nbsp; До публикации</span>
+<label>Данные <select id="plSource" aria-label="Данные для плана">
+<option value="SNLI_test">SNLI · test</option><option value="MNLI_test">MNLI · test</option>
+<option value="SNLI_dev">SNLI · dev</option><option value="MNLI_dev">MNLI · dev</option>
+<option value="toy">Два задания</option>
+</select></label></div>
+<h1 id="plTitle">Сколько мест можно показать?</h1>
+<p id="plIntro">По местам моделей иногда можно угадать скрытые ответы теста. Задайте, насколько в среднем можно увеличить число верных догадок при публикации двух рейтингов.</p>
+<div id="plInfo" role="status">Загружаем таблицы возможных результатов…</div>
+<div class="plColumns" id="plMain" hidden>
+<div>
+<div class="plRow"><label for="plCap">Средняя прибавка, в ответах</label><output id="plAmount" for="plCap">1,00</output></div>
+<input id="plCap" type="range" min="0" max="5000" step="50" value="1000">
+<div class="plRow plTicks"><span>0</span><span>5</span></div>
+<label class="plSwitch"><input id="plStrict" type="checkbox" checked> <span>Исключить даже редкие случаи, когда можно точно восстановить хотя бы один ответ</span></label>
+<div id="plPick" aria-live="polite">
+<div class="plTag">При этих условиях</div>
+<div id="plChoice"></div>
+<p id="plQuality"></p>
+</div>
+<div class="plRow plBtns"><button id="plBest">К рекомендации</button><button id="plAll">Оба полностью</button></div>
+</div>
+<div>
+<div class="plRow"><strong>Сколько ответов раскрывается</strong><span class="plTiny">Худший случай</span></div>
+<div id="plMatrix" role="group" aria-label="Варианты публикации двух рейтингов"></div>
+<p class="plTiny" id="plLegend">Столбцы показывают число мест в A, строки — в B. Ноль на оси скрывает рейтинг. Галочка отмечает допустимый вариант. Нажмите на ячейку, чтобы увидеть расчёт.</p>
+</div></div>
+<div id="plInspect" hidden>
+<div id="plOption"></div>
+<div id="plMetrics">
+<div><span>Равные шансы</span><strong id="plUniform"></strong></div>
+<div><span>По голосам моделей</span><strong id="plVotes"></strong></div>
+<div><span>Максимум точных ответов</span><strong id="plWorst"></strong></div>
+</div>
+<p id="plExplain"></p><p id="plProb" class="plTiny"></p>
+</div>
+<div id="plActual" hidden>
+<div class="plTag">Проверка на опубликованных данных · оба рейтинга полностью</div>
+<p id="plResult"></p><p id="plTies" class="plTiny"></p>
+<button id="plGo" hidden>Проверить исходную пару рейтингов ↓</button>
+</div>
+<details id="plMethod">
+<summary>Как устроен расчёт</summary>
+<p>Каждый пересмотренный ответ допускает два варианта. В первой модели они равновероятны. Во второй вес варианта равен единице плюс число моделей, выбравших его. Выборы на разных заданиях считаются независимыми. Эти предположения можно проверить на примерах, но реальные ответы могут быть зависимы.</p>
+<p>Для каждого возможного результата программа считает, сколько ответов можно в среднем угадать, выбирая для каждого задания наиболее вероятный вариант. Из этой величины вычитается результат без рейтингов. Если по известным местам какой-то ответ следует однозначно, он входит в отдельный счётчик. При ничьей показываются все участники с равным баллом.</p>
+<p>Допустимый план проходит ограничение при обоих предположениях. Среди допустимых выбирается план, в котором гарантированно видны отношения между наибольшим числом пар моделей. Пары учитываются отдельно для каждой таблицы. При равенстве выигрывает меньшая из двух максимальных прибавок, затем предпочтение получает глубина A.</p>
+<p id="plAudit"></p>
+<p>Это расчёт для фиксированных прогнозов и известного списка пересмотренных заданий. Он не гарантирует конфиденциальность при других исходных сведениях или последующих публикациях.</p>
+<p id="plSources" class="plTiny">Взяты повторные оценки ChaosNLI и сохранённые ответы BERT и RoBERTa из архива Baan и соавторов. Номера запусков одной модели не означают независимость. Изменение ответа принято при более чем 50 голосах из 100 за другой класс.</p>
+</details>
+<details id="plOwn">
+<summary>Проверить свой файл или повторить в Python</summary>
+<p>Загрузите JSON с полями classes, models, fixed и rows. В браузере можно полностью перебрать до 12 изменённых заданий при трёх классах и от двух до пяти моделях. В исходном примере показан формат. Файл обрабатывается в браузере.</p>
+<div class="plRow plBtns"><button id="plExample">Скачать пример</button><button id="plSave">Скачать выбранные данные</button></div>
+<label for="plFile">Файл с таблицами</label>
+<input type="file" id="plFile" accept=".json,application/json">
+<p id="plStatus" role="status"></p>
+<p>Для больших наборов используйте команду с данными из текущего примера</p>
+<code id="plCommand"></code>
+</details>
+</section>
