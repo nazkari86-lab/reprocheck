@@ -9,6 +9,31 @@ It checks the individual scores, examines the split and the notebook, and can
 certify a paired comparison without releasing the entire prediction table.
 Uploaded code is inspected statically.
 
+## Can a judge safely name the winner?
+
+Version 0.53.0 adds a judge for up to 32 multiclass models on 20,000
+aligned rows. Freeze the public predictions and a partition into groups.
+Each message either names a unique hit-count winner that survives
+arbitrary corrections to any one group, or abstains. On adjacent label
+tables the probability of each event can increase by a factor of 5/4 for
+one row or 2 for a whole group, plus 0.000001 in either case. Both
+constraints hold for one release including abstention. This makes no
+independence assumption on labels. It is a different privacy criterion
+from the conditional odds experiment below.
+
+```sh
+reprocheck order-winner --panel examples/winner.json
+reprocheck order-winner --panel examples/winner.json --audit examples/winner-key.json
+reprocheck order-winner --panel examples/winner.json --release examples/winner-key.json > receipt.json
+reprocheck order-winner --panel examples/winner.json --check receipt.json
+```
+
+The 15-row toy has probability 61/16000000. Expect silence in a single
+draw. Keep the audit and the key private. Bind the panel with --sha256,
+set --corrections before touching the key and never reroll. Checking a
+receipt establishes reachability only. See the [joint bound, assumptions
+and public multiclass replay](benchmarks/winner/README.md).
+
 ## One decision for a complete test
 
 Version 0.52.0 can compare two binary classifiers on the complete public

@@ -64,6 +64,6 @@ def coin(output):
         + "</style><main><noscript>Для пересчёта включите JavaScript.</noscript>"
         + html
         + js
-        + "<footer>ReproCheck 0.52.0 · TabRepo AutoML 2024 · Работа без сети</footer></main></html>"
+        + "<footer>ReproCheck 0.53.0 · TabRepo AutoML 2024 · Работа без сети</footer></main></html>"
     )
     return dict(coin_css=css, coin_html=html, coin_js=js)

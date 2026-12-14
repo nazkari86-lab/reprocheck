@@ -132,6 +132,16 @@ def build_parser() -> argparse.ArgumentParser:
         help="maximum forced answers over all possible rankings",
     )
     planner.add_argument("--sha256", help="expected SHA-256 of public input bytes")
+    winner = subparsers.add_parser(
+        "order-winner", help="release a robust winner under row and block privacy budgets"
+    )
+    winner.add_argument("--panel", type=Path, required=True)
+    winner.add_argument("--corrections", type=int, default=1)
+    winner.add_argument("--sha256", help="expected SHA-256 of the canonical panel")
+    action = winner.add_mutually_exclusive_group()
+    action.add_argument("--release", type=Path, help="private key for one release")
+    action.add_argument("--audit", type=Path, help="PRIVATE diagnostics from a key, never publish")
+    action.add_argument("--check", type=Path, help="check public receipt reachability only")
     gap = subparsers.add_parser(
         "order-gap", help="bound conditional odds for one undirected hit-gap claim"
     )
@@ -634,6 +644,7 @@ def main(argv: list[str] | None = None) -> int:
         "order-plan",
         "order-stop",
         "order-gap",
+        "order-winner",
         "link-bounds",
         "link-verify",
         "table-match",
@@ -650,7 +661,13 @@ def main(argv: list[str] | None = None) -> int:
         from .paired_certificate import audit_inputs, load_outcomes, summarize, verify, write_bundle
 
         try:
-            if args.command == "order-gap":
+            if args.command == "order-winner":
+                from .winner import inspect_winner
+
+                result = inspect_winner(
+                    args.panel, args.corrections, args.sha256, args.release, args.audit, args.check
+                )
+            elif args.command == "order-gap":
                 from .conditional_gap import inspect_gap
 
                 result = inspect_gap(
