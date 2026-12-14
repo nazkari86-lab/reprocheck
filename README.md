@@ -9,6 +9,26 @@ It checks the individual scores, examines the split and the notebook, and can
 certify a paired comparison without releasing the entire prediction table.
 Uploaded code is inspected statically.
 
+## Which question should a reviewer check next?
+
+Version 0.41.0 can ask for one decision at a time. The reviewer initially
+knows the original binary score matrix. No totals or batch counts are needed.
+The policy is global deletion of a row for every model. Any subset of the
+unreviewed rows can still be removed. Model order uses retained hits,
+including all ties through the cutoff.
+
+```sh
+reprocheck order-review --scores examples/batches.csv --top 2
+reprocheck order-review --scores examples/batches.csv --top 2 --reviewed examples/partial-flags.csv
+```
+
+Only enter decisions actually made, one row per item_id with exclude 0 or
+1. Optionally pin the score file using --sha256 with the initial digest.
+A pending response provides two possible rankings and a next item. A
+certified response fixes the whole requested prefix, including ties. The
+guarantee is conditional on trusted scores and supplied decisions. The
+batch column is ignored here. See [the transfer experiment](benchmarks/live_rank/README.md).
+
 ## How much evidence does a ranked list need?
 
 Version 0.40.0 checks an ordered prefix including ties. Given binary scores
@@ -221,7 +241,7 @@ The publisher uses all rows. The reviewer verifies a short proof against a
 separately trusted commitment. The authors of the dataset supplied scores.
 This comparison is our illustration.
 
-From an installed 0.40.0 build, run `reprocheck serve` and open
+From an installed 0.41.0 build, run `reprocheck serve` and open
 [the interactive BoolQ example](http://127.0.0.1:8000/compare/demo).
 The repository also includes the [source and attribution](src/reprocheck/demo_data/paired-boolq-LICENSE.md).
 
@@ -302,7 +322,7 @@ no external ML performance claim yet.
 ## Quick start
 
 To use the comparison features, install the local source checkout with
-`python3 -m pip install -e .` or use the 0.40.0 wheel in the research package.
+`python3 -m pip install -e .` or use the 0.41.0 wheel in the research package.
 The earlier published 0.28.0 release below supports the original audit demo.
 
 ```bash

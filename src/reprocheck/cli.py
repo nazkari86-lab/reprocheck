@@ -80,6 +80,13 @@ def build_parser() -> argparse.ArgumentParser:
     order_share.add_argument("--extra-plan", type=Path)
     order_check.add_argument("--audit", action="store_true")
     order_check.add_argument("--sha256", required=True)
+    live = subparsers.add_parser(
+        "order-review", help="certify a prefix or request a decisive row without exclusion counts"
+    )
+    live.add_argument("--scores", type=Path, required=True)
+    live.add_argument("--reviewed", type=Path)
+    live.add_argument("--top", type=int, required=True)
+    live.add_argument("--sha256")
     for name, help_text in (
         ("link-bounds", "certify hit differences under unknown within-block row matching"),
         ("link-verify", "check both matching bounds without optimization"),
@@ -514,6 +521,7 @@ def main(argv: list[str] | None = None) -> int:
         "class-audit",
         "order-share",
         "order-verify",
+        "order-review",
         "link-bounds",
         "link-verify",
         "table-match",
@@ -530,7 +538,11 @@ def main(argv: list[str] | None = None) -> int:
         from .paired_certificate import audit_inputs, load_outcomes, summarize, verify, write_bundle
 
         try:
-            if args.command == "order-share":
+            if args.command == "order-review":
+                from .live_rank import review
+
+                result = review(args.scores, args.reviewed, args.top, args.sha256)
+            elif args.command == "order-share":
                 from .order_proof import publish_order
 
                 result = publish_order(
