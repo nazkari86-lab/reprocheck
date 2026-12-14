@@ -14,7 +14,10 @@ from fetch import check_file, encode, require, SOURCES  # noqa: E402
 
 
 def acquire(raw, plan="lineage", fetch=False):
-    sources = json.loads((ROOT / (plan + ".json")).read_bytes())["sources"]
+    file_name = "lineage" if plan == "linkage" else plan
+    sources = json.loads((ROOT / (file_name + ".json")).read_bytes())["sources"]
+    if plan == "linkage":
+        sources = {**SOURCES, **{k: v for k, v in sources.items() if k.startswith("selector_")}}
     if plan == "lineage":
         sources = {
             **{k: SOURCES[k] for k in ("predictions.npy", "oracle.npy", "overview.csv")},
