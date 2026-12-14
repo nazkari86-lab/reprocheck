@@ -1,0 +1,109 @@
+{
+  "parent": "b030a1005fca6c46d8dbad29f69091df65c7bf30",
+  "stage": "Third-party historical test predictions. Local protocol written after archive index and class/size metadata inspection, before fetching individual test files for this experiment. No outside timestamp or blind humans. Earlier 38+12 tasks used for design only.",
+  "source": "Reuse adaptive_prefix/protocol.json pinned HC2 univariate archive, testFold0, and UCR metadata. Exact name matches for 4 to 8 classes. Remove Phalanx, Lightning, SemgHand, Worms related to earlier tasks. Keep only UWaveGestureLibraryAll and MixedShapesRegularTrain in those families. Listed test sizes and class counts. Require all files, matching ordered target columns, valid zero-based classes, accuracy verified to 1e-7. Fail and report any exception. No replacement. Label agreement cannot rule out within-class permutations.",
+  "models": [
+    "DrCIF",
+    "HC2",
+    "RISE",
+    "STSF"
+  ],
+  "tasks": {
+    "Beef": [
+      30,
+      5
+    ],
+    "Car": [
+      60,
+      4
+    ],
+    "CinCECGTorso": [
+      1380,
+      4
+    ],
+    "DiatomSizeReduction": [
+      306,
+      4
+    ],
+    "ECG5000": [
+      4500,
+      5
+    ],
+    "ElectricDevices": [
+      7711,
+      7
+    ],
+    "EthanolLevel": [
+      500,
+      4
+    ],
+    "FaceFour": [
+      88,
+      4
+    ],
+    "Fish": [
+      175,
+      7
+    ],
+    "Haptics": [
+      308,
+      5
+    ],
+    "InlineSkate": [
+      550,
+      7
+    ],
+    "Mallat": [
+      2345,
+      8
+    ],
+    "MixedShapesRegularTrain": [
+      2425,
+      5
+    ],
+    "OSULeaf": [
+      242,
+      6
+    ],
+    "OliveOil": [
+      30,
+      4
+    ],
+    "Plane": [
+      105,
+      7
+    ],
+    "Rock": [
+      50,
+      4
+    ],
+    "Symbols": [
+      995,
+      6
+    ],
+    "SyntheticControl": [
+      300,
+      6
+    ],
+    "Trace": [
+      100,
+      4
+    ],
+    "TwoPatterns": [
+      4000,
+      4
+    ],
+    "UWaveGestureLibraryAll": [
+      3582,
+      8
+    ]
+  },
+  "design": "Project each class id x to int(2*x<C) in both predictions and targets (C classes). Within each task sort zero-based test positions by SHA256(UTF8('rc48/NAME/i')), decimal i, then i. Deal cyclically to ceil(n/32) panels. 940 disjoint panels, 29782 rows, treated separately. No pooled ranking. Freeze public table digest and all routing maps before parsing targets for evaluation. The same source CSV contains both.",
+  "observer": "Independent binary rows. P(y=1)=(1+sum of predictions)/6. Marginal MAP before vs after the complete transcript, including stopping. Worst per-panel increase in correct guesses over every compatible key and every deterministic per-item tie choice shared across pre/post. Require both labels possible on every row. No auxiliary information, one release. No promise for arbitrary observers.",
+  "method": "Rank by number of strictly better models and clip each rank at output depth. Count pairs with at least one rank below depth. Compare 0.47 support-only Pool, deepest feasible common fixed depth at cap 1, and optimal sibling pooling at cap 1. Maximize vote-weighted total explicit comparisons within whole-child policy class. Prefer fewer stopped children then lexicographically smaller stopped set on exact cost ties. Report silence/full controls and K=0,2 sensitivity. Measure prior mismatch using uniform MAP with the same routes.",
+  "primary": [
+    "Verify every possible output meets support and worst additional hits <=1 on every panel at cap 1. Report how often old Pool exceeds 1, both possible and realized (tie upper).",
+    "On original projected keys, is macro task-mean pair coverage at cap 1 at least 0.05 absolute above fixed at cap 1? Is it at least half the coverage under support-only Pool? Report both separately even on failure. Average fractions over panels within task, then equally over tasks. No p-values or extrapolation to independent observations."
+  ],
+  "secondary": "Report numbers of forced rows, aggregate half-credit gain and tie range, largest per-panel upper gain, per-task results, and number of panels breaching 1 with uniform observer. A cap of one applies separately to each panel, never to all 940 together."
+}
