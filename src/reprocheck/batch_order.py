@@ -23,16 +23,21 @@ class Panel:
 
     def ranking(self, removed: int, k: int) -> list[list[int]]:
         scores = [(x & ~removed).bit_count() for x in self.columns]
-        groups = []
-        seen = 0
-        for _, models in groupby(
-            sorted(range(len(scores)), key=lambda m: -scores[m]), scores.__getitem__
-        ):
-            groups.append(list(models))
-            seen += len(groups[-1])
-            if seen >= k:
-                break
-        return groups
+        return rank(scores, k)
+
+
+def rank(scores: list[int], k: int) -> list[list[int]]:
+    require(type(k) is int and 1 <= k <= len(scores), "invalid cutoff")
+    groups = []
+    seen = 0
+    for _, models in groupby(
+        sorted(range(len(scores)), key=lambda m: -scores[m]), scores.__getitem__
+    ):
+        groups.append(list(models))
+        seen += len(groups[-1])
+        if seen >= k:
+            break
+    return groups
 
 
 def assertions(groups: list[list[int]], m: int, k: int) -> list[Claim]:

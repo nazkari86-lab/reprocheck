@@ -9,6 +9,31 @@ It checks the individual scores, examines the split and the notebook, and can
 certify a paired comparison without releasing the entire prediction table.
 Uploaded code is inspected statically.
 
+## What evidence survives a change to the answer key?
+
+Version 0.42.0 handles known removals and changes to a **different single
+correct answer**. Reuse the old binary score table. Each old hit on a
+changed item now scores zero. The holder can prove an ordered top k with
+a minimum number of individual updated grades on the old misses. A
+reader can check the proof without the remaining grades.
+
+```sh
+reprocheck order-repair --scores examples/batches.csv --changes examples/edits.csv --top 2
+reprocheck order-repair --scores examples/batches.csv --changes examples/edits.csv --top 2 --updates examples/new-grades.csv --publish proof.csv
+reprocheck order-repair --scores examples/batches.csv --changes examples/edits.csv --top 2 --updates proof.csv --sha256 PIN
+```
+
+Use the issuer's published.sha256 as PIN via a trusted channel. It binds
+all three files and the cutoff. Changes use item_id,action with drop or
+replace. Omitted items stay unchanged. Updates use item_id,model,hit with
+0 or 1. For publication supply every old miss on replaced items. For
+verification a subset suffices. Hidden grades vary independently. With
+insufficient evidence the command gives two possible orders. Check the
+status field because an undetermined result is a successful calculation.
+The public lower bound can be weaker than the full-data optimum. Counts
+measure disclosure given trusted inputs, excluding the work of rescoring.
+See [the corrected-key study](benchmarks/rekey/README.md).
+
 ## Which question should a reviewer check next?
 
 Version 0.41.0 can ask for one decision at a time. The reviewer initially

@@ -87,6 +87,15 @@ def build_parser() -> argparse.ArgumentParser:
     live.add_argument("--reviewed", type=Path)
     live.add_argument("--top", type=int, required=True)
     live.add_argument("--sha256")
+    repair_order = subparsers.add_parser(
+        "order-repair", help="prove a corrected ranking with a minimum subset of updated grades"
+    )
+    repair_order.add_argument("--scores", type=Path, required=True)
+    repair_order.add_argument("--changes", type=Path, required=True)
+    repair_order.add_argument("--updates", type=Path)
+    repair_order.add_argument("--publish", type=Path)
+    repair_order.add_argument("--top", type=int, required=True)
+    repair_order.add_argument("--sha256")
     for name, help_text in (
         ("link-bounds", "certify hit differences under unknown within-block row matching"),
         ("link-verify", "check both matching bounds without optimization"),
@@ -522,6 +531,7 @@ def main(argv: list[str] | None = None) -> int:
         "order-share",
         "order-verify",
         "order-review",
+        "order-repair",
         "link-bounds",
         "link-verify",
         "table-match",
@@ -538,7 +548,13 @@ def main(argv: list[str] | None = None) -> int:
         from .paired_certificate import audit_inputs, load_outcomes, summarize, verify, write_bundle
 
         try:
-            if args.command == "order-review":
+            if args.command == "order-repair":
+                from .repair_order import repair
+
+                result = repair(
+                    args.scores, args.changes, args.updates, args.top, args.publish, args.sha256
+                )
+            elif args.command == "order-review":
                 from .live_rank import review
 
                 result = review(args.scores, args.reviewed, args.top, args.sha256)
