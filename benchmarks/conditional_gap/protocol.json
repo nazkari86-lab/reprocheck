@@ -1,0 +1,147 @@
+{
+  "parent": "4e5002d222976d2b5272d268a774decf0bb47be7",
+  "scope": "Local checkpoint before retrieval of these runs or inspecting their predictions, targets and scores. Public OpenML-CC18 catalog and run-list IDs inspected. Task 3 run 28 used only for format. Earlier HC2 results used for method design. No remote registration, human reviewer or independent timestamp.",
+  "selection": "Query suite 99, binary tasks up to 12000 rows. Exclude task 3 format probe and 9978 outside scope. For each remaining task consider first 1000 rows of OpenML run list, excluding nonempty error_message. Maximum observed common setup count was 20 tasks. Select established tree and probabilistic baseline from the maximum-coverage setups. Take smallest listed run ID per setup. Use all 20 paired tasks. Values are task name, catalog size, REPTree run, NaiveBayes run. Report any unreachable or inconsistent source, no substitutions.",
+  "models": [
+    [
+      "weka.REPTree",
+      2367,
+      1724
+    ],
+    [
+      "weka.NaiveBayes",
+      2381,
+      1745
+    ]
+  ],
+  "tasks": {
+    "15": [
+      "breast-w",
+      699,
+      578907,
+      1570628
+    ],
+    "29": [
+      "credit-approval",
+      690,
+      578916,
+      1570700
+    ],
+    "31": [
+      "credit-g",
+      1000,
+      578919,
+      577558
+    ],
+    "37": [
+      "diabetes",
+      768,
+      578924,
+      1570737
+    ],
+    "43": [
+      "spambase",
+      4601,
+      578926,
+      1570754
+    ],
+    "49": [
+      "tic-tac-toe",
+      958,
+      578928,
+      1570767
+    ],
+    "3021": [
+      "sick",
+      3772,
+      1619934,
+      1570824
+    ],
+    "3902": [
+      "pc4",
+      1458,
+      1625292,
+      1572862
+    ],
+    "3903": [
+      "pc3",
+      1563,
+      1625296,
+      1572872
+    ],
+    "3904": [
+      "jm1",
+      10885,
+      1625304,
+      1572874
+    ],
+    "3913": [
+      "kc2",
+      522,
+      1625305,
+      1572875
+    ],
+    "3917": [
+      "kc1",
+      2109,
+      1625307,
+      1572877
+    ],
+    "3918": [
+      "pc1",
+      1109,
+      1625315,
+      1572879
+    ],
+    "9946": [
+      "wdbc",
+      569,
+      568701,
+      1573514
+    ],
+    "9952": [
+      "phoneme",
+      5404,
+      568703,
+      569049
+    ],
+    "9957": [
+      "qsar-biodeg",
+      1055,
+      568708,
+      569050
+    ],
+    "9971": [
+      "ilpd",
+      583,
+      568715,
+      569055
+    ],
+    "9976": [
+      "madelon",
+      2600,
+      568716,
+      569056
+    ],
+    "10093": [
+      "banknote-authentication",
+      1372,
+      568726,
+      569064
+    ],
+    "10101": [
+      "blood-transfusion-service-center",
+      748,
+      568728,
+      1574034
+    ]
+  },
+  "unit": "One output per disjoint panel. Match repeat 0 on (fold,row_id), require both runs cover each row once, with same folds and truth. Verify prediction classes and check original accuracy if supplied. Within each task and original fold, sort disagreements and agreements separately by SHA256(UTF8('rc49/task/fold/row_id')), using decimal IDs, row id secondary. Assign each list round-robin starting at zero over max(1,ceil(disagreements/32)) blocks. Every position used once, no comparisons across blocks. Freeze public-panel digests and release maps before scoring. Prediction ARFF also contains targets; the planner must not use them.",
+  "mechanism": "2 binary classifiers. d disagreements, t rows among them favoring first model, absolute hit gap G=abs(2t-d). Send one public bit, either G >= 2 certified or no claim. A deterministic rule chooses a subset of allowable absolute gap values before scoring. Maximize release probability under fair independent binary labels, prefer smaller bit mask for tied objectives (gap values increasing, smallest gap least significant). Use exact integer comparisons. Require both possible bits including no claim to multiply the conditional odds of any single unknown label by a factor in [4/5,5/4], under every independent product prior on the rows with P(1) in [1/3,2/3], after any one other target is given (or none). A certificate is descriptive, not a significance test. Not a release of a direction. Prior intervals and odds threshold are engineering choices.",
+  "comparators": "Silence. Direct truth of G>=2 without odds limit. Parity certifies when t mod 2 cannot occur under G<2, otherwise abstain; require the same odds limit or always abstain. Stronger baseline searches q=2..max(2,d): certify when t mod q cannot occur if G<2, otherwise abstain; keep largest feasible fair probability with same tie break. Include 0 and 2 known answers for sensitivity, same factor. Diagnostic score ties from 0.48 revisited separately, no addition of claims to original endpoints.",
+  "primary": [
+    "All emitted certificates must be true, both outputs must pass the conditional limit for every possible key context and prior, checked by a second implementation. Report any violation.",
+    "Is realized certification coverage at least 10 percentage points higher than the safe parity comparator? Is it higher than the best safe modular comparator? Evaluate independently on macro task mean of fraction of all panels (including structurally impossible and abstaining panels) where a certificate is issued. No post-outcome retuning. Report any misses."
+  ],
+  "secondary": "Report realized and fair-design utility separately, totals, panel counts per task and coverage for unsplit folds only. Show number of cases where direct disclosure fails. No inference of independence of tasks or folds. Do not combine multiple releases of the same panel. No claims concerning confidential data or relative quality of classifiers."
+}
