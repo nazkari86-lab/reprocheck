@@ -53,7 +53,7 @@ def indices(bits: int) -> Iterator[int]:
 
 
 @lru_cache(maxsize=3)
-def thresholds(n: int) -> tuple[list[int], list[int]]:
+def critical_counts(n: int) -> tuple[int, ...]:
     # Pascal recurrence from benchmarks/certificate_cost/verify_offline.py.
     # critical[m] is the last significant minority count at m discordances.
     critical = [-1] * 6 + [0]
@@ -68,6 +68,12 @@ def thresholds(n: int) -> tuple[list[int], list[int]]:
             mass = nxt
             k += 1
         critical.append(k)
+    return tuple(critical[: n + 1])
+
+
+@lru_cache(maxsize=3)
+def thresholds(n: int) -> tuple[list[int], list[int]]:
+    critical = critical_counts(n)
     need, block = [], []
     x = y = 0
     for other in range(n + 1):
