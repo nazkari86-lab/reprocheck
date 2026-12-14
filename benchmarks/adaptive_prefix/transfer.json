@@ -1,0 +1,34 @@
+{
+  "name": "Locked transfer of the already measured sibling optimizer",
+  "checkpoint": "964472bce30ee5baca8ff5ff8a4402118fb9dbc8",
+  "scope": "Same third-party archive, distinct tasks and classifier columns. Directory, UCR class metadata and name matches seen, individual prediction files not yet fetched. Local history only. Data are public. This is an additional out-of-task stress test and cannot change the first two endpoints.",
+  "selection": "HC2 univariate testFold0 on all exact three-class UCR matches except ArrowHead used in earlier examples, three PhalanxOutlineAgeGroup datasets due to related prior tasks, and InsectEPGSmallTrain to avoid pairing separate train sizes. Keep exact case, no substitutions. Fail closed on unverified accuracy, alignment or class indices.",
+  "tasks": {
+    "BME": 150,
+    "CBF": 900,
+    "ChlorineConcentration": 3840,
+    "InsectEPGRegularTrain": 249,
+    "LargeKitchenAppliances": 375,
+    "Meat": 60,
+    "RefrigerationDevices": 375,
+    "ScreenType": 375,
+    "SmallKitchenAppliances": 375,
+    "SmoothSubspace": 150,
+    "StarLightCurves": 8236,
+    "UMD": 144
+  },
+  "models": [
+    "Arsenal",
+    "CIF",
+    "InceptionTime",
+    "TDE"
+  ],
+  "definition": [
+    "Treat archived class ID zero versus the remaining two classes as the binary task for every prediction and target. All test rows. No search across class indices, classifiers, grouping seeds or priors. Check original three-class reported hits and ordered labels first at scoring. Require labels in 0,1,2.",
+    "Reuse rc47/NAME/i distribution from protocol.json. 480 panels, 15229 rows, one support-only release per panel. The public input contains only binary response strings. Hash all responses and support-policy decisions before observing any test labels. The evaluator has programmatic access to these public files with both columns. No external holdout or human double blinding."
+  ],
+  "endpoints": [
+    "Primary transfer pass iff no forced item under Pool over all attainable outputs and macro-average observed pair coverage under Pool exceeds Fixed by at least 5 percentage points on the 12 new tasks (equal panels per task in the mean, equal weight per task). Use the previously fixed pool rule in pool.json and existing implementation. Report both conditions and per-task effects. No claim that the gain always generalizes.",
+    "Secondary report observed forced labels under full, local, tree, fixed and pool, the pooled vote-prior count of additional correct guesses with half-tie credit and per-row tie range, and proof values using the grouped-moment checker. Same aggregation and threat model as the original. No tuning or threshold changes."
+  ]
+}
