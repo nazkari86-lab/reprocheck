@@ -64,14 +64,14 @@ def directory(folder):
     return entries
 
 
-def member(folder, path, details):
+def member(folder, path, details, limit=100_000):
     offset, size, usize, crc = details
     name = path.split("/")
     dest = folder / (name[1] + "." + name[3] + ".csv")
     if dest.exists():
         raw = dest.read_bytes()
     else:
-        check(0 < size < 100_000 and usize <= 5_000_000, "unexpected CSV size")
+        check(0 < size < limit and usize <= 5_000_000, "unexpected CSV size")
         z = request(SPEC["url"], size + 30 + len(path) + 256, offset)
         header = struct.unpack_from("<4s5H3I2H", z)
         check(header[0] == b"PK\x03\x04" and header[3] == 8, "header or compression")
