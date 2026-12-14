@@ -1,0 +1,6 @@
+{
+  "sequence": "Descriptive diagnostic planned after the results of all three main methods and the small-switch experiment were known. No additional data.",
+  "coverage": "All six top-five panels, all three primary languages, local switches and any available extended global key set.",
+  "question": "If a reader learns one currently undetermined corrected label, how many additional labels become determined by the explicit alternatives alone? Count the queried label separately. For every initially ambiguous item evaluate both the confidential reference response and every distinct answer still possible. Report the maximum in each case, the compatible whole-key count and an item attaining the maximum. No statistical inference, side information or privacy guarantee.",
+  "limits": "Knowing the generator or public data could already identify the reference. This diagnostic tests only the finite set constraints. Order permutations hold across every combination. It does not infer private labels from any service."
+}
