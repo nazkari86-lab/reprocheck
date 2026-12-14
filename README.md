@@ -9,6 +9,31 @@ It checks the individual scores, examines the split and the notebook, and can
 certify a paired comparison without releasing the entire prediction table.
 Uploaded code is inspected statically.
 
+## Which comparison should a reviewer check first?
+
+Version 0.35.0 ranks pairs by the smallest number of arbitrary exclusions
+that could change their original individual McNemar decision. For a chosen
+pair, ask for the next item or extract a smallest proof from the labels
+already reviewed. These commands use one binary score per system and item.
+
+```sh
+reprocheck review-triage --scores examples/review.csv
+reprocheck review-minimum --scores examples/review.csv --pair A B
+reprocheck review-minimum --scores examples/review.csv --pair A B --labels examples/decisions.csv
+```
+
+Use CSV fields item_id,exclude for labels. Set 1 to exclude an item for
+both systems and 0 to retain it. Unchecked rows can be blank or absent.
+The final decision must hold under every way of resolving the remaining
+items. For a single test this supplies a deterministic alternative to
+the family-level sampling workflow below.
+
+Our [CIFAR-10H study](benchmarks/certificate_cost/README.md) checks two
+panels of 80 models. In the primary panel, the first 158 comparisons out
+of 3,160 included all 21 decisions that changed after applying a fixed
+exclusion rule. Only 21 of the 158 changed. The evaluation measures
+review cost and does not establish the accuracy of human labels.
+
 ## How much can a reviewer conclude from one random sample?
 
 Version 0.34.0 freezes a score table, exclusion policy, method and review sample.
@@ -95,7 +120,7 @@ The publisher uses all rows. The reviewer verifies a short proof against a
 separately trusted commitment. The authors of the dataset supplied scores.
 This comparison is our illustration.
 
-From an installed 0.34.0 build, run `reprocheck serve` and open
+From an installed 0.35.0 build, run `reprocheck serve` and open
 [the interactive BoolQ example](http://127.0.0.1:8000/compare/demo).
 The repository also includes the [source and attribution](src/reprocheck/demo_data/paired-boolq-LICENSE.md).
 
@@ -176,7 +201,7 @@ no external ML performance claim yet.
 ## Quick start
 
 To use the comparison features, install the local source checkout with
-`python3 -m pip install -e .` or use the 0.34.0 wheel in the research package.
+`python3 -m pip install -e .` or use the 0.35.0 wheel in the research package.
 The earlier published 0.28.0 release below supports the original audit demo.
 
 ```bash

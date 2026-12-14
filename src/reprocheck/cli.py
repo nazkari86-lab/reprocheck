@@ -57,6 +57,12 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--version", action="version", version=f"%(prog)s {__version__}")
     subparsers = parser.add_subparsers(dest="command", required=True)
 
+    triage = subparsers.add_parser("review-triage", help="rank sensitive paired comparisons")
+    triage.add_argument("--scores", type=Path, required=True)
+    minimum = subparsers.add_parser("review-minimum", help="ask for a row or emit a minimum proof")
+    minimum.add_argument("--scores", type=Path, required=True)
+    minimum.add_argument("--pair", nargs=2, required=True, metavar=("A", "B"))
+    minimum.add_argument("--labels", type=Path, help="partial or complete item_id,exclude CSV")
     draw = subparsers.add_parser("review-draw", help="freeze a random exclusion audit")
     draw.add_argument("--scores", type=Path, required=True)
     draw.add_argument("--budget", type=int, required=True)
@@ -455,12 +461,22 @@ def main(argv: list[str] | None = None) -> int:
         "key-bounds",
         "review-draw",
         "review-check",
+        "review-minimum",
+        "review-triage",
     ):
         from .paired import Margins
         from .paired_certificate import audit_inputs, load_outcomes, summarize, verify, write_bundle
 
         try:
-            if args.command == "review-draw":
+            if args.command == "review-triage":
+                from .review_minimum import triage as rank_reviews
+
+                result = rank_reviews(args.scores)
+            elif args.command == "review-minimum":
+                from .review_minimum import review_minimum
+
+                result = review_minimum(args.scores, args.pair, args.labels)
+            elif args.command == "review-draw":
                 from .review_draw import draw_review
 
                 result = draw_review(
