@@ -1,0 +1,284 @@
+{
+  "parent": "a3087556eb6f18847a0dd0be96cee364e0fb95de",
+  "version": "winner-1",
+  "scope": "Local precommit for a public retrospective benchmark. Earlier binary studies already downloaded the archive's metadata and aggregate config score table. The multiclass predictions and keys have not been fetched for this study. This is neither blind adjudication nor an external timestamp.",
+  "selection": "Use private_coin/protocol.json source, repository and catalog hashes. All active tasks in that catalog with 3 to 50 classes and 2900 to 100000 instances inclusive. [OpenML task ID, dataset ID, instances, classes]. Fold 0. No replacement. Keep all tasks with all five prediction columns and valid labels, require at least 30. Log all missing or invalid items. Use stored class order and first maximum, count exact hits, permit ties.",
+  "tasks": {
+    "Fashion-MNIST": [
+      359976,
+      40996,
+      70000,
+      10
+    ],
+    "GesturePhaseSegmentationProcessed": [
+      359970,
+      4538,
+      9873,
+      5
+    ],
+    "Indian_pines": [
+      360859,
+      41972,
+      9144,
+      8
+    ],
+    "Kuzushiji-MNIST": [
+      361327,
+      41982,
+      70000,
+      10
+    ],
+    "Traffic_violations": [
+      361330,
+      42345,
+      70340,
+      3
+    ],
+    "artificial-characters": [
+      14963,
+      1459,
+      10218,
+      10
+    ],
+    "connect-4": [
+      359977,
+      40668,
+      67557,
+      3
+    ],
+    "dilbert": [
+      168909,
+      41163,
+      10000,
+      5
+    ],
+    "dna": [
+      359964,
+      40670,
+      3186,
+      3
+    ],
+    "eye_movements": [
+      3897,
+      1044,
+      10936,
+      3
+    ],
+    "fabert": [
+      168910,
+      41164,
+      8237,
+      7
+    ],
+    "first-order-theorem-proving": [
+      359969,
+      1475,
+      6118,
+      6
+    ],
+    "har": [
+      14970,
+      1478,
+      10299,
+      6
+    ],
+    "isolet": [
+      3481,
+      300,
+      7797,
+      26
+    ],
+    "jannis": [
+      211979,
+      41168,
+      83733,
+      4
+    ],
+    "jungle_chess_2pcs_raw_endgame_complete": [
+      359981,
+      41027,
+      44819,
+      3
+    ],
+    "kr-vs-k": [
+      9972,
+      1481,
+      28056,
+      18
+    ],
+    "kropt": [
+      2076,
+      184,
+      28056,
+      18
+    ],
+    "led24": [
+      361344,
+      40677,
+      3200,
+      10
+    ],
+    "letter": [
+      6,
+      6,
+      20000,
+      26
+    ],
+    "microaggregation2": [
+      189773,
+      41671,
+      20000,
+      5
+    ],
+    "mnist_784": [
+      3573,
+      554,
+      70000,
+      10
+    ],
+    "okcupid-stem": [
+      359993,
+      42734,
+      50789,
+      3
+    ],
+    "optdigits": [
+      28,
+      28,
+      5620,
+      10
+    ],
+    "page-blocks": [
+      30,
+      30,
+      5473,
+      5
+    ],
+    "pendigits": [
+      32,
+      32,
+      10992,
+      10
+    ],
+    "robert": [
+      359986,
+      41165,
+      10000,
+      10
+    ],
+    "satimage": [
+      2074,
+      182,
+      6430,
+      6
+    ],
+    "shuttle": [
+      359987,
+      40685,
+      58000,
+      7
+    ],
+    "splice": [
+      45,
+      46,
+      3190,
+      3
+    ],
+    "tamilnadu-electricity": [
+      146823,
+      40985,
+      45781,
+      20
+    ],
+    "texture": [
+      125922,
+      40499,
+      5500,
+      11
+    ],
+    "volcanoes-b1": [
+      9927,
+      1531,
+      10176,
+      5
+    ],
+    "volcanoes-b2": [
+      9928,
+      1532,
+      10668,
+      5
+    ],
+    "volcanoes-b5": [
+      9931,
+      1535,
+      9989,
+      5
+    ],
+    "volcanoes-b6": [
+      9932,
+      1536,
+      10130,
+      5
+    ],
+    "volcanoes-d1": [
+      9920,
+      1538,
+      8753,
+      5
+    ],
+    "volcanoes-d4": [
+      9923,
+      1541,
+      8654,
+      5
+    ],
+    "volkert": [
+      359985,
+      41166,
+      58310,
+      10
+    ],
+    "wall-robot-navigation": [
+      9960,
+      1497,
+      5456,
+      4
+    ],
+    "waveform-5000": [
+      58,
+      60,
+      5000,
+      3
+    ],
+    "wine-quality-white": [
+      359974,
+      40498,
+      4898,
+      7
+    ]
+  },
+  "models": [
+    "CatBoost_c1_BAG_L1",
+    "RandomForest_c1_BAG_L1",
+    "NeuralNetTorch_c1_BAG_L1",
+    "LinearModel_c1_BAG_L1",
+    "KNeighbors_c1_BAG_L1"
+  ],
+  "panels": {
+    "main": [
+      0,
+      1,
+      2
+    ],
+    "diverse": [
+      0,
+      3,
+      4
+    ]
+  },
+  "groups": "Sort test positions i from 0 by SHA256 of UTF-8 rc53/{dataset}/{i}, then i, cut into blocks of 8, retain the last. Secondary stress sorts first by the tuple of the three predicted classes then same hash order. Both are synthetic public partitions.",
+  "target": "One named winner or abstain per dataset and panel. Exactly one model must stay strictly best after any b whole block relabelings. Simultaneous row and whole-block approximate DP with probability multipliers 5/4 and 2, additive 1/1000000 for each, both directions for all events. Primary b=1. Also vary b=0 under hash order and b=1 under stress order. Report probabilities, never select successful draws.",
+  "method": "For winner w and rival v with margin M sort descending the attainable block drops of M, prefix P. For each j>=0, i=max(0,ceil((M-P[j+b])/2)). Minimize over v,j and all interleavings of i row and j block transfers from zero. Transfer F(r,d,p)=min(1,r*p+d,1-(1-p-d)/r). Nonunique winners have zero probability.",
+  "controls": "Compare common-budget saturated selector t=1 and strongest of t=1,2,3,4. For t<=3 use r=5/4, for t=4 r=1189/1000. Use d=delta/sum_{k<t} r^k. Apply F(r,d) from zero min_{v,j}(i+t*j) times. Also count overestimates from taking the smaller of row-only and block-only caps. Report fraction eligible without privacy.",
+  "endpoint": "Equal dataset macro mean probability of disclosure. Target at least +2 percentage points against t=1 on EACH panel under primary settings. Also report increments over the strongest control, wins/ties/losses, individual probabilities and sensitivity cases even if null. No population inference. Freeze argmax matrices and input hashes before new test labels. Record only block hit totals and hashes from answers."
+}
