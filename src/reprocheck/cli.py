@@ -141,6 +141,9 @@ def build_parser() -> argparse.ArgumentParser:
     )
     stop.add_argument("--sha256", help="expected SHA-256 of public input bytes")
     stop.add_argument(
+        "--also-uniform", action="store_true", help="apply --max-gain to uniform MAP too"
+    )
+    stop.add_argument(
         "--max-gain",
         type=int,
         help="pool with a worst-case cap on extra vote-MAP hits (2-4 models, 1-32 rows)",
@@ -623,6 +626,7 @@ def main(argv: list[str] | None = None) -> int:
                     args.check,
                     args.pool,
                     args.max_gain,
+                    args.also_uniform,
                 )
             elif args.command == "order-plan":
                 from .release_planner import inspect_plan

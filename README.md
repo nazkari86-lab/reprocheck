@@ -9,6 +9,28 @@ It checks the individual scores, examines the split and the notebook, and can
 certify a paired comparison without releasing the entire prediction table.
 Uploaded code is inspected statically.
 
+## How many extra answers could this leaderboard help someone guess?
+
+Version 0.48.0 limits the increase in correct binary guesses on one panel.
+Each possible answer key is covered. Before and after seeing the published
+prefix, the observer guesses the more probable label on each row. The vote
+model starts with one pseudo-vote per class. Ties may break either way
+on each row, with the same choice when tied both times.
+
+```sh
+reprocheck order-stop --panel examples/stop.json --max-gain 1
+reprocheck order-stop --panel examples/stop.json --max-gain 1 --also-uniform
+```
+
+The first rule bounds this vote observer. The second imposes the same
+limit on an observer starting with independent fair coins as well. Choose
+one rule before consulting the private key. Use that same command with
+`--release examples/stop-key.json` once. Repeating disclosures can invalidate
+the limit. A limit applies to the increase in hits, not the number already
+guessed correctly or a change in confidence. Other guesses, information
+and priors are outside the guarantee. Panels support 2–4 models and
+1–32 rows. See the [algorithm and independent audit](benchmarks/hit_ceiling/README.md).
+
 ## Does the length of a leaderboard give away a test label?
 
 Version 0.47.0 audits the decision to stop revealing a ranking. In the

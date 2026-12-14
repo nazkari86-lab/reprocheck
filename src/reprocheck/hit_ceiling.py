@@ -21,7 +21,8 @@ class Ceiling:
     change this order nor change MAP action under either product prior.
     """
 
-    def __init__(self, rows: list[str], events: dict[Order, Mass]):
+    def __init__(self, rows: list[str], events: dict[Order, Mass], both: bool = False):
+        self.priors = (1, 0) if both else (1,)
         m = len(rows[0])
         require(m <= 4 and len(rows) <= 32, "gain cap supports at most 4 models and 32 rows")
         self.m = m
@@ -78,7 +79,9 @@ class Ceiling:
 
     def allowed(self, orders: list[Order], limit: int, half: bool) -> bool:
         x = self.group(orders)
-        return not violations(self.base, x, half) and self.worst(orders, x) <= limit
+        return not violations(self.base, x, half) and all(
+            self.worst(orders, x, p) <= limit for p in self.priors
+        )
 
     def regroup(self, route: dict[Order, Node], half: bool) -> Result:
         bins: dict[Node, list[Order]] = defaultdict(list)
@@ -90,7 +93,9 @@ class Ceiling:
     def fixed(self, limit: int, half: bool = False) -> Result:
         for depth in reversed(range(self.m)):
             plan = self.regroup({o: clip(o, depth) for o in self.events}, half)
-            if not any(plan.failed.values()) and max(self.bounds(plan).values()) <= limit:
+            if not any(plan.failed.values()) and all(
+                max(self.bounds(plan, p).values()) <= limit for p in self.priors
+            ):
                 return plan
         raise ValueError("no feasible depth")
 
@@ -151,7 +156,8 @@ class Ceiling:
             route[o] = n
         result = self.regroup(route, half)
         require(not any(result.failed.values()), "unsupported transcript")
-        require(max(self.bounds(result).values()) <= limit, "gain cap violated")
+        for p in self.priors:
+            require(max(self.bounds(result, p).values()) <= limit, "gain cap violated")
         require(
             sum(pairs(n) * x[1][0] for n, x in result.groups.items()) == optimum,
             "objective mismatch",

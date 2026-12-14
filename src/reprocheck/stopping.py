@@ -231,7 +231,9 @@ def inspect_stop(
     check: Path | None,
     pool: bool = False,
     max_gain: int | None = None,
+    also_uniform: bool = False,
 ) -> dict:
+    require(not also_uniform or max_gain is not None, "--also-uniform requires --max-gain")
     raw = path.read_bytes()
     require(len(raw) <= MAX_BYTES, "panel too large")
     digest = _digest(raw)
@@ -262,7 +264,7 @@ def inspect_stop(
         if max_gain is not None:
             from .hit_ceiling import Ceiling
 
-            observer = Ceiling(rows, events)
+            observer = Ceiling(rows, events, also_uniform)
             policy = "capped"
             plans[policy] = observer.optimize(max_gain, half)
             plans["fixed_capped"] = observer.fixed(max_gain, half)
@@ -273,7 +275,12 @@ def inspect_stop(
             "policy": policy,
         }
         if observer is not None:
-            common.update(max_gain=max_gain, observer="votes-map-coupled-v1")
+            common.update(
+                max_gain=max_gain,
+                observer="votes-and-uniform-map-coupled-v1"
+                if also_uniform
+                else "votes-map-coupled-v1",
+            )
         if release is not None:
             key = read_object(release.read_bytes(), {"labels"})["labels"]
             require(
@@ -303,7 +310,12 @@ def inspect_stop(
             details = {
                 "worst_extra_hits": {p: max(observer.bounds(x).values()) for p, x in plans.items()},
                 "uniform_sensitivity": max(observer.bounds(tree, 0).values()),
-                "gain_scope": "Per panel for marginal MAP before and after release under independent smoothed votes. All keys and per-item tie choices, unchanged ties coupled. Uniform MAP is a separate diagnostic outside this limit.",
+                "gain_scope": "Per panel for marginal MAP before and after release under independent smoothed votes. All keys and per-item tie choices, unchanged ties coupled. "
+                + (
+                    "The same limit holds separately for uniform MAP."
+                    if also_uniform
+                    else "Uniform MAP is a separate diagnostic outside this limit."
+                ),
             }
         return {
             **common,

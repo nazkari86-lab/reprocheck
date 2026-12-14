@@ -65,7 +65,7 @@ def test_union_is_not_closed():
     assert route[(0, 0, 3, 2)][0] == route[(0, 0, 2, 3)][0] == 3
 
 
-def oracle(rows, limit, half):
+def oracle(rows, limit, half, both=False):
     data = list(all_keys(rows))
     m = len(rows[0])
 
@@ -82,7 +82,7 @@ def oracle(rows, limit, half):
                     and (4 * len(ok) < len(group) or 2 * (m + 2) * sum(ok) < (1 + r.count(b)) * w)
                 ):
                     return False
-        return maximum(rows, group) <= limit
+        return maximum(rows, group) <= limit and (not both or maximum(rows, group, False) <= limit)
 
     def best(group, k):
         count = sum(min(u, v) < k for u, v in combinations(group[0][0], 2))
@@ -103,7 +103,7 @@ def oracle(rows, limit, half):
                 optimum = max(optimum, sum(sub) + count * sum(x[2] for x in stop))
         return optimum
 
-    audit = Ceiling(rows, channel(rows))
+    audit = Ceiling(rows, channel(rows), both)
     solution = audit.optimize(limit, half)
     groups = defaultdict(list)
     for x in data:
@@ -124,7 +124,7 @@ def test_oracle(half):
     for m in (2, 3, 4):
         for j in range(18):
             rows = ["".join(rng.choices("01", k=m)) for _ in range(rng.randint(1, 7))]
-            oracle(rows, j % 4, half)
+            oracle(rows, j % 4, half, j % 3 == 0)
     oracle(["1111", "0000"], 0, half)
     oracle(json.loads((EXAMPLE / "stop.json").read_bytes())["rows"], 1, half)
 
@@ -141,6 +141,9 @@ def test_command(tmp_path, capsys):
     assert report["worst_extra_hits"]["pool"] == 7
     assert report["worst_extra_hits"]["capped"] == 1
     assert report["uniform_sensitivity"] == 8
+    two = success(cmd + ["--also-uniform"])
+    assert two["uniform_sensitivity"] <= 1 and two["worst_extra_hits"]["capped"] <= 1
+    assert main(cmd[:-2] + ["--also-uniform"]) == 2
     assert max(x["worst_extra_hits"] for x in report["outputs"]) == 1
     receipt = success(cmd + ["--release", str(EXAMPLE / "stop-key.json")])
     assert set(receipt) == {
@@ -155,6 +158,7 @@ def test_command(tmp_path, capsys):
     check = tmp_path / "receipt.json"
     check.write_text(json.dumps(receipt))
     assert success(cmd + ["--check", str(check)])["allowed"]
+    assert main(cmd + ["--also-uniform", "--check", str(check)]) == 2
     assert main(cmd[:-1] + ["2", "--check", str(check)]) == 2
     for field, v in [("observer", "uniform"), ("max_gain", True), ("depth", 99)]:
         check.write_text(json.dumps({**receipt, field: v}))
