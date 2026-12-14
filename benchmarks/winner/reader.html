@@ -1,0 +1,63 @@
+<section id="winner" aria-labelledby="wnTitle">
+  <div class="wnBrow">ReproCheck &nbsp; / &nbsp; Проверка победителя &nbsp; · &nbsp; TabRepo</div>
+  <h2 id="wnTitle">Когда можно назвать победителя?</h2>
+  <p class="wnLead">Три модели прошли один тест. Судья видит правильные ответы. Он может назвать лидера, только если тот сохранит первое место после исправлений. Даже тогда судья иногда молчит, чтобы защитить ответы.</p>
+  <div class="wnPair">
+    <div>
+      <label for="wnPanel">Состав участников</label>
+      <select id="wnPanel">
+        <option value="main">CatBoost · RandomForest · NeuralNetTorch</option>
+        <option value="diverse">CatBoost · LinearModel · KNeighbors</option>
+      </select>
+      <label for="wnMode">Какие исправления учитывать</label>
+      <select id="wnMode">
+        <option value="hash-1">Одна группа из восьми строк</option>
+        <option value="hash-0">Без требования к исправлениям</option>
+        <option value="stress-1">Одна группа со схожими прогнозами</option>
+      </select>
+      <div class="wnNote" id="wnGroups"></div>
+    </div>
+    <div class="wnSummary" aria-live="polite">
+      <div class="wnBrow" id="wnScope">Вероятность назвать победителя</div>
+      <div class="wnBig" id="wnMean">…</div>
+      <div id="wnBars"></div>
+      <p id="wnCompare"></p>
+    </div>
+  </div>
+  <div class="wnCall"><b id="wnBefore"></b><p id="wnDecision"></p><p id="wnSensitivity"></p></div>
+  <details id="wnExplore">
+    <summary>Проверить одну задачу и предел до открытия ответов</summary>
+    <div class="wnPair">
+      <div>
+        <label for="wnTask">Набор данных</label>
+        <select id="wnTask"></select>
+        <div class="wnButtons"><button id="wnLow">Предел ниже 1 %</button><button id="wnTie">Найти ничью</button><button id="wnMixed">Самое большое завышение</button></div>
+        <p class="wnNote" id="wnInfo"></p>
+        <div class="wnButtons"><button id="wnDownload">Скачать прогнозы для CLI</button></div>
+      </div>
+      <div aria-live="polite"><div id="wnTable"></div><p id="wnDetail"></p><p id="wnLimit"></p></div>
+    </div>
+    <p class="wnNote">Предел для каждой модели рассчитан только по прогнозам. Дайте ей все правильные ответы, и соперникам будет труднее всего её обогнать. Если даже такой ключ даёт ноль, заранее известно, что эту модель назвать нельзя. Каждый предел относится к отдельному ключу.</p>
+  </details>
+  <details id="wnExample">
+    <summary>Почему две отдельные проверки дают неверный ответ</summary>
+    <p>Модели A, B и C в каждой строке дают три разных ответа. Сначала всегда права A. Меняйте ответы в пользу B и следите за разрывом. Первые две группы содержат по три строки, остальные по одной.</p>
+    <div class="wnPair"><div>
+      <label for="wnStep">Шаг исправления</label>
+      <input type="range" id="wnStep" min="0" max="4" value="0">
+      <div id="wnDots" aria-hidden="true"></div>
+      <p id="wnStory"></p>
+    </div>
+    <div aria-live="polite"><b id="wnScore"></b><p id="wnTruth"></p><p id="wnWrong"></p></div></div>
+    <p class="wnNote">На первом шаге меняется один ответ. Если после этого допустимо 3 публикации A на миллион, до изменения предел равен 1,25 × 3 + 1 = 4,75. Правило, которое допускает 7, уже нарушает ограничение. Совместный расчёт учитывает и следующие шаги.</p>
+  </details>
+  <details id="wnMath">
+    <summary>Что гарантируется и как повторить расчёт</summary>
+    <p>Для любых двух ключей, отличающихся одной строкой, вероятность любого события в сообщении может вырасти максимум в 1,25 раза плюс одна миллионная. Если меняется одна группа, множитель равен 2. Обе границы действуют в обе стороны, включая отказ. Одна миллионная означает добавку к вероятности события. Ошибочное имя запрещено всегда.</p>
+    <p>Совместный метод проверяет все сочетания правок строк и групп. Простое правило применяет к группе более строгий лимит одной строки. Взвешенное правило выбирает лучший из четырёх допустимых вариантов, где одна группа стоит от одной до четырёх строк с пересчитанным бюджетом.</p>
+    <p>Среднее даёт каждой задаче один голос. Выбраны 42 задачи с несколькими классами из TabRepo. В пяти не было нужной версии KNeighbors. Эталонные ответы открыты в архиве. В этом опыте мы имитируем работу судьи с закрытым ключом. Подлинность скрытого розыгрыша по квитанции проверить нельзя.</p>
+    <p>Перед работой с закрытыми ответами зафиксируйте один состав, группы и правило. Второй розыгрыш потребует отдельного учёта приватности. Выводы для публичных данных в этом демо можно пересчитывать свободно.</p>
+    <code>reprocheck order-winner --panel panel.json</code>
+    <p class="wnNote" id="wnCheck" role="status">Проверяю расчёты…</p>
+  </details>
+</section>

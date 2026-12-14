@@ -12,7 +12,7 @@ import sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-sys.path.insert(0, str(HERE.parent / "private_coin"))
+sys.path.insert(1, str(HERE.parent / "private_coin"))
 from predictions import BASE, catalog, encode, get, need, sha  # noqa: E402
 
 PLAN = json.loads((HERE / "protocol.json").read_bytes())

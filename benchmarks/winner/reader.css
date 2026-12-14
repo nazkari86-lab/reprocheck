@@ -1,0 +1,36 @@
+#winner{--pine:#155e4b;--red:#a3341d;color:#142720;padding:30px 0 24px;border-bottom:1px solid #142720;font:17px/1.46 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;font-variant-numeric:tabular-nums}
+#winner h2{font:500 clamp(36px,5vw,60px)/1.04 "Iowan Old Style",Georgia,serif;letter-spacing:-.038em;margin:12px 0 17px;text-wrap:balance}
+#winner p{max-width:78ch;margin:10px 0 0;overflow-wrap:anywhere}
+#winner .wnLead{font-size:clamp(17px,2vw,20px);max-width:80ch}
+#winner .wnBrow{font-size:13px;letter-spacing:.075em;text-transform:uppercase;color:var(--red);font-weight:700}
+#winner .wnPair{display:grid;grid-template-columns:1fr 1.08fr;gap:22px 5%;margin:24px 0 16px}
+#winner .wnPair>div{min-width:0;border-top:2px solid #142720;padding-top:14px}
+#winner label{display:block;font-size:15px;font-weight:650}
+#winner select,#winner input{display:block;min-width:0;width:100%;font:inherit;font-size:16px;margin:7px 0 14px;accent-color:var(--pine)}
+#winner select{padding:10px 5px;background:#fffef9;color:inherit;border:1px solid #435449;border-radius:5px}
+#winner .wnNote{color:#41534b;font-size:15px}
+#winner .wnBig{color:var(--pine);font:500 52px/1.09 Georgia,serif;margin:6px 0 8px;letter-spacing:-.025em}
+#winner .wnBar{display:grid;grid-template-columns:116px 1fr 73px;align-items:center;gap:7px;line-height:1.9;font-size:15px}
+#winner .wnBar div{background:#dfdfd3;height:9px;border-radius:2px}
+#winner .wnBar i{display:block;height:100%;background:#758980;border-radius:2px}
+#winner .wnBar:first-child i{background:var(--pine)}
+#winner .wnBar b{text-align:right}
+#winner .wnCall{background:#e1ebdf;border-left:4px solid var(--pine);padding:14px 18px;margin:22px 0}
+#winner .wnCall p{max-width:none;margin-top:5px}
+#winner details{border-top:1px solid #abb4a8;padding:14px 0;margin:0}
+#winner summary{cursor:pointer;color:var(--pine);font-weight:650}
+#winner button{line-height:1.35;font-family:inherit;font-size:15px;font-weight:600;color:#fff;background:var(--pine);border:1px solid var(--pine);border-radius:5px;padding:10px 12px;cursor:pointer}
+#winner button:hover{background:#142720}
+#winner .wnButtons{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+#winner :focus-visible{outline:3px solid var(--red);outline-offset:3px}
+#winner table{width:100%;border-collapse:collapse;font-size:15px}
+#winner td,#winner th{text-align:right;border-bottom:1px solid #b1b6a8;padding:7px 0}
+#winner td:first-child,#winner th:first-child{text-align:left}
+#winner code{display:block;white-space:normal;overflow-wrap:anywhere;color:var(--pine);font-size:14px;margin:14px 0}
+#wnDots{display:flex;flex-wrap:wrap;gap:3px;margin:12px 0}
+#wnDots span{padding:3px 2px;border-bottom:2px solid #65786b}
+#wnDots i{display:inline-block;color:white;background:var(--pine);font:600 13px/24px Arial;text-align:center;width:19px}
+#wnDots i.wnB{background:var(--red)}
+#wnWrong,#wnLimit{color:#8c321d}
+@media(max-width:770px){#winner{font-size:16px;padding-top:22px}#winner .wnPair{grid-template-columns:1fr;gap:18px;margin-top:19px}#winner .wnBig{font-size:43px}#winner .wnBar{font-size:14px;grid-template-columns:105px 1fr 68px}#winner select{font-size:14px}#winner td,#winner th{font-size:13px}#wnDots i{width:15px}}
+@media(max-width:390px){#winner select{font-size:13px}#winner table{table-layout:fixed}#winner td:first-child,#winner th:first-child{width:40%;overflow-wrap:anywhere}#winner th{overflow-wrap:anywhere}}
