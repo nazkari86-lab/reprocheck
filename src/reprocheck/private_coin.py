@@ -21,7 +21,7 @@ def constraints(rule: Rule, fixed: set[int]) -> list[Constraint]:
     """Substitute the mandatory probabilities of one before pivoting."""
     out: list[Constraint] = []
     levels = rule.levels
-    total = 3 ** max(0, rule.d - 2)
+    total = rule.prior ** max(0, rule.d - 2)
 
     def add(name: str, row: tuple[int, ...], bound: int) -> None:
         coeff = dict(zip(levels, row, strict=True))
@@ -124,10 +124,10 @@ class Channel:
         )
 
 
-@lru_cache(maxsize=66, typed=True)
-def optimize(d: int, policy: str) -> Channel:
+@lru_cache(maxsize=198, typed=True)
+def optimize(d: int, policy: str, prior: int = 3) -> Channel:
     require(policy in ("preserve", "unrestricted"), "unknown private coin policy")
-    rule = plan(d)
+    rule = plan(d, prior=prior)
     fixed = set(rule.gaps("optimal")) if policy == "preserve" else set()
     free = [g for g in rule.levels if g not in fixed]
     w = dict(zip(rule.levels, rule.weights, strict=True))

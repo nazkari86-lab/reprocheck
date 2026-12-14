@@ -141,6 +141,13 @@ def build_parser() -> argparse.ArgumentParser:
         "--min-gap", type=int, default=2, help="minimum certified absolute difference in hits"
     )
     gap.add_argument("--factor", default="5/4", help="maximum multiplier of odds, for example 5/4")
+    gap.add_argument(
+        "--prior-denominator",
+        type=int,
+        choices=(3, 6, 10),
+        default=3,
+        help="allow independent priors from 1/q to 1-1/q (default q=3)",
+    )
     gap.add_argument("--sha256", help="expected SHA-256 of public input bytes")
     gap.add_argument(
         "--private-coin",
@@ -651,6 +658,7 @@ def main(argv: list[str] | None = None) -> int:
                     args.release,
                     args.check,
                     args.private_coin,
+                    args.prior_denominator,
                 )
             elif args.command == "order-stop":
                 from .stopping import inspect_stop

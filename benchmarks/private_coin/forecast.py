@@ -39,14 +39,14 @@ def public(folder):
             yield name, vectors
 
 
-def rule(d):
-    base = plan(d)
+def rule(d, prior=3):
+    base = plan(d, prior=prior)
     need(base.weights == tuple(2 * comb(d, (d - g) // 2) for g in base.levels), "weight")
     return {
         "deterministic": base.gaps("optimal"),
         "modular": base.gaps("modular"),
         "direct_legal": base.report("direct")["admissible"],
-        **{policy: optimize(d, policy).report() for policy in ("preserve", "unrestricted")},
+        **{policy: optimize(d, policy, prior).report() for policy in ("preserve", "unrestricted")},
     }
 
 

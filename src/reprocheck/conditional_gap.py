@@ -30,7 +30,7 @@ class Corner:
     one: Vector
 
 
-def corners(d: int, known: int, levels: Vector) -> list[Corner]:
+def corners(d: int, known: int, levels: Vector, prior: int = 3) -> list[Corner]:
     """Enumerate extreme priors on unknown disagreements except the target."""
     if not d:
         return []
@@ -38,10 +38,10 @@ def corners(d: int, known: int, levels: Vector) -> list[Corner]:
     n = d - 1 - s
     result = []
     for u in range(n + 1):
-        # Product (2+x)^(n-u) (1+2x)^u. Denominator 3^n cancels.
+        # Product (b+x)^(n-u) (1+bx)^u, b=prior-1. Cancel prior^n.
         w = [1]
         for i in range(n):
-            a, b = (1, 2) if i < u else (2, 1)
+            a, b = (1, prior - 1) if i < u else (prior - 1, 1)
             w = [a * x + b * y for x, y in zip(w + [0], [0] + w, strict=True)]
         for j in range(s + 1):
             # Complementing the entire key reverses the ratio.
@@ -67,6 +67,7 @@ class Rule:
     choices: dict[str, int]
     weights: Vector
     cases: tuple[Corner, ...]
+    prior: int = 3
 
     def gaps(self, method: str) -> list[int]:
         return [g for j, g in enumerate(self.levels) if (self.choices[method] >> j) & 1]
@@ -77,7 +78,7 @@ class Rule:
         weight = sum(self.weights[j] for j in active)
         top, bottom = 1, 1
         witness = None
-        total = 3 ** max(0, self.d - 1 - self.known)
+        total = self.prior ** max(0, self.d - 1 - self.known)
         for c in self.cases:
             a, b = (sum(v[i] for i in active) for v in (c.zero, c.one))
             for bit, x, y in [(True, a, b), (False, total - a, total - b)]:
@@ -102,18 +103,21 @@ class Rule:
 
 
 @lru_cache(maxsize=128, typed=True)
-def plan(d: int, known: int = 1, minimum: int = 2, factor: Fraction = Fraction(5, 4)) -> Rule:
+def plan(
+    d: int, known: int = 1, minimum: int = 2, factor: Fraction = Fraction(5, 4), prior: int = 3
+) -> Rule:
+    require(type(prior) is int and prior in (3, 6, 10), "expected prior denominator 3, 6 or 10")
     require(type(d) is int and 0 <= d <= 32, "expected 0 to 32 disagreements")
     require(type(known) is int and 0 <= known <= 32, "expected 0 to 32 known answers")
     require(type(minimum) is int and 1 <= minimum <= 32, "expected a minimum gap of 1 to 32")
     require(factor >= 1, "odds factor must be at least one")
     levels = tuple(g for g in range(d % 2, d + 1, 2) if g >= minimum)
     weights = tuple(2 * comb(d, (d - g) // 2) for g in levels)
-    cases = tuple(corners(d, known, levels))
+    cases = tuple(corners(d, known, levels, prior))
     p, q = factor.numerator, factor.denominator
     # Each possible outcome requires p*a >= q*b and p*b >= q*a.
     # The complement of the positive message gives the upper bound.
-    limit = (p - q) * 3 ** max(0, d - 1 - known)
+    limit = (p - q) * prior ** max(0, d - 1 - known)
     split = len(levels) // 2
     test = []
     for c in cases:
@@ -143,7 +147,7 @@ def plan(d: int, known: int = 1, minimum: int = 2, factor: Fraction = Fraction(5
         modular=min((modular(k) for k in range(2, max(2, d) + 1)), key=objective),
         optimal=optimum,
     )
-    return Rule(d, known, minimum, factor, levels, choices, weights, cases)
+    return Rule(d, known, minimum, factor, levels, choices, weights, cases, prior)
 
 
 def inspect_gap(
@@ -155,6 +159,7 @@ def inspect_gap(
     release: Path | None,
     check: Path | None,
     private_coin: str | None = None,
+    prior: int = 3,
 ) -> dict:
     require(
         re.fullmatch(r"[1-9][0-9]{0,5}(?:/[1-9][0-9]{0,5})?", multiplier) is not None,
@@ -182,7 +187,7 @@ def inspect_gap(
             "expected 1 to 20000 binary prediction pairs",
         )
         d = sum(r in ("01", "10") for r in rows)
-        rule = plan(d, known, minimum, factor)
+        rule = plan(d, known, minimum, factor, prior)
         allowed = rule.gaps("optimal")
         common = dict(
             schema="reprocheck.gap.v1",
@@ -191,6 +196,8 @@ def inspect_gap(
             min_gap=minimum,
             odds_factor=str(factor),
         )
+        if prior != 3:
+            common.update(schema="reprocheck.gap.box.v1", prior_denominator=prior)
         channel = None
         if private_coin is not None:
             from .private_coin import optimize
@@ -199,7 +206,7 @@ def inspect_gap(
                 (known, minimum, factor) == (1, 2, Fraction(5, 4)),
                 "private coin requires known=1, min-gap=2, factor=5/4",
             )
-            channel = optimize(d, private_coin)
+            channel = optimize(d, private_coin, prior)
             common.update(schema="reprocheck.gap.coin.v1", policy=private_coin)
         if release is not None:
             labels = read_object(release.read_bytes(), {"labels"})["labels"]
@@ -237,7 +244,7 @@ def inspect_gap(
                 "disagreements": d,
                 "deterministic": rule.report("optimal"),
                 "channel": channel.report(),
-                "scope": "One Boolean only. Keep the draw private. Never reroll, disclose the draw or publish a second message. Fair-label optimum under the specified independent product model. No proof of honest sampling.",
+                "scope": f"One Boolean only. Keep the draw private. Never reroll, disclose the draw or publish a second message. Uniform-key optimum with independent priors in [1/{prior},{prior - 1}/{prior}]. No proof of honest sampling.",
             }
         return {
             **common,
@@ -245,7 +252,7 @@ def inspect_gap(
             "rows": len(rows),
             "disagreements": d,
             "methods": {k: rule.report(k) for k in rule.choices},
-            "scope": "One precommitted bit. True certifies the minimum absolute hit difference. False is inconclusive. Independent binary truths with each probability between 1/3 and 2/3 before observing up to the stated number of exact labels. No repeated releases or other side information.",
+            "scope": f"One precommitted bit. True certifies the minimum absolute hit difference. False is inconclusive. Independent binary truths with each probability between 1/{prior} and {prior - 1}/{prior} before observing up to the stated number of exact labels. No repeated releases or other side information.",
         }
     except RecursionError as exc:
         raise ValueError("excessive nesting") from exc

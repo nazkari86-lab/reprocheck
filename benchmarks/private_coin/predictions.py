@@ -133,9 +133,9 @@ def vector(data, dtype):
     return "".join("1" if x >= 0.5 else "0" for x in values)
 
 
-def read_task(folder, name, fetch=False):
+def read_task(folder, name, fetch=False, fold=0, models=MODELS, offset=0):
     root = folder / name
-    url = BASE + "/" + name + "/0/"
+    url = BASE + "/" + name + f"/{fold}/"
     if fetch:
         root.mkdir(exist_ok=True)
     file = root / "metadata.json"
@@ -145,21 +145,21 @@ def read_task(folder, name, fetch=False):
     names = meta["models"]
     need(
         meta["dataset"] == name
-        and meta["fold"] == 0
+        and meta["fold"] == fold
         and len(set(names)) == len(names) == m
         and 0 < n <= 50000,
         "task metadata",
     )
-    missing = [model for model in MODELS if model not in names]
+    missing = [model for model in models if model not in names]
     if missing:
         return dict(metadata=sha(raw), rows=n, missing=missing), []
-    indices = [names.index(model) for model in MODELS]
+    indices = [names.index(model) for model in models]
     width = {"float32": 4, "float16": 2}[meta["dtype"]] * n
     tags = []
     hashes = []
     vectors = []
     for j, i in enumerate(indices):
-        file = root / f"model{j}.bin"
+        file = root / f"model{j + offset}.bin"
         data = (
             get(url + "pred-test.dat", file, width, (width * i, width * (i + 1) - 1, width * m))
             if fetch
