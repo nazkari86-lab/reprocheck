@@ -63,6 +63,16 @@ def verify_certificate_file(path: Path, artifact_dir: Path | None = None) -> lis
         return ["certificate payload must be a JSON object"]
     if payload.get("schema_version") == "reprocheck.batch.v1":
         return _verify_batch_certificate(payload, path, artifact_dir)
+    if payload.get("schema_version") == "reprocheck.paired-anchor.v1":
+        from .paired_certificate import check_anchor
+
+        if artifact_dir is not None:
+            return ["paired anchors require verify-comparison with a witness"]
+        try:
+            check_anchor(payload)
+        except ValueError as error:
+            return [str(error)]
+        return []
     expected = payload.get("certificate_sha256", "")
     errors: list[str] = []
     try:

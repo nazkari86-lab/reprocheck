@@ -4,9 +4,38 @@
 [![Python 3.11-3.14](https://img.shields.io/badge/python-3.11--3.14-3776ab.svg)](https://www.python.org/)
 [![License: MIT](https://img.shields.io/badge/license-MIT-2f855a.svg)](LICENSE)
 
-ReproCheck traces numerical claims in a research report to deterministic metric
-calculations, notebook risks, and dataset-split evidence. It intentionally does
-not execute uploaded Python or notebook code.
+ReproCheck follows a result from the claim in a report to the rows behind it.
+It checks the individual scores, examines the split and the notebook, and can
+certify a paired comparison without releasing the entire prediction table.
+Uploaded code is inspected statically.
+
+## Can a reviewer check a comparison from five rows?
+
+In a published BoolQ score matrix, two models got 894 and 863 of the same
+1,000 items right. With those totals alone, the exact two-sided McNemar test
+can fall on either side of 0.05. Four shared failures still allow p up to
+0.050118. Five lower the upper limit to 0.049139. Five is the minimum
+number of individual paired outcomes needed here, assuming trusted totals.
+The publisher uses all rows. The reviewer verifies a short proof against a
+separately trusted commitment. The authors of the dataset supplied scores.
+This comparison is our illustration.
+
+From an installed 0.31.0 build, run `reprocheck serve` and open
+[the interactive BoolQ example](http://127.0.0.1:8000/compare/demo).
+The repository also includes the [source and attribution](src/reprocheck/demo_data/paired-boolq-LICENSE.md).
+
+```bash
+reprocheck compare-bounds --items 1000 --correct-a 894 --correct-b 863
+reprocheck compare --scores src/reprocheck/demo_data/paired-boolq.csv \
+  --context "BoolQ, Llama 3.3 70B Instruct vs o1-mini" --output-dir outputs/boolq
+reprocheck verify-comparison --anchor outputs/boolq/anchor.json --witness outputs/boolq/witness.json
+```
+
+The [method, proof, limitations and replay](benchmarks/paired_disclosure/README.md)
+cover 4,653 complete comparisons and an exploratory sensitivity analysis of
+7,204 incomplete pairs. The two source collections yield separate estimates.
+The test concerns paired accuracy on a shared fixed split. The result does
+not estimate the prevalence of errors in arbitrary publications.
 
 Evidence Trial v19 is a preregistered, three-arm external validation workflow.
 Current status: protocol/scaffold only; no scored external result. The trial is
@@ -71,7 +100,9 @@ no external ML performance claim yet.
 
 ## Quick start
 
-Install the published wheel directly from the immutable GitHub release:
+To use the comparison features, install the local source checkout with
+`python3 -m pip install -e .` or use the 0.31.0 wheel in the research package.
+The earlier published 0.28.0 release below supports the original audit demo.
 
 ```bash
 python3 -m venv .venv

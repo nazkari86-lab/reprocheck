@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ReproCheck · Paired accuracy</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f2ecdf;color:#18201c;font:18px/1.46 "Iowan Old Style",Georgia,serif}
+main{width:min(96%,960px);margin:auto;padding:28px clamp(10px,3vw,36px) 56px}
+header,nav,.pair,.bounds{display:flex;gap:16px;align-items:baseline;justify-content:space-between;flex-wrap:wrap}
+header{border-bottom:2px solid;padding-bottom:16px;font:600 14px/1.3 Arial,sans-serif}
+header b{font:900 22px/1 Arial,sans-serif;letter-spacing:-.035em}
+header b span{color:#ad351d}
+h1,h2,p{margin:0}
+h1{font-size:clamp(40px,5.5vw,66px);line-height:1.05;letter-spacing:-.035em;font-weight:500;text-wrap:balance;margin:28px 0 10px}
+p{max-width:70ch;overflow-wrap:anywhere}
+h2{font-size:clamp(24px,3.5vw,34px);font-weight:500;line-height:1.13}
+.pair{margin:24px 0 12px;justify-content:flex-start;gap:10px 28px}
+.pair b,.value,td{font-variant-numeric:tabular-nums}
+.pair b{font:600 18px ui-monospace,monospace}
+fieldset{padding:0;border:none;margin:22px 0 0;min-width:0}
+legend,small,summary,nav,footer,.kicker{font:15px/1.5 Arial,sans-serif}
+legend{padding:0;margin-bottom:9px;font-weight:bold}
+input{position:absolute;width:1px;height:1px;opacity:0}
+label{font:600 15px/1.4 Arial,sans-serif;cursor:pointer;padding:10px 14px;border:1px solid #18201c;display:inline-block;margin:0 5px 7px 0}
+label:hover{background:#dcebf0}
+input:checked+label{background:#18201c;color:#fffaf0}
+input:focus-visible+label,summary:focus-visible,a:focus-visible{outline:3px solid #1d5d74;outline-offset:3px}
+article{display:none;background:#fffaf0;border:1px solid #b8ae99;padding:clamp(16px,3vw,28px);margin:9px 0 18px}
+{% for s in steps %}#r{{loop.index}}:checked ~ #s{{loop.index}}{display:block}
+{% endfor %}
+.bounds{padding:18px 0 16px;border-bottom:1px solid #b8ae99;margin-bottom:14px}
+.kicker{color:#4c5750;display:block}
+.value{font-size:clamp(26px,4vw,39px);color:#1d5d74}
+table{width:100%;border-collapse:collapse;font:16px/1.45 Arial,sans-serif;margin-top:8px}
+th,td{padding:8px 2px;border-bottom:1px solid #d5cbb6;text-align:right}
+th:first-child,td:first-child{text-align:left}
+details{margin:16px 0 0}
+summary{cursor:pointer;text-decoration:underline;text-underline-offset:4px}
+small{display:block;margin-top:8px}
+footer{margin-top:26px;border-top:1px solid #18201c;padding-top:16px}
+nav{justify-content:flex-start;margin-top:14px}
+a{color:#1d5d74;text-underline-offset:4px}
+code{overflow-wrap:anywhere;font-size:13px}
+@media(max-width:580px){header{gap:8px}label{padding:9px 11px}.pair b{font-size:15px}table{font-size:13px}.bounds{display:grid;gap:7px}}
+@media print{nav,fieldset>label{display:none}article{break-inside:avoid}}
+</style>
+</head>
+<body>
+<main>
+<header><b>REPRO<span>CHECK</span></b><span>Paired accuracy · Exact McNemar test</span></header>
+<h1>{% if report.minimum_rows == 0 %}The totals settle the decision{% elif report.minimum_rows == 1 %}One row settles the decision{% else %}{{ report.minimum_rows }} rows settle the decision{% endif %}</h1>
+<p>{{ report.context }}</p>
+<div class="pair"><b>A &nbsp;{{ report.correct_a }} / {{ report.n }}</b><b>B &nbsp;{{ report.correct_b }} / {{ report.n }}</b><b>α &nbsp;{{ report.alpha }}</b></div>
+{% if report.minimum_rows %}
+<p>{% for count in report.opened_cells %}{% if count %}The reviewer needs to see just {{ count }} {{ "item" if count == 1 else "items" }} where {{ ("both models failed", "only B was correct", "only A was correct", "both models succeeded")[loop.index0] }}.{% endif %}{% endfor %}</p>
+{% else %}
+<p>The two trusted totals already determine the test decision for every possible pairing.</p>
+{% endif %}
+<fieldset>
+<legend>How many proof rows can the reviewer see?</legend>
+{% for s in steps %}
+<input type="radio" id="r{{loop.index}}" name="reveal" {% if loop.last %}checked{% endif %}>
+<label for="r{{loop.index}}">{% if s.count == 0 %}Totals only{% else %}{{ s.count }} {{ "row" if s.count == 1 else "rows" }}{% endif %}</label>
+{% endfor %}
+{% for s in steps %}
+<article id="s{{loop.index}}">
+<h2>{{ decisions[s.decision] }}</h2>
+<div class="bounds">
+<div><span class="kicker">Smallest possible p</span><span class="value">{{ "%.6g"|format(s.p_min) if s.p_min else "< 1e−323" }}</span></div>
+<div><span class="kicker">Largest possible p</span><span class="value">{{ "%.6g"|format(s.p_max) if s.p_max else "< 1e−323" }}</span></div>
+<div><span class="kicker">Both correct, possible count</span><span class="value">{{ s.overlap[0] }} – {{ s.overlap[1] }}</span></div>
+</div>
+<p>{% if s.decision == 'undetermined' %}The same visible evidence permits a p-value on either side of the decision threshold.
+{% elif s.decision == 'reject' %}Every compatible pairing gives p ≤ {{ report.alpha }}. The comparison uses all {{ report.n }} items.
+{% else %}Every compatible pairing gives p &gt; {{ report.alpha }}. This leaves open how similar the two models are.{% endif %}</p>
+<details><summary>Inspect the two extreme tables</summary>
+<table><thead><tr><th scope="col">Test items</th><th scope="col">Smallest p</th><th scope="col">Largest p</th></tr></thead>
+<tbody>{% for label in outcomes %}<tr><td>{{ label|capitalize }}</td><td>{{ s.min_p_table[loop.index0] }}</td><td>{{ s.max_p_table[loop.index0] }}</td></tr>{% endfor %}</tbody></table>
+<small>Both tables fit the released rows and totals. The p-values are attainable bounds over hidden pairings. Values shown are rounded.</small>
+</details>
+</article>
+{% endfor %}
+</fieldset>
+<footer>
+<p>The calculation assumes trusted exact totals and the same items in both tests. The publisher sees all scores and selects the fewest individual rows needed. The two-sided test assumes independent pairs and uses no correction for multiple comparisons.</p>
+<nav aria-label="Evidence files"><a download="anchor.json" href="data:application/json;base64,{{ anchor }}">Public commitment</a><a download="witness.json" href="data:application/json;base64,{{ witness }}">Row proof</a></nav>
+<details><summary>Verify the proof independently</summary>
+<p>Confirm the commitment with its publisher through a trusted channel, then run</p>
+<code>reprocheck verify-comparison --anchor anchor.json --witness witness.json</code>
+<small>Commitment checksum</small><code>{{ checksum }}</code>
+</details>
+</footer>
+</main>
+</body>
+</html>

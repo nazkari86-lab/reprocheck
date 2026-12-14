@@ -1,0 +1,11 @@
+{
+  "aggregate/model_scores.parquet": "6cfaab113a7a550e510509f787fbbc5e3a3242caf6f455ec8dfdc673016de34d",
+  "scores/boolq.parquet": "10a9118000cb8b102665bb888a87c58707a70c437cfd274de25ff7132c8c09a6",
+  "scores/gsm8k.parquet": "1182b3a4c20d7629461d456a8b22323bb83675f0a0dc2b616d1e00fad1144083",
+  "scores/hellaswag.parquet": "cb42d324c8dec4401e64116c75df7f982a242abc4f2652c75b321d0e4e59b0b3",
+  "scores/imdb.parquet": "85a59c2b341eaf18bb684ade06e2ac413826c07b96a6a687bdadfdc0a5a6fd16",
+  "scores/lsat.parquet": "210b332b14ccf369e0fd38811058dfb0bdc224c4ba4c23e235ee969d50a519c6",
+  "scores/mmlu.parquet": "ebabaee2fe992767f5139a17c68b2303db1e8599e7696a81dd56d4d9ff2f4b71",
+  "scores/openbook_qa.parquet": "6684fd066dc86f9c050abf4c16f94cb5f06ded8a3658201e21d0bd28ff95edb5",
+  "scores/truthful_qa.parquet": "3c20d164688dc2794a86467007394c71e459d02270c83ef721bff45e97d4d3aa"
+}

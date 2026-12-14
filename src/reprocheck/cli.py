@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import argparse
+import csv
 import ipaddress
 import json
 import sys
@@ -55,6 +56,46 @@ def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(prog="reprocheck")
     parser.add_argument("--version", action="version", version=f"%(prog)s {__version__}")
     subparsers = parser.add_subparsers(dest="command", required=True)
+
+    compare = subparsers.add_parser("compare", help="certify a paired accuracy test")
+    compare.add_argument("--left", type=Path, help="A predictions with item_id, y_true, y_pred")
+    compare.add_argument("--right", type=Path, help="B predictions on the same item IDs")
+    compare.add_argument("--scores", type=Path, help="CSV with item_id, correct_a, correct_b")
+    compare.add_argument("--context", required=True, help="model names, benchmark and test split")
+    compare.add_argument(
+        "--reports",
+        nargs=2,
+        type=Path,
+        metavar=("A", "B"),
+        help="audit both source reports and bind them to the comparison",
+    )
+    compare.add_argument("--alpha", default="0.05")
+    compare.add_argument("--output-dir", type=Path, default=Path("outputs/comparison"))
+
+    bounds = subparsers.add_parser("compare-bounds", help="check what exact totals alone imply")
+    bounds.add_argument("--items", type=int, required=True)
+    bounds.add_argument("--correct-a", type=int, required=True)
+    bounds.add_argument("--correct-b", type=int, required=True)
+    bounds.add_argument("--alpha", default="0.05")
+
+    partial = subparsers.add_parser("compare-missing", help="bound the effect of unscored items")
+    partial.add_argument(
+        "--scores", required=True, type=Path, help="paired CSV, ? for unknown scores"
+    )
+    partial.add_argument("--alpha", default="0.05")
+
+    paired_verify = subparsers.add_parser("verify-comparison", help="verify a minimum row proof")
+    paired_verify.add_argument(
+        "--anchor", required=True, type=Path, help="trusted public totals and root"
+    )
+    paired_verify.add_argument("--witness", required=True, type=Path)
+    paired_verify.add_argument(
+        "--audits",
+        nargs=2,
+        type=Path,
+        metavar=("A", "B"),
+        help="also check the two linked audit reports in order",
+    )
 
     audit = subparsers.add_parser("audit", help="audit a report and its evidence")
     audit.add_argument("--report", type=Path, required=True)
@@ -385,6 +426,35 @@ def build_parser() -> argparse.ArgumentParser:
 
 def main(argv: list[str] | None = None) -> int:
     args = build_parser().parse_args(argv)
+    if args.command in ("compare", "compare-bounds", "compare-missing", "verify-comparison"):
+        from .paired import Margins
+        from .paired_certificate import audit_inputs, load_outcomes, summarize, verify, write_bundle
+
+        try:
+            if args.command == "compare-bounds":
+                counts = Margins(args.items, args.correct_a, args.correct_b)
+                result = summarize(counts, args.alpha)
+            elif args.command == "compare-missing":
+                from .paired_certificate import read_partial
+
+                result = read_partial(args.scores).analyze(args.alpha)
+            elif args.command == "compare":
+                codes = load_outcomes(args.scores, args.left, args.right)
+                audits = audit_inputs(codes, args.left, args.right, args.reports)
+                result = write_bundle(args.output_dir, codes, args.alpha, args.context, audits)
+            else:
+                from .paired_certificate import verify_linked_audits
+
+                anchor = json.loads(args.anchor.read_text(encoding="utf-8"))
+                result = verify(anchor, json.loads(args.witness.read_text(encoding="utf-8")))
+                if args.audits:
+                    verify_linked_audits(anchor, args.audits)
+                    result["linked_audits_verified"] = True
+            print(json.dumps(result, ensure_ascii=False, indent=2))
+            return 0
+        except (OSError, ValueError, csv.Error) as error:
+            print(f"ERROR: {error}", file=sys.stderr)
+            return 1 if args.command == "verify-comparison" else 2
     if args.command == "ml-corpus-validate":
         try:
             dataset = load_ml_dataset(args.corpus, args.annotations, sources_root=args.sources_root)

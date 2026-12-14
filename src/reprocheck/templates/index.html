@@ -21,10 +21,19 @@
           <h1>Проверьте, можно ли <em>доверять</em> результату.</h1>
           <p class="lead">Загрузите отчёт, предсказания и разделение данных. ReproCheck свяжет заявленные метрики с вычислениями и найдёт прямую утечку train/test.</p>
         </div>
-        <aside class="manifesto">
-          <span>01</span><p>Не оцениваем красоту текста.</p>
-          <span>02</span><p>Не придумываем доказательства.</p>
-          <span>03</span><p>Показываем проверяемые факты.</p>
+        <aside class="paired-review">
+          <h2>894 против 863</h2>
+          <p>Две модели прошли один тест из 1 000 вопросов. Сколько ответов нужно показать, чтобы проверить значимость разницы?</p>
+          <a href="/compare/demo">Проверить пример BoolQ</a>
+          <details>
+            <summary>Сравнить свои модели</summary>
+            <form method="post" action="/compare" enctype="multipart/form-data">
+              <label>Модели A и B, набор и выборка<input name="context" maxlength="512" required></label>
+              <label>CSV с колонками item_id, correct_a, correct_b (0 или 1)<input name="scores" type="file" accept=".csv" required></label>
+              <label>Уровень значимости<select name="alpha"><option>0.05</option><option>0.01</option></select></label>
+              <button type="submit">Проверить сравнение</button>
+            </form>
+          </details>
         </aside>
       </section>
 

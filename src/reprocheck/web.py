@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 from dataclasses import dataclass, field
+import csv
 import importlib.util
 import io
 import shutil
@@ -23,6 +24,8 @@ from .audit import run_audit
 from .batch import load_project_manifest
 from .guidance import build_audit_guide
 from .models import AuditReport
+from .paired_certificate import issue, load_outcomes
+from .paired_render import render_comparison
 from .version import __version__
 
 
@@ -63,6 +66,32 @@ def index(request: Request):
 @app.get("/health")
 def health() -> dict[str, str]:
     return {"status": "ok", "version": __version__}
+
+
+def _comparison_html(path: Path, context: str, alpha: str) -> str:
+    try:
+        return render_comparison(*issue(load_outcomes(path, None, None), alpha, context))
+    except (csv.Error, ValueError) as error:
+        raise HTTPException(400, str(error)) from error
+
+
+@app.get("/compare/demo", response_class=HTMLResponse)
+def comparison_demo():
+    return _comparison_html(
+        PACKAGE_ROOT / "demo_data" / "paired-boolq.csv",
+        "BoolQ · A = Llama 3.3 70B Instruct, B = o1-mini (2024-09-12). "
+        "Item scores from Desai et al., What AI Benchmarks Actually Measure (CC BY 4.0).",
+        "0.05",
+    )
+
+
+@app.post("/compare", response_class=HTMLResponse)
+async def comparison(scores: UploadFile, context: str = Form(...), alpha: str = Form("0.05")):
+    with tempfile.TemporaryDirectory(prefix="reprocheck-compare-") as tmp:
+        path = await _store(scores, Path(tmp), "scores")
+        if path is None:
+            raise HTTPException(400, "Supply a paired CSV")
+        return await run_in_threadpool(_comparison_html, path, context, alpha)
 
 
 @app.get("/api/ml/status")

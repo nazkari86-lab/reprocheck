@@ -68,7 +68,7 @@ if (mlRuntimeStatus) {
     });
 }
 
-document.querySelectorAll('input[type="file"]').forEach((input) => {
+form.querySelectorAll('.drop input[type="file"]').forEach((input) => {
   input.addEventListener("change", () => {
     const drop = input.closest(".drop");
     drop.classList.toggle("has-file", input.files.length > 0);
