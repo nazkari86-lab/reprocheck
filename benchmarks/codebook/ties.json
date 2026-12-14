@@ -1,0 +1,9 @@
+{
+  "timing": "Post hoc. The installed audit of DS3Lab vs ModelSelector had 82 unique histogram anchors and forced-row bounds 42762 to 42784. In the remaining impure color cells some non-anchor columns displayed the same values and frequencies. This motivates a separate diagnostic before counting whole-column duplicates.",
+  "question": "Which rank changes and decisions survive counting each observed response vector once? Can a second invariant close the forced-row interval?",
+  "plan": [
+    "Count identical raw columns in the reference predictions, preserving the first occurrence. Verify the same partition of columns after the intervention. Report all one-based groups, ranks and reversals with the fixed original family of 5151 and the reduced family. Retain the full release as the primary test. No inference about shared training or code.",
+    "Independently of model names, compare row signatures of all per-column class frequencies, sorted within tied histogram groups. If the number of unique signatures equals the count of singleton literal rows, this proves an exact forced row count. Otherwise refine with the multiset of original anchor row colors in each class. Report any gap.",
+    "Also count per-model label-partition classes up to bijective renaming on the same ordered rows, and distinct binary correctness vectors. Do not count different network names as independent confirmations."
+  ]
+}
