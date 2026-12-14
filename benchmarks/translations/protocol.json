@@ -1,0 +1,33 @@
+{
+  "version": "rc54-v1",
+  "parent": "d5360d705780b7f632926a826b4caac2ffea8c6e",
+  "source": "gililior/mmlu-prox-eval-predictions",
+  "revision": "7ed529332cc75dfa3700ee35cbfb802d54f779a3",
+  "license": "CC-BY-4.0 per the prediction dataset card. Respect underlying dataset terms. Retain only IDs, hashes, selected response codes and scores in replay.",
+  "models": [
+    "CohereLabs__aya-expanse-8b",
+    "google__gemma-3-4b-it",
+    "meta-llama__Llama-3.1-8B-Instruct",
+    "microsoft__Phi-4-mini-instruct"
+  ],
+  "languages": [
+    "en",
+    "ru",
+    "es",
+    "ar",
+    "zh",
+    "sw"
+  ],
+  "subjects": [
+    "computer_science",
+    "philosophy",
+    "business",
+    "economics"
+  ],
+  "scope": "Third-party raw public predictions with answers in the same records. Local design before reading chosen files. Archive card, path list and history samples from Afrikaans and Wolof on aya-expanse-32b used for format discovery. No blind adjudication or third-party timestamp. Four subjects and four instruction models selected for compact inputs. Six language versions per item, include Russian. Descriptive finite cases only.",
+  "alignment": "Pin the data revision and file objects. Match on question_id, question_id_src, src and subject. Require identical numeric keys across all translations, target equal to the letter and zero-based index, and identical per-language question and ten options across model runs. Count every exact_match from the stored filtered response. Only A-J are valid. Invalid remains wrong after any edit. Require unique, complete aligned sets. Stop on inconsistency and record any resolution. Do not silently remove or replace missing cases. Cross-check original per-subject accuracy against results summaries when present.",
+  "question": "How many source keys must change to destroy a strict hit-count lead if up to d translated cells may also be relabeled? Each changed source assigns a single replacement letter across all six languages, then local overrides may apply anywhere, including changed sources. Minimize source edits then local edits. A tie already fails. Prefix or alphabetical tie breaks prohibited. Distinct answer columns per model are independent of the key. Counterfactual edits do not identify actual mistakes.",
+  "baseline": "Strong conservative control grants a source change freedom to select different answers in each language at no extra cost. Minimize source edits under the same local budget exactly. Also compare a simple bound using max reduction of 2 per changed cell and a count-only shortcut that adds 2d to the largest coherent source reductions. All controls on the identical keys and filtered predictions.",
+  "primary": "All 6 unordered model pairs on each of the four held-fixed subject panels, both directions decided only by observed total correct. Equal weight over 24 pairs. Set d=floor(0.01*number of translated cells). Count a strict gain if exact source radius is larger than strong control. Target at least 6 of 24. Include original ties and zero radii as no gains. Record witnesses for every observed radius. Report full sample and subject-specific misses, without inference to new models or languages.",
+  "secondary": "Also d=0 and floor(0.02*cells), all four-model winners and pairwise results on the pooled set. For a fixed b=floor(0.01*number of sources) and primary d report survival decisions. Leave each language out at the primary fraction, recount scores and report winner changes. No data-dependent replacement of subjects. Use independent small oracle and exact arithmetic. Any privacy comparison on common keys or new policy is exploratory."
+}
