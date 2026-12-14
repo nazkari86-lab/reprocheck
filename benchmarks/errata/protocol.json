@@ -1,0 +1,48 @@
+{
+  "name": "ReproCheck 0.55 · Which outside objections actually need adjudication?",
+  "parent": "4f7d025538c2908db61f45f37a2dc6b3c9e620d2",
+  "audit": "nadeaujonny/physics-benchmark-audit",
+  "audit_revision": "726d37035aa87ac994f9be13bfaf9006ec1a6afc",
+  "blobs": {
+    "mmlu-prox/carried_over.csv": "5c2c6b36aad60907a344e24fad190cd8e02729ce",
+    "mmlu-pro/issues.csv": "999b8ea3b2ec450c3f57981e0011dcf1bc7b5b9f",
+    "mmlu-pro/stemez_and_duplicates.csv": "265be144c7a5dd889caf30b57e8cc683fb0bac8f"
+  },
+  "archive": "gililior/mmlu-prox-eval-predictions",
+  "revision": "7ed529332cc75dfa3700ee35cbfb802d54f779a3",
+  "subjects": [
+    "biology",
+    "business",
+    "chemistry",
+    "computer_science",
+    "economics",
+    "engineering",
+    "health",
+    "history",
+    "law",
+    "math",
+    "other",
+    "philosophy",
+    "physics",
+    "psychology"
+  ],
+  "languages": [
+    "en",
+    "ru",
+    "es",
+    "ar",
+    "zh",
+    "sw"
+  ],
+  "models": [
+    "CohereLabs__aya-expanse-8b",
+    "google__gemma-3-4b-it",
+    "meta-llama__Llama-3.1-8B-Instruct",
+    "microsoft__Phi-4-mini-instruct"
+  ],
+  "chronology": "Pinned after reading public errata, earlier six subject results and the directory and summary files containing all subjects. Before joining audit IDs, examining the other eight subjects' item predictions or computing impacts. Archive data already public and prior scores known. Local retrospective protocol. No blind review, external timestamp or new label collection.",
+  "join": "All fourteen subjects, require same question and source IDs, origin and key across every language and model, registry's Pro ID and ProX ID and published letter if present. Account separately for the two resolved records. Fail on unexpected drift, retain conflicts separately. An explicit replacement must be a populated slot in all six languages. Include unknown or invalid outputs as wrong. Reproduce the archived scores, use original custom extraction throughout.",
+  "primary": "Each still-present finding explicitly described as 'wrong key', 'wrong key (introduced)', 'wrong key (inherited from source)' or 'wrong key as printed' with a single different suggested A-J letter gets a binary keep/replace decision. Each 'no correct option' type (including embedded or parenthesised modifiers) gets keep/drop. Leave all others fixed. One decision per source shared by every language and model. Suggestions are external, implementation of each is hypothetical. These cases are not asserted correct.",
+  "target": "Can a fixed review list omit at least half of the primary disputes while always determining every pairwise win/tie/loss, across the 14 subject panels and all subjects combined, individually in each language and pooled? Exact minimum for all patterns, including adversarial adjudications. Each indispensable item needs two completions differing only on it. Count disputes with nonzero effects as a stronger workload comparator. Also compare selecting only edits that change a verdict on their own, and report missed essential items.",
+  "secondary": "Compare all-keep to all-apply and count strict reversals and ties separately, by subject, language, pooling and combined. Contrast only explicit rekeys, dropping every primary item, and dropping all still-present findings. Keep the broad sensitivity separate. Independently report the old-key effect on the one resolved re-key where supported. Separate labels from measured runtime and review time. Check feasibility of previously returned translation examples and compare previous original-policy frontiers after excluding null option slots. No claim of cross-language semantic equivalence or statistical independence."
+}
