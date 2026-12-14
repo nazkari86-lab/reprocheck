@@ -1,0 +1,18 @@
+{
+  "question": "After a benchmark publisher changes some single-answer keys, how many updated grades must a holder disclose to prove the corrected top k, including ties, to a reader who has old binary grades and the list of edits?",
+  "sequence": "Retrospective extension. The GSM and MMLU data, masks, past deletion results and previous MMLU paired tests including substitutions were already examined. Historical HELM GSM parser replay known. Save this local specification before computing revised rankings, proof sizes or comparing baselines. No external registration.",
+  "inputs": [
+    "benchmarks/live_rank/fixtures.json and corresponding pinned sources, both initial and later cohorts",
+    "benchmarks/key_audit/order.lock.json and corresponding pinned sources, 42 target runs"
+  ],
+  "primary": "k=5 on all three panels, with full ordered ties through cutoff. No model exclusion. k=1 and k=10 sensitivity.",
+  "gsm": "Remove absent Platinum questions. On matched questions use Platinum final number. Require original HELM full replay by historical final_number_exact_match (see Stanford HELM issue 4337). Report revised texts whose key is unchanged separately. Use only distinct parsed key changes in the edit budget. Compare against dropping all edited rows and against keeping original grades on them. Check proposed regex from #4337 separately using the same rule for references and predictions.",
+  "mmlu": "On wrong_groundtruth only, replace keys with the singleton suggestions under the earlier conservative key_audit/evaluate.py candidates(row,False) rule. Drop the remaining wrong_groundtruth. All other items unchanged. Repeat with candidates(row,True) as sensitivity. Interpretations of published suggestions, no independently established true key.",
+  "evidence": "Trusted binary original matrix and exhaustive keep/drop/replace list. Independent updated bits for all old misses on replaced rows. Old hits must become misses, grades unchanged elsewhere except globally dropped rows. Only individual opened grades count, no use of leaked bit values via selection, aggregate data, partial comparisons or extra signals. No estimate of time, private compute, security or user behavior.",
+  "metrics": [
+    "top k before changes, with just drops, with all revised rows also dropped, with corrections",
+    "minimum number of individual revised binary grades to publish for corrected prefix, public lower bound, full disclosure of old misses, baseline revealing all unknown grades for prefix members then only needed negatives on outsiders, median over 32 SHA256-based random reveal orders stopped at earliest assurance",
+    "Each certificate must prove the corrected order with no hidden outcomes. For a nonempty optimum removing any opening must allow a different order. Check minimum by exhaustive small cases and independently by integer optimization on all cases."
+  ],
+  "limitations": "No claim of novelty of rank instability, optimal recall, human independence, reduced labeling cost, or unobserved benchmarks."
+}
