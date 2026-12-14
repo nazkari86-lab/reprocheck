@@ -1,0 +1,52 @@
+//! The JS host supplies exactly one UTF-8 packet and fresh Web Crypto entropy.
+use super::*;
+
+#[link(wasm_import_module = "env")]
+extern "C" {
+    fn read_request(dst: *mut u8, len: usize);
+    fn random_fill(dst: *mut u8, len: usize);
+}
+
+fn entropy(b: &mut [u8]) -> std::result::Result<(), getrandom::Error> {
+    // SAFETY: the bundled host writes exactly len bytes using getRandomValues.
+    unsafe {
+        random_fill(b.as_mut_ptr(), b.len());
+    }
+    Ok(())
+}
+getrandom::register_custom_getrandom!(entropy);
+
+#[derive(Deserialize)]
+#[serde(deny_unknown_fields)]
+struct Request {
+    panel: String,
+    anchor: String,
+    pin: String,
+    top: usize,
+    report: String,
+}
+
+#[no_mangle]
+pub extern "C" fn verify_request(len: usize) -> u32 {
+    if !(1..=1_500_000).contains(&len) {
+        return 0;
+    }
+    let mut raw = vec![0u8; len];
+    // SAFETY: read_request copies the request into this newly allocated slice.
+    unsafe {
+        read_request(raw.as_mut_ptr(), len);
+    }
+    let Ok(r) = parse::<Request>(&raw) else {
+        return 0;
+    };
+    u32::from(
+        verify(
+            r.panel.as_bytes(),
+            r.anchor.as_bytes(),
+            &r.pin,
+            r.top,
+            r.report.as_bytes(),
+        )
+        .is_ok(),
+    )
+}
