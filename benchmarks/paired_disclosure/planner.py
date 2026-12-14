@@ -44,6 +44,6 @@ def planning(output):
         + "</style><main><noscript>Для расчётов включите JavaScript.</noscript>"
         + html
         + js
-        + "<footer>ReproCheck 0.48.0 · автономный расчёт</footer></main></html>"
+        + "<footer>ReproCheck 0.49.0 · автономный расчёт</footer></main></html>"
     )
     return dict(planning_css=css, planning_html=html, planning_js=js)

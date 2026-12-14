@@ -361,14 +361,16 @@ header .jump{display:flex;align-items:center;gap:8px 20px;flex-wrap:wrap}
 {{ planning_css | safe }}
 {{ stopping_css | safe }}
 {{ ceiling_css | safe }}
+{{ gap_css | safe }}
 </style>
 <main>
 <header><div class="brand">Repro<span>Check</span></div><div class="jump">
-<nav aria-label="Начало"><a href="#ceiling">Лимит</a><a href="#stop">Длина</a><a href="#plan">Публикация</a><a href="#double">Две таблицы</a><a href="#sealed">Рейтинг</a><a href="#keys">Ключи</a><a href="#live">Аудит</a><a href="#lvReview">CSV</a></nav>
+<nav aria-label="Начало"><a href="#gap">Разрыв</a><a href="#ceiling">Лимит</a><a href="#stop">Длина</a><a href="#plan">Публикация</a><a href="#double">Таблицы</a><a href="#sealed">Рейтинг</a><a href="#keys">Ключи</a><a href="#live">Аудит</a><a href="#lvReview">CSV</a></nav>
 <details id="sections"><summary>Другие опыты</summary>
 <nav aria-label="Разделы"><a href="#order">Группы</a><a href="#codes">ImageNet</a><a href="#links">Связи</a><a href="#vision">CIFAR</a><a href="#public">Минимум</a><a href="#sampling">Выборка</a><a href="#external">MMLU</a><a href="#boolq">BoolQ</a><a href="#scoring">Оценки</a><a href="#review">Разбор</a></nav></details>
 </div></header>
 <noscript>Для расчётов в этом файле нужен JavaScript. Отчёт без скриптов доступен в boolq/review.html.</noscript>
+{{ gap_html | safe }}
 {{ ceiling_html | safe }}
 {{ stopping_html | safe }}
 {{ planning_html | safe }}
@@ -1159,7 +1161,7 @@ header .jump{display:flex;align-items:center;gap:8px 20px;flex-wrap:wrap}
 </details>
 </section>
 <footer>
-<p>ReproCheck 0.48.0 · Локальная проверка. Источники опубликованы сторонними авторами. Сравнения выполнены в ReproCheck. Правила отбора описаны для каждого опыта отдельно.</p>
+<p>ReproCheck 0.49.0 · Локальная проверка. Источники опубликованы сторонними авторами. Сравнения выполнены в ReproCheck. Правила отбора описаны для каждого опыта отдельно.</p>
 <p><a href="https://huggingface.co/datasets/madesai/what-ai-benchmarks-actually-measure/tree/312b2fc765628cadbdc6117afee77f76803f2ba1">Desai и соавторы</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · <a href="https://www.timeseriesclassification.com/HC2.php">HIVE-COTE 2.0</a> · <a href="README-RU.md">Инструкция</a></p>
 </footer>
 </main>
@@ -1182,4 +1184,5 @@ header .jump{display:flex;align-items:center;gap:8px 20px;flex-wrap:wrap}
 {{ planning_js | safe }}
 {{ stopping_js | safe }}
 {{ ceiling_js | safe }}
+{{ gap_js | safe }}
 </html>
