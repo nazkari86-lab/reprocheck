@@ -32,11 +32,11 @@ def check_file(path, record):
     return hashlib.sha256(buf).hexdigest()
 
 
-def acquire(raw, *, fetch=False, revised=False):
+def acquire(raw, *, fetch=False, revised=False, only=None):
     raw.mkdir(exist_ok=True, parents=True)
     sources = {}
     for name, record in SOURCES.items():
-        if (name == "real.json") != revised:
+        if (name == "real.json") != revised or (only is not None and name not in only):
             continue
         path = raw / name
         if fetch and not path.exists():

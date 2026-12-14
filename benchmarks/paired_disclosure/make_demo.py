@@ -194,6 +194,12 @@ def write(output: Path):
             "joint": joint_evidence(),
             "external": external_evidence(),
             "vision": vision_evidence(),
+            "reassessment": {
+                key: json.loads(
+                    (ROOT.parent / "reassessment/results" / (key + ".json")).read_bytes()
+                )
+                for key in ("summary", "diagnostic", "correction", "directions", "rank")
+            },
             "risk": {
                 name: json.loads((ROOT.parent / "review_risk" / f"{name}.json").read_text())
                 for name in ("summary", "trials", "crosscheck", "followup")
@@ -224,6 +230,7 @@ def write(output: Path):
         risk=(reader / "risk.js").read_text(),
         vision=(reader / "vision.js").read_text(),
         public=(reader / "public.js").read_text(),
+        classes=(reader / "classes.js").read_text(),
         digest=anchor["certificate_sha256"],
     )
     (output / "OPEN.html").write_text(html, encoding="utf-8")

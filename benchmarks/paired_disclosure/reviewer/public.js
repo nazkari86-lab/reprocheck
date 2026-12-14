@@ -1,5 +1,32 @@
 /* Public exclusion proofs. Verify in the browser from the supplied files only. */
 "use strict";
+  // Exact critical counts. The minority boundary moves by at most one per step.
+  function reviewThresholds(n, comparisons=1){
+    const last=Array(n+1).fill(-1);
+    let k=0, mass=1n, cumulative=1n;
+    const scale=40n*BigInt(comparisons);
+    let first=0;
+    while((1n<<BigInt(first))<scale) first++;
+    for(let m=first;m<=n;m++){
+      if(m>first){
+        cumulative=2n*cumulative-mass;
+        mass=mass*BigInt(m)/BigInt(m-k);
+        const next=mass*BigInt(m-k)/BigInt(k+1);
+        if(scale*(cumulative+next)<=(1n<<BigInt(m))){
+          cumulative+=next; mass=next; k++;
+        }
+      }
+      last[m]=k;
+    }
+    const need=[], block=[];
+    for(let i=0,x=0,y=0;i<=n;i++){
+      while(i+x<=n && (x<=i || last[i+x]<i)) x++;
+      while(i+y<=n && i>y && last[i+y]>=y) y++;
+      need.push(i+x>n?n+1:x); block.push(i+y>n?n+1:y);
+    }
+    return {need,block};
+  }
+
 (() => {
   const el = name => byId("pub"+name);
   const put = (name,text) => write("pub"+name, text);
@@ -51,30 +78,6 @@
   el("Mode").onchange=illustrate; el("Case").onchange=display;
   illustrate(); display();
 
-  // Exact critical counts. The minority boundary moves by at most one per step.
-  function thresholds(n){
-    const last=Array(n+1).fill(-1);
-    let k=0, mass=1n, cumulative=1n;
-    for(let m=6;m<=n;m++){
-      if(m>6){
-        cumulative=2n*cumulative-mass;
-        mass=mass*BigInt(m)/BigInt(m-k);
-        const next=mass*BigInt(m-k)/BigInt(k+1);
-        if(40n*(cumulative+next)<=(1n<<BigInt(m))){
-          cumulative+=next; mass=next; k++;
-        }
-      }
-      last[m]=k;
-    }
-    const need=[], block=[];
-    for(let i=0,x=0,y=0;i<=n;i++){
-      while(i+x<=n && (x<=i || last[i+x]<i)) x++;
-      while(i+y<=n && i>y && last[i+y]>=y) y++;
-      need.push(i+x>n?n+1:x); block.push(i+y>n?n+1:y);
-    }
-    return {need,block};
-  }
-
   const decode = bytes=>new TextDecoder("utf-8",{fatal:true,ignoreBOM:true}).decode(bytes);
   async function read(name){
     const file=el(name).files[0];
@@ -109,7 +112,7 @@
   }
 
   function audit({columns,m,n},top,labels,signs,terms){
-    const {need,block}=thresholds(n), pairs=[];
+    const {need,block}=reviewThresholds(n), pairs=[];
     for(let i=0;i<m;i++) for(let j=i+1;j<m;j++){
       let a=0,b=0;
       const l=columns[i], r=columns[j];

@@ -27,6 +27,60 @@ def inspect(browser, directory, width, snapshots, issued):
     expect(page.locator("#status")).to_contain_text("Проверка пройдена")
     expect(page.locator("#upper")).to_have_text("0,0501179")
     fits()
+    code = page.locator("#codes")
+    expect(code.locator("#codeAcc")).to_have_text("1,112%")
+    expect(code.locator("#codeRank")).to_have_text("102")
+    expect(code.locator("#codeChart .active")).to_have_count(1)
+    expect(code.locator("#codeWinner")).to_have_text("Впереди соперник")
+    if snapshots:
+        code.screenshot(path=snapshots / f"codes-{width}.png")
+    code.get_by_role("button", name="Прибавить 1").press("Enter")
+    expect(code.locator("#codeAcc")).to_have_text("74,774%")
+    expect(code.locator("#codeRank")).to_have_text("36")
+    expect(code.locator("#codeWinner")).to_have_text("Впереди ResNet 50")
+    peer = code.get_by_role("combobox", name="Соперник для сравнения")
+    peer.select_option("56")
+    expect(code.locator("#codeWinner")).to_have_text("Различие незначимо")
+    for factor in ("5151", "10302", "1"):
+        code.get_by_role("combobox", name="Порог точного теста Мак-Немара").select_option(factor)
+        assert page.evaluate(
+            """factor=>{
+          const tags=(type)=>Array.from(byId("codeLine").children).flatMap(
+            (t,i)=>t.classList.contains(type)?[demo.reassessment.diagnostic.audit.candidates[0].comparisons[i].peer]:[]);
+          const expected=demo.reassessment.correction[factor].original;
+          return JSON.stringify(tags("reverse"))===JSON.stringify(expected.reversed) &&
+            JSON.stringify(tags("change"))===JSON.stringify(expected.rejection_changed);
+        }""",
+            factor,
+        )
+    code.locator("#codeReview summary").press("Enter")
+    group = code.get_by_role("combobox", name="Группа прогнозов для проверки очереди")
+    rule = code.get_by_role("combobox", name="Какие ответы считать верными")
+    panel_data = json.loads(
+        (directory / "source/benchmarks/reassessment/results/summary.json").read_bytes()
+    )
+    for group_id, group_row in panel_data["panels"].items():
+        group.select_option(group_id)
+        for policy_id, row in group_row.items():
+            rule.select_option(policy_id)
+            table = code.locator("#codeRows tr").evaluate_all(
+                "rows=>rows.map(r=>[Number(r.cells[1].textContent),Number(r.cells[2].textContent)])"
+            )
+            assert table == [
+                [row["methods"][m]["hits"], row["methods"][m]["missed"]]
+                for m in ("exclusion", "revision", "p", "log_p", "gap", "input")
+            ]
+            fits()
+    group.select_option("literal")
+    rule.select_option("full")
+    expect(code.locator("#codeVerdict")).to_contain_text("81 из 86")
+    if snapshots:
+        code.screenshot(path=snapshots / f"codes-open-{width}.png")
+    code.locator("#codeReview summary").press("Enter")
+    peer.select_option("0")
+    code.get_by_role("button", name="Как в файле").press("Space")
+    expect(code.locator("#codeRank")).to_have_text("102")
+    print(width, "PASS ImageNet ranks, peer, 303 thresholds, 48 holdout cells and keyboard")
     mode = page.get_by_role("combobox", name="Что известно о девятом задании")
     panel_choice = page.get_by_role("combobox", name="CIFAR-10H · те же первые 158 пар")
     expect(page.locator("#pubMin")).to_have_text("7–8")

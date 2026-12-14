@@ -166,13 +166,97 @@ th:first-child,td:first-child{text-align:left;padding-left:0}
 #public .files{margin-bottom:10px}
 #public .caption{font-size:16px;margin:8px 0}
 @media(max-width:720px){ #public .grid{grid-template-columns:minmax(0,1fr)}}
+#codes .grid{grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);gap:22px 4%;margin:24px 0 14px}
+#codes .panel{border-color:var(--ink)}
+#codes .compact{font-size:15px;margin:8px 0;line-height:1.45}
+#codes small{display:block;line-height:1.42}
+#codes .numbers{display:flex;gap:20px;align-items:baseline;justify-content:space-between;margin:13px 0 6px}
+#codes .numbers .value{font-size:clamp(34px,3.6vw,45px);white-space:nowrap}
+#codeChart{display:flex;height:115px;align-items:flex-end;gap:1px;border-bottom:1px solid var(--ink);margin:10px 0 4px;position:relative;background:linear-gradient(transparent 49%,#d2cebf 50%,transparent 51%)}
+#codeChart i{display:block;flex:1;background:#669387;min-height:1px}
+#codeChart i.active{position:relative;background:var(--rust);z-index:1}
+#codeChart i.active:before{position:absolute;top:-4px;left:50%;transform:translateX(-50%);content:"";width:9px;height:9px;border-radius:50%;background:var(--rust);box-shadow:0 0 0 2px var(--paper)}
+#codes .edge{font-size:13px;color:var(--dim)}
+#codes .edge b{color:var(--rust)}
+#codes .switch{display:flex;gap:6px;flex-wrap:wrap;margin-top:14px}
+#codes .switch button{padding:9px 12px;font-size:15px;flex:1 0 auto}
+#codes .switch [aria-pressed=false]{color:var(--ink);background:transparent;border-color:var(--dim)}
+#codes .switch [aria-pressed=false]:hover{background:#e8e4d7}
+#codes .callout{border-left:3px solid var(--green);padding:0 14px;margin:16px 0 10px}
+#codes .callout b{font-size:24px;font-weight:650}
+#codes select{min-width:0;text-overflow:ellipsis}
+#codes .strip{display:flex;gap:2px;height:18px;margin:14px 0 10px}
+#codes .strip i{flex:1;background:#d1ccbd}
+#codes .strip .reverse{background:var(--green)}
+#codes .strip .change{background:var(--rust)}
+#codes .strip .pick{outline:2px solid var(--ink);outline-offset:2px}
+#codes .strip-label{display:flex;gap:12px;font-size:14px;font-weight:600;flex-wrap:wrap}
+#codes .strip-label span{white-space:nowrap}
+#codes summary{line-height:1.35}
+#codes td,#codes th{font-size:15px}
+@media(max-width:720px){ #codes .grid{grid-template-columns:minmax(0,1fr)}#codeChart{height:92px}#codes .strip{gap:1px}#codes td,#codes th{font-size:13px}}
 </style>
 <main>
-<header><div class="brand">Repro<span>Check</span></div><nav aria-label="Разделы"><a href="#public">Минимум</a><a href="#vision">CIFAR</a><a href="#sampling">Выборка</a><a href="#external">MMLU</a><a href="#boolq">BoolQ</a><a href="#proof">Файлы</a><a href="#scoring">Оценки</a><a href="#policies">Правила</a><a href="#review">Разбор</a><a href="#replica">Проверка</a><a href="#gaps">Пропуски</a></nav></header>
+<header><div class="brand">Repro<span>Check</span></div><nav aria-label="Разделы"><a href="#codes">ImageNet</a><a href="#vision">CIFAR</a><a href="#public">Минимум</a><a href="#sampling">Выборка</a><a href="#external">MMLU</a><a href="#boolq">BoolQ</a><a href="#scoring">Оценки</a><a href="#review">Разбор</a></nav></header>
 <noscript>Для расчётов в этом файле нужен JavaScript. Отчёт без скриптов доступен в boolq/review.html.</noscript>
+<section id="codes">
+<div class="over">ImageNet &nbsp; · &nbsp; 50 000 изображений &nbsp; / &nbsp; 102 модели</div>
+<h1>Почему ResNet 50 оказался последним?</h1>
+<p>В таблице DS3Lab у ResNet 50 точность всего 1,112%. Коды классов этой модели идут от 0 до 999. У остальных моделей и у эталона — от 1 до 1 000. Посмотрите, что меняется, если прибавить единицу к каждому ответу одного столбца.</p>
+<div class="grid">
+<div class="panel">
+<small>Столбец 59 · ResNet 50</small>
+<div class="switch" role="group" aria-label="Нумерация классов">
+<button id="codeRaw" aria-pressed="true">Как в файле</button>
+<button id="codeAlt" aria-pressed="false">Прибавить 1</button>
+</div>
+<div aria-live="polite">
+<div class="numbers"><div><b id="codeAcc" class="value alert"></b><small>точность</small></div><div><b class="value" id="codeRank"></b><small>место из 102</small></div></div>
+<div id="codeChart" aria-hidden="true"></div>
+<div class="row edge"><span>1-е место</span><b>● ResNet 50</b><span>102-е</span></div>
+<p class="compact" id="codeStory"></p>
+</div>
+<small>Каждый столбик соответствует модели. Чем он выше, тем больше верных ответов. При равной точности место общее.</small>
+</div>
+<div class="panel">
+<label for="codePeer">Соперник для сравнения</label>
+<select id="codePeer"></select>
+<div class="callout" aria-live="polite">
+<b id="codeWinner"></b>
+<p class="compact" id="codeScore"></p>
+</div>
+<div id="codeLine" class="strip" aria-hidden="true"></div>
+<div class="strip-label"><span class="ink" id="codeReverse"></span><span class="alert" id="codeChanges"></span></div>
+<p class="compact">Полоски показывают все 101 сравнение с ResNet 50 в порядке столбцов. Зелёным отмечены пары, в которых при сдвиге кода сменился статистически значимый лидер. Рыжим — пары, где изменилась сама значимость.</p>
+<label for="codeLevel">Порог точного теста Мак-Немара</label>
+<select id="codeLevel"><option value="1">0,05 для каждой пары</option><option value="5151">Бонферрони для 5 151 пары</option><option value="10302">Бонферрони для обеих версий таблицы</option></select>
+</div>
+</div>
+<p><strong>Что установлено.</strong> Исходный расчёт точно воспроизводит все 102 опубликованные оценки. Сдвиг — проверяемая гипотеза о нумерации. Только авторы данных могут подтвердить, какой словарь они применяли. Исходный файл сохранён без изменений.</p>
+<details id="codeReview">
+<summary>Проверить на пересмотренных метках Google ReaL</summary>
+<div class="grid">
+<div>
+<label for="codeRule">Какие ответы считать верными</label>
+<select id="codeRule"><option value="empty">Исходная метка, исключить пустые наборы</option><option value="full">Любая принятая метка ReaL</option></select>
+<label for="codeGroup">Группа прогнозов для проверки очереди</label>
+<select id="codeGroup"><option value="literal">Все 102 модели как в файле</option><option value="shifted">Со сдвигом одного столбца</option><option value="omitted">Без спорного столбца</option><option value="named">Четыре модели с именами файлов</option></select>
+<div aria-live="polite"><p class="compact" id="codeTransfer"></p><p class="compact" id="codeSupport"></p></div>
+</div>
+<div><small id="codeBudget"></small>
+<table><thead><tr><th>Порядок проверки</th><th>Найдено</th><th>Пропущено</th></tr></thead><tbody id="codeRows"></tbody></table>
+<p class="compact" id="codeVerdict"></p></div>
+</div>
+<small>Мы исключили 3 163 изображения без принятых меток. Порядок проверки записан до загрузки новых оценок. Для 102 моделей нет идентификаторов файлов. Сопоставление по классу и имени прошло проверку согласованности, но остаётся допущением. Четыре модели ImageNet-X сопоставлены напрямую по имени.</small>
+</details>
+<details><summary>Данные и воспроизведение</summary>
+<p class="compact">Для основной проверки нумерации нужны только три файла из <a href="https://github.com/DS3Lab/online-active-model-selection/tree/b56c7386e240f220600b3e1559b47993c8632c91/resources/datasets/imagenet">архива DS3Lab</a>. Связь с другими источниками нужна для проверки на новых метках. Числа пересчитываются по сохранённым парным итогам. Все проверки исходных файлов приведены в <a href="source/benchmarks/reassessment/README.md">описании эксперимента</a>.</p>
+<p class="compact"><a href="README-RU.md">Инструкция на русском</a> · <a href="source/benchmarks/reassessment/results/summary.json">Все результаты</a> · <a href="source/benchmarks/reassessment/protocol.json">План проверки</a></p>
+</details>
+</section>
 <section id="vision">
 <div class="over">CIFAR-10H &nbsp; · &nbsp; 80 моделей &nbsp; / &nbsp; 3 160 пар</div>
-<h1>Какие сравнения стоит проверить первыми?</h1>
+<h2>Какие сравнения стоит проверить первыми?</h2>
 <p>Сначала расставим пары моделей по тому, как легко изменить вывод теста. Затем откроем голоса людей по 10 000 изображениям, исключим спорные примеры и проверим, какие выводы действительно изменились.</p>
 <div class="grid">
 <div class="panel">
@@ -580,7 +664,7 @@ th:first-child,td:first-child{text-align:left;padding-left:0}
 </details>
 </section>
 <footer>
-<p>ReproCheck 0.36.0 · Локальный проверяющий модуль. Примеры выбраны после анализа. Авторы источников предоставили данные, сравнения выполнил ReproCheck.</p>
+<p>ReproCheck 0.37.0 · Локальный проверяющий модуль. Примеры выбраны после анализа. Авторы источников предоставили данные, сравнения выполнил ReproCheck.</p>
 <p><a href="https://huggingface.co/datasets/madesai/what-ai-benchmarks-actually-measure/tree/312b2fc765628cadbdc6117afee77f76803f2ba1">Desai и соавторы</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · <a href="https://www.timeseriesclassification.com/HC2.php">HIVE-COTE 2.0</a> · <a href="README-RU.md">Инструкция</a></p>
 </footer>
 </main>
@@ -592,4 +676,5 @@ th:first-child,td:first-child{text-align:left;padding-left:0}
 <script>{{ risk | safe }}</script>
 <script>{{ vision | safe }}</script>
 <script>{{ public | safe }}</script>
+<script>{{ classes | safe }}</script>
 </html>
