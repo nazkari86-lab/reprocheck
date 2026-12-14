@@ -18,9 +18,21 @@ def _node(left: bytes, right: bytes) -> bytes:
 
 
 def _commit(codes: bytes, selected: set[int]) -> tuple[str, list[list], list[str]]:
+    return _commit_sets(codes, [selected])[0]
+
+
+def _commit_sets(codes: bytes, sets: list[set[int]]) -> list[tuple[str, list[list], list[str]]]:
+    """Authenticate several subsets against one freshly salted vector."""
+    salts = [secrets.token_bytes(16) for _ in codes]
+    return [_open_set(codes, selected, salts) for selected in sets]
+
+
+def _open_set(
+    codes: bytes, selected: set[int], salts: list[bytes]
+) -> tuple[str, list[list], list[str]]:
     opened, frontier, level = [], [], []
     for i, code in enumerate(codes):
-        nonce = secrets.token_bytes(16)
+        nonce = salts[i]
         level.append(_leaf(i, code, nonce))
         if i in selected:
             opened.append([i, code, nonce.hex()])

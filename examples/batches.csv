@@ -1,0 +1,8 @@
+item_id,batch,North,West,East
+p1,one,1,0,0
+p2,one,0,1,1
+p3,two,1,0,0
+p4,two,0,1,0
+p5,two,1,1,0
+p6,three,1,1,1
+p7,three,1,1,1

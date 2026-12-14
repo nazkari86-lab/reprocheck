@@ -64,6 +64,22 @@ def build_parser() -> argparse.ArgumentParser:
     )
     codes.add_argument("--rows", type=Path, required=True)
     codes.add_argument("--classes", type=int, required=True)
+    order_share = subparsers.add_parser(
+        "order-share", help="prove a ranked prefix by opening whole batches"
+    )
+    order_check = subparsers.add_parser(
+        "order-verify", help="check a ranked prefix against public counts"
+    )
+    for ordering in (order_share, order_check):
+        ordering.add_argument("--scores", type=Path, required=True)
+        ordering.add_argument("--folder", type=Path, required=True)
+    order_share.add_argument("--labels", type=Path, required=True)
+    order_share.add_argument("--top", type=int, required=True)
+    order_share.add_argument("--policy", required=True)
+    order_share.add_argument("--proposal", type=Path)
+    order_share.add_argument("--extra-plan", type=Path)
+    order_check.add_argument("--audit", action="store_true")
+    order_check.add_argument("--sha256", required=True)
     for name, help_text in (
         ("link-bounds", "certify hit differences under unknown within-block row matching"),
         ("link-verify", "check both matching bounds without optimization"),
@@ -496,6 +512,8 @@ def main(argv: list[str] | None = None) -> int:
         "grade-audit",
         "key-bounds",
         "class-audit",
+        "order-share",
+        "order-verify",
         "link-bounds",
         "link-verify",
         "table-match",
@@ -512,7 +530,23 @@ def main(argv: list[str] | None = None) -> int:
         from .paired_certificate import audit_inputs, load_outcomes, summarize, verify, write_bundle
 
         try:
-            if args.command in ("link-bounds", "link-verify"):
+            if args.command == "order-share":
+                from .order_proof import publish_order
+
+                result = publish_order(
+                    args.scores,
+                    args.labels,
+                    args.top,
+                    args.policy,
+                    args.folder,
+                    args.proposal,
+                    args.extra_plan,
+                )
+            elif args.command == "order-verify":
+                from .order_proof import verify_order
+
+                result = verify_order(args.scores, args.folder, args.sha256, args.audit)
+            elif args.command in ("link-bounds", "link-verify"):
                 from .link_bounds import link_csv
 
                 result = link_csv(args.rows, args.proof, checking=args.command == "link-verify")

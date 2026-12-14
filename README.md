@@ -9,6 +9,23 @@ It checks the individual scores, examines the split and the notebook, and can
 certify a paired comparison without releasing the entire prediction table.
 Uploaded code is inspected statically.
 
+## How much evidence does a ranked list need?
+
+Version 0.40.0 checks an ordered prefix including ties. Given binary scores
+and trusted exclusion counts by batch, a holder can reveal a shared subset
+of the flags and prove that every compatible completion yields the same
+prefix. An optional supplement lets a reader check a stronger lower bound
+on the necessary disclosure. Each opened batch costs its entire row count.
+
+```sh
+reprocheck order-share --scores examples/batches.csv --labels examples/batch-flags.csv --top 2 --policy remove --folder order
+reprocheck order-verify --scores examples/batches.csv --folder order --sha256 PIN
+```
+
+Supply the returned anchor digest as PIN through an independently trusted
+channel. See the [shared ranking audit](benchmarks/shared_order/README.md)
+for the public assumptions, limits and 42-model transfer experiment.
+
 ## Which comparisons survive missing row IDs?
 
 Version 0.39.0 certifies the smallest and largest hit difference when only
@@ -204,7 +221,7 @@ The publisher uses all rows. The reviewer verifies a short proof against a
 separately trusted commitment. The authors of the dataset supplied scores.
 This comparison is our illustration.
 
-From an installed 0.39.0 build, run `reprocheck serve` and open
+From an installed 0.40.0 build, run `reprocheck serve` and open
 [the interactive BoolQ example](http://127.0.0.1:8000/compare/demo).
 The repository also includes the [source and attribution](src/reprocheck/demo_data/paired-boolq-LICENSE.md).
 
@@ -285,7 +302,7 @@ no external ML performance claim yet.
 ## Quick start
 
 To use the comparison features, install the local source checkout with
-`python3 -m pip install -e .` or use the 0.39.0 wheel in the research package.
+`python3 -m pip install -e .` or use the 0.40.0 wheel in the research package.
 The earlier published 0.28.0 release below supports the original audit demo.
 
 ```bash
