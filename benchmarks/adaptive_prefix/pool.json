@@ -1,0 +1,9 @@
+{
+  "stage": "Exploratory after inspection of the primary results at c2c9f6b. Same 883 public response tables, same rules and outcomes. No held-out claim.",
+  "strategy": "An allowed policy consults the next clipped prefix. Stop at the current node for a single subset of entire children, and recurse on every remaining child. All stopping children emit the same node. Use exact weighted expected visible-pair count under votes. Require support on every row of each actual transcript, or the stronger half-prior rule under both priors.",
+  "algorithm": "Find optimal descendant solutions for passing children. Failing children must all stop together. If their union fails support, add one passing child with least loss of vote-weighted pair count. For half, use minimum cost passing subset by search. Break ties by fewer added children then lexicographic order of their clipped ranks. Never add children when the union passes. Limits for exact half pooling are at most four models.",
+  "checks": [
+    "Check every attainable output under both policies. Require pointwise visible coverage >= Tree, hence >= Fixed. Report realized changes and residual guessing gains and ties. This does not replace either primary endpoint.",
+    "Use a discrete exhaustive reference on small problems to check the optimum. Retain an aggregate offline audit with anonymous column patterns. Report any pooling loss or disclosures. No privacy guarantee if additional releases or priors outside these constraints are observed."
+  ]
+}
