@@ -9,6 +9,31 @@ It checks the individual scores, examines the split and the notebook, and can
 certify a paired comparison without releasing the entire prediction table.
 Uploaded code is inspected statically.
 
+## What if the reader already knows a test answer?
+
+Version 0.49.0 can publish a single bit confirming an absolute difference
+in correct prediction counts. The default threshold is two hits. The
+reader may know one other answer. Their prior for every binary label
+can be anywhere from 1/3 to 2/3, independently. Both publication and
+abstention must multiply the odds on any unknown answer by a factor
+between 4/5 and 5/4. This is a model assumption, not an empirical estimate.
+
+```sh
+reprocheck order-gap --panel examples/gap.json
+reprocheck order-gap --panel examples/gap.json --release examples/gap-key.json > result.json
+reprocheck order-gap --panel examples/gap.json --check result.json
+```
+
+Choose the threshold, panel, prior bound and rule before seeing the
+labels. Publish at most one receipt. True certifies the stated gap
+under honest execution. False means no claim. Both outcomes convey
+information. Verification checks reachability only. The claim has
+no direction and gives no test of significance. Other disclosures,
+correlated beliefs and other sources of information are out of scope.
+The [OpenML audit](benchmarks/conditional_gap/README.md) checks the
+decision rule and both possible messages on 20 paired classification
+tasks. Use two binary columns, at most 20,000 rows and 32 disagreements.
+
 ## How many extra answers could this leaderboard help someone guess?
 
 Version 0.48.0 limits the increase in correct binary guesses on one panel.
