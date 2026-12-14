@@ -250,11 +250,11 @@ th:first-child,td:first-child{text-align:left;padding-left:0}
 <section id="order">
 <div class="over">Stanford HELM × MMLU-Redux &nbsp; · &nbsp; 42 модели &nbsp; / &nbsp; 5 653 вопроса</div>
 <h1>Как доказать, кто занял первые пять мест?</h1>
-<p>Из рейтинга убрали 106 вопросов с ошибочным ключом. Известно, сколько таких вопросов в каждой группе. Можно ли проверить всю пятёрку, если раскрыть только часть решений об исключении?</p>
+<p>Из рейтинга убрали 106 вопросов, для которых эксперты MMLU-Redux отметили ошибку в ключе. Известно, сколько таких вопросов в каждой группе. Можно ли проверить порядок первой пятёрки, если раскрыть только часть решений об исключении?</p>
 <div class="grid">
 <div class="panel">
 <small>Сколько строк нужно показать для проверки порядка</small>
-<div class="value"><s id="orUnion"></s> → <span id="orBest"></span></div>
+<div class="value"><bdi id="orUnion"></bdi> → <span id="orBest"></span></div>
 <p id="orSaving"></p>
 <div id="orMap" role="img"></div>
 <p class="byline" id="orLegend"></p>
@@ -279,11 +279,13 @@ th:first-child,td:first-child{text-align:left;padding-left:0}
 <p>Сравниваем соседей в пятёрке и пятую модель с каждой из оставшихся 37. У всех моделей исключаются одни и те же вопросы. Для каждого сравнения находим самый неблагоприятный допустимый вариант. Если даже при нём разница положительна, порядок в паре доказан.</p>
 </details>
 <details id="orTrials"><summary>Все 15 экспериментов, включая случаи без экономии</summary>
+<p id="orTieBreak"></p>
+<p>В таблице ниже для всех экспериментов сохранено исходное правило выбора. Жадный алгоритм в главном опыте тоже нашёл минимум.</p>
 <div class="grid">
 <div><label for="orPanel">Правило исключения и группировка</label><select id="orPanel"><option value="primary">Ошибочный ключ · предмет и ответ</option><option value="broad">Любая проблема · предмет и ответ</option><option value="subject">Ошибочный ключ · только предмет</option></select>
 <label for="orK">Сколько первых мест проверить</label><select id="orK"></select></div>
 <div aria-live="polite"><small>Число раскрытых строк</small><dl id="orCosts">
-<dt>Объединение отдельных доказательств</dt><dd id="orSeparate"></dd>
+<dt>Объединение по исходному правилу</dt><dd id="orSeparate"></dd>
 <dt>Жадный алгоритм</dt><dd id="orGreedy"></dd>
 <dt>Минимум по полным данным</dt><dd id="orMinimum"></dd>
 <dt>Доказанная публичная нижняя граница</dt><dd id="orLow"></dd>

@@ -199,7 +199,7 @@ def write(output: Path):
             "linkage": linkage_evidence(),
             "ordered": {
                 name: json.loads((ROOT.parent / "shared_order" / f"{name}.json").read_bytes())
-                for name in ("summary", "stages")
+                for name in ("summary", "stages", "ties", "optima")
             },
             "reassessment": {
                 key: json.loads(

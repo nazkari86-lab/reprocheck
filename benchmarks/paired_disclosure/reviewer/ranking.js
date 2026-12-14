@@ -2,15 +2,20 @@
 (() => {
   const el = id => document.getElementById("or" + id);
   const put = (id, text) => { el(id).textContent = text; };
-  const {summary, stages:t} = demo.ordered;
+  const {summary, stages:t, ties, optima} = demo.ordered;
   const panel = summary.panels.primary;
   const best = panel.runs.find(r => r.k === 5);
   const cost = best.private_minimum;
-  const pct = (100 * best.saved / best.union).toLocaleString("ru-RU", {maximumFractionDigits:1});
-  put("Union", best.union);
+  const saved = ties.minimum - cost;
+  const pct = (100 * saved / ties.minimum).toLocaleString("ru-RU", {maximumFractionDigits:1});
+  put("Union", ties.minimum);
   put("Best", cost);
-  put("Saving", "Объединение отдельных доказательств занимает " + best.union +
-      " строку. Общий набор для всей пятёрки экономит " + best.saved + " строк (" + pct + "%).");
+  put("Saving", "Общий набор экономит " + saved + " строк (" + pct +
+      "%) даже при самом выгодном объединении минимальных доказательств для отдельных пар.");
+  put("TieBreak", "По исходному правилу получилась " + best.union + " строка. Затем мы проверили все " +
+    ties.combinations + " способов объединить минимальные доказательства для отдельных пар. В " +
+    ties.counts[0][1] + " случаях хватило " + ties.minimum + " строк, в остальных потребовалась " +
+    ties.maximum + " строка. " + (optima.sets.length === 1 ? "У общего минимума единственный набор групп." : ""));
   const sent = new Set(t.opened);
   const groups = t.batches.map((name, i) => {
     if(i % 4 === 0) el("Map").append(document.createElement("span"));
@@ -38,10 +43,9 @@
       tile.className = selected.has(i) ? "added" : sent.has(i) ? "sent" : t.counts[i] ? "pending" : "";
     });
     const left = panel.nonempty - sent.size - selected.size;
-    const legend = "57 предметов по 4 группы. Зелёным показаны " + sent.size +
-      " группы доказательства. В красном контуре осталось групп · " + left + ". " +
-      (selected.size ? "Заполнены красным дополнительно открытые группы. " : "") +
-      "В серых группах исключений нет.";
+    const legend = "57 предметов по 4 группы. Зелёные группы (" + sent.size +
+      ") входят в доказательство. Красный контур отмечает закрытые группы (" + left + "). " +
+      (selected.size ? "Красная заливка отмечает дополнение. " : "") + "В серых группах исключений нет.";
     put("Legend", legend);
     el("Map").setAttribute("aria-label", legend);
     put("Range", floor === cost ? cost + " строк" : floor + "–" + cost + " строк");
