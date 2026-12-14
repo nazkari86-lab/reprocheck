@@ -1,0 +1,242 @@
+{
+  "parent": "e51821ba5c7a966771cae94b0616b9c0e9b8a30c",
+  "version": "rc51-test-v1",
+  "scope": "Local forecast-before-label experiment on new public prediction and test label objects. Reference project used 20 different OpenML tasks. Fold metadata and Australian KNeighbors 276-byte transport probe outside this selection inspected. Numerical feasibility of LP studied before locking. No selected predictions, performance tables or test labels fetched at lock. No third-party timestamp, access controls or independent adjudication.",
+  "source": "https://tabrepo.s3.us-west-2.amazonaws.com/contexts/2023_11_14/model_predictions",
+  "repository": "https://raw.githubusercontent.com/autogluon/tabarena/3785b6f7a7853d992627cf97908081d54d908bd3",
+  "catalog": {
+    "data/metadata/task_metadata_244.csv": "d4d822be62c9fefc63bbe8461132298d0be981cb64683d862f66ecc5542bd40c",
+    "tabrepo/contexts/context_2023_08_21.py": "f082cb785bf831ba3308e656b6d803ef56fc7b9dbb795fc6de6c36b4e68b6e77"
+  },
+  "selection": "TabRepo AutoML2024 D244_F3_C1530, active list of 211. All binary tasks with 2900 through 50000 instances, except names used by conditional_gap and wind (topic excluded). New to this study by dataset name, global independence not assumed. Catalog values give OpenML task, dataset ID and full catalog size. Test fold 0 only. Keep all usable fixed slots, require at least 35 with no missing predictions, report every failure, no replacements. Missing artifacts or invalid data fail that task. No use of previously recorded accuracy or ranking.",
+  "tasks": {
+    "2dplanes": [
+      3593,
+      727,
+      40768
+    ],
+    "Amazon_employee_access": [
+      359979,
+      4135,
+      32769
+    ],
+    "Bioresponse": [
+      359967,
+      4134,
+      3751
+    ],
+    "Click_prediction_small": [
+      359992,
+      42733,
+      39948
+    ],
+    "Internet-Advertisements": [
+      359966,
+      40978,
+      3279
+    ],
+    "PhishingWebsites": [
+      359971,
+      4534,
+      11055
+    ],
+    "Satellite": [
+      359975,
+      40900,
+      5100
+    ],
+    "SpeedDating": [
+      125968,
+      40536,
+      8378
+    ],
+    "ada": [
+      190411,
+      41156,
+      4147
+    ],
+    "adult": [
+      359983,
+      1590,
+      48842
+    ],
+    "ailerons": [
+      3600,
+      734,
+      13750
+    ],
+    "bank-marketing": [
+      359982,
+      1461,
+      45211
+    ],
+    "bank32nh": [
+      3698,
+      833,
+      8192
+    ],
+    "bank8FM": [
+      3591,
+      725,
+      8192
+    ],
+    "churn": [
+      359968,
+      40701,
+      5000
+    ],
+    "cpu_act": [
+      3627,
+      761,
+      8192
+    ],
+    "cpu_small": [
+      3601,
+      735,
+      8192
+    ],
+    "delta_ailerons": [
+      3668,
+      803,
+      7129
+    ],
+    "delta_elevators": [
+      3684,
+      819,
+      9517
+    ],
+    "eeg-eye-state": [
+      9983,
+      1471,
+      14980
+    ],
+    "electricity": [
+      219,
+      151,
+      45312
+    ],
+    "fried": [
+      3764,
+      901,
+      40768
+    ],
+    "gina": [
+      189922,
+      41158,
+      3153
+    ],
+    "hiva_agnostic": [
+      3892,
+      1039,
+      4229
+    ],
+    "houses": [
+      3688,
+      823,
+      20640
+    ],
+    "jasmine": [
+      168911,
+      41143,
+      2984
+    ],
+    "kdd_internet_usage": [
+      3844,
+      981,
+      10108
+    ],
+    "kin8nm": [
+      3672,
+      807,
+      8192
+    ],
+    "madeline": [
+      190392,
+      41144,
+      3140
+    ],
+    "mammography": [
+      3483,
+      310,
+      11183
+    ],
+    "mc1": [
+      3907,
+      1056,
+      9466
+    ],
+    "mozilla4": [
+      3899,
+      1046,
+      15545
+    ],
+    "nomao": [
+      359980,
+      1486,
+      34465
+    ],
+    "pc2": [
+      3919,
+      1069,
+      5589
+    ],
+    "philippine": [
+      190410,
+      41145,
+      5832
+    ],
+    "pollen": [
+      3735,
+      871,
+      3848
+    ],
+    "puma32H": [
+      3618,
+      752,
+      8192
+    ],
+    "puma8NH": [
+      3681,
+      816,
+      8192
+    ],
+    "ringnorm": [
+      9959,
+      1496,
+      7400
+    ],
+    "sylvine": [
+      359972,
+      41146,
+      5124
+    ],
+    "twonorm": [
+      9943,
+      1507,
+      7400
+    ],
+    "visualizing_soil": [
+      3786,
+      923,
+      8641
+    ],
+    "wilt": [
+      146820,
+      40983,
+      4839
+    ]
+  },
+  "models": [
+    "KNeighbors_c1_BAG_L1",
+    "CatBoost_c1_BAG_L1"
+  ],
+  "fold": 0,
+  "files": "Read metadata and exact float32 or float16 model-major rows using HTTP ranges, same object ETag, check values in [0,1], predict 1 iff p>=0.5. Order the rows by SHA256 of UTF8 rc51/{dataset}/{zero-based test position} (position breaks ties). Consecutive chunks of 64, recursively halve each chunk with d>32 at floor(n/2). Keep the last incomplete group. All rows used once per dataset. Register hashes and all per-panel choices before fetching label-test.csv.zip. Use positional alignment specified by TabRepo. Check labels binary and unique row IDs if present.",
+  "method": "One truthful Boolean declaring absolute hit gap >=2. Both outcomes constrained, odds factor 5/4, up to one known answer, independent product priors [1/3,2/3]. Maximize confirmation probability under uniform fair keys, exact rational LP in private coin probabilities by eligible gap. Main method retains every 0.49 deterministic confirmation for every key. Secondary unrestricted randomized optimum under the same model. Deterministic dictionary simplex using Bland variable IDs, ascending gap variables, natural order of conditional_gap.corners and both orientations, lower then upper constraint, then box bounds. Same selected rule for a given d. No empirical optimization.",
+  "primary": [
+    "For each d=0..32 and both LP variants require exact primal and dual certificates with matching fair utility. Check using separately implemented integer/binomial counts. Reject false certifications and any loss of deterministic positives under the preserving variant.",
+    "Mean over tasks of the within-task expected fraction certified on realized labels with the preserving variant minus deterministic 0.49. Target absolute improvement >= 1/100. No post hoc retuning. Report integer and exact rational totals, all task deltas and target failure if any."
+  ],
+  "secondary": "Show value of preserving confirmations relative to the unconstrained LP on the same panels. Compare modular, deterministic, protected, unrestricted, direct. Report all-pair hit counts, odds violations of direct rule, distribution of d, improvements/losses by task, fair-design and realized-key expected utility separately. Report fraction of disagreements where A is correct pooled and per task as a coarse model diagnostic only. No IID p-values. Simulate one private-coin draw per panel for the preserving rule, frozen uniform indices before fetching labels. Draw is descriptive only, never the primary outcome. Simulated coins on already public data may be published to audit this experiment. Never publish randomness with actual hidden-key decisions.",
+  "limit": "The bound is for one bit only. No release of multiple policies on a real closed test. No external authentication or proof of fresh randomness. Realized-label coverage can differ from fair utility. Disjoint row positions and names do not prove statistical independence."
+}
