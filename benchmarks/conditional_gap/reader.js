@@ -104,7 +104,7 @@ function show(gap){
   el("Scope").textContent="Строк "+n+" · Разногласий "+d+(blocks>1?" · Часть выборки":" · Вся выборка");
   el("Reset").disabled=gap===actual;
   for(const b of el("Choices").children)b.setAttribute("aria-pressed",String(Number(b.value)===gap));
-  el("Message").textContent=ok?"Подтверждено. Разница составляет не меньше двух баллов.":gap>=2?"Без подтверждения. Разница есть, но правило пропускает этот случай.":"Без подтверждения. Разница меньше двух баллов.";
+  el("Message").textContent=ok?"Сообщение судьи — разница не меньше двух баллов.":"Сообщение судьи — без подтверждения. Ничья из этого не следует.";
   el("Message").dataset.ok=Number(ok);
   el("Direct").textContent=ratio(v.direct.worst_odds_factor);
   el("Optimal").textContent=ratio(v.optimal.worst_odds_factor);
@@ -121,7 +121,7 @@ function load(restore){
     b.type="button";b.value=g;
     const yes=v.optimal.gaps.includes(g);
     b.setAttribute("aria-label","Разрыв "+g+(yes?", подтверждение":", пропуск"));
-    b.prepend(text("span",yes?"✓":"–"));
+    b.prepend(text("span",yes?"✓":"○"));
     b.dataset.ok=Number(yes);
     b.onclick=()=>show(g);
     el("Choices").append(b);
@@ -165,5 +165,61 @@ for(const [name,title] of Object.entries({parity:"Чётность",modular:"О�
   node.append(text("span",title),bar,text("b",n));
   el("Chart").append(node);
 }
+let prepared=null,receipt=null,generation=0;
+function clear(){
+  generation++;prepared=null;receipt=null;
+  el("Private").hidden=true;
+  el("Public").disabled=true;el("Receipt").disabled=true;
+  el("Key").value="";el("Issued").textContent="";el("Plan").textContent="";
+}
+function save(name,source){
+  const a=document.createElement("a");
+  a.href=URL.createObjectURL(new Blob([source],{type:"application/json"}));
+  a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+}
+const bits=x=>el(x).value.replace(/\s/g,"");
+el("First").oninput=el("Second").oninput=clear;
+el("Fill").onclick=()=>{
+  clear();
+  el("First").value="001011010101";
+  el("Second").value="110100101101";
+  el("Decide").focus();
+};
+el("Decide").onclick=async()=>{
+  clear();
+  const a=bits("First"),b=bits("Second"),version=generation;
+  if(!/^[01]+$/.test(a)||!/^[01]+$/.test(b)||a.length!==b.length||a.length>20000){
+    el("Plan").textContent="Введите две строки из 0 и 1 одинаковой длины от 1 до 20 000.";return;
+  }
+  const rows=Array.from(a,(x,i)=>x+b[i]);
+  const d=rows.filter(x=>x[0]!==x[1]).length;
+  if(d>32){el("Plan").textContent="В этом тесте больше 32 разногласий. Расчёт недоступен.";return;}
+  const source=JSON.stringify({models:["A","B"],rows})+"\n";
+  if(!window.crypto?.subtle){el("Plan").textContent="Для отпечатка файла нужен браузер с поддержкой Web Crypto.";return;}
+  const bytes=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(source));
+  if(version!==generation)return;
+  const sha=Array.from(new Uint8Array(bytes),x=>x.toString(16).padStart(2,"0")).join("");
+  const spec=verify(d,1).optimal;
+  prepared={source,rows,sha,gaps:spec.gaps};
+  el("Plan").textContent="Разногласий "+d+". Максимальное изменение шансов "+ratio(spec.worst_odds_factor)+". "+
+    (spec.gaps.length?"Подтверждение при следующих разрывах — "+spec.gaps.join(", ")+".":"Для всех ключей сообщение остаётся без подтверждения.");
+  el("Private").hidden=false;el("Public").disabled=false;
+};
+el("Public").onclick=()=>{if(prepared)save("panel.json",prepared.source);};
+el("Issue").onclick=()=>{
+  if(!prepared||receipt)return;
+  const key=bits("Key");
+  el("Key").value="";
+  if(!/^[01]+$/.test(key)||key.length!==prepared.rows.length){
+    el("Issued").textContent="Проверьте длину ключа. Нужны только 0 и 1 для всех позиций теста.";return;
+  }
+  const diff=prepared.rows.reduce((sum,x,i)=>sum+Number(x[0]===key[i])-Number(x[1]===key[i]),0);
+  const certified=prepared.gaps.includes(Math.abs(diff));
+  receipt=JSON.stringify({schema:"reprocheck.gap.v1",panel_sha256:prepared.sha,known:1,min_gap:2,odds_factor:"5/4",certified})+"\n";
+  el("Issued").textContent=certified?"Разница не меньше двух баллов.":"Без подтверждения.";
+  for(const id of ["Key","First","Second","Decide","Fill","Issue"])el(id).disabled=true;
+  el("Receipt").disabled=false;
+};
+el("Receipt").onclick=()=>{if(receipt)save("report.json",receipt);};
 pick.value=start;load(true);
 })();

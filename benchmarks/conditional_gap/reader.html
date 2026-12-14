@@ -15,17 +15,34 @@
 <div class="gpLeft">
 <div class="gpLine"><b>Разница в баллах</b><span id="gpLabel"></span></div>
 <div id="gpChoices" role="group" aria-label="Возможная разница в баллах"></div>
-<div id="gpLegend"><span>✓ Можно подтвердить</span><span>– Без подтверждения</span></div>
+<div id="gpLegend"><span>✓ Можно подтвердить</span><span>○ Без подтверждения</span></div>
 <p id="gpMessage" aria-live="polite"></p>
 <div class="gpButtons"><button id="gpReset" type="button">К исходному результату</button><button id="gpNext" type="button">Другой тест →</button></div>
 </div>
 <div class="gpRight">
-<div class="gpTag">Худший случай для всего правила</div>
+<div class="gpTag">Максимальное изменение шансов</div>
 <div class="gpRatio"><div><span>Прямой ответ</span><strong id="gpDirect"></strong></div><div><span>ReproCheck</span><strong id="gpOptimal"></strong></div></div>
 <p id="gpDetail"></p>
 </div>
 </div>
 <p class="gpFoot">Лимит ×1,25 относится к шансам, то есть к отношению вероятностей двух вариантов. Учитываются оба сообщения и оба направления изменения. Числа относятся к одному сообщению на тест.</p>
+<details id="gpTry"><summary>Проверить свои прогнозы и получить квитанцию</summary>
+<p>Две строки из нулей и единиц, в одинаковом порядке заданий. Допустимо до 20 000 позиций и до 32 разногласий. Пробелы и переносы строк игнорируются. В этом инструменте фиксированы один известный ответ, разрыв от двух баллов и лимит ×1,25.</p>
+<div class="gpInputs">
+<label>Прогнозы A<textarea id="gpFirst" rows="2" spellcheck="false" autocomplete="off" maxlength="50000"></textarea></label>
+<label>Прогнозы B<textarea id="gpSecond" rows="2" spellcheck="false" autocomplete="off" maxlength="50000"></textarea></label>
+</div>
+<div class="gpButtons"><button id="gpDecide" type="button">Рассчитать правило</button><button id="gpFill" type="button">Заполнить пример</button><button id="gpPublic" type="button" disabled>Скачать прогнозы</button></div>
+<p id="gpPlan" role="status"></p>
+<div id="gpPrivate" hidden>
+<p>Сохраните правило до обращения к ключу. Выпускайте сообщение об этом тесте только один раз. Повторная публикация может выдать ответы. Ключ обрабатывается здесь, без сети. Для учебного примера используйте <code>001011101100</code>.</p>
+<label for="gpKey">Правильные ответы</label>
+<input type="password" id="gpKey" autocomplete="off" spellcheck="false" maxlength="50000">
+<div class="gpButtons"><button id="gpIssue" type="button">Выпустить сообщение</button><button id="gpReceipt" type="button" disabled>Скачать квитанцию</button></div>
+<p id="gpIssued" role="status"></p>
+</div>
+<p class="gpFoot">Публичный файл прогнозов содержит обе колонки моделей. В квитанцию входят только отпечаток этого файла, параметры и один ответ. Проверка подтверждает, что сообщение возможно при таком правиле. Подлинность ключа она не устанавливает.</p>
+</details>
 <details id="gpLogic"><summary>Проверить на четырёх заданиях</summary>
 <p>В тесте <b>kc2 · 6 · 0</b> модели разошлись на четырёх заданиях. В остальных ответили одинаково. Можно выиграть с перевесом в два или четыре балла, а можно сыграть вничью.</p>
 <p>Пусть уже известно, что на первом спорном задании верна вторая модель. По каждому из оставшихся читатель даёт первой модели вероятность ⅓. Что он узнает о втором спорном задании?</p>
