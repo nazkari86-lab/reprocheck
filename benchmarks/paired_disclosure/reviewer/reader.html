@@ -243,13 +243,102 @@ th:first-child,td:first-child{text-align:left;padding-left:0}
 #orCosts{display:grid;grid-template-columns:1fr auto;margin:8px 0 0;gap:6px 10px}
 #orCosts dd{font-weight:bold;margin:0}
 @media(max-width:720px){ #order .grid{grid-template-columns:minmax(0,1fr)}}
+#live .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 5%;margin:18px 0}
+#live select{min-width:0;text-overflow:ellipsis;margin-bottom:0}
+#live label,#live .byline{font-size:15px}
+#live .value{font-variant-numeric:tabular-nums}
+#live input[type=file]{display:block;width:100%;font-size:14px;margin:9px 0}
+#live input[type=number]{width:5em;background:#fffef9;border:1px solid var(--dim);border-radius:4px;padding:7px;margin-left:8px}
+#live .line{font-size:15px;padding:7px 0;border-bottom:1px solid #cccbbf;overflow-wrap:anywhere}
+#live .line b{color:var(--green);font-variant-numeric:tabular-nums;margin-right:8px}
+#live .line.diff{color:var(--rust);font-weight:650}
+#live h3{font-size:clamp(24px,3.3vw,32px)}
+#live .actions{gap:8px}
+#live button{padding:9px 12px}
+#live .output{font-size:16px;margin:12px 0}
+#lvCells{width:100%;height:auto;display:block;margin:10px 0}
+#lvChart{margin-top:12px}
+#lvChart .row{font-size:15px}
+#lvChart .meter{height:8px;margin:3px 0 10px;background:#deded3}
+#lvChart .meter i{display:block;height:100%;background:#78867b}
+#lvChart .meter.primary i{background:var(--green)}
+#lvButtons[hidden]{display:none}
+#lvReview{border-top:2px solid var(--green)}
+#lvResult{font-weight:650}
+#lvLegend{font-size:14px}
+#live .steppers{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr) minmax(0,1.35fr);gap:12px;margin:18px 0}
+#live .steppers label{min-width:0}
+@media(max-width:720px){ #live .grid{grid-template-columns:minmax(0,1fr)} #live .steppers{grid-template-columns:repeat(2,minmax(0,1fr))}#live .steppers label:last-child{grid-column:1/-1}}
 </style>
 <main>
-<header><div class="brand">Repro<span>Check</span></div><nav aria-label="Разделы"><a href="#order">Рейтинг</a><a href="#codes">ImageNet</a><a href="#links">Связи</a><a href="#vision">CIFAR</a><a href="#public">Минимум</a><a href="#sampling">Выборка</a><a href="#external">MMLU</a><a href="#boolq">BoolQ</a><a href="#scoring">Оценки</a><a href="#review">Разбор</a></nav></header>
+<header><div class="brand">Repro<span>Check</span></div><nav aria-label="Разделы"><a href="#live">Аудит</a><a href="#lvReview">Свой CSV</a><a href="#order">Группы</a><a href="#codes">ImageNet</a><a href="#links">Связи</a><a href="#vision">CIFAR</a><a href="#public">Минимум</a><a href="#sampling">Выборка</a><a href="#external">MMLU</a><a href="#boolq">BoolQ</a><a href="#scoring">Оценки</a><a href="#review">Разбор</a></nav></header>
 <noscript>Для расчётов в этом файле нужен JavaScript. Отчёт без скриптов доступен в boolq/review.html.</noscript>
+<section id="live">
+<div class="over">Stanford HELM Lite × GSM8K-Platinum &nbsp; · &nbsp; 1 000 задач по математике</div>
+<h1>Сколько задач нужно проверить, чтобы подтвердить рейтинг ИИ?</h1>
+<p>Модели уже решили задачи. Часть заданий проверяющие исключили из-за проблем с условием или ответом. ReproCheck видит исходные баллы и узнаёт решения проверяющих по одному. Посмотрите, как один ответ меняет уверенность в рейтинге.</p>
+<div class="steppers">
+<label>Модели HELM<select id="lvGroup"><option value="initial">Первые 31</option><option value="later" selected>Следующие 63</option></select></label>
+<label>Первые места<select id="lvTop"><option value="1">Первое</option><option value="5" selected>Пять</option><option value="10">Десять</option></select></label>
+<label>Что исключать<select id="lvPolicy"><option value="unchanged">Удалённые и исправленные</option><option value="present">Только удалённые</option></select></label>
+</div>
+<div class="grid">
+<div class="panel">
+<div class="row"><small>Проверено задач</small><small id="lvShare"></small></div>
+<div class="value" id="lvProgress"></div>
+<canvas id="lvCells" width="800" height="320" role="img" aria-label="Состояние проверки тысячи задач"></canvas>
+<p id="lvLegend"></p>
+<label for="lvStep">Шаг проверки</label><input id="lvStep" type="range" min="0" step="1">
+<div class="actions"><button id="lvNext">Проверить ещё одну</button><button class="secondary" id="lvReset">К началу</button><button class="secondary" id="lvBack">За шаг до ответа</button></div>
+<p class="byline" id="lvEvent"></p>
+</div>
+<div class="panel">
+<div aria-live="polite" aria-atomic="true">
+<small id="lvTag"></small>
+<h3 id="lvTitle"></h3>
+<p id="lvText"></p>
+</div>
+<div id="lvLeaders"></div>
+<p class="output" id="lvOther"></p>
+<small>Место делят все модели с равным числом верных ответов. Поэтому в пятёрке бывает больше пяти участников.</small>
+</div></div>
+<p class="byline">Это повтор опыта на опубликованных данных. Алгоритм выбирает следующую задачу по исходным баллам и уже открытым решениям. При исключении задачи её баллы снимаются у всех моделей.</p>
+<details id="lvFlip"><summary>Что поменялось на границе пятёрки после полной проверки</summary>
+<p id="lvSwitch"></p>
+<div class="grid" id="lvBeforeAfter"></div>
+<p class="byline">Эти итоги рассчитаны по всем меткам для выбранной группы и правила исключения. При выборе следующего вопроса программа ими не пользуется. Исходные оценки HELM сохранены даже в варианте, где исправленные задачи остаются в тесте.</p>
+</details>
+<details id="lvTrim"><summary>Собрать короткое доказательство из проверенных задач</summary>
+<p id="lvSaved"></p>
+<div class="actions"><button id="lvVerify">Проверить сокращённый набор</button></div>
+<p id="lvProof" class="byline" aria-live="polite"></p>
+<p>Здесь мы берём журнал завершённого опыта для выбранных настроек. В сокращённом наборе можно использовать только проверенные задачи. Если заранее знать все решения, доступно больше вариантов для выбора.</p>
+</details>
+<details id="lvTrial"><summary>Сравнить способы выбора задач и узнать точный минимум</summary>
+<div class="grid">
+<div><h3>Сколько решений открыли</h3><div id="lvChart"></div><p id="lvResult"></p></div>
+<div><h3>Почему меняется очередь</h3><p>ReproCheck ищет ещё не доказанные сравнения. Больший вес получает пара с небольшим отрывом. Выбирается задача, сохранение которой поможет подтвердить сразу несколько важных сравнений.</p>
+<p>При равных весах каждый спорный результат даёт один голос. Фиксированная очередь строится в предположении, что все задачи останутся. После её исчерпания включается адаптивный выбор. Ещё два варианта начинают с наибольшего разногласия моделей или выбирают задачи случайно.</p>
+<p id="lvSensitivity"></p></div></div>
+<p>Нижний ориентир вычислен с доступом ко всей разметке. Остальные способы узнают её по одной задаче. Число строк не измеряет время эксперта. В двух группах разные модели отвечали на одинаковые задачи.</p>
+</details>
+<details id="lvReview"><summary>Проверить свой рейтинг по CSV без отправки данных</summary>
+<p>Загрузите таблицу в UTF-8 с заголовком <code>item_id,batch,A,B</code>. Вместо A и B укажите названия моделей. В ячейках нужны нули и единицы. В этом режиме группы игнорируются. Для продолжения можно добавить уже принятые решения в формате <code>item_id,exclude</code>.</p>
+<div class="grid"><div>
+<label>Таблица баллов<input id="lvFile" type="file" accept=".csv,text/csv"></label>
+<label>Принятые решения<input id="lvPrior" type="file" accept=".csv,text/csv"></label>
+<label>Число мест<input id="lvK" type="number" min="1" max="64" step="1" value="5"></label>
+<div class="actions"><button id="lvRead">Открыть таблицу</button></div>
+<p class="byline">В полном архиве для пробы есть файл live-example/later.csv. Удалять задачу следует только по результатам её проверки.</p></div>
+<div><div aria-live="polite"><p id="lvUpload" class="output"></p><p id="lvAsk"></p><p id="lvNames"></p></div>
+<div class="actions" id="lvButtons" hidden><button id="lvKeep">Оставить</button><button id="lvDrop">Исключить</button><button class="secondary" id="lvUndo">Отменить шаг</button><button class="secondary" id="lvSave">Скачать решения</button></div>
+<p class="byline">Скачайте решения перед перезагрузкой страницы или переходом к другой таблице. Файл останется на вашем устройстве.</p></div>
+</div>
+</details>
+</section>
 <section id="order">
 <div class="over">Stanford HELM × MMLU-Redux &nbsp; · &nbsp; 42 модели &nbsp; / &nbsp; 5 653 вопроса</div>
-<h1>Как доказать, кто занял первые пять мест?</h1>
+<h2>А если решения открывают только группами?</h2>
 <p>Из рейтинга убрали 106 вопросов, для которых эксперты MMLU-Redux отметили ошибку в ключе. Известно, сколько таких вопросов в каждой группе. Можно ли проверить порядок первой пятёрки, если раскрыть только часть решений об исключении?</p>
 <div class="grid">
 <div class="panel">
@@ -876,4 +965,5 @@ th:first-child,td:first-child{text-align:left;padding-left:0}
 <script>{{ classes | safe }}</script>
 <script>{{ linkage | safe }}</script>
 <script>{{ ranking | safe }}</script>
+<script>{{ live | safe }}</script>
 </html>

@@ -1,10 +1,144 @@
 """Exercise the self-contained file in Chromium without network access."""
 
 import argparse
+import csv
 import json
 from pathlib import Path
 
 from playwright.sync_api import expect, sync_playwright
+
+
+def live_check(page, directory, width, snapshots):
+    ui = page.locator("#live")
+    slider = ui.get_by_role("slider", name="Шаг проверки")
+    group = ui.get_by_role("combobox", name="Модели HELM")
+    places = ui.get_by_role("combobox", name="Первые места")
+    policy = ui.get_by_role("combobox", name="Что исключать")
+
+    def fits():
+        assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
+
+    expect(slider).to_have_value("130")
+    expect(ui.locator("#lvOther")).to_contain_text("Другой допустимый результат")
+    expect(ui.locator("#lvTitle")).to_contain_text("Возможны разные")
+    if snapshots:
+        ui.screenshot(path=snapshots / f"live-{width}.png")
+    ui.get_by_role("button", name="Проверить ещё одну").press("Enter")
+    expect(ui.locator("#lvTitle")).to_have_text("Порядок доказан")
+    expect(ui.locator("#lvNext")).to_be_disabled()
+    if snapshots:
+        ui.screenshot(path=snapshots / f"decided-{width}.png")
+    ui.get_by_role("button", name="К началу", exact=True).press("Space")
+    expect(slider).to_have_value("0")
+    slider.press("ArrowRight")
+    expect(slider).to_have_value("1")
+    expect(ui.locator("#lvEvent")).to_contain_text("№440")
+    ui.get_by_role("button", name="За шаг до ответа").click()
+    expect(slider).to_have_value("130")
+    ui.locator("#lvFlip summary").press("Enter")
+    expect(ui.locator("#lvSwitch")).to_contain_text("942 и 940")
+    expect(ui.locator("#lvSwitch")).to_contain_text("885 и 886")
+    expect(ui.locator("#lvBeforeAfter .line")).to_have_count(10)
+    fits()
+    if snapshots:
+        ui.locator("#lvFlip").screenshot(path=snapshots / f"change-{width}.png")
+    ui.locator("#lvFlip summary").press("Space")
+    ui.locator("#lvTrim summary").press("Enter")
+    ui.locator("#lvTrial summary").press("Enter")
+    n = 0
+    for cohort, mode, amounts in [
+        ("initial", "unchanged", [32, 368, 654]),
+        ("initial", "present", [32, 368, 653]),
+        ("later", "present", [87, 131, 227]),
+        ("later", "unchanged", [87, 131, 229]),
+    ]:
+        group.select_option(cohort)
+        policy.select_option(mode)
+        for k, count in zip([1, 5, 10], amounts):
+            places.select_option(str(k))
+            expect(slider).to_have_value(str(count - 1))
+            expect(ui.locator("#lvTitle")).to_have_text("Возможны разные результаты")
+            expect(ui.locator("#lvChart .row")).to_have_count(6)
+            ui.get_by_role("button", name="Проверить сокращённый набор").press("Space")
+            expect(ui.locator("#lvProof")).to_contain_text("Порядок подтверждён")
+            if k == 5:
+                expect(ui.locator("#lvProof")).to_contain_text(
+                    "348" if cohort == "initial" else "123"
+                )
+            if cohort == "initial" and k == 10:
+                expect(ui.locator("#lvResult")).to_contain_text("выгоднее")
+            if width == 1400:
+                n += slider.evaluate("""s=>{
+                  for(let i=0;i<=Number(s.max);i++) {
+                    s.value=i;
+                    s.dispatchEvent(new Event("input"));
+                    if(document.getElementById("lvNext").disabled!==(i===Number(s.max))) throw Error("stop");
+                  }
+                  return Number(s.max)+1;
+                }""")
+            slider.press("End")
+            expect(ui.locator("#lvTitle")).to_have_text("Порядок доказан")
+            fits()
+    places.select_option("5")
+    if snapshots:
+        ui.locator("#lvTrial").screenshot(path=snapshots / f"prices-{width}.png")
+    ui.locator("#lvTrial summary").press("Space")
+    ui.locator("#lvTrim summary").press("Space")
+    ui.locator("#lvReview summary").press("Enter")
+    scores = ui.get_by_label("Таблица баллов")
+    prior = ui.get_by_label("Принятые решения")
+    read = ui.get_by_role("button", name="Открыть таблицу")
+    upload = ui.locator("#lvUpload")
+    scores.set_input_files(directory / "live-example/later.csv")
+    read.press("Enter")
+    expect(ui.locator("#lvAsk")).to_contain_text("item_id 439.")
+    ui.get_by_role("button", name="Оставить", exact=True).press("Enter")
+    expect(upload).to_contain_text("1 из 1000")
+    ui.get_by_role("button", name="Отменить шаг").press("Enter")
+    expect(upload).to_contain_text("0 из 1000")
+    ui.get_by_role("button", name="Исключить", exact=True).press("Space")
+    expect(upload).to_contain_text("1 из 1000")
+    with page.expect_download() as dl:
+        ui.get_by_role("button", name="Скачать решения").click()
+    file = dl.value.path()
+    assert list(csv.reader(file.read_text().splitlines())) == [["item_id", "exclude"], ["439", "1"]]
+    prior.set_input_files(file)
+    read.click()
+    expect(upload).to_contain_text("1 из 1000")
+    prior.set_input_files(
+        dict(name="wrong.csv", mimeType="text/csv", buffer=b"item_id,exclude\n439,1\n439,0\n")
+    )
+    read.click()
+    expect(upload).to_contain_text("повтор")
+    expect(ui.locator("#lvButtons")).to_be_hidden()
+    prior.set_input_files(directory / "live-example/later-labels.csv")
+    read.click()
+    expect(upload).to_contain_text("Порядок доказан")
+    expect(ui.locator("#lvKeep")).to_be_disabled()
+    for name, count in (("before", 130), ("steps", 131), ("proof", 123)):
+        prior.set_input_files(directory / f"live-example/later-{name}.csv")
+        read.click()
+        expect(upload).to_contain_text(f"{count} из 1000")
+        if name == "before":
+            expect(ui.locator("#lvAsk")).to_contain_text("item_id 27.")
+            ui.get_by_role("button", name="Оставить", exact=True).press("Enter")
+        expect(upload).to_contain_text("Порядок доказан")
+        expect(ui.locator("#lvNames")).to_contain_text("deepseek-v3")
+    fits()
+    prior.set_input_files(directory / "source/examples/partial-flags.csv")
+    scores.set_input_files(directory / "source/examples/batches.csv")
+    ui.get_by_role("spinbutton", name="Число мест").fill("2")
+    read.press("Enter")
+    expect(upload).to_contain_text("Порядок доказан · 5 из 7")
+    expect(ui.locator("#lvNames")).to_contain_text("North → West")
+    if snapshots:
+        ui.locator("#lvReview").screenshot(path=snapshots / f"csv-{width}.png")
+    scores.set_input_files(directory / "source/examples/partial-flags.csv")
+    read.click()
+    expect(upload).to_contain_text("Нужен заголовок")
+    fits()
+    ui.locator("#lvReview summary").press("Space")
+    print(width, "PASS live ranking, 12 cases, CSV, export, undo and steps", n, flush=True)
 
 
 def inspect(browser, directory, width, snapshots, issued):
@@ -27,6 +161,7 @@ def inspect(browser, directory, width, snapshots, issued):
     expect(page.locator("#status")).to_contain_text("Проверка пройдена")
     expect(page.locator("#upper")).to_have_text("0,0501179")
     fits()
+    live_check(page, directory, width, snapshots)
     order = page.locator("#order")
     expect(order.locator("#orUnion")).to_have_text("944")
     expect(order.locator("#orTieBreak")).to_contain_text("все 9 способов")
