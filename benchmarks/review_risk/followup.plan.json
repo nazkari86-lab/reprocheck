@@ -1,0 +1,11 @@
+{
+  "status": "Exploratory extension defined after observing the main results and the number of changed decisions. No new blind data.",
+  "scope": "Separate individual two-sided exact McNemar question for each pair. No Holm claims.",
+  "starting_point": "First uniform draw of 283 disagreement rows, seed 340000, wrong_groundtruth. Run a separate follow-up for each of 861 pairs. No pooled saving implied.",
+  "rule": "For each originally unresolved individual decision under the global method, freeze the higher-count side on current scores, break ties by left. Ignore concordant rows. If currently significant, check leading-side disagreements first; otherwise inspect trailing-side disagreements first. Within a side use ascending frozen row index. Stop at first prefix where ALL remaining deletion choices give the same decision. No probabilistic bound used at follow-up.",
+  "controls": [
+    "ascending frozen row index across the pair's disagreements",
+    "all unreviewed pair disagreements"
+  ],
+  "metrics": "Report extra reviews by pair and order, distributions, exact decision, first prefix minimality, costs separately among changed comparisons. Follow-up only evaluated for unresolved individual decisions."
+}

@@ -1,0 +1,866 @@
+[
+  {
+    "changed_from_no_review": {
+      "holm": 3,
+      "individual": 3,
+      "sign": 0
+    },
+    "design": "all",
+    "method": "global",
+    "percent": 5,
+    "policy": "wrong_groundtruth",
+    "probability_total_cap_miss": 0.02746627,
+    "total_certified_among_changed": {
+      "holm": 0,
+      "individual": 0,
+      "sign": 0
+    },
+    "true_flags_in_sampling_frame": 106
+  },
+  {
+    "changed_from_no_review": {
+      "holm": 3,
+      "individual": 3,
+      "sign": 0
+    },
+    "design": "all",
+    "method": "joint",
+    "percent": 5,
+    "policy": "wrong_groundtruth",
+    "probability_total_cap_miss": 0.004100896,
+    "total_certified_among_changed": {
+      "holm": 0,
+      "individual": 0,
+      "sign": 0
+    },
+    "true_flags_in_sampling_frame": 106
+  },
+  {
+    "changed_from_no_review": {
+      "holm": 3,
+      "individual": 3,
+      "sign": 0
+    },
+    "design": "uniform",
+    "method": "global",
+    "percent": 5,
+    "policy": "wrong_groundtruth",
+    "probability_total_cap_miss": 0.010840425,
+    "total_certified_among_changed": {
+      "holm": 0,
+      "individual": 0,
+      "sign": 0
+    },
+    "true_flags_in_sampling_frame": 69
+  },
+  {
+    "changed_from_no_review": {
+      "holm": 3,
+      "individual": 3,
+      "sign": 0
+    },
+    "design": "uniform",
+    "method": "joint",
+    "percent": 5,
+    "policy": "wrong_groundtruth",
+    "probability_total_cap_miss": 0.010840425,
+    "total_certified_among_changed": {
+      "holm": 0,
+      "individual": 0,
+      "sign": 0
+    },
+    "true_flags_in_sampling_frame": 69
+  },
+  {
+    "changed_from_no_review": {
+      "holm": 3,
+      "individual": 3,
+      "sign": 0
+    },
+    "design": "hybrid",
+    "method": "global",
+    "percent": 5,
+    "policy": "wrong_groundtruth",
+    "probability_total_cap_miss": 0.0,
+    "total_certified_among_changed": {
+      "holm": 0,
+      "individual": 0,
+      "sign": 0
+    },
+    "true_flags_in_sampling_frame": 55
+  },
+  {
+    "changed_from_no_review": {
+      "holm": 3,
+      "individual": 3,
+      "sign": 0
+    },
+    "design": "hybrid",
+    "method": "joint",
+    "percent": 5,
+    "policy": "wrong_groundtruth",
+    "probability_total_cap_miss": 0.0,
+    "total_certified_among_changed": {
+      "holm": 0,
+      "individual": 0,
+      "sign": 0
+    },
+    "true_flags_in_sampling_frame": 55
+  },
+  {
+    "changed_from_no_review": {
+      "holm": 3,
+      "individual": 3,
+      "sign": 0
+    },
+    "design": "invalid",
+    "method": "global",
+    "percent": 5,
+    "policy": "wrong_groundtruth",
+    "probability_total_cap_miss": null,
+    "total_certified_among_changed": {
+      "holm": 0,
+      "individual": 0,
+      "sign": 0
+    },
+    "true_flags_in_sampling_frame": 69
+  },
+  {
+    "changed_from_no_review": {
+      "holm": 3,
+      "individual": 3,
+      "sign": 0
+    },
+    "design": "invalid",
+    "method": "joint",
+    "percent": 5,
+    "policy": "wrong_groundtruth",
+    "probability_total_cap_miss": null,
+    "total_certified_among_changed": {
+      "holm": 0,
+      "individual": 0,
+      "sign": 0
+    },
+    "true_flags_in_sampling_frame": 69
+  },
+  {
+    "changed_from_no_review": {
+      "holm": 3,
+      "individual": 3,
+      "sign": 0
+    },
+    "design": "all",
+    "method": "global",
+    "percent": 10,
+    "policy": "wrong_groundtruth",
+    "probability_total_cap_miss": 0.038150886,
+    "total_certified_among_changed": {
+      "holm": 0,
+      "individual": 0,
+      "sign": 0
+    },
+    "true_flags_in_sampling_frame": 106
+  },
+  {
+    "changed_from_no_review": {
+      "holm": 3,
+      "individual": 3,
+      "sign": 0
+    },
+    "design": "all",
+    "method": "joint",
+    "percent": 10,
+    "policy": "wrong_groundtruth",
+    "probability_total_cap_miss": 0.014738175,
+    "total_certified_among_changed": {
+      "holm": 0,
+      "individual": 0,
+      "sign": 0
+    },
+    "true_flags_in_sampling_frame": 106
+  },
+  {
+    "changed_from_no_review": {
+      "holm": 3,
+      "individual": 3,
+      "sign": 0
+    },
+    "design": "uniform",
+    "method": "global",
+    "percent": 10,
+    "policy": "wrong_groundtruth",
+    "probability_total_cap_miss": 0.019313456,
+    "total_certified_among_changed": {
+      "holm": 0,
+      "individual": 0,
+      "sign": 0
+    },
+    "true_flags_in_sampling_frame": 69
+  },
+  {
+    "changed_from_no_review": {
+      "holm": 3,
+      "individual": 3,
+      "sign": 0
+    },
+    "design": "uniform",
+    "method": "joint",
+    "percent": 10,
+    "policy": "wrong_groundtruth",
+    "probability_total_cap_miss": 0.019313456,
+    "total_certified_among_changed": {
+      "holm": 0,
+      "individual": 0,
+      "sign": 0
+    },
+    "true_flags_in_sampling_frame": 69
+  },
+  {
+    "changed_from_no_review": {
+      "holm": 3,
+      "individual": 3,
+      "sign": 0
+    },
+    "design": "hybrid",
+    "method": "global",
+    "percent": 10,
+    "policy": "wrong_groundtruth",
+    "probability_total_cap_miss": 0.04779423,
+    "total_certified_among_changed": {
+      "holm": 0,
+      "individual": 0,
+      "sign": 0
+    },
+    "true_flags_in_sampling_frame": 47
+  },
+  {
+    "changed_from_no_review": {
+      "holm": 3,
+      "individual": 3,
+      "sign": 0
+    },
+    "design": "hybrid",
+    "method": "joint",
+    "percent": 10,
+    "policy": "wrong_groundtruth",
+    "probability_total_cap_miss": 0.007775378,
+    "total_certified_among_changed": {
+      "holm": 0,
+      "individual": 0,
+      "sign": 0
+    },
+    "true_flags_in_sampling_frame": 47
+  },
+  {
+    "changed_from_no_review": {
+      "holm": 3,
+      "individual": 3,
+      "sign": 0
+    },
+    "design": "invalid",
+    "method": "global",
+    "percent": 10,
+    "policy": "wrong_groundtruth",
+    "probability_total_cap_miss": null,
+    "total_certified_among_changed": {
+      "holm": 0,
+      "individual": 0,
+      "sign": 0
+    },
+    "true_flags_in_sampling_frame": 69
+  },
+  {
+    "changed_from_no_review": {
+      "holm": 3,
+      "individual": 3,
+      "sign": 0
+    },
+    "design": "invalid",
+    "method": "joint",
+    "percent": 10,
+    "policy": "wrong_groundtruth",
+    "probability_total_cap_miss": null,
+    "total_certified_among_changed": {
+      "holm": 0,
+      "individual": 0,
+      "sign": 0
+    },
+    "true_flags_in_sampling_frame": 69
+  },
+  {
+    "changed_from_no_review": {
+      "holm": 3,
+      "individual": 3,
+      "sign": 0
+    },
+    "design": "all",
+    "method": "global",
+    "percent": 20,
+    "policy": "wrong_groundtruth",
+    "probability_total_cap_miss": 0.045215767,
+    "total_certified_among_changed": {
+      "holm": 0,
+      "individual": 0,
+      "sign": 0
+    },
+    "true_flags_in_sampling_frame": 106
+  },
+  {
+    "changed_from_no_review": {
+      "holm": 3,
+      "individual": 3,
+      "sign": 0
+    },
+    "design": "all",
+    "method": "joint",
+    "percent": 20,
+    "policy": "wrong_groundtruth",
+    "probability_total_cap_miss": 0.024713395,
+    "total_certified_among_changed": {
+      "holm": 0,
+      "individual": 0,
+      "sign": 0
+    },
+    "true_flags_in_sampling_frame": 106
+  },
+  {
+    "changed_from_no_review": {
+      "holm": 3,
+      "individual": 3,
+      "sign": 0
+    },
+    "design": "uniform",
+    "method": "global",
+    "percent": 20,
+    "policy": "wrong_groundtruth",
+    "probability_total_cap_miss": 0.045678599,
+    "total_certified_among_changed": {
+      "holm": 0,
+      "individual": 0,
+      "sign": 0
+    },
+    "true_flags_in_sampling_frame": 69
+  },
+  {
+    "changed_from_no_review": {
+      "holm": 3,
+      "individual": 3,
+      "sign": 0
+    },
+    "design": "uniform",
+    "method": "joint",
+    "percent": 20,
+    "policy": "wrong_groundtruth",
+    "probability_total_cap_miss": 0.022838106,
+    "total_certified_among_changed": {
+      "holm": 0,
+      "individual": 0,
+      "sign": 0
+    },
+    "true_flags_in_sampling_frame": 69
+  },
+  {
+    "changed_from_no_review": {
+      "holm": 3,
+      "individual": 3,
+      "sign": 0
+    },
+    "design": "hybrid",
+    "method": "global",
+    "percent": 20,
+    "policy": "wrong_groundtruth",
+    "probability_total_cap_miss": 0.030959599,
+    "total_certified_among_changed": {
+      "holm": 0,
+      "individual": 0,
+      "sign": 0
+    },
+    "true_flags_in_sampling_frame": 39
+  },
+  {
+    "changed_from_no_review": {
+      "holm": 3,
+      "individual": 3,
+      "sign": 0
+    },
+    "design": "hybrid",
+    "method": "joint",
+    "percent": 20,
+    "policy": "wrong_groundtruth",
+    "probability_total_cap_miss": 0.008697568,
+    "total_certified_among_changed": {
+      "holm": 0,
+      "individual": 0,
+      "sign": 0
+    },
+    "true_flags_in_sampling_frame": 39
+  },
+  {
+    "changed_from_no_review": {
+      "holm": 3,
+      "individual": 3,
+      "sign": 0
+    },
+    "design": "invalid",
+    "method": "global",
+    "percent": 20,
+    "policy": "wrong_groundtruth",
+    "probability_total_cap_miss": null,
+    "total_certified_among_changed": {
+      "holm": 0,
+      "individual": 0,
+      "sign": 0
+    },
+    "true_flags_in_sampling_frame": 69
+  },
+  {
+    "changed_from_no_review": {
+      "holm": 3,
+      "individual": 3,
+      "sign": 0
+    },
+    "design": "invalid",
+    "method": "joint",
+    "percent": 20,
+    "policy": "wrong_groundtruth",
+    "probability_total_cap_miss": null,
+    "total_certified_among_changed": {
+      "holm": 0,
+      "individual": 0,
+      "sign": 0
+    },
+    "true_flags_in_sampling_frame": 69
+  },
+  {
+    "changed_from_no_review": {
+      "holm": 8,
+      "individual": 8,
+      "sign": 6
+    },
+    "design": "all",
+    "method": "global",
+    "percent": 5,
+    "policy": "all_issues",
+    "probability_total_cap_miss": 0.036748116,
+    "total_certified_among_changed": {
+      "holm": 0,
+      "individual": 0,
+      "sign": 0
+    },
+    "true_flags_in_sampling_frame": 368
+  },
+  {
+    "changed_from_no_review": {
+      "holm": 8,
+      "individual": 8,
+      "sign": 6
+    },
+    "design": "all",
+    "method": "joint",
+    "percent": 5,
+    "policy": "all_issues",
+    "probability_total_cap_miss": 0.018917059,
+    "total_certified_among_changed": {
+      "holm": 0,
+      "individual": 0,
+      "sign": 0
+    },
+    "true_flags_in_sampling_frame": 368
+  },
+  {
+    "changed_from_no_review": {
+      "holm": 8,
+      "individual": 8,
+      "sign": 6
+    },
+    "design": "uniform",
+    "method": "global",
+    "percent": 5,
+    "policy": "all_issues",
+    "probability_total_cap_miss": 0.028057575,
+    "total_certified_among_changed": {
+      "holm": 0,
+      "individual": 0,
+      "sign": 0
+    },
+    "true_flags_in_sampling_frame": 300
+  },
+  {
+    "changed_from_no_review": {
+      "holm": 8,
+      "individual": 8,
+      "sign": 6
+    },
+    "design": "uniform",
+    "method": "joint",
+    "percent": 5,
+    "policy": "all_issues",
+    "probability_total_cap_miss": 0.014006944,
+    "total_certified_among_changed": {
+      "holm": 0,
+      "individual": 0,
+      "sign": 0
+    },
+    "true_flags_in_sampling_frame": 300
+  },
+  {
+    "changed_from_no_review": {
+      "holm": 8,
+      "individual": 8,
+      "sign": 6
+    },
+    "design": "hybrid",
+    "method": "global",
+    "percent": 5,
+    "policy": "all_issues",
+    "probability_total_cap_miss": 0.03701678,
+    "total_certified_among_changed": {
+      "holm": 0,
+      "individual": 0,
+      "sign": 0
+    },
+    "true_flags_in_sampling_frame": 277
+  },
+  {
+    "changed_from_no_review": {
+      "holm": 8,
+      "individual": 8,
+      "sign": 6
+    },
+    "design": "hybrid",
+    "method": "joint",
+    "percent": 5,
+    "policy": "all_issues",
+    "probability_total_cap_miss": 0.016357975,
+    "total_certified_among_changed": {
+      "holm": 0,
+      "individual": 0,
+      "sign": 0
+    },
+    "true_flags_in_sampling_frame": 277
+  },
+  {
+    "changed_from_no_review": {
+      "holm": 8,
+      "individual": 8,
+      "sign": 6
+    },
+    "design": "invalid",
+    "method": "global",
+    "percent": 5,
+    "policy": "all_issues",
+    "probability_total_cap_miss": null,
+    "total_certified_among_changed": {
+      "holm": 0,
+      "individual": 0,
+      "sign": 0
+    },
+    "true_flags_in_sampling_frame": 300
+  },
+  {
+    "changed_from_no_review": {
+      "holm": 8,
+      "individual": 8,
+      "sign": 6
+    },
+    "design": "invalid",
+    "method": "joint",
+    "percent": 5,
+    "policy": "all_issues",
+    "probability_total_cap_miss": null,
+    "total_certified_among_changed": {
+      "holm": 0,
+      "individual": 0,
+      "sign": 0
+    },
+    "true_flags_in_sampling_frame": 300
+  },
+  {
+    "changed_from_no_review": {
+      "holm": 8,
+      "individual": 8,
+      "sign": 6
+    },
+    "design": "all",
+    "method": "global",
+    "percent": 10,
+    "policy": "all_issues",
+    "probability_total_cap_miss": 0.042482477,
+    "total_certified_among_changed": {
+      "holm": 0,
+      "individual": 0,
+      "sign": 0
+    },
+    "true_flags_in_sampling_frame": 368
+  },
+  {
+    "changed_from_no_review": {
+      "holm": 8,
+      "individual": 8,
+      "sign": 6
+    },
+    "design": "all",
+    "method": "joint",
+    "percent": 10,
+    "policy": "all_issues",
+    "probability_total_cap_miss": 0.017179994,
+    "total_certified_among_changed": {
+      "holm": 0,
+      "individual": 0,
+      "sign": 0
+    },
+    "true_flags_in_sampling_frame": 368
+  },
+  {
+    "changed_from_no_review": {
+      "holm": 8,
+      "individual": 8,
+      "sign": 6
+    },
+    "design": "uniform",
+    "method": "global",
+    "percent": 10,
+    "policy": "all_issues",
+    "probability_total_cap_miss": 0.043245048,
+    "total_certified_among_changed": {
+      "holm": 0,
+      "individual": 0,
+      "sign": 0
+    },
+    "true_flags_in_sampling_frame": 300
+  },
+  {
+    "changed_from_no_review": {
+      "holm": 8,
+      "individual": 8,
+      "sign": 6
+    },
+    "design": "uniform",
+    "method": "joint",
+    "percent": 10,
+    "policy": "all_issues",
+    "probability_total_cap_miss": 0.017597915,
+    "total_certified_among_changed": {
+      "holm": 0,
+      "individual": 0,
+      "sign": 0
+    },
+    "true_flags_in_sampling_frame": 300
+  },
+  {
+    "changed_from_no_review": {
+      "holm": 8,
+      "individual": 8,
+      "sign": 6
+    },
+    "design": "hybrid",
+    "method": "global",
+    "percent": 10,
+    "policy": "all_issues",
+    "probability_total_cap_miss": 0.034599866,
+    "total_certified_among_changed": {
+      "holm": 0,
+      "individual": 0,
+      "sign": 0
+    },
+    "true_flags_in_sampling_frame": 263
+  },
+  {
+    "changed_from_no_review": {
+      "holm": 8,
+      "individual": 8,
+      "sign": 6
+    },
+    "design": "hybrid",
+    "method": "joint",
+    "percent": 10,
+    "policy": "all_issues",
+    "probability_total_cap_miss": 0.019829604,
+    "total_certified_among_changed": {
+      "holm": 0,
+      "individual": 0,
+      "sign": 0
+    },
+    "true_flags_in_sampling_frame": 263
+  },
+  {
+    "changed_from_no_review": {
+      "holm": 8,
+      "individual": 8,
+      "sign": 6
+    },
+    "design": "invalid",
+    "method": "global",
+    "percent": 10,
+    "policy": "all_issues",
+    "probability_total_cap_miss": null,
+    "total_certified_among_changed": {
+      "holm": 0,
+      "individual": 0,
+      "sign": 0
+    },
+    "true_flags_in_sampling_frame": 300
+  },
+  {
+    "changed_from_no_review": {
+      "holm": 8,
+      "individual": 8,
+      "sign": 6
+    },
+    "design": "invalid",
+    "method": "joint",
+    "percent": 10,
+    "policy": "all_issues",
+    "probability_total_cap_miss": null,
+    "total_certified_among_changed": {
+      "holm": 0,
+      "individual": 0,
+      "sign": 0
+    },
+    "true_flags_in_sampling_frame": 300
+  },
+  {
+    "changed_from_no_review": {
+      "holm": 8,
+      "individual": 8,
+      "sign": 6
+    },
+    "design": "all",
+    "method": "global",
+    "percent": 20,
+    "policy": "all_issues",
+    "probability_total_cap_miss": 0.048879289,
+    "total_certified_among_changed": {
+      "holm": 0,
+      "individual": 0,
+      "sign": 0
+    },
+    "true_flags_in_sampling_frame": 368
+  },
+  {
+    "changed_from_no_review": {
+      "holm": 8,
+      "individual": 8,
+      "sign": 6
+    },
+    "design": "all",
+    "method": "joint",
+    "percent": 20,
+    "policy": "all_issues",
+    "probability_total_cap_miss": 0.018759531,
+    "total_certified_among_changed": {
+      "holm": 0,
+      "individual": 0,
+      "sign": 0
+    },
+    "true_flags_in_sampling_frame": 368
+  },
+  {
+    "changed_from_no_review": {
+      "holm": 8,
+      "individual": 8,
+      "sign": 6
+    },
+    "design": "uniform",
+    "method": "global",
+    "percent": 20,
+    "policy": "all_issues",
+    "probability_total_cap_miss": 0.047075201,
+    "total_certified_among_changed": {
+      "holm": 0,
+      "individual": 0,
+      "sign": 0
+    },
+    "true_flags_in_sampling_frame": 300
+  },
+  {
+    "changed_from_no_review": {
+      "holm": 8,
+      "individual": 8,
+      "sign": 6
+    },
+    "design": "uniform",
+    "method": "joint",
+    "percent": 20,
+    "policy": "all_issues",
+    "probability_total_cap_miss": 0.024969169,
+    "total_certified_among_changed": {
+      "holm": 0,
+      "individual": 0,
+      "sign": 0
+    },
+    "true_flags_in_sampling_frame": 300
+  },
+  {
+    "changed_from_no_review": {
+      "holm": 8,
+      "individual": 8,
+      "sign": 6
+    },
+    "design": "hybrid",
+    "method": "global",
+    "percent": 20,
+    "policy": "all_issues",
+    "probability_total_cap_miss": 0.039114013,
+    "total_certified_among_changed": {
+      "holm": 0,
+      "individual": 0,
+      "sign": 0
+    },
+    "true_flags_in_sampling_frame": 243
+  },
+  {
+    "changed_from_no_review": {
+      "holm": 8,
+      "individual": 8,
+      "sign": 6
+    },
+    "design": "hybrid",
+    "method": "joint",
+    "percent": 20,
+    "policy": "all_issues",
+    "probability_total_cap_miss": 0.017339234,
+    "total_certified_among_changed": {
+      "holm": 0,
+      "individual": 0,
+      "sign": 0
+    },
+    "true_flags_in_sampling_frame": 243
+  },
+  {
+    "changed_from_no_review": {
+      "holm": 8,
+      "individual": 8,
+      "sign": 6
+    },
+    "design": "invalid",
+    "method": "global",
+    "percent": 20,
+    "policy": "all_issues",
+    "probability_total_cap_miss": null,
+    "total_certified_among_changed": {
+      "holm": 0,
+      "individual": 0,
+      "sign": 0
+    },
+    "true_flags_in_sampling_frame": 300
+  },
+  {
+    "changed_from_no_review": {
+      "holm": 8,
+      "individual": 8,
+      "sign": 6
+    },
+    "design": "invalid",
+    "method": "joint",
+    "percent": 20,
+    "policy": "all_issues",
+    "probability_total_cap_miss": null,
+    "total_certified_among_changed": {
+      "holm": 0,
+      "individual": 0,
+      "sign": 0
+    },
+    "true_flags_in_sampling_frame": 300
+  }
+]
