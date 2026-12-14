@@ -1,0 +1,29 @@
+{
+  "question": "Can we certify common prediction content when neither row IDs, model IDs nor the per-model vocabularies survive?",
+  "limits": "Local protocol lock before opening the following external tables, after seeing filenames, hashes and sizes. Development cases are the DS3Lab, picker and selector comparisons. Generated distortions on published predictions are stress tests, not natural cases. No human validation. No claims of semantic equivalence.",
+  "method": "Match unique column histograms of class counts, then refine row groups via frequencies within shared classes at these anchors. Try pairing within ties in original order. Certify a match only if every cell agrees under one row permutation, one column permutation and per-column bijections. Reject only on an invariant mismatch. Otherwise unresolved. Count forced rows by singleton invariant cells, upper bound via distinct literal rows of multiplicity one. Compare literal ordered equality and histogram multiset.",
+  "primary": "For each listed file in order use numpy default_rng(6140 + zero-based file position), permute rows then columns then independently permute each column's sorted observed vocabulary in output order. Require a verified positive on all four. Record unresolved and failures. No optimization on outcomes.",
+  "controls": "From the transformed output change [0,0] to max+1 separately, and separately swap [0,0] with first different value in the same column (or report unavailable). The swap keeps every column histogram. Report outcomes, no forced assumption a perturbation must be distinct. Also compare all 3 pairs of unmodified V2 tables. Report all denominators, no pooled estimate.",
+  "sources": {
+    "imagenet_v2_matched-frequency_predictions.npy": {
+      "url": "https://raw.githubusercontent.com/RobustML-Lab/model-selector/6aa57e5750153bccb04c9e96946b726d14f5d3f1/resources/datasets/imagenet_v2_matched-frequency/predictions.npy",
+      "bytes": 4560128,
+      "git_blob": "a4a3ea1a839df7637dfd9a0e2726bd03712c363a"
+    },
+    "imagenet_v2_threshold-0.7_predictions.npy": {
+      "url": "https://raw.githubusercontent.com/RobustML-Lab/model-selector/6aa57e5750153bccb04c9e96946b726d14f5d3f1/resources/datasets/imagenet_v2_threshold-0.7/predictions.npy",
+      "bytes": 4560128,
+      "git_blob": "8ec7d812f2b6ad58445f2fffcca0edb154fc4df5"
+    },
+    "imagenet_v2_top-images_predictions.npy": {
+      "url": "https://raw.githubusercontent.com/RobustML-Lab/model-selector/6aa57e5750153bccb04c9e96946b726d14f5d3f1/resources/datasets/imagenet_v2_top-images/predictions.npy",
+      "bytes": 4560128,
+      "git_blob": "3122651517bc31ff1275e89103dbbba4928777b0"
+    },
+    "pacs_predictions.npy": {
+      "url": "https://raw.githubusercontent.com/RobustML-Lab/model-selector/6aa57e5750153bccb04c9e96946b726d14f5d3f1/resources/datasets/pacs/predictions.npy",
+      "bytes": 1199048,
+      "git_blob": "fc862c228a99544df611ab9f7c9baa2239dc426d"
+    }
+  }
+}
