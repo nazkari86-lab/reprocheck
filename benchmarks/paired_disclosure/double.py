@@ -47,6 +47,6 @@ def double_fragment(output):
         + html
         + f'<script type="application/wasm" id="srModule">{module}</script>'
         + js
-        + '<footer>ReproCheck 0.47.0 · <a href="THIRD-PARTY.txt">Лицензии библиотек</a></footer></main></html>'
+        + '<footer>ReproCheck 0.48.0 · <a href="THIRD-PARTY.txt">Лицензии библиотек</a></footer></main></html>'
     )
     return dict(double_css=css, double_html=html, double_js=js)

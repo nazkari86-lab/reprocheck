@@ -31,7 +31,7 @@ def visible(order, k):
     return tuple(min(k, v) for v in order)
 
 
-def panel(counts, routes):
+def panel(counts, routes, cert):
     # Direct binomial enumeration, no DP for marginal masses. Include the
     # inactive rows algebraically. All active patterns begin with zero.
     indices = [i for i in range(1, 8) if sum(counts[i])]
@@ -173,7 +173,45 @@ def panel(counts, routes):
             str(Fraction(expected, total)),
         ]
         extra[method] = [utility(actual, k, informative), int(len(metrics) > 1)]
-    return out, extra, len(informative), len(orders)
+
+    def string(o, questions):
+        return "".join(str(int(o[a] == o[b])) for a, b in questions)
+
+    checked(string(actual, PAIRS) == cert["actual"])
+    patterns = {q: tuple(string(o, [q]) for o in orders) for q in PAIRS}
+    candidates = [q for q in PAIRS if len(set(patterns[q])) == 2]
+    eq = []
+
+    def note(qs):
+        return (
+            len(qs),
+            len({patterns[q] for q in qs}),
+            int(bool(qs)),
+            string(actual, qs).count("1"),
+        )
+
+    eq.append(note(candidates))
+    for limit in (0, 1):
+        optimal = ()
+        outputs = None
+        for mask in range(1 << len(candidates)):
+            selected = tuple(q for j, q in enumerate(candidates) if (mask >> j) & 1)
+            if outputs and (-len(selected), selected) >= (-len(optimal), optimal):
+                continue
+            bins = defaultdict(list)
+            for o in orders:
+                bins[string(o, selected)].append(o)
+            if all(allowed(tuple(g), limit, True) for g in bins.values()):
+                optimal = selected
+                outputs = []
+                for answer, g in sorted(bins.items()):
+                    forced, v, u = audit(tuple(g))
+                    checked(forced == u[0] == 0)
+                    keys = sum(row[2] for o in g for row in by_rank[o]) * 2 ** sum(counts[0])
+                    outputs.append([answer, keys, v[0]])
+        checked(cert[str(limit)] == [list(map(list, optimal)), outputs])
+        eq.append(note(optimal))
+    return out, extra, len(informative), len(orders), eq
 
 
 def run():
@@ -191,6 +229,10 @@ def run():
     useful = {m: defaultdict(int) for m in METHODS}
     active = dict.fromkeys(METHODS, 0)
     orders = rows = 0
+    questions = checked_file(
+        "questions.json", "319a90e2a51e0a9498c02fc6cacab438a66520265dcac7e506105cebcaa140de"
+    )
+    eq = []
     for task, (n, c) in plan["tasks"].items():
         panels = (n + 31) // 32
         for j in range(panels):
@@ -198,7 +240,10 @@ def run():
             counts, routes = data[name]
             size = sum(map(sum, counts))
             checked(size == len(range(j, n, panels)) and len(counts) == 8)
-            files[name], info, possible, length = panel(counts, routes)
+            files[name], info, possible, length, observations = panel(
+                counts, routes, questions[name]
+            )
+            eq.append(observations)
             opportunities[task] += possible
             orders += length
             rows += size
@@ -206,6 +251,14 @@ def run():
                 useful[m][task] += hits
                 active[m] += changed
     checked(data.keys() == files.keys() and shared["aggregate"](files) == results)
+    checked(questions.keys() == data.keys())
+    for i, kind in enumerate(("available", "cap0", "cap1")):
+        print(
+            "Equality",
+            kind,
+            "pairs/distinct/panels/tied",
+            [sum(x[i][j] for x in eq) for j in range(4)],
+        )
     print("PASS", len(files), "panels", rows, "rows", orders, "orders", len(METHODS), "rules")
     print(
         "Possible novel pairs",

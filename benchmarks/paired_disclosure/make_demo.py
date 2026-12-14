@@ -15,6 +15,7 @@ from sealed import fragment
 from double import double_fragment
 from planner import planning
 from stopping import stopping
+from ceiling import ceiling
 
 from reprocheck.paired import exact_p
 from reprocheck.paired_certificate import read_partial, verify
@@ -263,6 +264,7 @@ def write(output: Path):
         **double_fragment(output),
         **planning(output),
         **stopping(output),
+        **ceiling(output),
         encoded=base64.b64encode(evidence.encode()).decode(),
         verifier=(reader / "check.js").read_text(),
         logic=(reader / "demo.js").read_text(),

@@ -1,0 +1,52 @@
+#ceiling{--hcLine:#b7b9aa;--hcGreen:#105443;--hcRust:#97361f;font:16px/1.47 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;color:#142720;border-bottom:1px solid #142720;padding:25px 0 30px;overflow-wrap:anywhere}
+#ceiling *{box-sizing:border-box}
+#ceiling .hcLine,#ceiling .hcActions,#ceiling .hcOptions,#ceiling #hcPairs li{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px 15px}
+#ceiling .hcTag,#ceiling .hcKicker{font-size:12px;letter-spacing:.08em;text-transform:uppercase;font-weight:700}
+#ceiling .hcTag{color:var(--hcRust)}
+#ceiling #hcTitle{font:500 clamp(36px,5.2vw,57px)/1.05 "Iowan Old Style",Georgia,serif;letter-spacing:-.036em;margin:14px 0 13px;text-wrap:balance}
+#ceiling p{max-width:84ch;margin:0}
+#ceiling .hcIntro{font-size:18px;max-width:76ch}
+#ceiling label{display:inline-flex;min-width:0;gap:8px;align-items:center;font-size:14px}
+#ceiling select,#ceiling button{border:1px solid #7d9484;background:#fffcf4;color:var(--hcGreen);font-family:inherit;font-size:14px;font-weight:600;line-height:1.3;padding:10px 15px;border-radius:7px;min-width:0;cursor:pointer}
+#ceiling select{max-width:min(275px,68vw);padding:9px}
+#ceiling button:hover:not(:disabled){box-shadow:0 0 0 2px #c1b18a}
+#ceiling button:disabled{opacity:.56;cursor:default}
+#ceiling #hcNext,#ceiling #hcRun{background:var(--hcGreen);color:white;border-color:var(--hcGreen)}
+#ceiling :focus-visible{outline:3px solid var(--hcRust);outline-offset:3px}
+#ceiling .hcFrame{margin:21px 0 12px;padding:13px 0 0;border-top:2px solid #142720}
+#ceiling fieldset{display:flex;align-items:center;flex-wrap:wrap;gap:6px 12px;border:0;padding:0;margin:0;min-width:0}
+#ceiling legend{float:left;padding:0;font-size:15px;font-weight:600}
+#ceiling fieldset div{display:flex;gap:3px;padding:3px;border-radius:7px;background:#e6e4d9}
+#ceiling fieldset label{padding:7px 11px;border-radius:5px;cursor:pointer}
+#ceiling fieldset label:has(input:checked){background:#fffdf7;box-shadow:0 1px 3px #14272026;font-weight:650}
+#ceiling input{accent-color:var(--hcGreen);width:16px;height:16px;margin:0}
+#hcScope,#hcBadge{color:#42584d;font-size:14px;text-transform:none;letter-spacing:normal;font-weight:400}
+#ceiling .hcGrid{display:grid;grid-template-columns:1.25fr 1fr;gap:24px;margin:15px 0}
+#ceiling #hcPairs{list-style:none;padding:0;margin:6px 0 0}
+#ceiling #hcPairs li{padding:7px 0;border-top:1px solid #cdcfc3;font-size:15px;gap:4px}
+#ceiling #hcPairs li b{font-size:14px;display:flex;align-items:center;gap:7px;color:var(--hcGreen)}
+#ceiling #hcPairs li i{font:bold 16px Georgia;text-align:center;display:inline-block;min-width:22px;border-radius:5px;background:#d6e6d9;padding:2px 0}
+#ceiling #hcPairs li[data-hc="held"] b{color:var(--hcRust)}
+#ceiling #hcPairs li[data-hc="held"] i{background:#f1dcd0}
+#ceiling #hcPairs li[data-hc="known"] b{color:#566158;font-weight:400}
+#ceiling #hcPairs li[data-hc="known"] i{background:#e2e1d9}
+#ceiling .hcFocus{background:#124c40;color:#fffaf0;padding:21px 23px 18px;border-radius:3px 3px 13px 13px}
+#ceiling #hcStatus{color:#c7ead7}
+#ceiling #hcFraction{font:500 59px/1.12 Georgia,serif;letter-spacing:-.05em;margin:6px 0 1px}
+#ceiling .hcRule{background:#ffffff50;height:1px;margin:16px 0}
+#ceiling #hcBound{font-weight:650;font-size:16px}
+#ceiling #hcSize{color:#d7eee5;font-size:14px;margin-top:5px}
+#ceiling .hcActions{justify-content:flex-start;gap:8px}
+#ceiling #hcDownload{margin-left:auto}
+#ceiling .hcFoot{font-size:14px;color:#415449;margin:12px 0 17px;max-width:100ch}
+#ceiling details{border-top:1px solid var(--hcLine);padding:0;margin:0}
+#ceiling summary{cursor:pointer;color:var(--hcGreen);font-weight:650;padding:13px 0}
+#ceiling details p{margin:0 0 15px}
+#ceiling .hcKeys{display:flex;gap:10px;margin-bottom:16px}
+#ceiling .hcKeys span{background:#dce9dd;font:bold 18px monospace;padding:8px 12px}
+#hcChart{max-width:780px;margin:13px 0 18px}
+#hcChart div{display:grid;grid-template-columns:225px 1fr 68px;align-items:center;gap:8px;padding:5px 0;font-size:14px}
+#hcChart i{height:10px;background:#176750}
+#hcChart b{text-align:right;font-variant-numeric:tabular-nums}
+#hcReplay{font-size:14px}
+@media(max-width:730px){#ceiling .hcGrid{grid-template-columns:1fr;gap:11px}#ceiling #hcDownload{margin-left:0}#ceiling #hcTitle br{display:none}#ceiling .hcIntro{font-size:16px}#ceiling .hcFocus{padding:15px 18px}#ceiling #hcFraction{font-size:46px}#hcChart div{grid-template-columns:1fr 64px}#hcChart i{grid-row:2;grid-column:1/-1}#ceiling #hcPairs li{font-size:14px}#ceiling #hcPairs li b{font-size:13px}}
