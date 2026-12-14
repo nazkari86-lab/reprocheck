@@ -1,0 +1,10 @@
+item_id,left,right,original,accepted
+q1,a,b,c,"[""a""]"
+q2,a,b,c,"[""a""]"
+q3,a,b,c,"[""a""]"
+q4,a,b,c,"[""a""]"
+q5,a,b,c,"[""a""]"
+q6,a,b,c,"[""a""]"
+q7,a,b,c,[]
+q8,a,b,c,"[""a"",""b""]"
+q9,c,c,c,

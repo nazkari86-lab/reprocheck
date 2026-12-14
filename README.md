@@ -9,6 +9,28 @@ It checks the individual scores, examines the split and the notebook, and can
 certify a paired comparison without releasing the entire prediction table.
 Uploaded code is inspected statically.
 
+## Are the model and reference using the same class codes?
+
+Version 0.37.0 checks the code dictionaries before asking which comparisons
+to review. On an external ImageNet panel, one of 102 predictors spans 0–999
+while the reference spans 1–1000. Its published score of 556/50,000 is
+reproducible. The one-step offset suggested by the observed ranges yields
+37,387/50,000. This is a sensitivity analysis. Only the original producer
+can confirm the intended mapping. See the [study](benchmarks/reassessment).
+
+```sh
+reprocheck class-audit --rows examples/class-codes.csv --classes 3
+reprocheck review-rescore --rows examples/reassessment.csv
+```
+
+The first command reports candidate offsets separately, preserving the
+input. It requires complete contiguous numeric vocabularies to suggest a
+change. The second accepts categorical predictions and a JSON array of
+accepted class strings in each reviewed CSV row. Blank means unknown.
+An empty array excludes that item. Equal predictions never contribute a
+discordance. If the current review suffices, the result includes a smallest
+subset proving the individual two-sided McNemar decision at .05.
+
 ## Can the reader check that a proof is the shortest possible?
 
 Version 0.36.0 adds a verifier for a whole family of individual comparisons.
@@ -145,7 +167,7 @@ The publisher uses all rows. The reviewer verifies a short proof against a
 separately trusted commitment. The authors of the dataset supplied scores.
 This comparison is our illustration.
 
-From an installed 0.36.0 build, run `reprocheck serve` and open
+From an installed 0.37.0 build, run `reprocheck serve` and open
 [the interactive BoolQ example](http://127.0.0.1:8000/compare/demo).
 The repository also includes the [source and attribution](src/reprocheck/demo_data/paired-boolq-LICENSE.md).
 
@@ -226,7 +248,7 @@ no external ML performance claim yet.
 ## Quick start
 
 To use the comparison features, install the local source checkout with
-`python3 -m pip install -e .` or use the 0.36.0 wheel in the research package.
+`python3 -m pip install -e .` or use the 0.37.0 wheel in the research package.
 The earlier published 0.28.0 release below supports the original audit demo.
 
 ```bash

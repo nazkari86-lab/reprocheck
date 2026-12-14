@@ -2,8 +2,13 @@
 
 from __future__ import annotations
 
+import csv
+import io
+import json
 from bisect import bisect_left
-from typing import NamedTuple
+from hashlib import sha256
+from pathlib import Path
+from typing import Any, NamedTuple
 
 from .public_review import critical_counts, require
 
@@ -82,3 +87,68 @@ class Reassessment:
             if other.size < best.size:
                 best = other
         return best
+
+
+def review_csv(path: Path) -> dict[str, Any]:
+    data = path.read_bytes()
+    records = csv.reader(io.StringIO(data.decode("utf-8-sig"), newline=""), strict=True)
+    require(
+        next(records, []) == ["item_id", "left", "right", "original", "accepted"],
+        "expected item_id,left,right,original,accepted",
+    )
+    seen = set()
+    buckets: list[list[str]] = [[], [], []]
+    d = a = b = 0
+    for row in records:
+        require(
+            len(row) == 5
+            and all(x and x.strip() == x for x in row[:4])
+            and row[0] not in seen
+            and len(seen) < 50000,
+            "invalid prediction record",
+        )
+        item, left, right, original, raw = row
+        seen.add(item)
+        accepted = []
+        if raw:
+            accepted = json.loads(raw)
+            require(
+                isinstance(accepted, list)
+                and all(isinstance(x, str) and x and x == x.strip() for x in accepted)
+                and len(set(accepted)) == len(accepted),
+                "accepted must be a JSON array of distinct class strings",
+            )
+        if left == right:
+            continue
+        d += 1
+        a += int(left == original)
+        b += int(right == original)
+        if raw:
+            x, y = left in accepted, right in accepted
+            buckets[2 if x == y else int(y)].append(item)
+    require(bool(seen), "empty table")
+    engine = Reassessment(len(seen))
+    i, j, z = map(len, buckets)
+    proof = engine.minimum(i, j, z, d)
+    outcome = None
+    if proof is not None:
+        outcome = {
+            "reject": proof.reject,
+            "size": proof.size,
+            "left_only": buckets[0][: proof.left],
+            "right_only": buckets[1][: proof.right],
+            "neutral": buckets[2][: proof.neutral],
+        }
+    return {
+        "sha256": sha256(data).hexdigest(),
+        "rows": len(seen),
+        "different_predictions": d,
+        "original_counts": [a, b],
+        "original_reject": min(a, b) <= engine.critical[a + b],
+        "minimum_revisions_to_change_original": engine.radius(a, b, d),
+        "unknown_different": d - i - j - z,
+        "reviewed_counts": [i, j, z],
+        "minimum_proof": outcome,
+        "scope": "Exact two-sided McNemar at .05. Blank accepted cells allow any label set. "
+        "An empty array excludes that row. Null proof means unresolved.",
+    }

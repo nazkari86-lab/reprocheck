@@ -59,6 +59,15 @@ def build_parser() -> argparse.ArgumentParser:
 
     triage = subparsers.add_parser("review-triage", help="rank sensitive paired comparisons")
     triage.add_argument("--scores", type=Path, required=True)
+    codes = subparsers.add_parser(
+        "class-audit", help="check numeric class vocabularies before scoring"
+    )
+    codes.add_argument("--rows", type=Path, required=True)
+    codes.add_argument("--classes", type=int, required=True)
+    rescore = subparsers.add_parser(
+        "review-rescore", help="certify a pair under revised label sets"
+    )
+    rescore.add_argument("--rows", type=Path, required=True)
     share = subparsers.add_parser("review-share", help="open just enough exclusion flags")
     verify_review = subparsers.add_parser(
         "review-verify", help="verify opened flags and a public lower bound"
@@ -472,6 +481,8 @@ def main(argv: list[str] | None = None) -> int:
         "verify-comparison",
         "grade-audit",
         "key-bounds",
+        "class-audit",
+        "review-rescore",
         "review-draw",
         "review-check",
         "review-minimum",
@@ -483,7 +494,15 @@ def main(argv: list[str] | None = None) -> int:
         from .paired_certificate import audit_inputs, load_outcomes, summarize, verify, write_bundle
 
         try:
-            if args.command == "review-share":
+            if args.command == "class-audit":
+                from .class_audit import audit_csv
+
+                result = audit_csv(args.rows, args.classes)
+            elif args.command == "review-rescore":
+                from .rescore import review_csv
+
+                result = review_csv(args.rows)
+            elif args.command == "review-share":
                 from .public_review import publish
 
                 result = publish(
