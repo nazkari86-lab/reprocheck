@@ -1,0 +1,6 @@
+{
+  "scope": "Post-analysis extension after seeing all 54 fixed counts. Previously saw MMLU joint lower bound 2, no new holdout. All six panels at primary k=5, no panel selection.",
+  "question": "Can small independent blocks keep many whole-key vectors while matching the ambiguity of a single global switch? Are any fixed labels logically forced by the ranking alone?",
+  "shape": "Select disjoint switches affecting one or two edited items apiece. Each has two settings, reference and a different class for every item in that switch. Unused items fixed. All combinations must give the exact same ordered top five. First minimize fixed labels, then maximize the number of independent switches at the fewest fixed labels. Each switch multiplies the vector count by two. Use joint lower bound and proof by integer multipliers where possible, report any gap.",
+  "additional": "If the global two-key optimum has fixed coordinates, try to cover those coordinates with additional complete keys giving the same ranked prefix. A witness differing on every previously fixed coordinate suffices to reach zero logically fixed keys. If this fails to cover all, report separate feasible changes and any unresolved coordinates. No implication that many nominally possible keys protect against inference."
+}
