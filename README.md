@@ -9,6 +9,26 @@ It checks the individual scores, examines the split and the notebook, and can
 certify a paired comparison without releasing the entire prediction table.
 Uploaded code is inspected statically.
 
+## Can a multilingual ranking survive corrections to the same question?
+
+Version 0.54.0 adds a public sensitivity audit. A source key change applies
+one replacement letter across all translations of a question. Individual
+overrides can then change any cells, including cells on corrected questions.
+An invalid response remains wrong. The audit finds the fewest shared changes
+needed for any rival to catch the winner under the local allowance. It
+returns concrete edits and the minimum local budget one step earlier.
+
+```sh
+reprocheck order-translations --panel examples/translations.json --common 1 --local 1 > audit.json
+reprocheck order-translations --panel examples/translations.json --common 1 --local 1 --check audit.json
+```
+
+The example survives one shared and one local change. Two shared changes
+can destroy its lead. The checker recomputes the public report. Use this
+only with public data or in a private analysis environment since the report
+reveals scores and edits. The [translation experiment](benchmarks/translations/README.md)
+includes replay instructions for six languages and four subjects.
+
 ## Can a judge safely name the winner?
 
 Version 0.53.0 adds a judge for up to 32 multiclass models on 20,000

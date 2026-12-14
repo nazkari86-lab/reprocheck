@@ -132,6 +132,14 @@ def build_parser() -> argparse.ArgumentParser:
         help="maximum forced answers over all possible rankings",
     )
     planner.add_argument("--sha256", help="expected SHA-256 of public input bytes")
+    multi = subparsers.add_parser(
+        "order-translations", help="audit shared answer keys and local translation exceptions"
+    )
+    multi.add_argument("--panel", type=Path, required=True)
+    multi.add_argument("--common", type=int, default=1, help="number of source key edits")
+    multi.add_argument("--local", type=int, default=0, help="extra language-specific overrides")
+    multi.add_argument("--sha256", help="required canonical panel hash")
+    multi.add_argument("--check", type=Path, help="recompute a public sensitivity audit")
     winner = subparsers.add_parser(
         "order-winner", help="release a robust winner under row and block privacy budgets"
     )
@@ -645,6 +653,7 @@ def main(argv: list[str] | None = None) -> int:
         "order-stop",
         "order-gap",
         "order-winner",
+        "order-translations",
         "link-bounds",
         "link-verify",
         "table-match",
@@ -661,7 +670,13 @@ def main(argv: list[str] | None = None) -> int:
         from .paired_certificate import audit_inputs, load_outcomes, summarize, verify, write_bundle
 
         try:
-            if args.command == "order-winner":
+            if args.command == "order-translations":
+                from .translations import inspect_translations
+
+                result = inspect_translations(
+                    args.panel, args.common, args.local, args.sha256, args.check
+                )
+            elif args.command == "order-winner":
                 from .winner import inspect_winner
 
                 result = inspect_winner(
