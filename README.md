@@ -9,6 +9,32 @@ It checks the individual scores, examines the split and the notebook, and can
 certify a paired comparison without releasing the entire prediction table.
 Uploaded code is inspected statically.
 
+## Can an evaluator check the ranking without identifying every answer?
+
+Version 0.43.0 handles known responses and a list of changed single-answer
+keys. Models giving the same response on an item always receive the same
+grade. The checker handles both independent alternatives and linked choices.
+Try this minimal tie with three classes and two corrected items.
+
+```sh
+reprocheck order-keys --panel examples/key-panel.json --options examples/key-joint.json --top 1
+reprocheck order-keys --panel examples/key-panel.json --options examples/key-independent.json --top 1
+```
+
+The first example permits two keys, both giving a tie. The independent
+lists permit four keys, including two strict winners. An undetermined result
+gives two explicit lists of zero-based option indices. The top cutoff includes
+all ties. To pin both files and the cutoff pass an independently received
+digest using --sha256.
+
+The panel gives the class count, ordered model names, fixed hits on all
+unchanged items and rows [ID, old class, model predictions]. Classes start
+at zero. A prediction of -1 always misses. Each edited ID belongs to exactly
+one block. Inside a block one complete option is used. The reader trusts the
+input and membership of the actual key in the permitted set. The number of
+fixed labels measures logical certainty within that set. It gives no privacy
+guarantee. See [the six-panel experiment](benchmarks/key_sets/README.md).
+
 ## What evidence survives a change to the answer key?
 
 Version 0.42.0 handles known removals and changes to a **different single

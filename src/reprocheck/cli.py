@@ -96,6 +96,13 @@ def build_parser() -> argparse.ArgumentParser:
     repair_order.add_argument("--publish", type=Path)
     repair_order.add_argument("--top", type=int, required=True)
     repair_order.add_argument("--sha256")
+    keys = subparsers.add_parser(
+        "order-keys", help="check an ordered prefix for every permitted joint answer key"
+    )
+    keys.add_argument("--panel", type=Path, required=True)
+    keys.add_argument("--options", type=Path, required=True)
+    keys.add_argument("--top", type=int, required=True)
+    keys.add_argument("--sha256")
     for name, help_text in (
         ("link-bounds", "certify hit differences under unknown within-block row matching"),
         ("link-verify", "check both matching bounds without optimization"),
@@ -532,6 +539,7 @@ def main(argv: list[str] | None = None) -> int:
         "order-verify",
         "order-review",
         "order-repair",
+        "order-keys",
         "link-bounds",
         "link-verify",
         "table-match",
@@ -548,7 +556,11 @@ def main(argv: list[str] | None = None) -> int:
         from .paired_certificate import audit_inputs, load_outcomes, summarize, verify, write_bundle
 
         try:
-            if args.command == "order-repair":
+            if args.command == "order-keys":
+                from .key_sets import inspect_files
+
+                result = inspect_files(args.panel, args.options, args.top, args.sha256)
+            elif args.command == "order-repair":
                 from .repair_order import repair
 
                 result = repair(
