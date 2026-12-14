@@ -1,0 +1,1976 @@
+{
+  "MNLI_dev": {
+    "channel_sha256": "b848c1aedfb61210987e50364a443a14cf120cf9d8dacc9ff4356737d4ec19ea",
+    "forecast": {
+      "edits": 177,
+      "expected_only": [
+        1,
+        0
+      ],
+      "inert": 123,
+      "max_expected_extra": "1",
+      "max_forced": 0,
+      "models": 3,
+      "options": [
+        {
+          "cuts": [
+            0,
+            0
+          ],
+          "max_forced": 0,
+          "outcomes": 1,
+          "relations": 0,
+          "uniform": {
+            "extra": "0",
+            "forced_probability": "0"
+          },
+          "votes": {
+            "extra": "0",
+            "forced_probability": "0"
+          },
+          "witness": null
+        },
+        {
+          "cuts": [
+            0,
+            1
+          ],
+          "max_forced": 0,
+          "outcomes": 7,
+          "relations": 2,
+          "uniform": {
+            "extra": "27008518459909045/9007199254740992",
+            "forced_probability": "0"
+          },
+          "votes": {
+            "extra": "193493609366978768502777234797/378642962217034579968000000000",
+            "forced_probability": "0"
+          },
+          "witness": null
+        },
+        {
+          "cuts": [
+            0,
+            2
+          ],
+          "max_forced": 0,
+          "outcomes": 13,
+          "relations": 3,
+          "uniform": {
+            "extra": "65602874621022599/18014398509481984",
+            "forced_probability": "0"
+          },
+          "votes": {
+            "extra": "1924955151342778442225667984053/3407786659953311219712000000000",
+            "forced_probability": "0"
+          },
+          "witness": null
+        },
+        {
+          "cuts": [
+            1,
+            0
+          ],
+          "max_forced": 35,
+          "outcomes": 5,
+          "relations": 2,
+          "uniform": {
+            "extra": "1379925739/18014398509481984",
+            "forced_probability": "10485759/18014398509481984"
+          },
+          "votes": {
+            "extra": "294255935873/330225942528000000000",
+            "forced_probability": "2580335999/495338913792000000000"
+          },
+          "witness": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "cuts": [
+            1,
+            1
+          ],
+          "max_forced": 35,
+          "outcomes": 11,
+          "relations": 4,
+          "uniform": {
+            "extra": "54017036928207001/18014398509481984",
+            "forced_probability": "10485759/18014398509481984"
+          },
+          "votes": {
+            "extra": "193493609594012406213128537453/378642962217034579968000000000",
+            "forced_probability": "2580335999/495338913792000000000"
+          },
+          "witness": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "cuts": [
+            1,
+            2
+          ],
+          "max_forced": 43,
+          "outcomes": 22,
+          "relations": 5,
+          "uniform": {
+            "extra": "65602874621144013/18014398509481984",
+            "forced_probability": "10486767/18014398509481984"
+          },
+          "votes": {
+            "extra": "384991030677329863705895043313/681557331990662243942400000000",
+            "forced_probability": "330905325283/63403380965376000000000"
+          },
+          "witness": [
+            [
+              1,
+              0,
+              1
+            ],
+            [
+              1,
+              0,
+              1
+            ]
+          ]
+        },
+        {
+          "cuts": [
+            2,
+            0
+          ],
+          "max_forced": 54,
+          "outcomes": 8,
+          "relations": 3,
+          "uniform": {
+            "extra": "9699156074233871/4503599627370496",
+            "forced_probability": "10485759/18014398509481984"
+          },
+          "votes": {
+            "extra": "483477905515855194792463/1711891286065152000000000",
+            "forced_probability": "2580335999/495338913792000000000"
+          },
+          "witness": [
+            [
+              1,
+              0,
+              1
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "cuts": [
+            2,
+            1
+          ],
+          "max_forced": 54,
+          "outcomes": 14,
+          "relations": 5,
+          "uniform": {
+            "extra": "54242979233571071/18014398509481984",
+            "forced_probability": "10485759/18014398509481984"
+          },
+          "votes": {
+            "extra": "193842032511939363064356252041/378642962217034579968000000000",
+            "forced_probability": "2580335999/495338913792000000000"
+          },
+          "witness": [
+            [
+              1,
+              0,
+              1
+            ],
+            [
+              1,
+              0,
+              1
+            ]
+          ]
+        },
+        {
+          "cuts": [
+            2,
+            2
+          ],
+          "max_forced": 54,
+          "outcomes": 23,
+          "relations": 6,
+          "uniform": {
+            "extra": "32801437310572007/9007199254740992",
+            "forced_probability": "10486767/18014398509481984"
+          },
+          "votes": {
+            "extra": "1924955153386649318618911409333/3407786659953311219712000000000",
+            "forced_probability": "330905325283/63403380965376000000000"
+          },
+          "witness": [
+            [
+              1,
+              0,
+              1
+            ],
+            [
+              2,
+              0,
+              1
+            ]
+          ]
+        }
+      ],
+      "recommended": [
+        0,
+        0
+      ],
+      "scope": "Before seeing the two rankings. Exact expected additional correct guesses under two product priors. Worst forced counts cover all possible outputs. Zero depth withholds the table. Other information or further releases can change the risk.",
+      "states": 1426
+    }
+  },
+  "MNLI_test": {
+    "channel_sha256": "f7d392eac2e4544599835468e468f93c756970dcb08245363c24eb4b221a7c55",
+    "forecast": {
+      "edits": 210,
+      "expected_only": [
+        2,
+        0
+      ],
+      "inert": 135,
+      "max_expected_extra": "1",
+      "max_forced": 0,
+      "models": 3,
+      "options": [
+        {
+          "cuts": [
+            0,
+            0
+          ],
+          "max_forced": 0,
+          "outcomes": 1,
+          "relations": 0,
+          "uniform": {
+            "extra": "0",
+            "forced_probability": "0"
+          },
+          "votes": {
+            "extra": "0",
+            "forced_probability": "0"
+          },
+          "witness": null
+        },
+        {
+          "cuts": [
+            0,
+            1
+          ],
+          "max_forced": 0,
+          "outcomes": 7,
+          "relations": 2,
+          "uniform": {
+            "extra": "50339226546324264176229/37778931862957161709568",
+            "forced_probability": "0"
+          },
+          "votes": {
+            "extra": "50782871883570708088618724950818913/186320735632947290937753600000000000",
+            "forced_probability": "0"
+          },
+          "witness": null
+        },
+        {
+          "cuts": [
+            0,
+            2
+          ],
+          "max_forced": 0,
+          "outcomes": 13,
+          "relations": 3,
+          "uniform": {
+            "extra": "51236079131706387399265/37778931862957161709568",
+            "forced_probability": "0"
+          },
+          "votes": {
+            "extra": "471657046042036977002807593845266579/1676886620696525618439782400000000000",
+            "forced_probability": "0"
+          },
+          "witness": null
+        },
+        {
+          "cuts": [
+            1,
+            0
+          ],
+          "max_forced": 0,
+          "outcomes": 1,
+          "relations": 2,
+          "uniform": {
+            "extra": "0",
+            "forced_probability": "0"
+          },
+          "votes": {
+            "extra": "0",
+            "forced_probability": "0"
+          },
+          "witness": null
+        },
+        {
+          "cuts": [
+            1,
+            1
+          ],
+          "max_forced": 0,
+          "outcomes": 7,
+          "relations": 4,
+          "uniform": {
+            "extra": "50339226546324264176229/37778931862957161709568",
+            "forced_probability": "0"
+          },
+          "votes": {
+            "extra": "50782871883570708088618724950818913/186320735632947290937753600000000000",
+            "forced_probability": "0"
+          },
+          "witness": null
+        },
+        {
+          "cuts": [
+            1,
+            2
+          ],
+          "max_forced": 0,
+          "outcomes": 13,
+          "relations": 5,
+          "uniform": {
+            "extra": "51236079131706387399265/37778931862957161709568",
+            "forced_probability": "0"
+          },
+          "votes": {
+            "extra": "471657046042036977002807593845266579/1676886620696525618439782400000000000",
+            "forced_probability": "0"
+          },
+          "witness": null
+        },
+        {
+          "cuts": [
+            2,
+            0
+          ],
+          "max_forced": 0,
+          "outcomes": 3,
+          "relations": 3,
+          "uniform": {
+            "extra": "31729461957669/35184372088832",
+            "forced_probability": "0"
+          },
+          "votes": {
+            "extra": "365962987023020159723/2856373781299200000000",
+            "forced_probability": "0"
+          },
+          "witness": null
+        },
+        {
+          "cuts": [
+            2,
+            1
+          ],
+          "max_forced": 0,
+          "outcomes": 13,
+          "relations": 5,
+          "uniform": {
+            "extra": "38128155400022471588417/18889465931478580854784",
+            "forced_probability": "0"
+          },
+          "votes": {
+            "extra": "1646859349339305106539504369515450561417/5215788145014473283595099176960000000000",
+            "forced_probability": "0"
+          },
+          "witness": null
+        },
+        {
+          "cuts": [
+            2,
+            2
+          ],
+          "max_forced": 6,
+          "outcomes": 23,
+          "relations": 6,
+          "uniform": {
+            "extra": "38143756010989754226375/18889465931478580854784",
+            "forced_probability": "29249971/37778931862957161709568"
+          },
+          "votes": {
+            "extra": "338461204615159910653191535669140067381/1043157629002894656719019835392000000000",
+            "forced_probability": "175577834357/48146942420582400000000000"
+          },
+          "witness": [
+            [
+              0,
+              2,
+              1
+            ],
+            [
+              2,
+              1,
+              0
+            ]
+          ]
+        }
+      ],
+      "recommended": [
+        2,
+        0
+      ],
+      "scope": "Before seeing the two rankings. Exact expected additional correct guesses under two product priors. Worst forced counts cover all possible outputs. Zero depth withholds the table. Other information or further releases can change the risk.",
+      "states": 2758
+    }
+  },
+  "SNLI_dev": {
+    "channel_sha256": "3f7d66debb93325735e035406a8ee7d79536663b83f14f8279a0ca97c9ddcd14",
+    "forecast": {
+      "edits": 163,
+      "expected_only": [
+        3,
+        1
+      ],
+      "inert": 104,
+      "max_expected_extra": "1",
+      "max_forced": 0,
+      "models": 5,
+      "options": [
+        {
+          "cuts": [
+            0,
+            0
+          ],
+          "max_forced": 0,
+          "outcomes": 1,
+          "relations": 0,
+          "uniform": {
+            "extra": "0",
+            "forced_probability": "0"
+          },
+          "votes": {
+            "extra": "0",
+            "forced_probability": "0"
+          },
+          "witness": null
+        },
+        {
+          "cuts": [
+            0,
+            1
+          ],
+          "max_forced": 16,
+          "outcomes": 5,
+          "relations": 4,
+          "uniform": {
+            "extra": "1593024767/4398046511104",
+            "forced_probability": "8382259/549755813888"
+          },
+          "votes": {
+            "extra": "417327460011327373/25104847687200000000000",
+            "forced_probability": "4250170058923/3486784401000000000"
+          },
+          "witness": [
+            [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              0,
+              1,
+              0
+            ]
+          ]
+        },
+        {
+          "cuts": [
+            0,
+            2
+          ],
+          "max_forced": 16,
+          "outcomes": 12,
+          "relations": 7,
+          "uniform": {
+            "extra": "1297016004179/4398046511104",
+            "forced_probability": "1/65536"
+          },
+          "votes": {
+            "extra": "935188469125526273689/75314543061600000000000",
+            "forced_probability": "1/820125"
+          },
+          "witness": [
+            [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              2,
+              0,
+              0,
+              2,
+              0
+            ]
+          ]
+        },
+        {
+          "cuts": [
+            0,
+            3
+          ],
+          "max_forced": 16,
+          "outcomes": 28,
+          "relations": 9,
+          "uniform": {
+            "extra": "655884137524097/281474976710656",
+            "forced_probability": "71276533/4398046511104"
+          },
+          "votes": {
+            "extra": "117889196297943058938290472587/2459712724757406720000000000000",
+            "forced_probability": "5015155143263813/3138105960900000000000"
+          },
+          "witness": [
+            [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              3,
+              0,
+              0,
+              3,
+              0
+            ]
+          ]
+        },
+        {
+          "cuts": [
+            0,
+            4
+          ],
+          "max_forced": 41,
+          "outcomes": 49,
+          "relations": 10,
+          "uniform": {
+            "extra": "83962951109277815/36028797018963968",
+            "forced_probability": "9123429309/562949953421312"
+          },
+          "votes": {
+            "extra": "176860844229029459548067993143/3689569087136110080000000000000",
+            "forced_probability": "2807845053690013383061/1756937660541004800000000000"
+          },
+          "witness": [
+            [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              3,
+              0,
+              0,
+              3,
+              0
+            ]
+          ]
+        },
+        {
+          "cuts": [
+            1,
+            0
+          ],
+          "max_forced": 0,
+          "outcomes": 3,
+          "relations": 4,
+          "uniform": {
+            "extra": "944775/1048576",
+            "forced_probability": "0"
+          },
+          "votes": {
+            "extra": "2070035278663/25509168000000",
+            "forced_probability": "0"
+          },
+          "witness": null
+        },
+        {
+          "cuts": [
+            1,
+            1
+          ],
+          "max_forced": 16,
+          "outcomes": 15,
+          "relations": 8,
+          "uniform": {
+            "extra": "2029408144275681/2251799813685248",
+            "forced_probability": "8382259/549755813888"
+          },
+          "votes": {
+            "extra": "1425991939396061890852488013/17569376605410048000000000000",
+            "forced_probability": "4250170058923/3486784401000000000"
+          },
+          "witness": [
+            [
+              1,
+              1,
+              1,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              0,
+              1,
+              0
+            ]
+          ]
+        },
+        {
+          "cuts": [
+            1,
+            2
+          ],
+          "max_forced": 16,
+          "outcomes": 36,
+          "relations": 11,
+          "uniform": {
+            "extra": "2649374252399643/2251799813685248",
+            "forced_probability": "1/65536"
+          },
+          "votes": {
+            "extra": "13360964652096743342832089837/140555012843280384000000000000",
+            "forced_probability": "1/820125"
+          },
+          "witness": [
+            [
+              1,
+              1,
+              1,
+              0,
+              0
+            ],
+            [
+              2,
+              0,
+              0,
+              2,
+              0
+            ]
+          ]
+        },
+        {
+          "cuts": [
+            1,
+            3
+          ],
+          "max_forced": 32,
+          "outcomes": 74,
+          "relations": 13,
+          "uniform": {
+            "extra": "211960713723188769/72057594037927936",
+            "forced_probability": "291948734509/18014398509481984"
+          },
+          "votes": {
+            "extra": "428251950479429672731896087503/4372822621790945280000000000000",
+            "forced_probability": "69884141282878946502481/43728226217909452800000000000"
+          },
+          "witness": [
+            [
+              1,
+              1,
+              1,
+              0,
+              0
+            ],
+            [
+              2,
+              2,
+              1,
+              3,
+              0
+            ]
+          ]
+        },
+        {
+          "cuts": [
+            1,
+            4
+          ],
+          "max_forced": 41,
+          "outcomes": 123,
+          "relations": 14,
+          "uniform": {
+            "extra": "423953054602119793/144115188075855872",
+            "forced_probability": "583939509985/36028797018963968"
+          },
+          "votes": {
+            "extra": "401424451257605549602145306534729/4098584174510055997440000000000000",
+            "forced_probability": "5615722274301846145397/3513875321082009600000000000"
+          },
+          "witness": [
+            [
+              1,
+              1,
+              1,
+              1,
+              0
+            ],
+            [
+              3,
+              0,
+              0,
+              3,
+              0
+            ]
+          ]
+        },
+        {
+          "cuts": [
+            2,
+            0
+          ],
+          "max_forced": 20,
+          "outcomes": 4,
+          "relations": 7,
+          "uniform": {
+            "extra": "472391/524288",
+            "forced_probability": "1/1048576"
+          },
+          "votes": {
+            "extra": "414007354331/5101833600000",
+            "forced_probability": "1/205031250"
+          },
+          "witness": [
+            [
+              2,
+              2,
+              1,
+              1,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "cuts": [
+            2,
+            1
+          ],
+          "max_forced": 29,
+          "outcomes": 20,
+          "relations": 11,
+          "uniform": {
+            "extra": "2029423147301679/2251799813685248",
+            "forced_probability": "9119255555/562949953421312"
+          },
+          "votes": {
+            "extra": "1425992962401028072244136013/17569376605410048000000000000",
+            "forced_probability": "19201767889361/15690529804500000000"
+          },
+          "witness": [
+            [
+              2,
+              2,
+              1,
+              1,
+              0
+            ],
+            [
+              1,
+              0,
+              0,
+              1,
+              0
+            ]
+          ]
+        },
+        {
+          "cuts": [
+            2,
+            2
+          ],
+          "max_forced": 43,
+          "outcomes": 44,
+          "relations": 14,
+          "uniform": {
+            "extra": "5298748505839271/4503599627370496",
+            "forced_probability": "8703/536870912"
+          },
+          "votes": {
+            "extra": "13360972836161730299799872237/140555012843280384000000000000",
+            "forced_probability": "91487/74733890625"
+          },
+          "witness": [
+            [
+              2,
+              2,
+              1,
+              1,
+              0
+            ],
+            [
+              2,
+              0,
+              2,
+              2,
+              1
+            ]
+          ]
+        },
+        {
+          "cuts": [
+            2,
+            3
+          ],
+          "max_forced": 43,
+          "outcomes": 86,
+          "relations": 16,
+          "uniform": {
+            "extra": "211960713956737585/72057594037927936",
+            "forced_probability": "309095049261/18014398509481984"
+          },
+          "votes": {
+            "extra": "428252205098193017221315095503/4372822621790945280000000000000",
+            "forced_probability": "70095954394152828102481/43728226217909452800000000000"
+          },
+          "witness": [
+            [
+              2,
+              2,
+              1,
+              1,
+              0
+            ],
+            [
+              3,
+              0,
+              2,
+              3,
+              1
+            ]
+          ]
+        },
+        {
+          "cuts": [
+            2,
+            4
+          ],
+          "max_forced": 49,
+          "outcomes": 148,
+          "relations": 17,
+          "uniform": {
+            "extra": "1695812248260458327/576460752303423488",
+            "forced_probability": "618232139489/36028797018963968"
+          },
+          "votes": {
+            "extra": "2809972828862159658806441505736703/28690089221570391982080000000000000",
+            "forced_probability": "5632742970743497345397/3513875321082009600000000000"
+          },
+          "witness": [
+            [
+              2,
+              2,
+              1,
+              1,
+              0
+            ],
+            [
+              3,
+              0,
+              2,
+              4,
+              1
+            ]
+          ]
+        },
+        {
+          "cuts": [
+            3,
+            0
+          ],
+          "max_forced": 20,
+          "outcomes": 4,
+          "relations": 9,
+          "uniform": {
+            "extra": "472391/524288",
+            "forced_probability": "1/1048576"
+          },
+          "votes": {
+            "extra": "414007354331/5101833600000",
+            "forced_probability": "1/205031250"
+          },
+          "witness": [
+            [
+              3,
+              3,
+              1,
+              1,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "cuts": [
+            3,
+            1
+          ],
+          "max_forced": 29,
+          "outcomes": 20,
+          "relations": 13,
+          "uniform": {
+            "extra": "2029423147301679/2251799813685248",
+            "forced_probability": "9119255555/562949953421312"
+          },
+          "votes": {
+            "extra": "1425992962401028072244136013/17569376605410048000000000000",
+            "forced_probability": "19201767889361/15690529804500000000"
+          },
+          "witness": [
+            [
+              3,
+              3,
+              1,
+              1,
+              0
+            ],
+            [
+              1,
+              0,
+              0,
+              1,
+              0
+            ]
+          ]
+        },
+        {
+          "cuts": [
+            3,
+            2
+          ],
+          "max_forced": 43,
+          "outcomes": 44,
+          "relations": 16,
+          "uniform": {
+            "extra": "5298748505839271/4503599627370496",
+            "forced_probability": "8703/536870912"
+          },
+          "votes": {
+            "extra": "13360972836161730299799872237/140555012843280384000000000000",
+            "forced_probability": "91487/74733890625"
+          },
+          "witness": [
+            [
+              3,
+              3,
+              1,
+              1,
+              0
+            ],
+            [
+              2,
+              0,
+              2,
+              2,
+              1
+            ]
+          ]
+        },
+        {
+          "cuts": [
+            3,
+            3
+          ],
+          "max_forced": 43,
+          "outcomes": 86,
+          "relations": 18,
+          "uniform": {
+            "extra": "211960713956737585/72057594037927936",
+            "forced_probability": "309095049261/18014398509481984"
+          },
+          "votes": {
+            "extra": "428252205098193017221315095503/4372822621790945280000000000000",
+            "forced_probability": "70095954394152828102481/43728226217909452800000000000"
+          },
+          "witness": [
+            [
+              3,
+              3,
+              1,
+              1,
+              0
+            ],
+            [
+              3,
+              0,
+              2,
+              3,
+              1
+            ]
+          ]
+        },
+        {
+          "cuts": [
+            3,
+            4
+          ],
+          "max_forced": 49,
+          "outcomes": 148,
+          "relations": 19,
+          "uniform": {
+            "extra": "1695812248260458327/576460752303423488",
+            "forced_probability": "618232139489/36028797018963968"
+          },
+          "votes": {
+            "extra": "2809972828862159658806441505736703/28690089221570391982080000000000000",
+            "forced_probability": "5632742970743497345397/3513875321082009600000000000"
+          },
+          "witness": [
+            [
+              3,
+              3,
+              1,
+              1,
+              0
+            ],
+            [
+              3,
+              0,
+              2,
+              4,
+              1
+            ]
+          ]
+        },
+        {
+          "cuts": [
+            4,
+            0
+          ],
+          "max_forced": 20,
+          "outcomes": 12,
+          "relations": 10,
+          "uniform": {
+            "extra": "32780255791985/17592186044416",
+            "forced_probability": "1/1048576"
+          },
+          "votes": {
+            "extra": "4001071205567940891292391/31130739172710928800000000",
+            "forced_probability": "1/205031250"
+          },
+          "witness": [
+            [
+              3,
+              3,
+              1,
+              1,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "cuts": [
+            4,
+            1
+          ],
+          "max_forced": 29,
+          "outcomes": 36,
+          "relations": 14,
+          "uniform": {
+            "extra": "8392429378098153/4503599627370496",
+            "forced_probability": "9119255555/562949953421312"
+          },
+          "votes": {
+            "extra": "11524413084636226435046792954339/89656528817407474944000000000000",
+            "forced_probability": "19201767889361/15690529804500000000"
+          },
+          "witness": [
+            [
+              3,
+              3,
+              1,
+              1,
+              0
+            ],
+            [
+              1,
+              1,
+              0,
+              1,
+              0
+            ]
+          ]
+        },
+        {
+          "cuts": [
+            4,
+            2
+          ],
+          "max_forced": 43,
+          "outcomes": 96,
+          "relations": 17,
+          "uniform": {
+            "extra": "1157939745846095125/576460752303423488",
+            "forced_probability": "8703/536870912"
+          },
+          "votes": {
+            "extra": "4089870816453249735423958405783859/28690089221570391982080000000000000",
+            "forced_probability": "91487/74733890625"
+          },
+          "witness": [
+            [
+              4,
+              3,
+              1,
+              1,
+              0
+            ],
+            [
+              2,
+              0,
+              2,
+              2,
+              1
+            ]
+          ]
+        },
+        {
+          "cuts": [
+            4,
+            3
+          ],
+          "max_forced": 43,
+          "outcomes": 194,
+          "relations": 19,
+          "uniform": {
+            "extra": "1961744270381682511/576460752303423488",
+            "forced_probability": "309095049261/18014398509481984"
+          },
+          "votes": {
+            "extra": "2305807071779162030622320969510159/14572743731591310213120000000000000",
+            "forced_probability": "70095954394152828102481/43728226217909452800000000000"
+          },
+          "witness": [
+            [
+              4,
+              3,
+              1,
+              1,
+              0
+            ],
+            [
+              3,
+              0,
+              2,
+              3,
+              1
+            ]
+          ]
+        },
+        {
+          "cuts": [
+            4,
+            4
+          ],
+          "max_forced": 49,
+          "outcomes": 285,
+          "relations": 20,
+          "uniform": {
+            "extra": "980885832454980215/288230376151711744",
+            "forced_probability": "618232139489/36028797018963968"
+          },
+          "votes": {
+            "extra": "145270534000003574988972322913565233/918082855090252543426560000000000000",
+            "forced_probability": "5632742970743497345397/3513875321082009600000000000"
+          },
+          "witness": [
+            [
+              4,
+              3,
+              1,
+              1,
+              0
+            ],
+            [
+              3,
+              0,
+              2,
+              4,
+              1
+            ]
+          ]
+        }
+      ],
+      "recommended": [
+        1,
+        0
+      ],
+      "scope": "Before seeing the two rankings. Exact expected additional correct guesses under two product priors. Worst forced counts cover all possible outputs. Zero depth withholds the table. Other information or further releases can change the risk.",
+      "states": 198326
+    }
+  },
+  "SNLI_test": {
+    "channel_sha256": "23139ce736849b3ae680298038a04f272db49b45d026bff02e0e6f3a8d021892",
+    "forecast": {
+      "edits": 178,
+      "expected_only": [
+        4,
+        0
+      ],
+      "inert": 109,
+      "max_expected_extra": "1",
+      "max_forced": 0,
+      "models": 5,
+      "options": [
+        {
+          "cuts": [
+            0,
+            0
+          ],
+          "max_forced": 0,
+          "outcomes": 1,
+          "relations": 0,
+          "uniform": {
+            "extra": "0",
+            "forced_probability": "0"
+          },
+          "votes": {
+            "extra": "0",
+            "forced_probability": "0"
+          },
+          "witness": null
+        },
+        {
+          "cuts": [
+            0,
+            1
+          ],
+          "max_forced": 0,
+          "outcomes": 15,
+          "relations": 4,
+          "uniform": {
+            "extra": "48724298773551876091/18446744073709551616",
+            "forced_probability": "0"
+          },
+          "votes": {
+            "extra": "222418513069646173584150249863188808137/2646389962094047948800000000000000000000",
+            "forced_probability": "0"
+          },
+          "witness": null
+        },
+        {
+          "cuts": [
+            0,
+            2
+          ],
+          "max_forced": 38,
+          "outcomes": 47,
+          "relations": 7,
+          "uniform": {
+            "extra": "50511855484966824127/18446744073709551616",
+            "forced_probability": "2799237/36028797018963968"
+          },
+          "votes": {
+            "extra": "459647457169673593572013185178046116529/5292779924188095897600000000000000000000",
+            "forced_probability": "11599932041307949/54032656230000000000000000000"
+          },
+          "witness": [
+            [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              1,
+              1,
+              2
+            ]
+          ]
+        },
+        {
+          "cuts": [
+            0,
+            3
+          ],
+          "max_forced": 66,
+          "outcomes": 112,
+          "relations": 9,
+          "uniform": {
+            "extra": "149196444950448790609/36893488147419103232",
+            "forced_probability": "23132818837/9223372036854775808"
+          },
+          "votes": {
+            "extra": "193875251242164332795234402091479110096429/1016213745444114412339200000000000000000000",
+            "forced_probability": "457843683173440239757/218782238929732800000000000000000"
+          },
+          "witness": [
+            [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              2,
+              0,
+              0,
+              2,
+              3
+            ]
+          ]
+        },
+        {
+          "cuts": [
+            0,
+            4
+          ],
+          "max_forced": 66,
+          "outcomes": 187,
+          "relations": 10,
+          "uniform": {
+            "extra": "299912629820080201161/73786976294838206464",
+            "forced_probability": "23190074005/9223372036854775808"
+          },
+          "votes": {
+            "extra": "60607296658630734193700853620612436009421/304864123633234323701760000000000000000000",
+            "forced_probability": "80154272605100715978079/38286891812703240000000000000000000"
+          },
+          "witness": [
+            [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              2,
+              0,
+              0,
+              2,
+              4
+            ]
+          ]
+        },
+        {
+          "cuts": [
+            1,
+            0
+          ],
+          "max_forced": 0,
+          "outcomes": 3,
+          "relations": 4,
+          "uniform": {
+            "extra": "3673305/67108864",
+            "forced_probability": "0"
+          },
+          "votes": {
+            "extra": "18568578361401013/735138180000000000",
+            "forced_probability": "0"
+          },
+          "witness": null
+        },
+        {
+          "cuts": [
+            1,
+            1
+          ],
+          "max_forced": 0,
+          "outcomes": 21,
+          "relations": 8,
+          "uniform": {
+            "extra": "49247077723608559195/18446744073709551616",
+            "forced_probability": "0"
+          },
+          "votes": {
+            "extra": "193522899076228926769317399970230426983/1764259974729365299200000000000000000000",
+            "forced_probability": "0"
+          },
+          "witness": null
+        },
+        {
+          "cuts": [
+            1,
+            2
+          ],
+          "max_forced": 38,
+          "outcomes": 65,
+          "relations": 11,
+          "uniform": {
+            "extra": "25280440337856367141/9223372036854775808",
+            "forced_probability": "2799237/36028797018963968"
+          },
+          "votes": {
+            "extra": "592620811664646676176167937381628792297/5292779924188095897600000000000000000000",
+            "forced_probability": "11599932041307949/54032656230000000000000000000"
+          },
+          "witness": [
+            [
+              1,
+              1,
+              0,
+              1,
+              1
+            ],
+            [
+              1,
+              0,
+              1,
+              1,
+              2
+            ]
+          ]
+        },
+        {
+          "cuts": [
+            1,
+            3
+          ],
+          "max_forced": 66,
+          "outcomes": 174,
+          "relations": 13,
+          "uniform": {
+            "extra": "2388629197996807815477/590295810358705651712",
+            "forced_probability": "92531795827/36893488147419103232"
+          },
+          "votes": {
+            "extra": "1975393443659291857667518889120454551694667/9145923708997029711052800000000000000000000",
+            "forced_probability": "80122700925405103382227/38286891812703240000000000000000000"
+          },
+          "witness": [
+            [
+              1,
+              1,
+              0,
+              1,
+              1
+            ],
+            [
+              2,
+              0,
+              0,
+              2,
+              3
+            ]
+          ]
+        },
+        {
+          "cuts": [
+            1,
+            4
+          ],
+          "max_forced": 66,
+          "outcomes": 293,
+          "relations": 14,
+          "uniform": {
+            "extra": "1200557532860479980789/295147905179352825856",
+            "forced_probability": "115309376883/36893488147419103232"
+          },
+          "votes": {
+            "extra": "255853686402420707136989974276966852823941/1143240463624628713881600000000000000000000",
+            "forced_probability": "1201596989441776019571972887/19602888608104058880000000000000000000"
+          },
+          "witness": [
+            [
+              1,
+              1,
+              0,
+              1,
+              1
+            ],
+            [
+              2,
+              0,
+              0,
+              2,
+              4
+            ]
+          ]
+        },
+        {
+          "cuts": [
+            2,
+            0
+          ],
+          "max_forced": 0,
+          "outcomes": 3,
+          "relations": 7,
+          "uniform": {
+            "extra": "3673305/67108864",
+            "forced_probability": "0"
+          },
+          "votes": {
+            "extra": "18568578361401013/735138180000000000",
+            "forced_probability": "0"
+          },
+          "witness": null
+        },
+        {
+          "cuts": [
+            2,
+            1
+          ],
+          "max_forced": 0,
+          "outcomes": 21,
+          "relations": 11,
+          "uniform": {
+            "extra": "49247077723608559195/18446744073709551616",
+            "forced_probability": "0"
+          },
+          "votes": {
+            "extra": "193522899076228926769317399970230426983/1764259974729365299200000000000000000000",
+            "forced_probability": "0"
+          },
+          "witness": null
+        },
+        {
+          "cuts": [
+            2,
+            2
+          ],
+          "max_forced": 38,
+          "outcomes": 65,
+          "relations": 14,
+          "uniform": {
+            "extra": "25280440337856367141/9223372036854775808",
+            "forced_probability": "2799237/36028797018963968"
+          },
+          "votes": {
+            "extra": "592620811664646676176167937381628792297/5292779924188095897600000000000000000000",
+            "forced_probability": "11599932041307949/54032656230000000000000000000"
+          },
+          "witness": [
+            [
+              2,
+              2,
+              0,
+              2,
+              1
+            ],
+            [
+              1,
+              0,
+              1,
+              1,
+              2
+            ]
+          ]
+        },
+        {
+          "cuts": [
+            2,
+            3
+          ],
+          "max_forced": 66,
+          "outcomes": 174,
+          "relations": 16,
+          "uniform": {
+            "extra": "2388629197996807815477/590295810358705651712",
+            "forced_probability": "92531795827/36893488147419103232"
+          },
+          "votes": {
+            "extra": "1975393443659291857667518889120454551694667/9145923708997029711052800000000000000000000",
+            "forced_probability": "80122700925405103382227/38286891812703240000000000000000000"
+          },
+          "witness": [
+            [
+              2,
+              2,
+              0,
+              2,
+              1
+            ],
+            [
+              2,
+              0,
+              0,
+              2,
+              3
+            ]
+          ]
+        },
+        {
+          "cuts": [
+            2,
+            4
+          ],
+          "max_forced": 66,
+          "outcomes": 293,
+          "relations": 17,
+          "uniform": {
+            "extra": "1200557532860479980789/295147905179352825856",
+            "forced_probability": "115309376883/36893488147419103232"
+          },
+          "votes": {
+            "extra": "255853686402420707136989974276966852823941/1143240463624628713881600000000000000000000",
+            "forced_probability": "1201596989441776019571972887/19602888608104058880000000000000000000"
+          },
+          "witness": [
+            [
+              2,
+              2,
+              0,
+              2,
+              1
+            ],
+            [
+              2,
+              0,
+              0,
+              2,
+              4
+            ]
+          ]
+        },
+        {
+          "cuts": [
+            3,
+            0
+          ],
+          "max_forced": 0,
+          "outcomes": 3,
+          "relations": 9,
+          "uniform": {
+            "extra": "3673305/67108864",
+            "forced_probability": "0"
+          },
+          "votes": {
+            "extra": "18568578361401013/735138180000000000",
+            "forced_probability": "0"
+          },
+          "witness": null
+        },
+        {
+          "cuts": [
+            3,
+            1
+          ],
+          "max_forced": 0,
+          "outcomes": 21,
+          "relations": 13,
+          "uniform": {
+            "extra": "49247077723608559195/18446744073709551616",
+            "forced_probability": "0"
+          },
+          "votes": {
+            "extra": "193522899076228926769317399970230426983/1764259974729365299200000000000000000000",
+            "forced_probability": "0"
+          },
+          "witness": null
+        },
+        {
+          "cuts": [
+            3,
+            2
+          ],
+          "max_forced": 38,
+          "outcomes": 65,
+          "relations": 16,
+          "uniform": {
+            "extra": "25280440337856367141/9223372036854775808",
+            "forced_probability": "2799237/36028797018963968"
+          },
+          "votes": {
+            "extra": "592620811664646676176167937381628792297/5292779924188095897600000000000000000000",
+            "forced_probability": "11599932041307949/54032656230000000000000000000"
+          },
+          "witness": [
+            [
+              3,
+              3,
+              0,
+              2,
+              1
+            ],
+            [
+              1,
+              0,
+              1,
+              1,
+              2
+            ]
+          ]
+        },
+        {
+          "cuts": [
+            3,
+            3
+          ],
+          "max_forced": 66,
+          "outcomes": 174,
+          "relations": 18,
+          "uniform": {
+            "extra": "2388629197996807815477/590295810358705651712",
+            "forced_probability": "92531795827/36893488147419103232"
+          },
+          "votes": {
+            "extra": "1975393443659291857667518889120454551694667/9145923708997029711052800000000000000000000",
+            "forced_probability": "80122700925405103382227/38286891812703240000000000000000000"
+          },
+          "witness": [
+            [
+              3,
+              3,
+              0,
+              2,
+              1
+            ],
+            [
+              2,
+              0,
+              0,
+              2,
+              3
+            ]
+          ]
+        },
+        {
+          "cuts": [
+            3,
+            4
+          ],
+          "max_forced": 66,
+          "outcomes": 293,
+          "relations": 19,
+          "uniform": {
+            "extra": "1200557532860479980789/295147905179352825856",
+            "forced_probability": "115309376883/36893488147419103232"
+          },
+          "votes": {
+            "extra": "255853686402420707136989974276966852823941/1143240463624628713881600000000000000000000",
+            "forced_probability": "1201596989441776019571972887/19602888608104058880000000000000000000"
+          },
+          "witness": [
+            [
+              3,
+              3,
+              0,
+              2,
+              1
+            ],
+            [
+              2,
+              0,
+              0,
+              2,
+              4
+            ]
+          ]
+        },
+        {
+          "cuts": [
+            4,
+            0
+          ],
+          "max_forced": 0,
+          "outcomes": 9,
+          "relations": 10,
+          "uniform": {
+            "extra": "42348633736439/281474976710656",
+            "forced_probability": "0"
+          },
+          "votes": {
+            "extra": "115176997554931927816717577/1500221066946739200000000000",
+            "forced_probability": "0"
+          },
+          "witness": null
+        },
+        {
+          "cuts": [
+            4,
+            1
+          ],
+          "max_forced": 37,
+          "outcomes": 49,
+          "relations": 14,
+          "uniform": {
+            "extra": "12523747773653370501/4611686018427387904",
+            "forced_probability": "1971645/576460752303423488"
+          },
+          "votes": {
+            "extra": "769030496668146999446142705331714267301/5292779924188095897600000000000000000000",
+            "forced_probability": "1563784225073270377/13734934084595390625000000000000"
+          },
+          "witness": [
+            [
+              4,
+              3,
+              0,
+              2,
+              1
+            ],
+            [
+              1,
+              1,
+              1,
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "cuts": [
+            4,
+            2
+          ],
+          "max_forced": 38,
+          "outcomes": 122,
+          "relations": 17,
+          "uniform": {
+            "extra": "205052846094474294549/73786976294838206464",
+            "forced_probability": "2520884579/18446744073709551616"
+          },
+          "votes": {
+            "extra": "12653687008454364672549819278774691843797/85743034771847153541120000000000000000000",
+            "forced_probability": "1244266976197038743527/1063524772575090000000000000000000"
+          },
+          "witness": [
+            [
+              3,
+              4,
+              0,
+              2,
+              1
+            ],
+            [
+              1,
+              0,
+              1,
+              1,
+              2
+            ]
+          ]
+        },
+        {
+          "cuts": [
+            4,
+            3
+          ],
+          "max_forced": 66,
+          "outcomes": 300,
+          "relations": 19,
+          "uniform": {
+            "extra": "2408203761929221237253/590295810358705651712",
+            "forced_probability": "757709394249/295147905179352825856"
+          },
+          "votes": {
+            "extra": "7029078474139104293884017301509527429977357/27437771126991089133158400000000000000000000",
+            "forced_probability": "153670599236732703843187/38286891812703240000000000000000000"
+          },
+          "witness": [
+            [
+              3,
+              4,
+              0,
+              2,
+              1
+            ],
+            [
+              2,
+              0,
+              0,
+              2,
+              3
+            ]
+          ]
+        },
+        {
+          "cuts": [
+            4,
+            4
+          ],
+          "max_forced": 66,
+          "outcomes": 472,
+          "relations": 20,
+          "uniform": {
+            "extra": "2417087497497200798127/590295810358705651712",
+            "forced_probability": "1880138463161/590295810358705651712"
+          },
+          "votes": {
+            "extra": "7242590356541424906233886044933161372481407/27437771126991089133158400000000000000000000",
+            "forced_probability": "182719353973988483107033201/2800412658300579840000000000000000000"
+          },
+          "witness": [
+            [
+              3,
+              4,
+              0,
+              2,
+              1
+            ],
+            [
+              2,
+              0,
+              0,
+              2,
+              4
+            ]
+          ]
+        }
+      ],
+      "recommended": [
+        4,
+        0
+      ],
+      "scope": "Before seeing the two rankings. Exact expected additional correct guesses under two product priors. Worst forced counts cover all possible outputs. Zero depth withholds the table. Other information or further releases can change the risk.",
+      "states": 651614
+    }
+  }
+}
