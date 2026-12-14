@@ -1,0 +1,19 @@
+{
+  "version": "reprocheck.pinned-gap/1",
+  "base": "9ad6824d155f85884acb03e6601ba6b02acfa9a1",
+  "status": "Engineering replay on already-known public outcomes. No fresh holdout. No human subjects or independent timestamp.",
+  "inputs": "All 346 slots of conditional_gap/forecast.json. Rebuild from the 40 original OpenML runs and check row joins, fold metadata, and the prior observed gaps before enrollment.",
+  "rule": "Frozen 0.49 one-known-label optimum for every d in 0..32, minimum gap 2, odds factor 5/4. Both outputs require proof. Bind only disagreement labels in original row order.",
+  "roster": "Sorted ASCII slot + space + SHA256 of canonical public enrollment + LF, per slot. Publish and pin SHA256 of these bytes separately before issue. Check exact coverage and order. Local Git checkpoint for replay only.",
+  "checks": [
+    "Recompute each archived Boolean, compare Python v1 against proof verifier for every released result.",
+    "Flip the bit in each v1/v2 record. Check transplanted valid counterclaims under the original pin wherever both bits are feasible. Also try rewriting the counterclaim's pin.",
+    "Drop each individual slot, including each abstention. Check duplicate, reordered and substituted entries. Confirm that the root differs.",
+    "Check all 561 (d,t) combinations with mixed row orientations, both agreement types, correct lengths within each public outcome, and invalid scalar/point/field/transcript controls.",
+    "Measure serialized evidence and proof sizes. Compare no statistical accuracy endpoints or privacy rates using these tests."
+  ],
+  "limits": [
+    "No check of source truth, issuer identity or externally enforced time, coverage before roster pinning, availability, or outside repeated use.",
+    "The odds claim applies to one bit in the specified model. Further transcript hiding is conditional on cryptographic assumptions, independent honest entropy and implementation quality."
+  ]
+}
