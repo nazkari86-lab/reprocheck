@@ -1,0 +1,6 @@
+{
+  "timing": "Exploratory sensitivity analysis after knowing the registered primary union, greedy, minimum and extra disclosure results. Planned locally before evaluating alternative cheapest separate sets.",
+  "question": "For the primary 42-model top five, could an oracle tie-break among ALL minimum-price single-claim proofs and thereby erase the observed saving?",
+  "method": "For each initially positive deficit, enumerate each cheapest subset using exact residual DP to prune. Compute the least and greatest union across the Cartesian product of choices. Report counts, price distribution and one best witness. If enumeration is infeasible, report unresolved search and any verified bound.",
+  "limits": "Full information for both sides. Oracle tie breaks are a stress test for the separate-proof baseline. A greedy shared search was already known to match the optimum. No claims of prospective speed or general dominance over heuristic methods."
+}

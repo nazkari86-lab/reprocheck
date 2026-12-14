@@ -223,13 +223,78 @@ th:first-child,td:first-child{text-align:left;padding-left:0}
 #links label{font-size:16px}
 #links .result{font-weight:700;color:var(--green)}
 @media(max-width:720px){ #links .grid{grid-template-columns:minmax(0,1fr)}#links .row b{font-size:15px}}
+#order .grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px 5%}
+#order .panel .value{display:block;margin:6px 0 10px}
+#order .value span{color:var(--green)}
+#order .actions button{padding:8px 12px}
+#order [aria-pressed=false]{color:var(--green);background:transparent}
+#order [aria-pressed=false]:hover{background:#dde7d9}
+#order .byline{font-size:15px;font-weight:550}
+#order .output{margin-bottom:8px}
+#order .grid select{min-width:0;text-overflow:ellipsis}
+#orMap{display:grid;grid-template-columns:repeat(19,1fr);gap:5px 4px;margin:17px 0 12px}
+#orMap span{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;aspect-ratio:1}
+#orMap i{background:#d6d6c9;border-radius:1px}
+#orMap .pending{border:2px solid var(--rust);background:transparent}
+#orMap .sent{background:var(--green)}
+#orMap .added{background:var(--rust)}
+#orOrder{overflow-wrap:anywhere;font-family:ui-monospace,monospace;font-size:14px;padding-left:26px}
+#orCost{font-variant-numeric:tabular-nums}
+#orCosts{display:grid;grid-template-columns:1fr auto;margin:8px 0 0;gap:6px 10px}
+#orCosts dd{font-weight:bold;margin:0}
+@media(max-width:720px){ #order .grid{grid-template-columns:minmax(0,1fr)}}
 </style>
 <main>
-<header><div class="brand">Repro<span>Check</span></div><nav aria-label="Разделы"><a href="#codes">ImageNet</a><a href="#links">Связи</a><a href="#vision">CIFAR</a><a href="#public">Минимум</a><a href="#sampling">Выборка</a><a href="#external">MMLU</a><a href="#boolq">BoolQ</a><a href="#scoring">Оценки</a><a href="#review">Разбор</a></nav></header>
+<header><div class="brand">Repro<span>Check</span></div><nav aria-label="Разделы"><a href="#order">Рейтинг</a><a href="#codes">ImageNet</a><a href="#links">Связи</a><a href="#vision">CIFAR</a><a href="#public">Минимум</a><a href="#sampling">Выборка</a><a href="#external">MMLU</a><a href="#boolq">BoolQ</a><a href="#scoring">Оценки</a><a href="#review">Разбор</a></nav></header>
 <noscript>Для расчётов в этом файле нужен JavaScript. Отчёт без скриптов доступен в boolq/review.html.</noscript>
+<section id="order">
+<div class="over">Stanford HELM × MMLU-Redux &nbsp; · &nbsp; 42 модели &nbsp; / &nbsp; 5 653 вопроса</div>
+<h1>Как доказать, кто занял первые пять мест?</h1>
+<p>Из рейтинга убрали 106 вопросов с ошибочным ключом. Известно, сколько таких вопросов в каждой группе. Можно ли проверить всю пятёрку, если раскрыть только часть решений об исключении?</p>
+<div class="grid">
+<div class="panel">
+<small>Сколько строк нужно показать для проверки порядка</small>
+<div class="value"><s id="orUnion"></s> → <span id="orBest"></span></div>
+<p id="orSaving"></p>
+<div id="orMap" role="img"></div>
+<p class="byline" id="orLegend"></p>
+</div>
+<div class="panel">
+<small>Что читатель может доказать о минимуме</small>
+<div class="value" id="orRange"></div>
+<p>Откройте дополнительные группы и посмотрите, можно ли ещё обосновать тот же порядок меньшим числом строк.</p>
+<div class="actions" id="orButtons" role="group" aria-label="Какие группы раскрыть дополнительно"></div>
+<div aria-live="polite" aria-atomic="true">
+<div id="orCost" class="byline"></div>
+<p class="output" id="orVerdict"></p>
+</div>
+<small>Кнопки показывают восемь заранее рассчитанных вариантов. Программа проверки вынесена в отдельный файл.</small>
+</div>
+</div>
+<p>В каждой группе объединены вопросы одного предмета с одним исходным вариантом правильного ответа. Группа открывается целиком. Составитель доказательства заранее знает все исключения. Мы измеряем объём раскрытых данных. Время экспертов здесь не измерялось.</p>
+<details id="orDetail"><summary>Кто вошёл в пятёрку и как проверить каждое сравнение</summary>
+<div class="grid"><div><small>Порядок для этой версии данных</small><ol id="orOrder"></ol></div>
+<div><label for="orClaim">Сравнение из доказательства</label><select id="orClaim"></select>
+<p id="orGap" aria-live="polite"></p><p id="orWhy"></p></div></div>
+<p>Сравниваем соседей в пятёрке и пятую модель с каждой из оставшихся 37. У всех моделей исключаются одни и те же вопросы. Для каждого сравнения находим самый неблагоприятный допустимый вариант. Если даже при нём разница положительна, порядок в паре доказан.</p>
+</details>
+<details id="orTrials"><summary>Все 15 экспериментов, включая случаи без экономии</summary>
+<div class="grid">
+<div><label for="orPanel">Правило исключения и группировка</label><select id="orPanel"><option value="primary">Ошибочный ключ · предмет и ответ</option><option value="broad">Любая проблема · предмет и ответ</option><option value="subject">Ошибочный ключ · только предмет</option></select>
+<label for="orK">Сколько первых мест проверить</label><select id="orK"></select></div>
+<div aria-live="polite"><small>Число раскрытых строк</small><dl id="orCosts">
+<dt>Объединение отдельных доказательств</dt><dd id="orSeparate"></dd>
+<dt>Жадный алгоритм</dt><dd id="orGreedy"></dd>
+<dt>Минимум по полным данным</dt><dd id="orMinimum"></dd>
+<dt>Доказанная публичная нижняя граница</dt><dd id="orLow"></dd>
+</dl><p id="orResult"></p></div>
+</div>
+<p>Нижнюю границу здесь даёт взвешенная сумма сравнений без дополнения. Для главного опыта выше мы проверили точность этой границы отдельным перебором возможных исключений с помощью динамического программирования.</p>
+</details>
+</section>
 <section id="codes">
 <div class="over">ImageNet &nbsp; · &nbsp; 50 000 изображений &nbsp; / &nbsp; 102 модели</div>
-<h1>Почему ResNet 50 оказался последним?</h1>
+<h2>Почему ResNet 50 оказался последним?</h2>
 <p>В таблице DS3Lab у ResNet 50 точность всего 1,112%. Коды классов этой модели идут от 0 до 999. У остальных моделей и у эталона — от 1 до 1 000. Посмотрите, что меняется, если прибавить единицу к каждому ответу одного столбца.</p>
 <div class="grid">
 <div class="panel">
@@ -808,4 +873,5 @@ th:first-child,td:first-child{text-align:left;padding-left:0}
 <script>{{ public | safe }}</script>
 <script>{{ classes | safe }}</script>
 <script>{{ linkage | safe }}</script>
+<script>{{ ranking | safe }}</script>
 </html>

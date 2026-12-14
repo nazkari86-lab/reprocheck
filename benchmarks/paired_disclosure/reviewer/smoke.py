@@ -27,6 +27,54 @@ def inspect(browser, directory, width, snapshots, issued):
     expect(page.locator("#status")).to_contain_text("Проверка пройдена")
     expect(page.locator("#upper")).to_have_text("0,0501179")
     fits()
+    order = page.locator("#order")
+    expect(order.locator("#orUnion")).to_have_text("971")
+    expect(order.locator("#orBest")).to_have_text("836")
+    expect(order.locator("#orMap .sent")).to_have_count(34)
+    expect(order.locator("#orMap .pending")).to_have_count(13)
+    expect(order.locator("#orMap i")).to_have_count(228)
+    toggles = [order.get_by_role("button", name=f"+ {size} ·") for size in [29, 27, 51]]
+    mask = 0
+    for bit in [0, 1, 0, 2, 0, 1, 0, 2]:
+        toggles[bit].press("Space" if bit else "Enter")
+        mask ^= 1 << bit
+        floor = [816, 821, 825, 830, 818, 823, 831, 836][mask]
+        extra = [0, 29, 27, 56, 51, 80, 78, 107][mask]
+        expect(toggles[bit]).to_have_attribute("aria-pressed", str(bool(mask & (1 << bit))).lower())
+        expect(order.locator("#orRange")).to_have_text(
+            "836 строк" if mask == 7 else f"{floor}–836 строк"
+        )
+        expect(order.locator("#orCost")).to_contain_text(f"836 + {extra} = {836 + extra}")
+        expect(order.locator("#orMap .added")).to_have_count(mask.bit_count())
+        fits()
+        if snapshots and mask in (0, 7):
+            label = "order" if not mask else "augmented"
+            order.screenshot(path=snapshots / f"{label}-{width}.png")
+    order.locator("#orDetail summary").press("Enter")
+    claim = order.get_by_role("combobox", name="Сравнение из доказательства")
+    expect(claim.locator("option")).to_have_count(41)
+    expect(order.locator("#orWhy")).to_contain_text("-38 → 1")
+    for i in range(41):
+        claim.select_option(str(i))
+        expect(order.locator("#orGap")).to_contain_text("против")
+    fits()
+    order.locator("#orDetail summary").press("Space")
+    order.locator("#orTrials summary").press("Enter")
+    rule = order.get_by_role("combobox", name="Правило исключения и группировка")
+    places = order.get_by_role("combobox", name="Сколько первых мест проверить")
+    for variant, values in {
+        "primary": [687, 836, 836, 999, 1155],
+        "broad": [2081, 2637, 2699, 2877, 3016],
+        "subject": [2285, 2386, 2386, 2585, 2685],
+    }.items():
+        rule.select_option(variant)
+        for k, minimum in zip([1, 5, 10, 20, 42], values):
+            places.select_option(str(k))
+            expect(order.locator("#orMinimum")).to_have_text(str(minimum))
+            fits()
+    expect(order.locator("#orResult")).to_contain_text("не дал экономии")
+    order.locator("#orTrials summary").press("Space")
+    print(width, "PASS 8 disclosure states, 41 claims and 15 ordered shortlists")
     code = page.locator("#codes")
     expect(code.locator("#codeAcc")).to_have_text("1,112%")
     expect(code.locator("#codeRank")).to_have_text("102")

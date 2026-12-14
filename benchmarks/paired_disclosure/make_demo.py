@@ -197,6 +197,10 @@ def write(output: Path):
             "vision": vision_evidence(),
             "lineage": lineage_evidence(),
             "linkage": linkage_evidence(),
+            "ordered": {
+                name: json.loads((ROOT.parent / "shared_order" / f"{name}.json").read_bytes())
+                for name in ("summary", "stages")
+            },
             "reassessment": {
                 key: json.loads(
                     (ROOT.parent / "reassessment/results" / (key + ".json")).read_bytes()
@@ -235,6 +239,7 @@ def write(output: Path):
         public=(reader / "public.js").read_text(),
         classes=(reader / "classes.js").read_text(),
         linkage=(reader / "linkage.js").read_text(),
+        ranking=(reader / "ranking.js").read_text(),
         digest=anchor["certificate_sha256"],
     )
     (output / "OPEN.html").write_text(html, encoding="utf-8")
