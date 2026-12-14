@@ -70,6 +70,52 @@ for (const [idx,entry] of demo.scoring.entries()) {
 }
 byId("case").onchange=compareScoring;
 compareScoring();
+const policies=demo.joint;
+const switches=policies.groups.map(group=>{
+  const label=document.createElement("label");
+  const box=document.createElement("input");
+  box.type="checkbox";
+  box.checked=true;
+  box.setAttribute("aria-label","Засчитать "+group.answer+" в "+group.item);
+  box.addEventListener("change",renderPolicy);
+  label.append(box,document.createTextNode(group.answer));
+  label.title=group.item;
+  byId("options").append(label);
+  return box;
+});
+function policyTable() {
+  return policies[document.querySelector('input[name="method"]:checked').value];
+}
+function renderPolicy() {
+  const table=policyTable();
+  const policy=switches.reduce((mask,el,i)=>mask+(Number(el.checked)<<i),0);
+  const edits=policies.groups.reduce((sum,group,i)=>sum+group.votes[switches[i].checked?0:1],0);
+  const changed=table.changes[policy];
+  const queries=policies.groups.filter((group,i)=>table.clarify[policy]&(1<<i));
+  const list=byId("changedList");
+  list.replaceChildren();
+  let extra=0;
+  table.pairs.forEach(([models,prior],i)=>{
+    if (!(changed&(1<<i))) return;
+    const row=document.createElement("li");
+    row.textContent=models.join(" / ")+(prior?" · значимость исчезла":" · разница стала значимой");
+    if(!prior) extra++;
+    list.append(row);
+  });
+  write("tally",list.children.length+" из 1 326");
+  write("policyDesc","Разница стала значимой в "+extra+" парах. Потеряли значимость — "+(list.children.length-extra)+".");
+  write("scenario","Изменено оценок — "+edits+". Минимум групп для подтверждения всех решений — "+queries.length+" из 10.");
+  write("witnessGroups",queries.map(q=>q.item+" ("+q.answer+")").join(", ")+".");
+}
+function setPolicy(mask) {
+  switches.forEach((el,i)=>{el.checked=Boolean(mask&(1<<i));});
+  renderPolicy();
+}
+byId("cheapest").onclick=()=>setPolicy(0);
+byId("numeric").onclick=()=>setPolicy(1023);
+byId("most").onclick=()=>setPolicy(policyTable().example);
+document.querySelectorAll('input[name="method"]').forEach(el=>el.onchange=renderPolicy);
+renderPolicy();
 function gap() {
   const n = Number(byId("fill").value);
   const {a,b} = demo.missing;

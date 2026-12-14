@@ -1,0 +1,2106 @@
+{
+  "equivalent_zeros": 240,
+  "extraction_difference_examples": [
+    [
+      "id7481",
+      "dbrx"
+    ],
+    [
+      "id7487",
+      "Mixtral-8x7B-Instruct-v0.1"
+    ],
+    [
+      "id7493",
+      "gpt-35-turbo-instruct_0914"
+    ],
+    [
+      "id7510",
+      "mistralai_Mistral-7B-Instruct-v0.2"
+    ],
+    [
+      "id7512",
+      "Mixtral-8x7B-Instruct-v0.1"
+    ],
+    [
+      "id7536",
+      "gpt-4o-mini_2024-07-18"
+    ],
+    [
+      "id7561",
+      "tiiuae_Falcon3-10B-Instruct"
+    ],
+    [
+      "id7592",
+      "gpt-4o-mini_2024-07-18"
+    ],
+    [
+      "id7598",
+      "tiiuae_Falcon3-3B-Instruct"
+    ],
+    [
+      "id7626",
+      "gpt-4_turbo-2024-04-09"
+    ]
+  ],
+  "negative_targets": {
+    "accepted": 84,
+    "accepted_with_explicit_minus": 84,
+    "records": 106
+  },
+  "numeric_alternative": {
+    "changed": [
+      [
+        "01-ai_Yi-1.5-6B-Chat",
+        "dbrx",
+        [
+          134,
+          136,
+          0.9514872319029751,
+          false
+        ],
+        [
+          134,
+          134,
+          1.0,
+          false
+        ]
+      ],
+      [
+        "01-ai_Yi-1.5-6B-Chat",
+        "moonshotai_Moonlight-16B-A3B-Instruct",
+        [
+          142,
+          140,
+          0.9525287688334266,
+          false
+        ],
+        [
+          142,
+          143,
+          1.0,
+          false
+        ]
+      ],
+      [
+        "Llama-3.3-70B-Instruct",
+        "claude-sonnet-4-5-20250929",
+        [
+          23,
+          35,
+          0.14800580076020597,
+          false
+        ],
+        [
+          16,
+          37,
+          0.005486344876760141,
+          true
+        ]
+      ],
+      [
+        "Llama-3.3-70B-Instruct",
+        "google_gemma-3-27b-it",
+        [
+          44,
+          20,
+          0.0036899642765400487,
+          true
+        ],
+        [
+          37,
+          22,
+          0.06744461190078899,
+          false
+        ]
+      ],
+      [
+        "Llama-3.3-70B-Instruct",
+        "o1_2024-12-17",
+        [
+          24,
+          37,
+          0.12373144253809217,
+          false
+        ],
+        [
+          17,
+          39,
+          0.00456153274640822,
+          true
+        ]
+      ],
+      [
+        "Llama-3.3-70B-Instruct",
+        "o3-mini_2025-01-31",
+        [
+          23,
+          34,
+          0.18485048241641847,
+          false
+        ],
+        [
+          15,
+          36,
+          0.0046013097117665325,
+          true
+        ]
+      ],
+      [
+        "Qwen_Qwen1.5-110B-Chat",
+        "tiiuae_Falcon3-10B-Instruct",
+        [
+          64,
+          89,
+          0.05198885282686191,
+          false
+        ],
+        [
+          65,
+          91,
+          0.04498016418904383,
+          true
+        ]
+      ],
+      [
+        "Qwen_Qwen2.5-14B-Instruct",
+        "gpt-5-nano-2025-08-07",
+        [
+          24,
+          41,
+          0.04635347433291122,
+          true
+        ],
+        [
+          25,
+          41,
+          0.06401750413722564,
+          false
+        ]
+      ],
+      [
+        "Qwen_Qwen2.5-14B-Instruct",
+        "mistralai_Mistral-Large-Instruct-2411",
+        [
+          43,
+          28,
+          0.09592363141082376,
+          false
+        ],
+        [
+          46,
+          28,
+          0.04739297550405179,
+          true
+        ]
+      ],
+      [
+        "Qwen_Qwen2.5-14B-Instruct",
+        "o1-mini_2024-09-12",
+        [
+          19,
+          37,
+          0.022241389472860112,
+          true
+        ],
+        [
+          22,
+          37,
+          0.06744461190078899,
+          false
+        ]
+      ],
+      [
+        "Qwen_Qwen3-30B-A3B-Instruct-2507-FP8",
+        "mistralai_Mistral-Large-Instruct-2411",
+        [
+          47,
+          47,
+          1.0,
+          false
+        ],
+        [
+          50,
+          49,
+          1.0,
+          false
+        ]
+      ],
+      [
+        "Qwen_Qwen3-4B-Instruct-2507",
+        "google_gemma-2-9b-it",
+        [
+          97,
+          74,
+          0.09220360536584905,
+          false
+        ],
+        [
+          101,
+          74,
+          0.04905527867125778,
+          true
+        ]
+      ],
+      [
+        "Qwen_Qwen3-4B-Instruct-2507",
+        "microsoft_Phi-4-mini-instruct",
+        [
+          90,
+          65,
+          0.05353757584043604,
+          false
+        ],
+        [
+          97,
+          65,
+          0.014612363079529685,
+          true
+        ]
+      ],
+      [
+        "Qwen_Qwen3-4B-Instruct-2507",
+        "tiiuae_Falcon3-7B-Instruct",
+        [
+          82,
+          84,
+          0.938165341948014,
+          false
+        ],
+        [
+          89,
+          84,
+          0.7611429709016675,
+          false
+        ]
+      ],
+      [
+        "allenai_OLMo-2-1124-13B-Instruct",
+        "google_gemma-2-27b-it",
+        [
+          80,
+          80,
+          1.0,
+          false
+        ],
+        [
+          82,
+          75,
+          0.6321848782933385,
+          false
+        ]
+      ],
+      [
+        "claude-sonnet-4-5-20250929",
+        "o3-mini_2025-01-31",
+        [
+          15,
+          14,
+          1.0,
+          false
+        ],
+        [
+          15,
+          15,
+          1.0,
+          false
+        ]
+      ],
+      [
+        "dbrx",
+        "moonshotai_Moonlight-16B-A3B-Instruct",
+        [
+          157,
+          153,
+          0.8647397156679183,
+          false
+        ],
+        [
+          155,
+          156,
+          1.0,
+          false
+        ]
+      ],
+      [
+        "gpt-5-nano-2025-08-07",
+        "o1-mini_2024-09-12",
+        [
+          21,
+          22,
+          1.0,
+          false
+        ],
+        [
+          24,
+          23,
+          1.0,
+          false
+        ]
+      ],
+      [
+        "o1-mini_2024-09-12",
+        "o1_2024-12-17",
+        [
+          10,
+          21,
+          0.07075554598122835,
+          false
+        ],
+        [
+          10,
+          23,
+          0.03508203336969018,
+          true
+        ]
+      ]
+    ],
+    "complete_systems": 52,
+    "counts": {
+      "changed_decision": 11,
+      "lost_reject": 3,
+      "new_reject": 8,
+      "pairs": 1326,
+      "reversal": 4,
+      "tie_change": 4
+    },
+    "edited_cells": 240
+  },
+  "replay_mismatches": {
+    "extraction": 108,
+    "replayed_grade": 1,
+    "stored_grade": 0,
+    "stored_label_vs_public_transform": 49
+  },
+  "single_strict_reference": {
+    "changed": [
+      [
+        "01-ai_Yi-1.5-34B-Chat",
+        "google_gemma-2-27b-it",
+        [
+          72,
+          79,
+          0.6255036238897121,
+          false
+        ],
+        [
+          72,
+          72,
+          1.0,
+          false
+        ]
+      ],
+      [
+        "01-ai_Yi-1.5-6B-Chat",
+        "dbrx",
+        [
+          134,
+          136,
+          0.9514872319029751,
+          false
+        ],
+        [
+          134,
+          133,
+          1.0,
+          false
+        ]
+      ],
+      [
+        "Llama-3.3-70B-Instruct",
+        "claude-sonnet-4-5-20250929",
+        [
+          23,
+          35,
+          0.14800580076020597,
+          false
+        ],
+        [
+          15,
+          35,
+          0.006600447966810918,
+          true
+        ]
+      ],
+      [
+        "Llama-3.3-70B-Instruct",
+        "o1_2024-12-17",
+        [
+          24,
+          37,
+          0.12373144253809217,
+          false
+        ],
+        [
+          16,
+          37,
+          0.005486344876760141,
+          true
+        ]
+      ],
+      [
+        "Llama-3.3-70B-Instruct",
+        "o3-mini_2025-01-31",
+        [
+          23,
+          34,
+          0.18485048241641847,
+          false
+        ],
+        [
+          15,
+          34,
+          0.009399241523873059,
+          true
+        ]
+      ],
+      [
+        "Qwen_Qwen2.5-32B-Instruct",
+        "google_gemma-2-27b-it",
+        [
+          92,
+          73,
+          0.16092184628215234,
+          false
+        ],
+        [
+          92,
+          66,
+          0.04636935439219191,
+          true
+        ]
+      ],
+      [
+        "allenai_OLMo-2-1124-13B-Instruct",
+        "google_gemma-2-27b-it",
+        [
+          80,
+          80,
+          1.0,
+          false
+        ],
+        [
+          80,
+          73,
+          0.627770907200369,
+          false
+        ]
+      ],
+      [
+        "google_gemma-2-27b-it",
+        "mistralai_Mistral-Small-3.1-24B-Instruct-2503",
+        [
+          57,
+          76,
+          0.1182401104697609,
+          false
+        ],
+        [
+          50,
+          76,
+          0.02554336402978297,
+          true
+        ]
+      ]
+    ],
+    "complete_systems": 52,
+    "counts": {
+      "changed_decision": 5,
+      "lost_reject": 0,
+      "new_reject": 5,
+      "pairs": 1326,
+      "reversal": 1,
+      "tie_change": 2
+    },
+    "edited_cells": 24
+  },
+  "summary": {
+    "absent_records": 88,
+    "answer_groups": 6989,
+    "conflicting_groups": 10,
+    "conflicts": [
+      {
+        "answer": "276000",
+        "item": "id7703",
+        "minimum_edits": 1,
+        "one": 1,
+        "one_example": "Llama-3.3-70B-Instruct",
+        "zero": 22,
+        "zero_example": "DeepSeek-V3-0324"
+      },
+      {
+        "answer": "5600",
+        "item": "id7722",
+        "minimum_edits": 3,
+        "one": 3,
+        "one_example": "Llama-3.3-70B-Instruct",
+        "zero": 38,
+        "zero_example": "01-ai_Yi-1.5-34B-Chat"
+      },
+      {
+        "answer": "1600",
+        "item": "id7978",
+        "minimum_edits": 3,
+        "one": 3,
+        "one_example": "Mixtral-8x7B-Instruct-v0.1",
+        "zero": 23,
+        "zero_example": "01-ai_Yi-1.5-34B-Chat"
+      },
+      {
+        "answer": "65960",
+        "item": "id8083",
+        "minimum_edits": 3,
+        "one": 3,
+        "one_example": "Llama-3.3-70B-Instruct",
+        "zero": 20,
+        "zero_example": "DeepSeek-V3-0324"
+      },
+      {
+        "answer": "43500",
+        "item": "id8113",
+        "minimum_edits": 3,
+        "one": 3,
+        "one_example": "Llama-3.3-70B-Instruct",
+        "zero": 21,
+        "zero_example": "DeepSeek-V3-0324"
+      },
+      {
+        "answer": "10800",
+        "item": "id8115",
+        "minimum_edits": 2,
+        "one": 2,
+        "one_example": "Llama-3.3-70B-Instruct",
+        "zero": 31,
+        "zero_example": "01-ai_Yi-1.5-34B-Chat"
+      },
+      {
+        "answer": "14000",
+        "item": "id8302",
+        "minimum_edits": 1,
+        "one": 1,
+        "one_example": "Llama-3.3-70B-Instruct",
+        "zero": 12,
+        "zero_example": "DeepSeek-V3-0324"
+      },
+      {
+        "answer": "6600",
+        "item": "id8470",
+        "minimum_edits": 3,
+        "one": 3,
+        "one_example": "Llama-3.3-70B-Instruct",
+        "zero": 22,
+        "zero_example": "01-ai_Yi-1.5-34B-Chat"
+      },
+      {
+        "answer": "1875",
+        "item": "id8482",
+        "minimum_edits": 4,
+        "one": 4,
+        "one_example": "Llama-3.3-70B-Instruct",
+        "zero": 34,
+        "zero_example": "01-ai_Yi-1.5-34B-Chat"
+      },
+      {
+        "answer": "40000",
+        "item": "id8679",
+        "minimum_edits": 1,
+        "one": 1,
+        "one_example": "Mixtral-8x7B-Instruct-v0.1",
+        "zero": 17,
+        "zero_example": "DeepSeek-V3-0324"
+      }
+    ],
+    "equivalent_integer_zeros": 240,
+    "integer_candidates": [
+      {
+        "answer": "276000",
+        "item": "id7703",
+        "reference": "276,000",
+        "system": "DeepSeek-V3-0324"
+      },
+      {
+        "answer": "276000",
+        "item": "id7703",
+        "reference": "276,000",
+        "system": "Qwen_Qwen1.5-110B-Chat"
+      },
+      {
+        "answer": "276000",
+        "item": "id7703",
+        "reference": "276,000",
+        "system": "Qwen_Qwen2-72B-Instruct"
+      },
+      {
+        "answer": "276000",
+        "item": "id7703",
+        "reference": "276,000",
+        "system": "Qwen_Qwen2.5-14B-Instruct"
+      },
+      {
+        "answer": "276000",
+        "item": "id7703",
+        "reference": "276,000",
+        "system": "Qwen_Qwen3-30B-A3B-Instruct-2507-FP8"
+      },
+      {
+        "answer": "276000",
+        "item": "id7703",
+        "reference": "276,000",
+        "system": "Qwen_Qwen3-4B-Instruct-2507"
+      },
+      {
+        "answer": "276000",
+        "item": "id7703",
+        "reference": "276,000",
+        "system": "allenai_OLMo-2-0325-32B-Instruct"
+      },
+      {
+        "answer": "276000",
+        "item": "id7703",
+        "reference": "276,000",
+        "system": "allenai_OLMo-2-1124-13B-Instruct"
+      },
+      {
+        "answer": "276000",
+        "item": "id7703",
+        "reference": "276,000",
+        "system": "claude-3-5-haiku-20241022"
+      },
+      {
+        "answer": "276000",
+        "item": "id7703",
+        "reference": "276,000",
+        "system": "claude-sonnet-4-5-20250929"
+      },
+      {
+        "answer": "276000",
+        "item": "id7703",
+        "reference": "276,000",
+        "system": "deepseek-v4-flash"
+      },
+      {
+        "answer": "276000",
+        "item": "id7703",
+        "reference": "276,000",
+        "system": "google_gemma-2-9b-it"
+      },
+      {
+        "answer": "276000",
+        "item": "id7703",
+        "reference": "276,000",
+        "system": "google_gemma-3-27b-it"
+      },
+      {
+        "answer": "276000",
+        "item": "id7703",
+        "reference": "276,000",
+        "system": "gpt-4_turbo-2024-04-09"
+      },
+      {
+        "answer": "276000",
+        "item": "id7703",
+        "reference": "276,000",
+        "system": "gpt-4o-mini_2024-07-18"
+      },
+      {
+        "answer": "276000",
+        "item": "id7703",
+        "reference": "276,000",
+        "system": "gpt-5-nano-2025-08-07"
+      },
+      {
+        "answer": "276000",
+        "item": "id7703",
+        "reference": "276,000",
+        "system": "grok-4-1-fast-reasoning"
+      },
+      {
+        "answer": "276000",
+        "item": "id7703",
+        "reference": "276,000",
+        "system": "moonshotai_Moonlight-16B-A3B-Instruct"
+      },
+      {
+        "answer": "276000",
+        "item": "id7703",
+        "reference": "276,000",
+        "system": "o1-mini_2024-09-12"
+      },
+      {
+        "answer": "276000",
+        "item": "id7703",
+        "reference": "276,000",
+        "system": "o1_2024-12-17"
+      },
+      {
+        "answer": "276000",
+        "item": "id7703",
+        "reference": "276,000",
+        "system": "o3-mini_2025-01-31"
+      },
+      {
+        "answer": "276000",
+        "item": "id7703",
+        "reference": "276,000",
+        "system": "tiiuae_Falcon3-10B-Instruct"
+      },
+      {
+        "answer": "5600",
+        "item": "id7722",
+        "reference": "5,600",
+        "system": "01-ai_Yi-1.5-34B-Chat"
+      },
+      {
+        "answer": "5600",
+        "item": "id7722",
+        "reference": "5,600",
+        "system": "01-ai_Yi-1.5-6B-Chat"
+      },
+      {
+        "answer": "5600",
+        "item": "id7722",
+        "reference": "5,600",
+        "system": "01-ai_Yi-1.5-9B-Chat"
+      },
+      {
+        "answer": "5600",
+        "item": "id7722",
+        "reference": "5,600",
+        "system": "DeepSeek-V3-0324"
+      },
+      {
+        "answer": "5600",
+        "item": "id7722",
+        "reference": "5,600",
+        "system": "Qwen_Qwen1.5-110B-Chat"
+      },
+      {
+        "answer": "5600",
+        "item": "id7722",
+        "reference": "5,600",
+        "system": "Qwen_Qwen2-72B-Instruct"
+      },
+      {
+        "answer": "5600",
+        "item": "id7722",
+        "reference": "5,600",
+        "system": "Qwen_Qwen2-7B-Instruct"
+      },
+      {
+        "answer": "5600",
+        "item": "id7722",
+        "reference": "5,600",
+        "system": "Qwen_Qwen2.5-14B-Instruct"
+      },
+      {
+        "answer": "5600",
+        "item": "id7722",
+        "reference": "5,600",
+        "system": "Qwen_Qwen2.5-32B-Instruct"
+      },
+      {
+        "answer": "5600",
+        "item": "id7722",
+        "reference": "5,600",
+        "system": "Qwen_Qwen3-30B-A3B-Instruct-2507-FP8"
+      },
+      {
+        "answer": "5600",
+        "item": "id7722",
+        "reference": "5,600",
+        "system": "Qwen_Qwen3-4B-Instruct-2507"
+      },
+      {
+        "answer": "5600",
+        "item": "id7722",
+        "reference": "5,600",
+        "system": "allenai_OLMo-2-0325-32B-Instruct"
+      },
+      {
+        "answer": "5600",
+        "item": "id7722",
+        "reference": "5,600",
+        "system": "allenai_OLMo-2-1124-13B-Instruct"
+      },
+      {
+        "answer": "5600",
+        "item": "id7722",
+        "reference": "5,600",
+        "system": "allenai_OLMo-2-1124-7B-Instruct"
+      },
+      {
+        "answer": "5600",
+        "item": "id7722",
+        "reference": "5,600",
+        "system": "allenai_OLMoE-1B-7B-0125-Instruct"
+      },
+      {
+        "answer": "5600",
+        "item": "id7722",
+        "reference": "5,600",
+        "system": "claude-3-5-haiku-20241022"
+      },
+      {
+        "answer": "5600",
+        "item": "id7722",
+        "reference": "5,600",
+        "system": "claude-sonnet-4-5-20250929"
+      },
+      {
+        "answer": "5600",
+        "item": "id7722",
+        "reference": "5,600",
+        "system": "deepseek-v4-flash"
+      },
+      {
+        "answer": "5600",
+        "item": "id7722",
+        "reference": "5,600",
+        "system": "google_gemma-2-9b-it"
+      },
+      {
+        "answer": "5600",
+        "item": "id7722",
+        "reference": "5,600",
+        "system": "google_gemma-3-12b-it"
+      },
+      {
+        "answer": "5600",
+        "item": "id7722",
+        "reference": "5,600",
+        "system": "google_gemma-3-27b-it"
+      },
+      {
+        "answer": "5600",
+        "item": "id7722",
+        "reference": "5,600",
+        "system": "google_gemma-3-4b-it"
+      },
+      {
+        "answer": "5600",
+        "item": "id7722",
+        "reference": "5,600",
+        "system": "gpt-4_turbo-2024-04-09"
+      },
+      {
+        "answer": "5600",
+        "item": "id7722",
+        "reference": "5,600",
+        "system": "gpt-4o-mini_2024-07-18"
+      },
+      {
+        "answer": "5600",
+        "item": "id7722",
+        "reference": "5,600",
+        "system": "gpt-5-nano-2025-08-07"
+      },
+      {
+        "answer": "5600",
+        "item": "id7722",
+        "reference": "5,600",
+        "system": "grok-4-1-fast-reasoning"
+      },
+      {
+        "answer": "5600",
+        "item": "id7722",
+        "reference": "5,600",
+        "system": "meta-llama_Llama-3.2-1B-Instruct"
+      },
+      {
+        "answer": "5600",
+        "item": "id7722",
+        "reference": "5,600",
+        "system": "microsoft_Phi-3.5-MoE-instruct"
+      },
+      {
+        "answer": "5600",
+        "item": "id7722",
+        "reference": "5,600",
+        "system": "microsoft_Phi-3.5-mini-instruct"
+      },
+      {
+        "answer": "5600",
+        "item": "id7722",
+        "reference": "5,600",
+        "system": "microsoft_Phi-4-mini-instruct"
+      },
+      {
+        "answer": "5600",
+        "item": "id7722",
+        "reference": "5,600",
+        "system": "mistralai_Mistral-Large-Instruct-2411"
+      },
+      {
+        "answer": "5600",
+        "item": "id7722",
+        "reference": "5,600",
+        "system": "mistralai_Mistral-Nemo-Instruct-2407"
+      },
+      {
+        "answer": "5600",
+        "item": "id7722",
+        "reference": "5,600",
+        "system": "mistralai_Mistral-Small-3.1-24B-Instruct-2503"
+      },
+      {
+        "answer": "5600",
+        "item": "id7722",
+        "reference": "5,600",
+        "system": "moonshotai_Moonlight-16B-A3B-Instruct"
+      },
+      {
+        "answer": "5600",
+        "item": "id7722",
+        "reference": "5,600",
+        "system": "o1_2024-12-17"
+      },
+      {
+        "answer": "5600",
+        "item": "id7722",
+        "reference": "5,600",
+        "system": "o3-mini_2025-01-31"
+      },
+      {
+        "answer": "5600",
+        "item": "id7722",
+        "reference": "5,600",
+        "system": "tiiuae_Falcon3-10B-Instruct"
+      },
+      {
+        "answer": "5600",
+        "item": "id7722",
+        "reference": "5,600",
+        "system": "tiiuae_Falcon3-7B-Instruct"
+      },
+      {
+        "answer": "1600",
+        "item": "id7978",
+        "reference": "1,600",
+        "system": "01-ai_Yi-1.5-34B-Chat"
+      },
+      {
+        "answer": "1600",
+        "item": "id7978",
+        "reference": "1,600",
+        "system": "01-ai_Yi-1.5-9B-Chat"
+      },
+      {
+        "answer": "1600",
+        "item": "id7978",
+        "reference": "1,600",
+        "system": "Qwen_Qwen1.5-110B-Chat"
+      },
+      {
+        "answer": "1600",
+        "item": "id7978",
+        "reference": "1,600",
+        "system": "Qwen_Qwen2-72B-Instruct"
+      },
+      {
+        "answer": "1600",
+        "item": "id7978",
+        "reference": "1,600",
+        "system": "Qwen_Qwen2.5-14B-Instruct"
+      },
+      {
+        "answer": "1600",
+        "item": "id7978",
+        "reference": "1,600",
+        "system": "Qwen_Qwen3-4B-Instruct-2507"
+      },
+      {
+        "answer": "1600",
+        "item": "id7978",
+        "reference": "1,600",
+        "system": "allenai_OLMo-2-0325-32B-Instruct"
+      },
+      {
+        "answer": "1600",
+        "item": "id7978",
+        "reference": "1,600",
+        "system": "allenai_OLMo-2-1124-13B-Instruct"
+      },
+      {
+        "answer": "1600",
+        "item": "id7978",
+        "reference": "1,600",
+        "system": "claude-sonnet-4-5-20250929"
+      },
+      {
+        "answer": "1600",
+        "item": "id7978",
+        "reference": "1,600",
+        "system": "deepseek-v4-flash"
+      },
+      {
+        "answer": "1600",
+        "item": "id7978",
+        "reference": "1,600",
+        "system": "google_gemma-3-12b-it"
+      },
+      {
+        "answer": "1600",
+        "item": "id7978",
+        "reference": "1,600",
+        "system": "google_gemma-3-27b-it"
+      },
+      {
+        "answer": "1600",
+        "item": "id7978",
+        "reference": "1,600",
+        "system": "microsoft_Phi-3.5-MoE-instruct"
+      },
+      {
+        "answer": "1600",
+        "item": "id7978",
+        "reference": "1,600",
+        "system": "microsoft_Phi-3.5-mini-instruct"
+      },
+      {
+        "answer": "1600",
+        "item": "id7978",
+        "reference": "1,600",
+        "system": "microsoft_Phi-4-mini-instruct"
+      },
+      {
+        "answer": "1600",
+        "item": "id7978",
+        "reference": "1,600",
+        "system": "mistralai_Mistral-Large-Instruct-2411"
+      },
+      {
+        "answer": "1600",
+        "item": "id7978",
+        "reference": "1,600",
+        "system": "mistralai_Mistral-Nemo-Instruct-2407"
+      },
+      {
+        "answer": "1600",
+        "item": "id7978",
+        "reference": "1,600",
+        "system": "mistralai_Mistral-Small-3.1-24B-Instruct-2503"
+      },
+      {
+        "answer": "1600",
+        "item": "id7978",
+        "reference": "1,600",
+        "system": "moonshotai_Moonlight-16B-A3B-Instruct"
+      },
+      {
+        "answer": "1600",
+        "item": "id7978",
+        "reference": "1,600",
+        "system": "o1-mini_2024-09-12"
+      },
+      {
+        "answer": "1600",
+        "item": "id7978",
+        "reference": "1,600",
+        "system": "o1_2024-12-17"
+      },
+      {
+        "answer": "1600",
+        "item": "id7978",
+        "reference": "1,600",
+        "system": "o3-mini_2025-01-31"
+      },
+      {
+        "answer": "1600",
+        "item": "id7978",
+        "reference": "1,600",
+        "system": "tiiuae_Falcon3-3B-Instruct"
+      },
+      {
+        "answer": "65960",
+        "item": "id8083",
+        "reference": "65,960",
+        "system": "DeepSeek-V3-0324"
+      },
+      {
+        "answer": "65960",
+        "item": "id8083",
+        "reference": "65,960",
+        "system": "Qwen_Qwen2.5-14B-Instruct"
+      },
+      {
+        "answer": "65960",
+        "item": "id8083",
+        "reference": "65,960",
+        "system": "Qwen_Qwen3-30B-A3B-Instruct-2507-FP8"
+      },
+      {
+        "answer": "65960",
+        "item": "id8083",
+        "reference": "65,960",
+        "system": "Qwen_Qwen3-4B-Instruct-2507"
+      },
+      {
+        "answer": "65960",
+        "item": "id8083",
+        "reference": "65,960",
+        "system": "allenai_OLMo-2-0325-32B-Instruct"
+      },
+      {
+        "answer": "65960",
+        "item": "id8083",
+        "reference": "65,960",
+        "system": "claude-3-5-haiku-20241022"
+      },
+      {
+        "answer": "65960",
+        "item": "id8083",
+        "reference": "65,960",
+        "system": "claude-sonnet-4-5-20250929"
+      },
+      {
+        "answer": "65960",
+        "item": "id8083",
+        "reference": "65,960",
+        "system": "deepseek-v4-flash"
+      },
+      {
+        "answer": "65960",
+        "item": "id8083",
+        "reference": "65,960",
+        "system": "google_gemma-3-12b-it"
+      },
+      {
+        "answer": "65960",
+        "item": "id8083",
+        "reference": "65,960",
+        "system": "google_gemma-3-27b-it"
+      },
+      {
+        "answer": "65960",
+        "item": "id8083",
+        "reference": "65,960",
+        "system": "gpt-4_turbo-2024-04-09"
+      },
+      {
+        "answer": "65960",
+        "item": "id8083",
+        "reference": "65,960",
+        "system": "gpt-5-nano-2025-08-07"
+      },
+      {
+        "answer": "65960",
+        "item": "id8083",
+        "reference": "65,960",
+        "system": "grok-4-1-fast-reasoning"
+      },
+      {
+        "answer": "65960",
+        "item": "id8083",
+        "reference": "65,960",
+        "system": "microsoft_Phi-3.5-MoE-instruct"
+      },
+      {
+        "answer": "65960",
+        "item": "id8083",
+        "reference": "65,960",
+        "system": "mistralai_Mistral-Large-Instruct-2411"
+      },
+      {
+        "answer": "65960",
+        "item": "id8083",
+        "reference": "65,960",
+        "system": "moonshotai_Moonlight-16B-A3B-Instruct"
+      },
+      {
+        "answer": "65960",
+        "item": "id8083",
+        "reference": "65,960",
+        "system": "o1-mini_2024-09-12"
+      },
+      {
+        "answer": "65960",
+        "item": "id8083",
+        "reference": "65,960",
+        "system": "o1_2024-12-17"
+      },
+      {
+        "answer": "65960",
+        "item": "id8083",
+        "reference": "65,960",
+        "system": "o3-mini_2025-01-31"
+      },
+      {
+        "answer": "65960",
+        "item": "id8083",
+        "reference": "65,960",
+        "system": "tiiuae_Falcon3-10B-Instruct"
+      },
+      {
+        "answer": "43500",
+        "item": "id8113",
+        "reference": "43,500",
+        "system": "DeepSeek-V3-0324"
+      },
+      {
+        "answer": "43500",
+        "item": "id8113",
+        "reference": "43,500",
+        "system": "Qwen_Qwen2-72B-Instruct"
+      },
+      {
+        "answer": "43500",
+        "item": "id8113",
+        "reference": "43,500",
+        "system": "Qwen_Qwen2.5-14B-Instruct"
+      },
+      {
+        "answer": "43500",
+        "item": "id8113",
+        "reference": "43,500",
+        "system": "Qwen_Qwen3-30B-A3B-Instruct-2507-FP8"
+      },
+      {
+        "answer": "43500",
+        "item": "id8113",
+        "reference": "43,500",
+        "system": "Qwen_Qwen3-4B-Instruct-2507"
+      },
+      {
+        "answer": "43500",
+        "item": "id8113",
+        "reference": "43,500",
+        "system": "allenai_OLMo-2-1124-13B-Instruct"
+      },
+      {
+        "answer": "43500",
+        "item": "id8113",
+        "reference": "43,500",
+        "system": "allenai_OLMoE-1B-7B-0125-Instruct"
+      },
+      {
+        "answer": "43500",
+        "item": "id8113",
+        "reference": "43,500",
+        "system": "claude-3-5-haiku-20241022"
+      },
+      {
+        "answer": "43500",
+        "item": "id8113",
+        "reference": "43,500",
+        "system": "claude-sonnet-4-5-20250929"
+      },
+      {
+        "answer": "43500",
+        "item": "id8113",
+        "reference": "43,500",
+        "system": "google_gemma-2-9b-it"
+      },
+      {
+        "answer": "43500",
+        "item": "id8113",
+        "reference": "43,500",
+        "system": "google_gemma-3-12b-it"
+      },
+      {
+        "answer": "43500",
+        "item": "id8113",
+        "reference": "43,500",
+        "system": "google_gemma-3-27b-it"
+      },
+      {
+        "answer": "43500",
+        "item": "id8113",
+        "reference": "43,500",
+        "system": "google_gemma-3-4b-it"
+      },
+      {
+        "answer": "43500",
+        "item": "id8113",
+        "reference": "43,500",
+        "system": "gpt-4_turbo-2024-04-09"
+      },
+      {
+        "answer": "43500",
+        "item": "id8113",
+        "reference": "43,500",
+        "system": "gpt-4o-mini_2024-07-18"
+      },
+      {
+        "answer": "43500",
+        "item": "id8113",
+        "reference": "43,500",
+        "system": "gpt-5-nano-2025-08-07"
+      },
+      {
+        "answer": "43500",
+        "item": "id8113",
+        "reference": "43,500",
+        "system": "grok-4-1-fast-reasoning"
+      },
+      {
+        "answer": "43500",
+        "item": "id8113",
+        "reference": "43,500",
+        "system": "mistralai_Mistral-Large-Instruct-2411"
+      },
+      {
+        "answer": "43500",
+        "item": "id8113",
+        "reference": "43,500",
+        "system": "o1-mini_2024-09-12"
+      },
+      {
+        "answer": "43500",
+        "item": "id8113",
+        "reference": "43,500",
+        "system": "o1_2024-12-17"
+      },
+      {
+        "answer": "43500",
+        "item": "id8113",
+        "reference": "43,500",
+        "system": "o3-mini_2025-01-31"
+      },
+      {
+        "answer": "10800",
+        "item": "id8115",
+        "reference": "10,800",
+        "system": "01-ai_Yi-1.5-34B-Chat"
+      },
+      {
+        "answer": "10800",
+        "item": "id8115",
+        "reference": "10,800",
+        "system": "01-ai_Yi-1.5-9B-Chat"
+      },
+      {
+        "answer": "10800",
+        "item": "id8115",
+        "reference": "10,800",
+        "system": "DeepSeek-V3-0324"
+      },
+      {
+        "answer": "10800",
+        "item": "id8115",
+        "reference": "10,800",
+        "system": "Qwen_Qwen1.5-110B-Chat"
+      },
+      {
+        "answer": "10800",
+        "item": "id8115",
+        "reference": "10,800",
+        "system": "Qwen_Qwen2-72B-Instruct"
+      },
+      {
+        "answer": "10800",
+        "item": "id8115",
+        "reference": "10,800",
+        "system": "Qwen_Qwen2-7B-Instruct"
+      },
+      {
+        "answer": "10800",
+        "item": "id8115",
+        "reference": "10,800",
+        "system": "Qwen_Qwen2.5-14B-Instruct"
+      },
+      {
+        "answer": "10800",
+        "item": "id8115",
+        "reference": "10,800",
+        "system": "Qwen_Qwen2.5-32B-Instruct"
+      },
+      {
+        "answer": "10800",
+        "item": "id8115",
+        "reference": "10,800",
+        "system": "Qwen_Qwen3-30B-A3B-Instruct-2507-FP8"
+      },
+      {
+        "answer": "10800",
+        "item": "id8115",
+        "reference": "10,800",
+        "system": "Qwen_Qwen3-4B-Instruct-2507"
+      },
+      {
+        "answer": "10800",
+        "item": "id8115",
+        "reference": "10,800",
+        "system": "allenai_OLMo-2-1124-13B-Instruct"
+      },
+      {
+        "answer": "10800",
+        "item": "id8115",
+        "reference": "10,800",
+        "system": "allenai_OLMo-2-1124-7B-Instruct"
+      },
+      {
+        "answer": "10800",
+        "item": "id8115",
+        "reference": "10,800",
+        "system": "claude-sonnet-4-5-20250929"
+      },
+      {
+        "answer": "10800",
+        "item": "id8115",
+        "reference": "10,800",
+        "system": "deepseek-v4-flash"
+      },
+      {
+        "answer": "10800",
+        "item": "id8115",
+        "reference": "10,800",
+        "system": "google_gemma-2-9b-it"
+      },
+      {
+        "answer": "10800",
+        "item": "id8115",
+        "reference": "10,800",
+        "system": "google_gemma-3-12b-it"
+      },
+      {
+        "answer": "10800",
+        "item": "id8115",
+        "reference": "10,800",
+        "system": "google_gemma-3-27b-it"
+      },
+      {
+        "answer": "10800",
+        "item": "id8115",
+        "reference": "10,800",
+        "system": "google_gemma-3-4b-it"
+      },
+      {
+        "answer": "10800",
+        "item": "id8115",
+        "reference": "10,800",
+        "system": "gpt-4_turbo-2024-04-09"
+      },
+      {
+        "answer": "10800",
+        "item": "id8115",
+        "reference": "10,800",
+        "system": "gpt-4o-mini_2024-07-18"
+      },
+      {
+        "answer": "10800",
+        "item": "id8115",
+        "reference": "10,800",
+        "system": "gpt-5-nano-2025-08-07"
+      },
+      {
+        "answer": "10800",
+        "item": "id8115",
+        "reference": "10,800",
+        "system": "grok-4-1-fast-reasoning"
+      },
+      {
+        "answer": "10800",
+        "item": "id8115",
+        "reference": "10,800",
+        "system": "meta-llama_Llama-3.2-3B-Instruct"
+      },
+      {
+        "answer": "10800",
+        "item": "id8115",
+        "reference": "10,800",
+        "system": "microsoft_Phi-3.5-MoE-instruct"
+      },
+      {
+        "answer": "10800",
+        "item": "id8115",
+        "reference": "10,800",
+        "system": "microsoft_Phi-3.5-mini-instruct"
+      },
+      {
+        "answer": "10800",
+        "item": "id8115",
+        "reference": "10,800",
+        "system": "mistralai_Mistral-Large-Instruct-2411"
+      },
+      {
+        "answer": "10800",
+        "item": "id8115",
+        "reference": "10,800",
+        "system": "mistralai_Mistral-Nemo-Instruct-2407"
+      },
+      {
+        "answer": "10800",
+        "item": "id8115",
+        "reference": "10,800",
+        "system": "o1-mini_2024-09-12"
+      },
+      {
+        "answer": "10800",
+        "item": "id8115",
+        "reference": "10,800",
+        "system": "o1_2024-12-17"
+      },
+      {
+        "answer": "10800",
+        "item": "id8115",
+        "reference": "10,800",
+        "system": "o3-mini_2025-01-31"
+      },
+      {
+        "answer": "10800",
+        "item": "id8115",
+        "reference": "10,800",
+        "system": "tiiuae_Falcon3-10B-Instruct"
+      },
+      {
+        "answer": "14000",
+        "item": "id8302",
+        "reference": "14,000",
+        "system": "DeepSeek-V3-0324"
+      },
+      {
+        "answer": "14000",
+        "item": "id8302",
+        "reference": "14,000",
+        "system": "Qwen_Qwen2.5-14B-Instruct"
+      },
+      {
+        "answer": "14000",
+        "item": "id8302",
+        "reference": "14,000",
+        "system": "Qwen_Qwen2.5-32B-Instruct"
+      },
+      {
+        "answer": "14000",
+        "item": "id8302",
+        "reference": "14,000",
+        "system": "Qwen_Qwen3-30B-A3B-Instruct-2507-FP8"
+      },
+      {
+        "answer": "14000",
+        "item": "id8302",
+        "reference": "14,000",
+        "system": "Qwen_Qwen3-4B-Instruct-2507"
+      },
+      {
+        "answer": "14000",
+        "item": "id8302",
+        "reference": "14,000",
+        "system": "deepseek-v4-flash"
+      },
+      {
+        "answer": "14000",
+        "item": "id8302",
+        "reference": "14,000",
+        "system": "google_gemma-3-12b-it"
+      },
+      {
+        "answer": "14000",
+        "item": "id8302",
+        "reference": "14,000",
+        "system": "google_gemma-3-27b-it"
+      },
+      {
+        "answer": "14000",
+        "item": "id8302",
+        "reference": "14,000",
+        "system": "gpt-4_turbo-2024-04-09"
+      },
+      {
+        "answer": "14000",
+        "item": "id8302",
+        "reference": "14,000",
+        "system": "gpt-5-nano-2025-08-07"
+      },
+      {
+        "answer": "14000",
+        "item": "id8302",
+        "reference": "14,000",
+        "system": "grok-4-1-fast-reasoning"
+      },
+      {
+        "answer": "14000",
+        "item": "id8302",
+        "reference": "14,000",
+        "system": "o3-mini_2025-01-31"
+      },
+      {
+        "answer": "6600",
+        "item": "id8470",
+        "reference": "6,600",
+        "system": "01-ai_Yi-1.5-34B-Chat"
+      },
+      {
+        "answer": "6600",
+        "item": "id8470",
+        "reference": "6,600",
+        "system": "01-ai_Yi-1.5-9B-Chat"
+      },
+      {
+        "answer": "6600",
+        "item": "id8470",
+        "reference": "6,600",
+        "system": "DeepSeek-V3-0324"
+      },
+      {
+        "answer": "6600",
+        "item": "id8470",
+        "reference": "6,600",
+        "system": "Qwen_Qwen2-72B-Instruct"
+      },
+      {
+        "answer": "6600",
+        "item": "id8470",
+        "reference": "6,600",
+        "system": "Qwen_Qwen2.5-14B-Instruct"
+      },
+      {
+        "answer": "6600",
+        "item": "id8470",
+        "reference": "6,600",
+        "system": "Qwen_Qwen3-4B-Instruct-2507"
+      },
+      {
+        "answer": "6600",
+        "item": "id8470",
+        "reference": "6,600",
+        "system": "allenai_OLMo-2-0325-32B-Instruct"
+      },
+      {
+        "answer": "6600",
+        "item": "id8470",
+        "reference": "6,600",
+        "system": "claude-3-5-haiku-20241022"
+      },
+      {
+        "answer": "6600",
+        "item": "id8470",
+        "reference": "6,600",
+        "system": "claude-sonnet-4-5-20250929"
+      },
+      {
+        "answer": "6600",
+        "item": "id8470",
+        "reference": "6,600",
+        "system": "deepseek-v4-flash"
+      },
+      {
+        "answer": "6600",
+        "item": "id8470",
+        "reference": "6,600",
+        "system": "google_gemma-2-9b-it"
+      },
+      {
+        "answer": "6600",
+        "item": "id8470",
+        "reference": "6,600",
+        "system": "gpt-4o-mini_2024-07-18"
+      },
+      {
+        "answer": "6600",
+        "item": "id8470",
+        "reference": "6,600",
+        "system": "gpt-5-nano-2025-08-07"
+      },
+      {
+        "answer": "6600",
+        "item": "id8470",
+        "reference": "6,600",
+        "system": "microsoft_Phi-3.5-MoE-instruct"
+      },
+      {
+        "answer": "6600",
+        "item": "id8470",
+        "reference": "6,600",
+        "system": "microsoft_Phi-4-mini-instruct"
+      },
+      {
+        "answer": "6600",
+        "item": "id8470",
+        "reference": "6,600",
+        "system": "mistralai_Mistral-Large-Instruct-2411"
+      },
+      {
+        "answer": "6600",
+        "item": "id8470",
+        "reference": "6,600",
+        "system": "mistralai_Mistral-Small-3.1-24B-Instruct-2503"
+      },
+      {
+        "answer": "6600",
+        "item": "id8470",
+        "reference": "6,600",
+        "system": "o1-mini_2024-09-12"
+      },
+      {
+        "answer": "6600",
+        "item": "id8470",
+        "reference": "6,600",
+        "system": "o1_2024-12-17"
+      },
+      {
+        "answer": "6600",
+        "item": "id8470",
+        "reference": "6,600",
+        "system": "o3-mini_2025-01-31"
+      },
+      {
+        "answer": "6600",
+        "item": "id8470",
+        "reference": "6,600",
+        "system": "tiiuae_Falcon3-10B-Instruct"
+      },
+      {
+        "answer": "6600",
+        "item": "id8470",
+        "reference": "6,600",
+        "system": "tiiuae_Falcon3-7B-Instruct"
+      },
+      {
+        "answer": "1875",
+        "item": "id8482",
+        "reference": "1,875",
+        "system": "01-ai_Yi-1.5-34B-Chat"
+      },
+      {
+        "answer": "1875",
+        "item": "id8482",
+        "reference": "1,875",
+        "system": "01-ai_Yi-1.5-6B-Chat"
+      },
+      {
+        "answer": "1875",
+        "item": "id8482",
+        "reference": "1,875",
+        "system": "01-ai_Yi-1.5-9B-Chat"
+      },
+      {
+        "answer": "1875",
+        "item": "id8482",
+        "reference": "1,875",
+        "system": "DeepSeek-V3-0324"
+      },
+      {
+        "answer": "1875",
+        "item": "id8482",
+        "reference": "1,875",
+        "system": "Qwen_Qwen1.5-110B-Chat"
+      },
+      {
+        "answer": "1875",
+        "item": "id8482",
+        "reference": "1,875",
+        "system": "Qwen_Qwen2-72B-Instruct"
+      },
+      {
+        "answer": "1875",
+        "item": "id8482",
+        "reference": "1,875",
+        "system": "Qwen_Qwen2-7B-Instruct"
+      },
+      {
+        "answer": "1875",
+        "item": "id8482",
+        "reference": "1,875",
+        "system": "Qwen_Qwen2.5-14B-Instruct"
+      },
+      {
+        "answer": "1875",
+        "item": "id8482",
+        "reference": "1,875",
+        "system": "Qwen_Qwen2.5-32B-Instruct"
+      },
+      {
+        "answer": "1875",
+        "item": "id8482",
+        "reference": "1,875",
+        "system": "Qwen_Qwen3-30B-A3B-Instruct-2507-FP8"
+      },
+      {
+        "answer": "1875",
+        "item": "id8482",
+        "reference": "1,875",
+        "system": "Qwen_Qwen3-4B-Instruct-2507"
+      },
+      {
+        "answer": "1875",
+        "item": "id8482",
+        "reference": "1,875",
+        "system": "allenai_OLMo-2-0325-32B-Instruct"
+      },
+      {
+        "answer": "1875",
+        "item": "id8482",
+        "reference": "1,875",
+        "system": "allenai_OLMo-2-1124-13B-Instruct"
+      },
+      {
+        "answer": "1875",
+        "item": "id8482",
+        "reference": "1,875",
+        "system": "allenai_OLMo-2-1124-7B-Instruct"
+      },
+      {
+        "answer": "1875",
+        "item": "id8482",
+        "reference": "1,875",
+        "system": "claude-sonnet-4-5-20250929"
+      },
+      {
+        "answer": "1875",
+        "item": "id8482",
+        "reference": "1,875",
+        "system": "deepseek-v4-flash"
+      },
+      {
+        "answer": "1875",
+        "item": "id8482",
+        "reference": "1,875",
+        "system": "google_gemma-3-12b-it"
+      },
+      {
+        "answer": "1875",
+        "item": "id8482",
+        "reference": "1,875",
+        "system": "google_gemma-3-27b-it"
+      },
+      {
+        "answer": "1875",
+        "item": "id8482",
+        "reference": "1,875",
+        "system": "google_gemma-3-4b-it"
+      },
+      {
+        "answer": "1875",
+        "item": "id8482",
+        "reference": "1,875",
+        "system": "gpt-4_turbo-2024-04-09"
+      },
+      {
+        "answer": "1875",
+        "item": "id8482",
+        "reference": "1,875",
+        "system": "gpt-5-nano-2025-08-07"
+      },
+      {
+        "answer": "1875",
+        "item": "id8482",
+        "reference": "1,875",
+        "system": "grok-4-1-fast-reasoning"
+      },
+      {
+        "answer": "1875",
+        "item": "id8482",
+        "reference": "1,875",
+        "system": "microsoft_Phi-3.5-MoE-instruct"
+      },
+      {
+        "answer": "1875",
+        "item": "id8482",
+        "reference": "1,875",
+        "system": "microsoft_Phi-3.5-mini-instruct"
+      },
+      {
+        "answer": "1875",
+        "item": "id8482",
+        "reference": "1,875",
+        "system": "mistralai_Mistral-Large-Instruct-2411"
+      },
+      {
+        "answer": "1875",
+        "item": "id8482",
+        "reference": "1,875",
+        "system": "mistralai_Mistral-Nemo-Instruct-2407"
+      },
+      {
+        "answer": "1875",
+        "item": "id8482",
+        "reference": "1,875",
+        "system": "mistralai_Mistral-Small-3.1-24B-Instruct-2503"
+      },
+      {
+        "answer": "1875",
+        "item": "id8482",
+        "reference": "1,875",
+        "system": "moonshotai_Moonlight-16B-A3B-Instruct"
+      },
+      {
+        "answer": "1875",
+        "item": "id8482",
+        "reference": "1,875",
+        "system": "o1-mini_2024-09-12"
+      },
+      {
+        "answer": "1875",
+        "item": "id8482",
+        "reference": "1,875",
+        "system": "o1_2024-12-17"
+      },
+      {
+        "answer": "1875",
+        "item": "id8482",
+        "reference": "1,875",
+        "system": "o3-mini_2025-01-31"
+      },
+      {
+        "answer": "1875",
+        "item": "id8482",
+        "reference": "1,875",
+        "system": "tiiuae_Falcon3-10B-Instruct"
+      },
+      {
+        "answer": "1875",
+        "item": "id8482",
+        "reference": "1,875",
+        "system": "tiiuae_Falcon3-3B-Instruct"
+      },
+      {
+        "answer": "1875",
+        "item": "id8482",
+        "reference": "1,875",
+        "system": "tiiuae_Falcon3-7B-Instruct"
+      },
+      {
+        "answer": "40000",
+        "item": "id8679",
+        "reference": "40,000",
+        "system": "DeepSeek-V3-0324"
+      },
+      {
+        "answer": "40000",
+        "item": "id8679",
+        "reference": "40,000",
+        "system": "Qwen_Qwen2-72B-Instruct"
+      },
+      {
+        "answer": "40000",
+        "item": "id8679",
+        "reference": "40,000",
+        "system": "Qwen_Qwen2.5-14B-Instruct"
+      },
+      {
+        "answer": "40000",
+        "item": "id8679",
+        "reference": "40,000",
+        "system": "Qwen_Qwen3-30B-A3B-Instruct-2507-FP8"
+      },
+      {
+        "answer": "40000",
+        "item": "id8679",
+        "reference": "40,000",
+        "system": "Qwen_Qwen3-4B-Instruct-2507"
+      },
+      {
+        "answer": "40000",
+        "item": "id8679",
+        "reference": "40,000",
+        "system": "allenai_OLMo-2-1124-13B-Instruct"
+      },
+      {
+        "answer": "40000",
+        "item": "id8679",
+        "reference": "40,000",
+        "system": "claude-sonnet-4-5-20250929"
+      },
+      {
+        "answer": "40000",
+        "item": "id8679",
+        "reference": "40,000",
+        "system": "google_gemma-2-9b-it"
+      },
+      {
+        "answer": "40000",
+        "item": "id8679",
+        "reference": "40,000",
+        "system": "google_gemma-3-12b-it"
+      },
+      {
+        "answer": "40000",
+        "item": "id8679",
+        "reference": "40,000",
+        "system": "google_gemma-3-27b-it"
+      },
+      {
+        "answer": "40000",
+        "item": "id8679",
+        "reference": "40,000",
+        "system": "google_gemma-3-4b-it"
+      },
+      {
+        "answer": "40000",
+        "item": "id8679",
+        "reference": "40,000",
+        "system": "gpt-4_turbo-2024-04-09"
+      },
+      {
+        "answer": "40000",
+        "item": "id8679",
+        "reference": "40,000",
+        "system": "gpt-4o-mini_2024-07-18"
+      },
+      {
+        "answer": "40000",
+        "item": "id8679",
+        "reference": "40,000",
+        "system": "gpt-5-nano-2025-08-07"
+      },
+      {
+        "answer": "40000",
+        "item": "id8679",
+        "reference": "40,000",
+        "system": "grok-4-1-fast-reasoning"
+      },
+      {
+        "answer": "40000",
+        "item": "id8679",
+        "reference": "40,000",
+        "system": "o1_2024-12-17"
+      },
+      {
+        "answer": "40000",
+        "item": "id8679",
+        "reference": "40,000",
+        "system": "o3-mini_2025-01-31"
+      }
+    ],
+    "items": 1000,
+    "minimum_score_edits": 24,
+    "records": 52912,
+    "repeated_groups": 2309,
+    "rows_in_conflicts": 264,
+    "systems": 53,
+    "unparsed": 3626,
+    "varying_references": {
+      "id7703": [
+        "276,000",
+        "276000"
+      ],
+      "id7722": [
+        "5,600",
+        "5600"
+      ],
+      "id7978": [
+        "1,600",
+        "1600"
+      ],
+      "id8083": [
+        "65,960",
+        "65960"
+      ],
+      "id8113": [
+        "43,500",
+        "43500"
+      ],
+      "id8115": [
+        "10,800",
+        "10800"
+      ],
+      "id8302": [
+        "14,000",
+        "14000"
+      ],
+      "id8470": [
+        "6,600",
+        "6600"
+      ],
+      "id8482": [
+        "1,875",
+        "1875"
+      ],
+      "id8679": [
+        "40,000",
+        "40000"
+      ]
+    }
+  },
+  "unique_official_items": 1000
+}

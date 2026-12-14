@@ -1,0 +1,128 @@
+{
+  "accept_integers_edits": 240,
+  "assignments": 1024,
+  "bidirectional_pairs": 8,
+  "cheapest": 0,
+  "fewest_edits": 24,
+  "gap_outside_range": 191,
+  "groups": [
+    {
+      "answer": "276000",
+      "bit": 0,
+      "item": "id7703",
+      "votes": [
+        22,
+        1
+      ]
+    },
+    {
+      "answer": "5600",
+      "bit": 1,
+      "item": "id7722",
+      "votes": [
+        38,
+        3
+      ]
+    },
+    {
+      "answer": "1600",
+      "bit": 2,
+      "item": "id7978",
+      "votes": [
+        23,
+        3
+      ]
+    },
+    {
+      "answer": "65960",
+      "bit": 3,
+      "item": "id8083",
+      "votes": [
+        20,
+        3
+      ]
+    },
+    {
+      "answer": "43500",
+      "bit": 4,
+      "item": "id8113",
+      "votes": [
+        21,
+        3
+      ]
+    },
+    {
+      "answer": "10800",
+      "bit": 5,
+      "item": "id8115",
+      "votes": [
+        31,
+        2
+      ]
+    },
+    {
+      "answer": "14000",
+      "bit": 6,
+      "item": "id8302",
+      "votes": [
+        12,
+        1
+      ]
+    },
+    {
+      "answer": "6600",
+      "bit": 7,
+      "item": "id8470",
+      "votes": [
+        22,
+        3
+      ]
+    },
+    {
+      "answer": "1875",
+      "bit": 8,
+      "item": "id8482",
+      "votes": [
+        34,
+        4
+      ]
+    },
+    {
+      "answer": "40000",
+      "bit": 9,
+      "item": "id8679",
+      "votes": [
+        17,
+        1
+      ]
+    }
+  ],
+  "holm": {
+    "always_reject": 1082,
+    "depends_on_grades": 16,
+    "integer_equivalence_flips": 11,
+    "largest_total_flips": 14,
+    "least_change_assignment": 0,
+    "minimum_edit_flips": 3,
+    "most_change_assignment": 635,
+    "never_reject": 228,
+    "original_impossible": 3,
+    "original_rejections": 1091,
+    "smallest_total_flips": 3
+  },
+  "individual": {
+    "always_reject": 1188,
+    "depends_on_grades": 18,
+    "integer_equivalence_flips": 11,
+    "largest_total_flips": 15,
+    "least_change_assignment": 0,
+    "minimum_edit_flips": 5,
+    "most_change_assignment": 603,
+    "never_reject": 120,
+    "original_impossible": 3,
+    "original_rejections": 1191,
+    "smallest_total_flips": 5
+  },
+  "pairs": 1326,
+  "systems": 52
+}

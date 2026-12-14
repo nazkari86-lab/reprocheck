@@ -1,0 +1,640 @@
+{
+  "numeric_alternative": {
+    "changed": [
+      [
+        "Qwen--Qwen2.5-Math-1.5B-Instruct",
+        "deepseek-ai--DeepSeek-R1-Distill-Qwen-7B",
+        [
+          74,
+          101,
+          0.04905527867125778,
+          true
+        ],
+        [
+          75,
+          100,
+          0.06933702412999165,
+          false
+        ]
+      ],
+      [
+        "deepseek-ai--DeepSeek-R1-Distill-Qwen-7B",
+        "openai--gpt-oss-20b_low",
+        [
+          50,
+          75,
+          0.0314093335667,
+          true
+        ],
+        [
+          52,
+          74,
+          0.06093825261566013,
+          false
+        ]
+      ]
+    ],
+    "complete_systems": 7,
+    "counts": {
+      "changed_decision": 2,
+      "lost_reject": 2,
+      "new_reject": 0,
+      "pairs": 21,
+      "reversal": 0,
+      "tie_change": 0
+    },
+    "edited_cells": 84
+  },
+  "summary": {
+    "absent_records": 0,
+    "answer_groups": 1931,
+    "conflicting_groups": 0,
+    "conflicts": [],
+    "equivalent_integer_zeros": 84,
+    "integer_candidates": [
+      {
+        "answer": "1875",
+        "item": "1009",
+        "reference": "1,875",
+        "system": "Qwen--Qwen2.5-Math-1.5B-Instruct"
+      },
+      {
+        "answer": "1875",
+        "item": "1009",
+        "reference": "1,875",
+        "system": "Qwen--Qwen2.5-Math-7B-Instruct"
+      },
+      {
+        "answer": "1875",
+        "item": "1009",
+        "reference": "1,875",
+        "system": "Qwen--Qwen3-8B"
+      },
+      {
+        "answer": "1875",
+        "item": "1009",
+        "reference": "1,875",
+        "system": "deepseek-ai--DeepSeek-R1-Distill-Qwen-7B"
+      },
+      {
+        "answer": "1875",
+        "item": "1009",
+        "reference": "1,875",
+        "system": "openai--gpt-oss-20b_high"
+      },
+      {
+        "answer": "1875",
+        "item": "1009",
+        "reference": "1,875",
+        "system": "openai--gpt-oss-20b_low"
+      },
+      {
+        "answer": "1875",
+        "item": "1009",
+        "reference": "1,875",
+        "system": "openai--gpt-oss-20b_medium"
+      },
+      {
+        "answer": "40000",
+        "item": "1206",
+        "reference": "40,000",
+        "system": "Qwen--Qwen2.5-Math-1.5B-Instruct"
+      },
+      {
+        "answer": "40000",
+        "item": "1206",
+        "reference": "40,000",
+        "system": "Qwen--Qwen2.5-Math-7B-Instruct"
+      },
+      {
+        "answer": "40000",
+        "item": "1206",
+        "reference": "40,000",
+        "system": "Qwen--Qwen3-8B"
+      },
+      {
+        "answer": "40000",
+        "item": "1206",
+        "reference": "40,000",
+        "system": "openai--gpt-oss-20b_high"
+      },
+      {
+        "answer": "40000",
+        "item": "1206",
+        "reference": "40,000",
+        "system": "openai--gpt-oss-20b_medium"
+      },
+      {
+        "answer": "2125",
+        "item": "146",
+        "reference": "2,125",
+        "system": "Qwen--Qwen2.5-Math-1.5B-Instruct"
+      },
+      {
+        "answer": "2125",
+        "item": "146",
+        "reference": "2,125",
+        "system": "Qwen--Qwen2.5-Math-7B-Instruct"
+      },
+      {
+        "answer": "2125",
+        "item": "146",
+        "reference": "2,125",
+        "system": "Qwen--Qwen3-8B"
+      },
+      {
+        "answer": "2125",
+        "item": "146",
+        "reference": "2,125",
+        "system": "deepseek-ai--DeepSeek-R1-Distill-Qwen-7B"
+      },
+      {
+        "answer": "2125",
+        "item": "146",
+        "reference": "2,125",
+        "system": "openai--gpt-oss-20b_high"
+      },
+      {
+        "answer": "2125",
+        "item": "146",
+        "reference": "2,125",
+        "system": "openai--gpt-oss-20b_low"
+      },
+      {
+        "answer": "2125",
+        "item": "146",
+        "reference": "2,125",
+        "system": "openai--gpt-oss-20b_medium"
+      },
+      {
+        "answer": "114200",
+        "item": "201",
+        "reference": "114,200",
+        "system": "Qwen--Qwen2.5-Math-7B-Instruct"
+      },
+      {
+        "answer": "114200",
+        "item": "201",
+        "reference": "114,200",
+        "system": "Qwen--Qwen3-8B"
+      },
+      {
+        "answer": "114200",
+        "item": "201",
+        "reference": "114,200",
+        "system": "openai--gpt-oss-20b_high"
+      },
+      {
+        "answer": "114200",
+        "item": "201",
+        "reference": "114,200",
+        "system": "openai--gpt-oss-20b_medium"
+      },
+      {
+        "answer": "276000",
+        "item": "230",
+        "reference": "276,000",
+        "system": "Qwen--Qwen2.5-Math-1.5B-Instruct"
+      },
+      {
+        "answer": "276000",
+        "item": "230",
+        "reference": "276,000",
+        "system": "Qwen--Qwen2.5-Math-7B-Instruct"
+      },
+      {
+        "answer": "276000",
+        "item": "230",
+        "reference": "276,000",
+        "system": "Qwen--Qwen3-8B"
+      },
+      {
+        "answer": "276000",
+        "item": "230",
+        "reference": "276,000",
+        "system": "deepseek-ai--DeepSeek-R1-Distill-Qwen-7B"
+      },
+      {
+        "answer": "276000",
+        "item": "230",
+        "reference": "276,000",
+        "system": "openai--gpt-oss-20b_high"
+      },
+      {
+        "answer": "276000",
+        "item": "230",
+        "reference": "276,000",
+        "system": "openai--gpt-oss-20b_medium"
+      },
+      {
+        "answer": "5600",
+        "item": "249",
+        "reference": "5,600",
+        "system": "Qwen--Qwen2.5-Math-1.5B-Instruct"
+      },
+      {
+        "answer": "5600",
+        "item": "249",
+        "reference": "5,600",
+        "system": "Qwen--Qwen2.5-Math-7B-Instruct"
+      },
+      {
+        "answer": "5600",
+        "item": "249",
+        "reference": "5,600",
+        "system": "Qwen--Qwen3-8B"
+      },
+      {
+        "answer": "5600",
+        "item": "249",
+        "reference": "5,600",
+        "system": "deepseek-ai--DeepSeek-R1-Distill-Qwen-7B"
+      },
+      {
+        "answer": "5600",
+        "item": "249",
+        "reference": "5,600",
+        "system": "openai--gpt-oss-20b_high"
+      },
+      {
+        "answer": "5600",
+        "item": "249",
+        "reference": "5,600",
+        "system": "openai--gpt-oss-20b_low"
+      },
+      {
+        "answer": "5600",
+        "item": "249",
+        "reference": "5,600",
+        "system": "openai--gpt-oss-20b_medium"
+      },
+      {
+        "answer": "1600",
+        "item": "505",
+        "reference": "1,600",
+        "system": "Qwen--Qwen2.5-Math-1.5B-Instruct"
+      },
+      {
+        "answer": "1600",
+        "item": "505",
+        "reference": "1,600",
+        "system": "Qwen--Qwen2.5-Math-7B-Instruct"
+      },
+      {
+        "answer": "1600",
+        "item": "505",
+        "reference": "1,600",
+        "system": "Qwen--Qwen3-8B"
+      },
+      {
+        "answer": "1600",
+        "item": "505",
+        "reference": "1,600",
+        "system": "deepseek-ai--DeepSeek-R1-Distill-Qwen-7B"
+      },
+      {
+        "answer": "1600",
+        "item": "505",
+        "reference": "1,600",
+        "system": "openai--gpt-oss-20b_high"
+      },
+      {
+        "answer": "1600",
+        "item": "505",
+        "reference": "1,600",
+        "system": "openai--gpt-oss-20b_low"
+      },
+      {
+        "answer": "1600",
+        "item": "505",
+        "reference": "1,600",
+        "system": "openai--gpt-oss-20b_medium"
+      },
+      {
+        "answer": "65960",
+        "item": "610",
+        "reference": "65,960",
+        "system": "Qwen--Qwen2.5-Math-1.5B-Instruct"
+      },
+      {
+        "answer": "65960",
+        "item": "610",
+        "reference": "65,960",
+        "system": "Qwen--Qwen2.5-Math-7B-Instruct"
+      },
+      {
+        "answer": "65960",
+        "item": "610",
+        "reference": "65,960",
+        "system": "Qwen--Qwen3-8B"
+      },
+      {
+        "answer": "65960",
+        "item": "610",
+        "reference": "65,960",
+        "system": "deepseek-ai--DeepSeek-R1-Distill-Qwen-7B"
+      },
+      {
+        "answer": "65960",
+        "item": "610",
+        "reference": "65,960",
+        "system": "openai--gpt-oss-20b_high"
+      },
+      {
+        "answer": "65960",
+        "item": "610",
+        "reference": "65,960",
+        "system": "openai--gpt-oss-20b_low"
+      },
+      {
+        "answer": "65960",
+        "item": "610",
+        "reference": "65,960",
+        "system": "openai--gpt-oss-20b_medium"
+      },
+      {
+        "answer": "1450000",
+        "item": "611",
+        "reference": "1,450,000",
+        "system": "Qwen--Qwen2.5-Math-7B-Instruct"
+      },
+      {
+        "answer": "1450000",
+        "item": "611",
+        "reference": "1,450,000",
+        "system": "Qwen--Qwen3-8B"
+      },
+      {
+        "answer": "1450000",
+        "item": "611",
+        "reference": "1,450,000",
+        "system": "deepseek-ai--DeepSeek-R1-Distill-Qwen-7B"
+      },
+      {
+        "answer": "1450000",
+        "item": "611",
+        "reference": "1,450,000",
+        "system": "openai--gpt-oss-20b_high"
+      },
+      {
+        "answer": "1450000",
+        "item": "611",
+        "reference": "1,450,000",
+        "system": "openai--gpt-oss-20b_medium"
+      },
+      {
+        "answer": "43500",
+        "item": "640",
+        "reference": "43,500",
+        "system": "Qwen--Qwen2.5-Math-1.5B-Instruct"
+      },
+      {
+        "answer": "43500",
+        "item": "640",
+        "reference": "43,500",
+        "system": "Qwen--Qwen2.5-Math-7B-Instruct"
+      },
+      {
+        "answer": "43500",
+        "item": "640",
+        "reference": "43,500",
+        "system": "Qwen--Qwen3-8B"
+      },
+      {
+        "answer": "43500",
+        "item": "640",
+        "reference": "43,500",
+        "system": "deepseek-ai--DeepSeek-R1-Distill-Qwen-7B"
+      },
+      {
+        "answer": "43500",
+        "item": "640",
+        "reference": "43,500",
+        "system": "openai--gpt-oss-20b_high"
+      },
+      {
+        "answer": "43500",
+        "item": "640",
+        "reference": "43,500",
+        "system": "openai--gpt-oss-20b_low"
+      },
+      {
+        "answer": "43500",
+        "item": "640",
+        "reference": "43,500",
+        "system": "openai--gpt-oss-20b_medium"
+      },
+      {
+        "answer": "10800",
+        "item": "642",
+        "reference": "10,800",
+        "system": "Qwen--Qwen2.5-Math-1.5B-Instruct"
+      },
+      {
+        "answer": "10800",
+        "item": "642",
+        "reference": "10,800",
+        "system": "Qwen--Qwen2.5-Math-7B-Instruct"
+      },
+      {
+        "answer": "10800",
+        "item": "642",
+        "reference": "10,800",
+        "system": "Qwen--Qwen3-8B"
+      },
+      {
+        "answer": "10800",
+        "item": "642",
+        "reference": "10,800",
+        "system": "openai--gpt-oss-20b_high"
+      },
+      {
+        "answer": "10800",
+        "item": "642",
+        "reference": "10,800",
+        "system": "openai--gpt-oss-20b_low"
+      },
+      {
+        "answer": "10800",
+        "item": "642",
+        "reference": "10,800",
+        "system": "openai--gpt-oss-20b_medium"
+      },
+      {
+        "answer": "6250",
+        "item": "819",
+        "reference": "6,250",
+        "system": "Qwen--Qwen2.5-Math-1.5B-Instruct"
+      },
+      {
+        "answer": "6250",
+        "item": "819",
+        "reference": "6,250",
+        "system": "Qwen--Qwen2.5-Math-7B-Instruct"
+      },
+      {
+        "answer": "6250",
+        "item": "819",
+        "reference": "6,250",
+        "system": "Qwen--Qwen3-8B"
+      },
+      {
+        "answer": "6250",
+        "item": "819",
+        "reference": "6,250",
+        "system": "deepseek-ai--DeepSeek-R1-Distill-Qwen-7B"
+      },
+      {
+        "answer": "6250",
+        "item": "819",
+        "reference": "6,250",
+        "system": "openai--gpt-oss-20b_high"
+      },
+      {
+        "answer": "6250",
+        "item": "819",
+        "reference": "6,250",
+        "system": "openai--gpt-oss-20b_medium"
+      },
+      {
+        "answer": "14000",
+        "item": "829",
+        "reference": "14,000",
+        "system": "Qwen--Qwen2.5-Math-1.5B-Instruct"
+      },
+      {
+        "answer": "14000",
+        "item": "829",
+        "reference": "14,000",
+        "system": "Qwen--Qwen2.5-Math-7B-Instruct"
+      },
+      {
+        "answer": "14000",
+        "item": "829",
+        "reference": "14,000",
+        "system": "Qwen--Qwen3-8B"
+      },
+      {
+        "answer": "14000",
+        "item": "829",
+        "reference": "14,000",
+        "system": "deepseek-ai--DeepSeek-R1-Distill-Qwen-7B"
+      },
+      {
+        "answer": "14000",
+        "item": "829",
+        "reference": "14,000",
+        "system": "openai--gpt-oss-20b_high"
+      },
+      {
+        "answer": "6600",
+        "item": "997",
+        "reference": "6,600",
+        "system": "Qwen--Qwen2.5-Math-1.5B-Instruct"
+      },
+      {
+        "answer": "6600",
+        "item": "997",
+        "reference": "6,600",
+        "system": "Qwen--Qwen2.5-Math-7B-Instruct"
+      },
+      {
+        "answer": "6600",
+        "item": "997",
+        "reference": "6,600",
+        "system": "Qwen--Qwen3-8B"
+      },
+      {
+        "answer": "6600",
+        "item": "997",
+        "reference": "6,600",
+        "system": "openai--gpt-oss-20b_high"
+      },
+      {
+        "answer": "6600",
+        "item": "997",
+        "reference": "6,600",
+        "system": "openai--gpt-oss-20b_medium"
+      }
+    ],
+    "items": 1319,
+    "minimum_score_edits": 0,
+    "records": 9233,
+    "repeated_groups": 1446,
+    "rows_in_conflicts": 0,
+    "systems": 7,
+    "unparsed": 10,
+    "varying_references": {}
+  },
+  "systems": {
+    "Qwen--Qwen2.5-Math-1.5B-Instruct": {
+      "different_literal_target": 0,
+      "different_target_after_grouping": 0,
+      "empty_answer": 3,
+      "equivalent_zeros": 12,
+      "literal_replay_difference": 3,
+      "records": 1319
+    },
+    "Qwen--Qwen2.5-Math-7B-Instruct": {
+      "different_literal_target": 0,
+      "different_target_after_grouping": 0,
+      "empty_answer": 7,
+      "equivalent_zeros": 14,
+      "literal_replay_difference": 1,
+      "records": 1319
+    },
+    "Qwen--Qwen3-8B": {
+      "different_literal_target": 0,
+      "different_target_after_grouping": 0,
+      "empty_answer": 0,
+      "equivalent_zeros": 14,
+      "literal_replay_difference": 1,
+      "records": 1319
+    },
+    "deepseek-ai--DeepSeek-R1-Distill-Qwen-7B": {
+      "different_literal_target": 0,
+      "different_target_after_grouping": 0,
+      "empty_answer": 0,
+      "equivalent_zeros": 10,
+      "literal_replay_difference": 86,
+      "records": 1319
+    },
+    "openai--gpt-oss-20b_high": {
+      "different_literal_target": 0,
+      "different_target_after_grouping": 0,
+      "empty_answer": 0,
+      "equivalent_zeros": 14,
+      "literal_replay_difference": 64,
+      "records": 1319
+    },
+    "openai--gpt-oss-20b_low": {
+      "different_literal_target": 0,
+      "different_target_after_grouping": 0,
+      "empty_answer": 0,
+      "equivalent_zeros": 7,
+      "literal_replay_difference": 97,
+      "records": 1319
+    },
+    "openai--gpt-oss-20b_medium": {
+      "different_literal_target": 0,
+      "different_target_after_grouping": 0,
+      "empty_answer": 0,
+      "equivalent_zeros": 13,
+      "literal_replay_difference": 53,
+      "records": 1319
+    }
+  },
+  "totals": {
+    "affected_items": 14,
+    "affected_items_nonoverlap": 4,
+    "different_literal_target": 0,
+    "different_target_after_grouping": 0,
+    "empty_answer": 10,
+    "equivalent_zeros": 84,
+    "equivalent_zeros_nonoverlap": 22,
+    "literal_replay_difference": 305,
+    "missing_grade": 0,
+    "nonoverlap_items": 319,
+    "unmatched": 0
+  }
+}

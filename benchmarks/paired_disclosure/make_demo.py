@@ -62,6 +62,30 @@ def scoring_examples():
     return examples
 
 
+def joint_evidence():
+    results = ROOT.parent / "grading_invariance/results"
+    table = json.loads((results / "clarifications.json").read_text())
+    summary = json.loads((results / "joint.json").read_text())
+    rows = json.loads((results / "joint-pairs.json").read_text())
+    data = {"groups": summary["groups"]}
+    for mode in ("individual", "holm"):
+        sub = table[mode]
+        assert len(sub["columns"]) < 31
+        subset = [rows[i] for i in sub["columns"]]
+        rules = [
+            [r["models"], r["observed_holm"] if mode == "holm" else r["observed_p"] <= 0.05]
+            for r in subset
+        ]
+        data[mode] = {
+            "changes": sub["difference_masks"],
+            "clarify": sub["minimum_reveal_masks"],
+            "example": summary[mode]["most_change_assignment"],
+            "pairs": rules,
+        }
+        assert len(sub["difference_masks"]) == 1024
+    return data
+
+
 def write(output: Path):
     demo = output / "boolq"
     anchor, witness = [
@@ -112,6 +136,7 @@ def write(output: Path):
             "witness": witness,
             "missing": missing,
             "scoring": scoring_examples(),
+            "joint": joint_evidence(),
             "matched": [
                 [
                     c["item"],

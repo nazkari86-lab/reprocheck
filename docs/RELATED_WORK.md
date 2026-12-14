@@ -23,6 +23,22 @@ verifiers, compares inspection orders, and separates this question from a
 sensitivity analysis of missing scores. It makes no priority claim for
 the test, the endpoint idea, authentication trees or missing-data bounds.
 
+## Consistency of released grades
+
+The [EvalSpec study](https://arxiv.org/abs/2612.11906) documents evaluation
+protocol effects, including GSM8K parser compatibility. The
+[Desai et al. release](https://huggingface.co/datasets/madesai/what-ai-benchmarks-actually-measure)
+already compares evaluation pipelines. Neither differences between parsers
+nor the general observation that format-sensitive scoring affects comparisons
+are claimed as new here.
+
+The [grading audit](../benchmarks/grading_invariance/README.md) constrains
+the same processed answer on the same item to receive a shared grade.
+It calculates the least number of edits meeting that condition, identifies
+which decisions cannot survive the specified repairs and computes minimum
+group-grade disclosures for a simultaneous decision vector. This is a
+bounded implementation result without a claim of worldwide priority.
+
 ## Closest leakage analyzers
 
 | Work | Documented focus | Evaluation reported by its authors | Boundary relative to ReproCheck |

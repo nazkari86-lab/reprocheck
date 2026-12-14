@@ -3,7 +3,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; object-src 'none'; connect-src 'none'; base-uri 'none'; form-action 'none'">
-<title>ReproCheck · Доказательство из пяти строк</title>
+<title>ReproCheck · От оценки ответа до проверки вывода</title>
 <style>
 *{box-sizing:border-box}
 :root{--ink:#142720;--paper:#f7f3e9;--rust:#a9341d;--green:#155e4b;--line:#b1b6a8;--dim:#435449}
@@ -46,6 +46,18 @@ select{width:100%;margin:8px 0 12px;font:inherit;font-size:clamp(13px,3.6vw,16px
 #models{overflow-wrap:anywhere;font-size:15px}
 #numbers tbody td{font-family:ui-monospace,monospace}
 #scoring .metrics{margin:16px 0}
+.choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 12px;margin-top:14px}
+.choices label{background:#ede8db;padding:9px 10px;cursor:pointer;display:flex;align-items:center;gap:8px;border-radius:4px;font-size:15px}
+.options{display:flex;flex-wrap:wrap;gap:10px 18px;margin:16px 0}
+.choices label:has(:checked){color:#124e3c;background:#d8e9dd}
+input[type=checkbox],input[type=radio]{accent-color:var(--green);height:20px;width:20px;flex-shrink:0;margin:0;vertical-align:middle}
+.options label{display:flex;align-items:center;gap:8px;cursor:pointer}
+#tally{align-items:baseline;font-variant-numeric:tabular-nums}
+#changedList{overflow-wrap:anywhere;padding-left:22px;font-size:15px}
+#changedList li{margin:8px 0}
+#replica th{font-size:15px}
+#replica td{vertical-align:top}
+@media(max-width:520px){ #replica table,#replica th{font-size:13px}#replica table{table-layout:fixed}#replica th:first-child{width:31%}#replica th{overflow-wrap:anywhere}.choices label{padding:9px 6px}}
 .files{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0}
 .files label{min-width:0}
 input[type=file],input[type=text]{display:block;width:100%;font-size:15px;margin-top:6px;background:#fffef9;padding:10px;color:var(--ink);border:1px solid var(--dim);border-radius:4px}
@@ -63,7 +75,7 @@ th:first-child,td:first-child{text-align:left;padding-left:0}
 @media(max-width:720px){body{font-size:16px}.grid,.files{grid-template-columns:1fr}.grid{gap:20px}.metrics{font-size:14px}section{padding:25px 0}.row{gap:5px 13px}nav{gap:8px 16px}table{font-size:14px}th,td{padding:8px 3px}.value{font-size:34px}}
 </style>
 <main>
-<header><div class="brand">Repro<span>Check</span></div><nav aria-label="Разделы"><a href="#proof">Файлы</a><a href="#scoring">Оценки</a><a href="#gaps">Пропуски</a><a href="#study">Результаты</a></nav></header>
+<header><div class="brand">Repro<span>Check</span></div><nav aria-label="Разделы"><a href="#proof">Файлы</a><a href="#scoring">Оценки</a><a href="#policies">Правила</a><a href="#replica">Проверка</a><a href="#gaps">Пропуски</a><a href="#study">Итоги</a></nav></header>
 <noscript>Для расчётов в этом файле нужен JavaScript. Отчёт без скриптов доступен в boolq/review.html.</noscript>
 <section id="boolq">
 <div class="over">01 &nbsp; / &nbsp; BoolQ &nbsp; · &nbsp; 1 000 вопросов</div>
@@ -135,8 +147,50 @@ th:first-child,td:first-child{text-align:left;padding-left:0}
 </details>
 <p>Это дополнительный анализ чувствительности. Исходная методика могла требовать точного формата ответа. Наблюдение не доказывает ошибку в публикации. Сравнения зависимы, поправка на множественное тестирование не применялась.</p>
 </section>
+<section id="policies">
+<div class="over">04 &nbsp; / &nbsp; 10 спорных групп &nbsp; · &nbsp; 1 024 варианта</div>
+<h2>Можно ли сохранить все выводы?</h2>
+<p>Выберите, какие из десяти ответов засчитывать. Для каждого задания оценка станет общей у всех моделей с одинаковым обработанным ответом. Все остальные баллы останутся прежними. Сравниваем 52 модели без пропусков.</p>
+<div class="options" role="group" aria-label="Поправка на множественные проверки">
+<label><input type="radio" name="method" value="individual" checked>Отдельные тесты</label>
+<label><input type="radio" name="method" value="holm">Поправка Холма</label>
+</div>
+<div class="grid">
+<div class="panel"><b>Ответы, которые получат балл</b>
+<div class="choices" id="options"></div>
+<div class="actions"><button id="cheapest" class="secondary">Минимум правок</button><button id="numeric">Засчитать все</button><button id="most" class="secondary">Максимум изменений выводов</button></div>
+</div>
+<div class="panel">
+<b>Изменившиеся решения теста</b>
+<div aria-live="polite"><div id="tally" class="value"></div>
+<p id="policyDesc"></p><p id="scenario" class="output ink"></p></div>
+<details><summary>Какие пары изменились</summary><ol id="changedList"></ol></details>
+<details><summary>Какие оценки достаточно уточнить</summary><p id="witnessGroups"></p>
+<small>Это минимальный набор решений для выбранного варианта. Перебраны все подмножества десяти групп. Любое заполнение остальных групп оставит все 1 326 решений теста прежними относительно вашего выбора.</small>
+</details>
+</div></div>
+<p>При любом из 1 024 вариантов меняется минимум пять решений отдельных тестов или три решения с поправкой Холма. При каждом способе проверки есть три конкретные пары, для которых исходный вывод невозможно сохранить. Списки этих пар различаются.</p>
+<details><summary>Что именно здесь посчитано</summary><p>Уровень значимости 0,05. В каждом варианте поправку Холма заново применили к одной группе из всех 1 326 сравнений. Она учитывает число тестов. Наблюдения зависимы, выборки задач фиксированы. Этот перебор исследует чувствительность результатов, а не вероятность правильности каждой оценки.</p>
+<p>Ни один из 1 024 вариантов не меняет баллы за пределами десяти спорных групп. Если разрешить менять и другие ответы или учитывать ход решения, границы могут измениться. В браузере показаны проверенные результаты перебора из пакета, формулы и код доступны в каталоге source.</p></details>
+</section>
+<section id="replica">
+<div class="over">05 &nbsp; / &nbsp; GSM8K &nbsp; · &nbsp; Три источника</div>
+<h2>Повторился ли эффект?</h2>
+<p>Ноль за численно равный ответ встретился ещё в одном наборе. Разные баллы за одну и ту же запись на одном задании нашлись только в первом.</p>
+<table><thead><tr><th scope="col">Источник</th><th scope="col">Строк</th><th scope="col">Спорных групп</th><th scope="col">Нулей при равном числе*</th></tr></thead>
+<tbody><tr><th scope="row">Desai и др.</th><td>52 912</td><td>10</td><td>240</td></tr>
+<tr><th scope="row">Open LLM Leaderboard</th><td>55 398</td><td>0</td><td>0</td></tr>
+<tr><th scope="row">CoffeeGitta</th><td>9 233</td><td>0</td><td>84</td></tr></tbody></table>
+<small>* У ответа с нулевой оценкой и эталона совпали цифры, а запись различалась только допустимыми разделителями тысяч. Причина выставления оценки может зависеть от других полей.</small>
+<p style="margin-top:16px">Из 84 случаев в CoffeeGitta 22 пришлись на четыре задания, которых не было в первой выборке. Альтернативное начисление баллов изменило два из 21 сравнения семи настроек. В Open LLM Leaderboard удаление запятых предусмотрено проверяемым правилом. Его отключение в контрольном опыте изменило пять из 861 решения.</p>
+<details><summary>Насколько точно воспроизведены баллы</summary>
+<p>В Open LLM Leaderboard повторное извлечение ответа из текста и проверка по данным OpenAI совпали со всеми 55 398 баллами. В 17 853 случаях число выделить не удалось. Такие ответы не объединяли в группы.</p>
+<p>У Desai и соавторов сравнение двух сохранённых полей воспроизводит все баллы. При повторном извлечении ответа из текста по публичному коду есть 108 расхождений, одно из которых меняет балл. Точная историческая версия программы неизвестна.</p>
+<p>Для CoffeeGitta используются опубликованные оценки большинства. Простое сравнение строк расходится с 305 баллами. Точная процедура не восстановлена. Все три источника используют GSM8K, а три из семи настроек CoffeeGitta основаны на одной модели.</p>
+<p><a href="https://huggingface.co/datasets/openai/gsm8k">Эталоны OpenAI</a> · <a href="https://huggingface.co/docs/leaderboards/open_llm_leaderboard/archive">Архив Open LLM</a> · <a href="https://huggingface.co/datasets/CoffeeGitta/difficulty-gsm8k-generations/tree/41690bf325a65cf90a1bece7ababb30de37ab981">CoffeeGitta</a></p></details>
+</section>
 <section id="gaps">
-<div class="over">04 &nbsp; / &nbsp; GSM8K &nbsp; · &nbsp; 88 пропусков из 1 000</div>
+<div class="over">06 &nbsp; / &nbsp; GSM8K &nbsp; · &nbsp; 88 пропусков из 1 000</div>
 <h2>Если пропущенные ответы меняют вывод</h2>
 <p>На 912 заданиях с обеими оценками только Mixtral справилась 194 раза, только Llama 2 — 142 раза. После удаления пропусков получается p ≈ 0,00532. Но что, если пропуски заполнить?</p>
 <div class="grid">
@@ -155,7 +209,7 @@ th:first-child,td:first-child{text-align:left;padding-left:0}
 <p>У 65 из 88 неполных пар возможна победа Llama 2. Ползунок меняет только их, остальные пропуски дают ничьи. Это допустимые сценарии, а не восстановленные факты. По всем заполнениям p лежит от 0,000089 до 1. <a href="gsm8k.csv" download>Данные с пропусками</a></p>
 </section>
 <section id="study">
-<div class="over">05 &nbsp; / &nbsp; Проверка на двух коллекциях</div>
+<div class="over">07 &nbsp; / &nbsp; Проверка на двух коллекциях</div>
 <h2>Сколько строк нужно показать?</h2>
 <p>У 3 624 из 4 653 полных пар уже хватало точных итогов. В остальных 1 029 случаях сравнили три способа выбора строк. Проценты показывают долю открытых строк. Сначала усредняли внутри задачи, затем между задачами.</p>
 <table>
@@ -174,7 +228,7 @@ th:first-child,td:first-child{text-align:left;padding-left:0}
 </details>
 </section>
 <footer>
-<p>ReproCheck 0.31.0 · Локальный проверяющий модуль. Примеры выбраны после анализа. Авторы источников предоставили данные, сравнения выполнил ReproCheck.</p>
+<p>ReproCheck 0.32.0 · Локальный проверяющий модуль. Примеры выбраны после анализа. Авторы источников предоставили данные, сравнения выполнил ReproCheck.</p>
 <p><a href="https://huggingface.co/datasets/madesai/what-ai-benchmarks-actually-measure/tree/312b2fc765628cadbdc6117afee77f76803f2ba1">Desai и соавторы</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · <a href="https://www.timeseriesclassification.com/HC2.php">HIVE-COTE 2.0</a> · <a href="README-RU.md">Инструкция</a></p>
 </footer>
 </main>
