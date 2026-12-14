@@ -1,0 +1,42 @@
+{
+  "version": "whole-test-1",
+  "parent": "3b23d2382e6b6cbd0e6db0643967c16aaef408f1",
+  "source": "TabRepo 2023_11_14, same 43 dataset names as private_coin/protocol.json, no substitutions, fold 2 only. Test labels and predictions in different objects. Full public configs.parquet (including all folds) downloaded for previous work, previous code filtered folds 0 and 1. Local ordering only. Follow-up motivated by the poor small-panel transfer and the dependence counterexample. No independent blindness, no new dataset families.",
+  "previous": {
+    "protocol": "9114e54f88d47833329ad00ef6dc9a30f6f22490868b9d98b6ca093024052a05",
+    "followup": "961879ac803fd0310331e7895504aa0526d2d8bee5748be195a1423d2be03321"
+  },
+  "pairs": {
+    "repeat": [
+      "KNeighbors_c1_BAG_L1",
+      "CatBoost_c1_BAG_L1"
+    ],
+    "transfer": [
+      "RandomForest_c1_BAG_L1",
+      "LightGBM_c1_BAG_L1"
+    ]
+  },
+  "fold": 2,
+  "inputs": "Use previous pinned catalog, byte range and >=0.5 threshold. Keep all tasks with both forecasts, require >=35 per pair. One whole test fold per task, no row selection, equal weight for every task including silent ones. Freeze public decisions and both baselines before requesting the corresponding label ZIPs. Crosscheck test row IDs against folds 0 and 1 where available, then all model AUC errors against published table. No merging or independence assumption across pairs, folds or regimes.",
+  "settings": {
+    "main": [
+      16,
+      6
+    ],
+    "smaller": [
+      12,
+      6
+    ],
+    "example": [
+      4,
+      3
+    ]
+  },
+  "model": "One bit certifies absolute hit difference >=2. Up to one known answer. Assume after conditioning on either possible target and any allowed known bit the count of first wins on disagreements is a mixture of a fixed integer offset plus m independent Bernoullis in [1/q,1-1/q], with up to 1% arbitrary conditional contamination. Everything can vary by context. Includes agreement targets. Require envelope covering all shifts of that parity for all sizes at once. Compare all pairs of likelihoods in it. Both outputs odds factor <=5/4. No statement that real priors have this form. Silence by public design for d<m+2. Otherwise p_0=0, p_i applies at i=min(floor(gap/2),8), optimize worst conditional probability separately by parity by exact LP. Use the simplex tie order in frozen forecast implementation. No sample coin, evaluate expectation.",
+  "baselines": "Always silent fallback and best scaled monotone direct threshold. Also compare to single-scale periodic forbidding the tie residue (two nearest residues for odd) in the first model hit count, periods 2 through 16. For each parity and setting choose the one with highest protected lower bound, break ties by smaller period. Report direct unprotected gaps separately as a diagnostic. All rules use same count assumptions, abstention guard and simultaneous envelope for arbitrary sizes.",
+  "targets": [
+    "For main m=16 q=6 under 1% conditional contamination, prove by exact lower and upper witnesses a uniform lower probability of certification of at least 60% for even and 35% for odd d>=18. Compare with best scaled monotone threshold. Prior exploratory computations on synthetic shifts used zero contamination.",
+    "On observed keys in fold 2, main rule must improve mean confirmation probability over the period baseline by >=0.02 on EACH pair, all tasks with predictions included. Preserve failure. No outcome-dependent tuning, alternate profiles descriptive only."
+  ],
+  "secondary": "Compute exact largest contamination compatible with any nonzero flat-tail profile using the same envelope. Stress the prior six-bit counterexample with a tiny perturbation. Record descriptive rates by parity and fallback counts, disagreement correctness, cases where a full decision is outside the former d<=32 range. No comparisons across multiple messages on private data."
+}
