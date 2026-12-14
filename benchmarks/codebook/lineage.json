@@ -1,0 +1,38 @@
+{
+  "question": "Does another released matrix contain exactly the single +1 intervention reported in ReproCheck 0.37? Does an earlier archive expose the raw zero code and a declared label vocabulary?",
+  "primary": "Reproduce 0.37 with DS3Lab oracle and predictions. Compare ModelSelector without sorting or fitting. Require same shape and oracle, bit-identical unchanged entries and exact +1 on all 50000 entries of zero-based column 58. Compare with the same direct condition if storage type differs. Otherwise report observed differences and no exact confirmation.",
+  "auxiliary": "Inspect easeml/modelpicker labelspace, overview, oracle and numeric predictions. Check shapes first. Only compare matching rows/columns with evidenced identity. No assumption of the same 102 columns just because the overview is identical.",
+  "limits": "Metadata inspected before this lock. ModelSelector oracle blob matches, prediction blob has the same size but differs. Modelpicker overview blob matches, predictions.csv has a different size. No array content from those two new repositories examined here. Reuse of predictions is an artifact comparison only, never an independent test set or an author statement.",
+  "sources": {
+    "picker_labelspace.csv": {
+      "url": "https://raw.githubusercontent.com/easeml/modelpicker/4417c53ac8b8ceb94e7050b88b16e227659ad84a/data/imagenet/labelspace.csv",
+      "bytes": 25000,
+      "git_blob": "a733857655d7cd9df181985cafa6cc37b7285cfd"
+    },
+    "picker_oracle.csv": {
+      "url": "https://raw.githubusercontent.com/easeml/modelpicker/4417c53ac8b8ceb94e7050b88b16e227659ad84a/data/imagenet/oracle.csv",
+      "bytes": 1250000,
+      "git_blob": "f56d883b4d0743d702426f20fc27d4b365db5646"
+    },
+    "picker_overview.csv": {
+      "url": "https://raw.githubusercontent.com/easeml/modelpicker/4417c53ac8b8ceb94e7050b88b16e227659ad84a/data/imagenet/overview.csv",
+      "bytes": 4418,
+      "git_blob": "2d3453bf2537f0710c78a474bfde4c3eb0e68da6"
+    },
+    "picker_predictions.csv": {
+      "url": "https://raw.githubusercontent.com/easeml/modelpicker/4417c53ac8b8ceb94e7050b88b16e227659ad84a/data/imagenet/predictions.csv",
+      "bytes": 20000000,
+      "git_blob": "acf2d05e4b7e01542ae26d328cdefcaa6793a703"
+    },
+    "selector_oracle.npy": {
+      "url": "https://raw.githubusercontent.com/RobustML-Lab/model-selector/6aa57e5750153bccb04c9e96946b726d14f5d3f1/resources/datasets/imagenet/oracle.npy",
+      "bytes": 400128,
+      "git_blob": "fba1fa60281717f7d73d6590f575fcac77370515"
+    },
+    "selector_predictions.npy": {
+      "url": "https://raw.githubusercontent.com/RobustML-Lab/model-selector/6aa57e5750153bccb04c9e96946b726d14f5d3f1/resources/datasets/imagenet/predictions.npy",
+      "bytes": 40800128,
+      "git_blob": "b107912c1001623adf8240988aaaeae7851a7264"
+    }
+  }
+}
