@@ -14,7 +14,7 @@ HEAD = """<!doctype html><html lang="ru"><meta charset="utf-8">
 main{max-width:1060px;margin:auto;padding:6px clamp(17px,4vw,48px) 50px}
 footer{font-size:14px;margin-top:14px}a{color:#155e4b}
 """
-FOOT = """<footer>ReproCheck 0.51.0 · Проверка без сети · <a href="THIRD-PARTY.txt">Лицензии библиотек</a></footer>
+FOOT = """<footer>ReproCheck 0.52.0 · Проверка без сети · <a href="THIRD-PARTY.txt">Лицензии библиотек</a></footer>
 </main></html>"""
 
 

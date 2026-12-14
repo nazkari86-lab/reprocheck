@@ -145,8 +145,12 @@ def build_parser() -> argparse.ArgumentParser:
         "--prior-denominator",
         type=int,
         choices=(3, 6, 10),
-        default=3,
         help="allow independent priors from 1/q to 1-1/q (default q=3)",
+    )
+    gap.add_argument(
+        "--whole-test",
+        choices=("main", "smaller", "example"),
+        help="use a complete test under conditional uncertainty assumptions, up to 20000 rows",
     )
     gap.add_argument("--sha256", help="expected SHA-256 of public input bytes")
     gap.add_argument(
@@ -659,6 +663,7 @@ def main(argv: list[str] | None = None) -> int:
                     args.check,
                     args.private_coin,
                     args.prior_denominator,
+                    args.whole_test,
                 )
             elif args.command == "order-stop":
                 from .stopping import inspect_stop

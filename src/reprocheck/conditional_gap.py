@@ -159,7 +159,8 @@ def inspect_gap(
     release: Path | None,
     check: Path | None,
     private_coin: str | None = None,
-    prior: int = 3,
+    prior: int | None = None,
+    whole: str | None = None,
 ) -> dict:
     require(
         re.fullmatch(r"[1-9][0-9]{0,5}(?:/[1-9][0-9]{0,5})?", multiplier) is not None,
@@ -186,6 +187,17 @@ def inspect_gap(
             and all(type(r) is str and r in ("00", "01", "10", "11") for r in rows),
             "expected 1 to 20000 binary prediction pairs",
         )
+        if whole is not None:
+            from .whole_test import whole_test
+
+            require(
+                private_coin is None
+                and prior is None
+                and (known, minimum, factor) == (1, 2, Fraction(5, 4)),
+                "whole-test settings fix the prior, policy, known=1, min-gap=2 and factor=5/4",
+            )
+            return whole_test(names, rows, digest, whole, release, check)
+        prior = 3 if prior is None else prior
         d = sum(r in ("01", "10") for r in rows)
         rule = plan(d, known, minimum, factor, prior)
         allowed = rule.gaps("optimal")

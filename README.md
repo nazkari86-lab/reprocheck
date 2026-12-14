@@ -9,6 +9,32 @@ It checks the individual scores, examines the split and the notebook, and can
 certify a paired comparison without releasing the entire prediction table.
 Uploaded code is inspected statically.
 
+## One decision for a complete test
+
+Version 0.52.0 can compare two binary classifiers on the complete public
+table of up to 20,000 predictions. One bit can confirm an absolute lead of
+at least two hits. A refusal is inconclusive. The public table, policy
+and comparison must be fixed before labels are opened.
+
+```sh
+reprocheck order-gap --panel examples/whole.json --whole-test main
+reprocheck order-gap --panel examples/whole.json --whole-test main --release examples/whole-key.json > receipt.json
+reprocheck order-gap --panel examples/whole.json --whole-test main --check receipt.json
+```
+
+The main rule requires at least 18 disagreements. After conditioning on a
+target answer and up to one known answer, assume the number of first-model
+wins on disagreements is a mixture of fixed offsets plus 16 independent
+Bernoulli variables with probabilities in [1/6,5/6]. Up to 1% of each
+conditional distribution may be arbitrary. The mixture can change with
+the target. This assumption requires external justification. Counting
+disagreements alone cannot verify it.
+
+The single-message odds multiplier lies in [4/5,5/4] under that model.
+Do not reveal the draw, reroll or publish alternative policies together.
+Receipt checking tests reachability only. See the [exact bounds, public
+replay and paired experiment](benchmarks/whole_test/README.md).
+
 ## Can a judge certify more results without losing any earlier confirmations?
 
 Version 0.51.0 computes the best expected confirmation rate under uniform
