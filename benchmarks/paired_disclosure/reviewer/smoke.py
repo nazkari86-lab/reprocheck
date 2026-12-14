@@ -8,6 +8,89 @@ from pathlib import Path
 from playwright.sync_api import expect, sync_playwright
 
 
+def repair_check(page, directory, width, snapshots):
+    section = page.locator("#repair")
+    choose = section.get_by_role("combobox", name="Данные и правило исправления")
+    top = section.get_by_role("combobox", name="Какую часть рейтинга доказать")
+    grade = section.get_by_role("combobox", name="Какую оценку скрыть")
+    hide = section.get_by_role("button", name="Скрыть один балл")
+    show = section.get_by_role("button", name="Вернуть балл")
+    verdict = section.locator("#rkVerdict")
+    info = section.locator("#rkNote")
+    report = json.loads((directory / "source/benchmarks/rekey/report.json").read_bytes())
+    expect(info).to_contain_text("Gemini 1.5 Pro 002 опережает DeepSeek V3 на 2")
+    if snapshots:
+        page.screenshot(path=snapshots / f"home-{width}.png")
+    section.get_by_role("button", name="Удалить", exact=True).press("Space")
+    expect(info).to_contain_text("DeepSeek V3 опережает Gemini 1.5 Pro 002 на 3")
+    expect(section.locator("#rkDrop")).to_have_attribute("aria-pressed", "true")
+    section.get_by_role("button", name="Старые ключи").press("Enter")
+    expect(info).to_contain_text("на 5 ответов.")
+    expect(section.locator("#rkLimit")).to_contain_text(
+        "DeepSeek V3 получает ещё 46, а Gemini 1.5 Pro 002 — ещё 51."
+    )
+    section.get_by_role("button", name="Исправить", exact=True).press("Enter")
+    hide.press("Enter")
+    expect(show).to_be_focused()
+    expect(section.locator("#rkWitness")).to_contain_text("изменить только эту оценку")
+    if snapshots:
+        section.screenshot(path=snapshots / f"one-cell-{width}.png")
+    show.press("Space")
+    expect(hide).to_be_focused()
+    section.locator("#rkHow summary").press("Enter")
+    expect(section.locator("#rkHow")).to_contain_text("MMLU-Redux")
+    section.locator("#rkHow summary").press("Space")
+    checked = 0
+    for key, trial in report.items():
+        name, k = key.rsplit("-", 1)
+        choose.select_option(name)
+        top.select_option(k)
+        count = trial["minimum"]
+        expect(section.locator("#rkList .entry")).to_have_count(
+            sum(map(len, trial["order"]["corrected"]))
+        )
+        assert (
+            section.locator("#rkCost").inner_text().replace("\xa0", "")
+            == f"{count} из {trial['all']}"
+        )
+        if count:
+            expect(grade).to_be_visible()
+            expect(verdict).to_contain_text("доказан")
+            hide.press("Space")
+            # Test every omitted cell in-page, including the single-bit restoration.
+            done = grade.evaluate("""s=>{
+              let n=0;
+              for (let i=0;i<s.options.length;i++){
+                s.selectedIndex=i;
+                s.dispatchEvent(new Event("change"));
+                if (!document.getElementById("rkWitness").textContent.includes(s.options[i].textContent.split(" · ")[0]+" ")) throw Error("unmatched edited row");
+                n++;
+              }
+              return n;
+            }""")
+            assert done == count
+            checked += done
+            expect(verdict).to_contain_text("два рейтинга")
+            show.press("Enter")
+        else:
+            expect(verdict).to_contain_text("Победитель уже известен")
+            expect(grade).to_have_count(0)
+        if trial["public"] < count:
+            section.locator("#rkGap summary").press("Enter")
+            extra = section.get_by_role("button", name="Открыть ещё 11 оценок")
+            extra.press("Enter")
+            expect(grade).to_be_disabled()
+            expect(section.locator("#rkWitness")).to_contain_text(f"данным — {count}.")
+            if snapshots and name == "redux":
+                section.screenshot(path=snapshots / f"extra-{width}.png")
+            section.get_by_role("button", name="Скрыть дополнительные оценки").press("Enter")
+            expect(grade).to_be_enabled()
+        assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
+    choose.select_option("redux")
+    top.select_option("5")
+    print(width, "PASS rekey", len(report), "orders, one-cell witnesses", checked, flush=True)
+
+
 def live_check(page, directory, width, snapshots):
     ui = page.locator("#live")
     slider = ui.get_by_role("slider", name="Шаг проверки")
@@ -161,6 +244,7 @@ def inspect(browser, directory, width, snapshots, issued):
     expect(page.locator("#status")).to_contain_text("Проверка пройдена")
     expect(page.locator("#upper")).to_have_text("0,0501179")
     fits()
+    repair_check(page, directory, width, snapshots)
     live_check(page, directory, width, snapshots)
     order = page.locator("#order")
     expect(order.locator("#orUnion")).to_have_text("944")
@@ -315,6 +399,7 @@ def inspect(browser, directory, width, snapshots, issued):
     expect(code.locator("#codeRank")).to_have_text("102")
     print(width, "PASS ImageNet ranks, peer, 303 thresholds, 48 holdout cells and keyboard")
     links = page.locator("#links")
+    page.locator("#sections summary").press("Enter")
     page.get_by_role("link", name="Связи", exact=True).press("Enter")
     expect(links.locator("#lkTotals")).to_have_text("774 → 1 622")
     expect(links.locator("#lkJoint")).to_have_text("−15 315 … −1 617")

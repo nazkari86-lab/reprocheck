@@ -197,6 +197,10 @@ def write(output: Path):
             "vision": vision_evidence(),
             "lineage": lineage_evidence(),
             "linkage": linkage_evidence(),
+            "rekey": {
+                name: json.loads((ROOT.parent / "rekey" / f"{name}.json").read_bytes())
+                for name in ("fixtures", "report", "supplement-results")
+            },
             "live": {
                 name: json.loads((ROOT.parent / "live_rank" / f"{name}.json").read_bytes())
                 for name in ("fixtures", "online", "bounds", "sensitivity", "costs", "trimmed")
@@ -245,6 +249,7 @@ def write(output: Path):
         linkage=(reader / "linkage.js").read_text(),
         ranking=(reader / "ranking.js").read_text(),
         live=(reader / "live.js").read_text(),
+        rekey=(reader / "rekey.js").read_text(),
         digest=anchor["certificate_sha256"],
     )
     (output / "OPEN.html").write_text(html, encoding="utf-8")
