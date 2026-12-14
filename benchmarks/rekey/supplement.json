@@ -1,0 +1,5 @@
+{
+  "sequence": "After report.json was computed. Only two public lower bounds were short, both on Redux k=1.",
+  "question": "How many additional actual grades beyond the selected proof must readers see to establish the holder's optimum? Consider all supersets of disclosed cells under the same independent-bit evidence rules.",
+  "test": "On each k=1 certificate with a gap, enumerate every subset of the winner's unopened grades. Demonstrate that opening all remaining winner misses suffices and that with any one hidden a compatible completion has a cheaper proof even when every other grade is shown. Compare 1 additional hit in that world. Check all 18 holder optima and public bounds by integer optimization."
+}
