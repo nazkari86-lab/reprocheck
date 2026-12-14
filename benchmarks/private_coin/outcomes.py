@@ -17,8 +17,10 @@ LOCK = "f39dd5a6ac572c1f5cd899ec798ee9cf30cfe9423d0f5ef63ba4dc159f42ad23"
 POLICIES = ["modular", "deterministic", "preserve", "unrestricted", "direct", "draw"]
 
 
-def answers(folder, name, n):
-    archive = get(BASE + "/" + name + "/0/label-test.csv.zip", folder / (name + ".zip"), 500000)
+def answers(folder, name, n, fold=0, row_ids=None):
+    archive = get(
+        BASE + "/" + name + f"/{fold}/label-test.csv.zip", folder / (name + ".zip"), 500000
+    )
     with ZipFile(BytesIO(archive)) as z:
         entries = z.infolist()
         need(len(entries) == 1 and entries[0].file_size < 1000000, "archive layout")
@@ -29,6 +31,8 @@ def answers(folder, name, n):
     )
     indices, labels = zip(*rows, strict=True)
     need(len(set(indices)) == n and all(i.strip() for i in indices), name + " row IDs")
+    if row_ids is not None:
+        row_ids.update(indices)
     values = list(map(Fraction, labels))
     need(set(values) <= {Fraction(0), Fraction(1)}, name + " binary answers")
     return "".join(str(x) for x in values), dict(
@@ -36,7 +40,7 @@ def answers(folder, name, n):
     )
 
 
-def summarize(forecast, observed):
+def summarize(forecast, observed, lock=LOCK):
     tasks = {}
     counts = Counter()
     by_d = Counter()
@@ -56,8 +60,10 @@ def summarize(forecast, observed):
                 0 <= same <= selected <= int(g >= 2) and 0 <= free <= int(g >= 2),
                 "truthfulness or dominance",
             )
-            actual = int(draw < int(rule["preserve"]["denominator"]) * selected)
-            need(actual >= same, "removed incumbent positive")
+            if draw is not None:
+                actual = int(draw < int(rule["preserve"]["denominator"]) * selected)
+                need(actual >= same, "removed incumbent positive")
+                sums["draw"] += actual
             sums.update(
                 dict(
                     n=1,
@@ -66,7 +72,6 @@ def summarize(forecast, observed):
                     preserve=selected,
                     unrestricted=free,
                     direct=int(g >= 2),
-                    draw=actual,
                     unsafe=int(not rule["direct_legal"]),
                     extra_chances=int(selected > same),
                     free_loss=int(free < same),
@@ -78,7 +83,7 @@ def summarize(forecast, observed):
             )
         counts.update(sums)
         tasks[name] = sums
-    keys = [*POLICIES, "fair_preserve", "fair_unrestricted"]
+    keys = [k for k in [*POLICIES, "fair_preserve", "fair_unrestricted"] if k in counts]
     macro = {k: sum(Fraction(x[k], x["n"]) for x in tasks.values()) / len(tasks) for k in keys}
     change = macro["preserve"] - macro["deterministic"]
 
@@ -95,12 +100,12 @@ def summarize(forecast, observed):
         return {k: str(x) if type(x) is Fraction else x for k, x in counter.items()}
 
     return dict(
-        forecast=LOCK,
+        forecast=lock,
         tasks={k: clean(s) for k, s in tasks.items()},
         counts=clean(counts),
         by_d={str(d): n for d, n in by_d.items()},
         macro=clean(macro),
-        differences={k: stats(k) for k in ("preserve", "unrestricted", "draw")},
+        differences={k: stats(k) for k in ("preserve", "unrestricted", "draw") if k in counts},
         target=change >= Fraction(1, 100),
     )
 
