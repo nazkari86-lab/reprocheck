@@ -1,0 +1,57 @@
+#stop{--spLine:#b8bcb0;--spGreen:#115d4a;--spRed:#9f351e;color:#142720;font-size:16px;line-height:1.48;padding:24px 0 30px;border-bottom:1px solid #142720;overflow-wrap:anywhere}
+#stop [hidden]{display:none!important}
+#stop .spLine,#stop .spControl,#stop .spTools{display:flex;align-items:center;gap:9px 13px;flex-wrap:wrap}
+#stop .spLine{justify-content:space-between}
+#stop .spControl{min-width:0;font-size:14px}
+#stop .spTools{margin:12px 0}
+#stop .spTag{font-size:12px;letter-spacing:.1em;font-weight:700;text-transform:uppercase;color:var(--spRed)}
+#spTitle{font:500 clamp(37px,5vw,57px)/1.07 "Iowan Old Style",Georgia,serif;letter-spacing:-.035em;margin:17px 0 11px;text-wrap:balance}
+#stop p{margin:0;max-width:86ch}
+#stop #spLead{font-size:18px;max-width:74ch}
+#stop #spMeta,#stop .spSmall,#stop #spFactors{font-size:14px;color:#40534a;margin:10px 0}
+#stop button,#stop select{font-family:inherit;font-weight:600;font-size:14px;line-height:1.35;border:1px solid #72867c;border-radius:5px;padding:9px 11px;min-width:0;max-width:100%;cursor:pointer;color:#114c40;background:#fffdf6}
+#stop select{max-width:310px}
+#stop #spRun,#stop #spFlip{background:var(--spGreen);color:white;border-color:var(--spGreen)}
+#stop button:hover{box-shadow:0 0 0 2px #bfaa82}
+#stop :focus-visible{outline:3px solid var(--spRed);outline-offset:3px}
+#spCompare{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin:18px 0 14px}
+#stop .spSide{min-width:0;padding:16px 20px 17px;border-top:3px solid var(--tone);background:var(--tint);border-radius:1px 1px 9px 9px}
+#stop .spMethod{color:var(--tone);font-size:16px;font-weight:700}
+#stop .spOrder{font-size:19px;font-weight:650;line-height:1.4;min-height:27px;margin-top:6px}
+#stop .spDesc{font-size:14px;color:#415248;margin-top:5px}
+#stop .spCount{display:flex;align-items:center;gap:13px;border-top:1px solid #163e352e;margin-top:13px;padding-top:5px;font-size:16px}
+#stop .spCount b{font:500 58px/1.03 Georgia,serif;color:var(--tone);letter-spacing:-.045em;font-variant-numeric:lining-nums}
+#stop .spCells{display:flex;gap:4px;flex-wrap:wrap;align-items:center;margin:12px 0 9px}
+#stop .spCells i{font:700 15px/29px ui-monospace,monospace;width:26px;border-radius:4px;text-align:center;background:#fffdf7;color:#40534a;border:1px solid #bdc7ba}
+#stop .spCells i.spKnown{background:var(--tone);border-color:var(--tone);color:white}
+#stop .spExplain{margin:18px 0;color:#243e34}
+#stop #spNote{font-size:19px;line-height:1.34;display:block;margin-bottom:6px}
+#stop details{margin:0;border:0;border-top:1px solid var(--spLine);border-radius:0;padding:0;background:none}
+#stop summary{padding:13px 0;cursor:pointer;color:#154c3f;font-size:16px;font-weight:650}
+#stop details p{margin-bottom:13px}
+#stop #spRows{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+#stop #spRows button{min-width:37px;padding:7px 9px}
+#stop #spRows [aria-pressed=true]{color:white;background:#174b3f}
+#stop #spBars{margin:17px 0;font-variant-numeric:tabular-nums}
+#stop .spBar{display:grid;grid-template-columns:210px minmax(0,1fr) 75px 140px;align-items:center;gap:12px;margin:11px 0;font-size:14px}
+#stop .spBar b,#stop .spBar span:last-child{text-align:right}
+#stop .spBar i{background:#dedfd3;display:block;height:10px;border-radius:5px;overflow:hidden}
+#stop .spBar em{height:100%;display:block;background:var(--spGreen)}
+@media(max-width:730px){
+ #stop #spCompare{grid-template-columns:1fr;gap:12px}
+ #stop .spSide{padding:11px 14px 13px}
+ #stop .spCount b{font-size:46px}
+ #stop .spCount{margin-top:8px;padding-top:6px}
+ #stop .spCells{margin:7px 0}
+ #stop .spOrder{font-size:17px}
+ #stop #spLead{font-size:16px}
+ #stop #spTitle{font-size:36px;margin:15px 0 9px}
+ #stop .spBar{grid-template-columns:1fr auto;gap:3px 10px}
+ #stop .spBar i{grid-column:1/-1;grid-row:2}
+ #stop .spBar span:last-child{grid-column:1/-1;text-align:left}
+ #stop .spControl{gap:7px}
+ #stop select{max-width:100%;width:100%}
+ #stop .spControl label{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+ #stop .spControl>*{flex:1 1 144px}
+ #stop #spNext{padding-left:5px;padding-right:5px}
+}
