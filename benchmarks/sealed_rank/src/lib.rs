@@ -4,7 +4,7 @@
 mod holder;
 pub mod model;
 #[cfg(not(target_arch = "wasm32"))]
-pub use holder::{enroll, issue};
+pub use holder::{enroll, enroll_pair, issue};
 #[cfg(target_arch = "wasm32")]
 mod browser;
 
@@ -174,6 +174,33 @@ fn committed_scores(p: &Panel, pts: &[RistrettoPoint]) -> Vec<RistrettoPoint> {
         }
     }
     scores
+}
+
+fn same_rows(left: &[u8], right: &[u8]) -> Result<()> {
+    let a = Panel::parse(left)?;
+    let b = Panel::parse(right)?;
+    ensure(
+        a.classes == b.classes && a.models == b.models && a.rows == b.rows,
+        "different grading rows",
+    )
+}
+
+pub struct Statement<'a> {
+    pub panel: &'a [u8],
+    pub anchor: &'a [u8],
+    pub pin: &'a str,
+    pub top: usize,
+    pub report: &'a [u8],
+}
+
+pub fn verify_pair(a: Statement<'_>, b: Statement<'_>) -> Result<[Verified; 2]> {
+    same_rows(a.panel, b.panel)?;
+    let left = verify(a.panel, a.anchor, a.pin, a.top, a.report)?;
+    let right = verify(b.panel, b.anchor, b.pin, b.top, b.report)?;
+    let x: Anchor = parse(a.anchor)?;
+    let y: Anchor = parse(b.anchor)?;
+    ensure(x.cells == y.cells, "unlinked commitments")?;
+    Ok([left, right])
 }
 
 pub fn verify(

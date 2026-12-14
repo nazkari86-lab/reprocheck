@@ -26,6 +26,32 @@ struct Request {
     report: String,
 }
 
+impl Request {
+    fn statement(&self) -> Statement<'_> {
+        Statement {
+            panel: self.panel.as_bytes(),
+            anchor: self.anchor.as_bytes(),
+            pin: &self.pin,
+            top: self.top,
+            report: self.report.as_bytes(),
+        }
+    }
+}
+
+#[no_mangle]
+pub extern "C" fn verify_pair_request(len: usize) -> u32 {
+    if !(1..=3_000_000).contains(&len) {
+        return 0;
+    }
+    let mut raw = vec![0u8; len];
+    // SAFETY: read_request copies the request into this newly allocated slice.
+    unsafe { read_request(raw.as_mut_ptr(), len) };
+    let Ok([a, b]) = parse::<[Request; 2]>(&raw) else {
+        return 0;
+    };
+    u32::from(verify_pair(a.statement(), b.statement()).is_ok())
+}
+
 #[no_mangle]
 pub extern "C" fn verify_request(len: usize) -> u32 {
     if !(1..=1_500_000).contains(&len) {

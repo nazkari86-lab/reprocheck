@@ -57,7 +57,30 @@ fn values(p: &Panel, y: &[usize]) -> Result<Vec<u64>> {
     Ok(result)
 }
 
-pub fn enroll(panel_bytes: &[u8], reference: &[u8]) -> Result<(Vec<u8>, Vec<u8>)> {
+type Enrollment = (Vec<u8>, Vec<u8>);
+
+pub fn enroll(panel_bytes: &[u8], reference: &[u8]) -> Result<Enrollment> {
+    let (first, _) = enroll_tables(panel_bytes, None, reference)?;
+    Ok(first)
+}
+
+/// Link the same one-hot cells to two public tables with different fixed scores.
+/// The holder cannot supply external masks or use these masks for new values.
+pub fn enroll_pair(
+    left: &[u8],
+    right: &[u8],
+    reference: &[u8],
+) -> Result<(Enrollment, Enrollment)> {
+    same_rows(left, right)?;
+    let (first, second) = enroll_tables(left, Some(right), reference)?;
+    Ok((first, second.ok_or("missing table")?))
+}
+
+fn enroll_tables(
+    panel_bytes: &[u8],
+    other: Option<&[u8]>,
+    reference: &[u8],
+) -> Result<(Enrollment, Option<Enrollment>)> {
     let p = Panel::parse(panel_bytes)?;
     let r: Reference = parse(reference)?;
     let vals = values(&p, &r.labels)?;
@@ -74,27 +97,30 @@ pub fn enroll(panel_bytes: &[u8], reference: &[u8]) -> Result<(Vec<u8>, Vec<u8>)
         }
         masks.push(last);
     }
-    let hash = sha(panel_bytes);
-    let (proof, pts) = prove(vals, masks, 8, membership(&hash))?;
-    let mut cells = Vec::new();
-    for chunk in pts.chunks_exact(width) {
-        for q in &chunk[..width - 1] {
-            cells.extend_from_slice(q.as_bytes());
+    let bind = |table: &[u8]| -> Result<Enrollment> {
+        let hash = sha(table);
+        let (proof, pts) = prove(vals.clone(), masks.clone(), 8, membership(&hash))?;
+        let mut cells = Vec::new();
+        for chunk in pts.chunks_exact(width) {
+            for q in &chunk[..width - 1] {
+                cells.extend_from_slice(q.as_bytes());
+            }
         }
-    }
-    let a = Anchor {
-        version: VERSION.into(),
-        panel_sha256: hash,
-        cells: hex::encode(cells),
-        membership: proof,
+        let a = Anchor {
+            version: VERSION.into(),
+            panel_sha256: hash,
+            cells: hex::encode(cells),
+            membership: proof,
+        };
+        let bytes = encode(&a);
+        let s = Secret {
+            pin: sha(&bytes),
+            labels: r.labels.clone(),
+            masks: hex::encode(&raw),
+        };
+        Ok((bytes, encode(&s)))
     };
-    let bytes = encode(&a);
-    let s = Secret {
-        pin: sha(&bytes),
-        labels: r.labels,
-        masks: hex::encode(raw),
-    };
-    Ok((bytes, encode(&s)))
+    Ok((bind(panel_bytes)?, other.map(bind).transpose()?))
 }
 
 pub fn issue(

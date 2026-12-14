@@ -110,6 +110,11 @@ def build_parser() -> argparse.ArgumentParser:
     radius_cmd.add_argument("--witness", type=Path, required=True)
     radius_cmd.add_argument("--top", type=int, required=True)
     radius_cmd.add_argument("--sha256")
+    overlap = subparsers.add_parser(
+        "order-overlap", help="count complete answer keys compatible with two public rankings"
+    )
+    overlap.add_argument("--views", type=Path, required=True)
+    overlap.add_argument("--sha256")
     for name, help_text in (
         ("link-bounds", "certify hit differences under unknown within-block row matching"),
         ("link-verify", "check both matching bounds without optimization"),
@@ -548,6 +553,7 @@ def main(argv: list[str] | None = None) -> int:
         "order-repair",
         "order-keys",
         "order-radius",
+        "order-overlap",
         "link-bounds",
         "link-verify",
         "table-match",
@@ -564,7 +570,11 @@ def main(argv: list[str] | None = None) -> int:
         from .paired_certificate import audit_inputs, load_outcomes, summarize, verify, write_bundle
 
         try:
-            if args.command == "order-radius":
+            if args.command == "order-overlap":
+                from .order_overlap import inspect_overlap
+
+                result = inspect_overlap(args.views, args.sha256)
+            elif args.command == "order-radius":
                 from .key_radius import inspect_radius
 
                 result = inspect_radius(args.panel, args.witness, args.top, args.sha256)

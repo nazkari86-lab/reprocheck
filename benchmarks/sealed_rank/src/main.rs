@@ -1,4 +1,6 @@
-use reprocheck_rank::{enroll, issue, model::Mode, sha, verify, Result};
+use reprocheck_rank::{
+    enroll, enroll_pair, issue, model::Mode, sha, verify, verify_pair, Result, Statement,
+};
 use std::fs::{File, OpenOptions};
 use std::io::{Read, Write};
 
@@ -35,6 +37,21 @@ fn top(raw: &str) -> Result<usize> {
 
 fn run(args: &[String]) -> Result<()> {
     match args{
+        [cmd,p,q,r,a,s,b,t] if cmd=="enroll-pair" => {
+            let ((left,x),(right,y))=enroll_pair(&read(p)?,&read(q)?,&read(r)?)?;
+            write(s,&x)?;
+            write(t,&y)?;
+            write(a,&left)?;
+            write(b,&right)?;
+            println!("{} {}",sha(&left),sha(&right));
+        },
+        [cmd,p,a,x,k,f,q,b,y,l,g] if cmd=="verify-pair" => {
+            let pair=verify_pair(
+                Statement{panel:&read(p)?,anchor:&read(a)?,pin:x,top:top(k)?,report:&read(f)?},
+                Statement{panel:&read(q)?,anchor:&read(b)?,pin:y,top:top(l)?,report:&read(g)?}
+            )?;
+            println!("{}",serde_json::to_string(&pair).map_err(|_|"output")?);
+        },
         [cmd,p,r,a,s] if cmd=="enroll" => {
             let (anchor,secret)=enroll(&read(p)?,&read(r)?)?;
             write(s,&secret)?;
@@ -50,7 +67,7 @@ fn run(args: &[String]) -> Result<()> {
             let r=verify(&read(p)?,&read(a)?,pin,top(k)?,&read(f)?)?;
             println!("{}",serde_json::to_string(&r).map_err(|_|"output")?);
         },
-        _=>return Err("use enroll PANEL REFERENCE ANCHOR PRIVATE | issue PANEL ANCHOR PRIVATE K pruned|direct REPORT | verify PANEL ANCHOR SHA256 K REPORT"),
+        _=>return Err("use enroll PANEL REFERENCE ANCHOR PRIVATE | enroll-pair A B REF ANCHOR_A PRIVATE_A ANCHOR_B PRIVATE_B | issue PANEL ANCHOR PRIVATE K pruned|direct REPORT | verify PANEL ANCHOR SHA256 K REPORT | verify-pair <two verify argument lists>"),
     }
     Ok(())
 }

@@ -9,6 +9,23 @@ It checks the individual scores, examines the split and the notebook, and can
 certify a paired comparison without releasing the entire prediction table.
 Uploaded code is inspected statically.
 
+## What changes when two rankings are published together?
+
+Version 0.45.0 counts the possible answer keys behind two rankings of the same
+edited questions. In this two-question example one list of winners permits two
+keys and the other permits three. Each question can take either alternative
+under each separate release. Only one key survives both lists.
+
+```sh
+reprocheck order-overlap --views examples/two-orders.json
+```
+
+The [two-table experiment](benchmarks/double_release/README.md) uses archived
+BERT and RoBERTa responses with ChaosNLI votes. The individual answers remain
+ambiguous on all four real splits. The optional Rust verifier checks that
+both rankings use the same commitments. The counting command reads public
+tables and orders only. It does not authenticate them.
+
 ## What can someone deduce from the ranking alone?
 
 Version 0.44.0 adds a check for arbitrary partial answer assignments. If
