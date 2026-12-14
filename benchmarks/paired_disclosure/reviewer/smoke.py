@@ -7,7 +7,7 @@ from pathlib import Path
 from playwright.sync_api import expect, sync_playwright
 
 
-def inspect(browser, directory, width, snapshots):
+def inspect(browser, directory, width, snapshots, issued):
     page = browser.new_page(viewport={"width": width, "height": 920}, offline=True)
     errors = []
     page.on("pageerror", lambda exc: errors.append(str(exc)))
@@ -27,6 +27,89 @@ def inspect(browser, directory, width, snapshots):
     expect(page.locator("#status")).to_contain_text("Проверка пройдена")
     expect(page.locator("#upper")).to_have_text("0,0501179")
     fits()
+    mode = page.get_by_role("combobox", name="Что известно о девятом задании")
+    panel_choice = page.get_by_role("combobox", name="CIFAR-10H · те же первые 158 пар")
+    expect(page.locator("#pubMin")).to_have_text("7–8")
+    assert page.locator("#pubMin").bounding_box()["height"] < 56
+    mode.select_option("drop")
+    expect(page.locator("#pubMin")).to_have_text("7")
+    expect(page.locator("#pubStory")).to_contain_text("0,0625")
+    mode.select_option("keep")
+    expect(page.locator("#pubMin")).to_have_text("8")
+    expect(page.locator("#pubStory")).to_contain_text("0,0703125")
+    mode.select_option("hidden")
+    public_data = json.loads(
+        (directory / "source/benchmarks/public_proof/results/summary.json").read_bytes()
+    )
+    for key, row in public_data.items():
+        panel_choice.select_option(key)
+        value = page.locator("#pubRange").inner_text().replace("\xa0", "").replace("\u202f", "")
+        assert str(row["lower"]) in value and str(row["alternative"]) in value
+    panel_choice.select_option("5592-majority")
+    panel_choice.press("Tab")
+    expect(page.locator("#pubFiles summary")).to_be_focused()
+    if snapshots:
+        page.locator("#public").screenshot(path=snapshots / f"public-{width}.png")
+    page.locator("#pubFiles summary").press("Enter")
+
+    def upload_scores(path, proof, pin):
+        page.get_by_label("Баллы · scores.csv").set_input_files(path)
+        page.get_by_label("Основание · anchor.json").set_input_files(proof / "anchor.json")
+        page.get_by_label("Метки · proof.json").set_input_files(proof / "proof.json")
+        page.get_by_label("Доверенный SHA-256 файла anchor.json").fill(pin)
+        page.get_by_role("button", name="Проверить метки").press("Enter")
+
+    result = page.locator("#pubResult")
+    sample = directory / "public-example"
+    pin = (sample / "anchor.sha256").read_text().strip()
+    csv = directory / "source/examples/public-scores.csv"
+    upload_scores(csv, sample, "0" * 64)
+    expect(result).to_contain_text("Контрольная сумма не совпала")
+    upload_scores(csv, sample, pin)
+    expect(result).to_contain_text("Нижняя граница 7.")
+    changed = json.loads((sample / "proof.json").read_bytes())
+    changed["rows"][0][1] ^= 1
+    page.locator("#pubProof").set_input_files(
+        {
+            "name": "proof.json",
+            "mimeType": "application/json",
+            "buffer": (json.dumps(changed, sort_keys=True, separators=(",", ":")) + "\n").encode(),
+        }
+    )
+    button("Проверить метки")
+    expect(result).to_contain_text("Строки не соответствуют")
+    joint = directory / "joint-example"
+    pin = (joint / "anchor.sha256").read_text().strip()
+    upload_scores(joint / "scores.csv", joint / "bundle", pin)
+    expect(result).to_contain_text("Нижняя граница 6.")
+    page.locator("#pubPrices").set_input_files(joint / "prices.json")
+    button("Проверить метки")
+    expect(result).to_contain_text("Открыто меток 10. Доказан точный минимум.")
+    upload_scores(csv, sample, (sample / "anchor.sha256").read_text().strip())
+    expect(result).to_contain_text("Веса от другого доказательства.")
+    page.locator("#pubPrices").set_input_files([])
+    upload_scores(joint / "scores.csv", joint / "bundle", pin)
+    expect(result).to_contain_text("Нижняя граница 6.")
+    if issued:
+        for key, row in public_data.items():
+            case = issued / key
+            page.locator("#pubPrices").set_input_files(case / "prices.json")
+            upload_scores(
+                case / "scores.csv", case / "bundle", (case / "bundle.sha256").read_text().strip()
+            )
+            expect(result).to_contain_text("Подтверждено сравнений 158", timeout=30000)
+            value = result.inner_text().replace("\xa0", "").replace("\u202f", "")
+            for k in ("revealed", "lower", "rejections"):
+                assert str(row[k]) in value
+            assert f"значимых {row['rejections']}." in value
+            fits()
+        print(width, "PASS public disclosure bounds and test decisions in four 80-system panels")
+    if snapshots:
+        page.locator("#pubFiles").screenshot(path=snapshots / f"files-{width}.png")
+    button("Очистить поля")
+    expect(page.locator("#pubPin")).to_have_value("")
+    page.locator("#pubFiles summary").press("Enter")
+    page.evaluate("window.scrollTo(0,0)")
     if snapshots:
         page.screenshot(path=snapshots / f"reader-{width}.png")
         page.locator("#vision").screenshot(path=snapshots / f"vision-{width}.png")
@@ -350,9 +433,10 @@ if __name__ == "__main__":
     parser.add_argument("directory", type=Path)
     parser.add_argument("--chromium")
     parser.add_argument("--snapshots", type=Path)
+    parser.add_argument("--issued", type=Path)
     args = parser.parse_args()
     with sync_playwright() as pw:
         browser = pw.chromium.launch(executable_path=args.chromium)
         for width in (390, 1400):
-            inspect(browser, args.directory.resolve(), width, args.snapshots)
+            inspect(browser, args.directory.resolve(), width, args.snapshots, args.issued)
         browser.close()

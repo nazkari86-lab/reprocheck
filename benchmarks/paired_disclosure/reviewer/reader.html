@@ -152,9 +152,23 @@ th:first-child,td:first-child{text-align:left;padding-left:0}
 #vision .measure{border-top:1px solid var(--line);padding-top:12px}
 #visionCase{border-left:3px solid var(--green);padding-left:12px}
 @media(max-width:720px){ #vision .grid{grid-template-columns:minmax(0,1fr)}#visionDots{gap:4px}#visionDots i{height:7px}}
+#public .grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+#public .tiles{display:grid;grid-template-columns:repeat(9,1fr);gap:5px;margin:15px 0}
+#public .tiles span{padding:9px 0;text-align:center;background:var(--green);color:white;border:1px solid var(--green);font-weight:650;border-radius:4px}
+#public .tiles span:last-child{color:var(--rust);border-color:currentColor;background:transparent}
+#public .tiles .faded{background:transparent;color:var(--dim);border:1px dashed var(--line)}
+#public .tiles span.flagged:last-child{background:var(--rust);color:white}
+#public .row{border-bottom:1px solid var(--line);padding:6px 0;gap:2px 12px;font-size:15px}
+#public .row b{font-size:18px;font-variant-numeric:tabular-nums}
+#public .metric{display:flex;gap:10px;align-items:baseline;margin:12px 0}
+#public .metric b{font-size:43px;white-space:nowrap;flex:none}
+#public small{display:block;margin:8px 0}
+#public .files{margin-bottom:10px}
+#public .caption{font-size:16px;margin:8px 0}
+@media(max-width:720px){ #public .grid{grid-template-columns:minmax(0,1fr)}}
 </style>
 <main>
-<header><div class="brand">Repro<span>Check</span></div><nav aria-label="Разделы"><a href="#vision">CIFAR</a><a href="#sampling">Выборка</a><a href="#external">MMLU</a><a href="#boolq">BoolQ</a><a href="#proof">Файлы</a><a href="#scoring">Оценки</a><a href="#policies">Правила</a><a href="#review">Разбор</a><a href="#replica">Проверка</a><a href="#gaps">Пропуски</a></nav></header>
+<header><div class="brand">Repro<span>Check</span></div><nav aria-label="Разделы"><a href="#public">Минимум</a><a href="#vision">CIFAR</a><a href="#sampling">Выборка</a><a href="#external">MMLU</a><a href="#boolq">BoolQ</a><a href="#proof">Файлы</a><a href="#scoring">Оценки</a><a href="#policies">Правила</a><a href="#review">Разбор</a><a href="#replica">Проверка</a><a href="#gaps">Пропуски</a></nav></header>
 <noscript>Для расчётов в этом файле нужен JavaScript. Отчёт без скриптов доступен в boolq/review.html.</noscript>
 <section id="vision">
 <div class="over">CIFAR-10H &nbsp; · &nbsp; 80 моделей &nbsp; / &nbsp; 3 160 пар</div>
@@ -218,6 +232,53 @@ th:first-child,td:first-child{text-align:left;padding-left:0}
 <p>В <a href="https://arxiv.org/pdf/1908.07086">статье CIFAR-10H</a> указаны 511 400 оценок. В <a href="https://github.com/jcpeterson/cifar-10h">опубликованной таблице</a> их 511 000. После применения порога 75% по контрольным вопросам из 2 571 серии исключаются 16. В статье указаны 14. Пересчёт воспроизвёл все 100 000 ячеек опубликованной таблицы.</p>
 <p id="visionStress"></p>
 <p>Это проверка чувствительности к возможной разнице версий. Она не устанавливает, какие данные были у авторов. Подробности в <a href="source/benchmarks/certificate_cost/README.md">технической записи</a>.</p>
+</details>
+</section>
+<section id="public">
+<div class="over">Проверка с неполными данными</div>
+<h2>Как проверить, что доказательство кратчайшее?</h2>
+<p>Восемь заданий решила только модель A, девятое решила только B. Первые восемь заданий оставили в тесте. Девятая метка скрыта. Влияет ли она на вывод и на длину самого короткого доказательства?</p>
+<div class="grid">
+<div class="panel">
+<label for="pubMode">Что известно о девятом задании</label>
+<select id="pubMode"><option value="hidden">Метка скрыта</option><option value="keep">Оставили в тесте</option><option value="drop">Исключили из теста</option></select>
+<div class="tiles" id="pubTiles" aria-hidden="true"></div>
+<small id="pubLegend"></small>
+<div aria-live="polite">
+<div class="metric"><b class="value ink" id="pubMin"></b><span>меток в кратчайшем доказательстве</span></div>
+<p id="pubStory" class="caption"></p>
+<p class="output ink" id="pubDecision"></p>
+</div>
+<small>Браузер вычисляет решения для 512 вариантов разметки и ищет кратчайшее доказательство перебором. Двусторонний точный тест Мак-Немара, порог 0,05.</small>
+</div>
+<div class="panel">
+<label for="pubCase">CIFAR-10H · те же первые 158 пар</label>
+<select id="pubCase"><option value="5592-majority">Основная группа · 50%</option><option value="5592-agreement">Основная группа · 80%</option><option value="4070-majority">Дополнительная группа · 50%</option><option value="4070-agreement">Дополнительная группа · 80%</option></select>
+<div aria-live="polite">
+<div class="row"><span>Обычный жадный алгоритм</span><b id="pubGreedy"></b></div>
+<div class="row"><span>Минимум с полной разметкой</span><b id="pubFull"></b></div>
+<div class="row"><span>Нижняя граница по одной паре</span><b id="pubSingle"></b></div>
+<div class="row"><span>По всем 158 парам вместе</span><b id="pubLower" class="ink"></b></div>
+<p class="caption" id="pubExample"></p>
+<p class="output ink" id="pubRange"></p>
+</div>
+<small>Рассматриваем только значения открытых меток. Гипотетическая разметка совпадает с ними, но у неё была бы другая контрольная сумма. Голоса людей не заменялись.</small>
+</div>
+</div>
+<details id="pubFiles">
+<summary>Проверить свои файлы без отправки на сервер</summary>
+<p class="caption">Используйте файлы команды review-share. Передайте проверяющему хеш anchor.json по отдельному доверенному каналу. Проверка подтверждает неизменность данных после фиксации. Она опирается на достоверность исходной таблицы и меток.</p>
+<div class="files">
+<label>Баллы · scores.csv<input id="pubScores" type="file" accept=".csv"></label>
+<label>Основание · anchor.json<input id="pubAnchor" type="file" accept=".json"></label>
+<label>Метки · proof.json<input id="pubProof" type="file" accept=".json"></label>
+<label>Веса · необязательно<input id="pubPrices" type="file" accept=".json"></label>
+</div>
+<label for="pubPin">Доверенный SHA-256 файла anchor.json</label>
+<input id="pubPin" type="text" autocomplete="off" spellcheck="false" maxlength="64">
+<small>В браузере поддерживается простой CSV без кавычек с латинскими идентификаторами. Для других таблиц используйте review-verify.</small>
+<div class="actions"><button id="pubCheck">Проверить метки</button><button id="pubReset" class="secondary">Очистить поля</button></div>
+<p class="output" role="status" id="pubResult">Выберите три файла и укажите контрольную сумму.</p>
 </details>
 </section>
 <section id="sampling">
@@ -519,7 +580,7 @@ th:first-child,td:first-child{text-align:left;padding-left:0}
 </details>
 </section>
 <footer>
-<p>ReproCheck 0.35.0 · Локальный проверяющий модуль. Примеры выбраны после анализа. Авторы источников предоставили данные, сравнения выполнил ReproCheck.</p>
+<p>ReproCheck 0.36.0 · Локальный проверяющий модуль. Примеры выбраны после анализа. Авторы источников предоставили данные, сравнения выполнил ReproCheck.</p>
 <p><a href="https://huggingface.co/datasets/madesai/what-ai-benchmarks-actually-measure/tree/312b2fc765628cadbdc6117afee77f76803f2ba1">Desai и соавторы</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · <a href="https://www.timeseriesclassification.com/HC2.php">HIVE-COTE 2.0</a> · <a href="README-RU.md">Инструкция</a></p>
 </footer>
 </main>
@@ -530,4 +591,5 @@ th:first-child,td:first-child{text-align:left;padding-left:0}
 <script>{{ external | safe }}</script>
 <script>{{ risk | safe }}</script>
 <script>{{ vision | safe }}</script>
+<script>{{ public | safe }}</script>
 </html>

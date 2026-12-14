@@ -95,6 +95,7 @@ def vision_evidence():
         for key in ("alignment", "diagnostics", "exact", "shared", "stress", "summary")
     }
     data["rankings"] = {}
+    data["public"] = json.loads((ROOT.parent / "public_proof/results/summary.json").read_bytes())
     for key in data["summary"]:
         source = json.loads((results / (key + ".json")).read_text())
         data["rankings"][key] = [source["values"][j] for j in source["ranked"][:400]]
@@ -222,6 +223,7 @@ def write(output: Path):
         external=(reader / "external.js").read_text(),
         risk=(reader / "risk.js").read_text(),
         vision=(reader / "vision.js").read_text(),
+        public=(reader / "public.js").read_text(),
         digest=anchor["certificate_sha256"],
     )
     (output / "OPEN.html").write_text(html, encoding="utf-8")

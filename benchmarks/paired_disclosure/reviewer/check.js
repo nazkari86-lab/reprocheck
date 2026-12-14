@@ -67,6 +67,20 @@ const pairedReview = (() => {
     const canonical = JSON.stringify({...anchor,certificate_sha256:""},fields.sort());
     requireThat(pin===digest && hex(await hash(enc.encode(canonical)))===digest &&
       witness.anchor_sha256===digest, "Контрольная сумма не совпала с доверенной");
+    const cells=await authenticate(n,root,rows,frontier);
+    const result = bounds(anchor,cells);
+    requireThat(result.decision===decision,"Строки не подтверждают заявленный вывод");
+    // With k rows no opening can move either endpoint by more than k.
+    // Try the most favourable possible endpoint with one fewer row.
+    if (rows.length) {
+      const k = rows.length-1, lo = Math.max(0,a+b-n), hi = Math.min(a,b);
+      requireThat(k<=hi-lo,"Есть лишние строки");
+      const best = decision==="reject" ? lo+k : hi-k;
+      requireThat(rejects(tail(a-best,b-best),alpha)!==(decision==="reject"),"Есть лишние строки");
+    }
+    return {...result, cells, opened:rows.length, linked:Boolean(anchor.audit_sha256)};
+  }
+  async function authenticate(n,root,rows,frontier) {
     let tree = new Map(), prev = -1, cursor = 0;
     const cells = [0,0,0,0];
     for (const row of rows) {
@@ -97,18 +111,8 @@ const pairedReview = (() => {
     }
     requireThat(cursor===frontier.length && (!tree.size || hex(await tree.get(0))===root),
       "Строки не соответствуют зафиксированному набору");
-    const result = bounds(anchor,cells);
-    requireThat(result.decision===decision,"Строки не подтверждают заявленный вывод");
-    // With k rows no opening can move either endpoint by more than k.
-    // Try the most favourable possible endpoint with one fewer row.
-    if (rows.length) {
-      const k = rows.length-1, lo = Math.max(0,a+b-n), hi = Math.min(a,b);
-      requireThat(k<=hi-lo,"Есть лишние строки");
-      const best = decision==="reject" ? lo+k : hi-k;
-      requireThat(rejects(tail(a-best,b-best),alpha)!==(decision==="reject"),"Есть лишние строки");
-    }
-    return {...result, cells, opened:rows.length, linked:Boolean(anchor.audit_sha256)};
+    return cells;
   }
-  return {verify, bounds, tail, rejects};
+  return {verify, bounds, tail, rejects, authenticate, hex, hash};
 })();
 if (typeof module!=="undefined") module.exports = pairedReview;
