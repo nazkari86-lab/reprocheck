@@ -1,0 +1,77 @@
+{
+  "name": "ReproCheck / the decision to stop publishing a leaderboard",
+  "stage": "Local design before fetching individual predictions or measuring any policy on these panels. Names, sizes, ZIP directory, and class counts known. Historical public archive. No new annotators or external registration.",
+  "archive": {
+    "url": "https://www.timeseriesclassification.com/results/HC2/FullUnivariateResults.zip",
+    "total": 1702367995,
+    "directory_start": 1690467067,
+    "directory_sha256": "2fd8ef0f1b3baeedcad93116a90cd8c5133230334c6480ce080396ceae8f8517",
+    "metadata_url": "https://cs.ucr.edu/~eamonn/time_series_data_2018/DataSummary.csv",
+    "metadata_sha256": "7fe2428588c5d513b88df2c480d71e25e4f113e8ad695e21ee2057dfac53c3ac"
+  },
+  "models": [
+    "BOSS",
+    "ROCKET",
+    "STC",
+    "TSF"
+  ],
+  "tasks": {
+    "BeetleFly": 20,
+    "BirdChicken": 20,
+    "Coffee": 28,
+    "Computers": 250,
+    "DistalPhalanxOutlineCorrect": 276,
+    "ECG200": 100,
+    "ECGFiveDays": 861,
+    "Earthquakes": 139,
+    "FordA": 1320,
+    "FordB": 810,
+    "FreezerRegularTrain": 2850,
+    "FreezerSmallTrain": 2850,
+    "GunPoint": 150,
+    "GunPointAgeSpan": 316,
+    "GunPointMaleVersusFemale": 316,
+    "GunPointOldVersusYoung": 315,
+    "Ham": 105,
+    "HandOutlines": 370,
+    "Herring": 64,
+    "HouseTwenty": 119,
+    "Lightning2": 61,
+    "MiddlePhalanxOutlineCorrect": 291,
+    "MoteStrain": 1252,
+    "PhalangesOutlinesCorrect": 858,
+    "PowerCons": 180,
+    "ProximalPhalanxOutlineCorrect": 291,
+    "SemgHandGenderCh2": 600,
+    "ShapeletSim": 180,
+    "SonyAIBORobotSurface1": 601,
+    "SonyAIBORobotSurface2": 953,
+    "Strawberry": 370,
+    "ToeSegmentation1": 228,
+    "ToeSegmentation2": 130,
+    "TwoLeadECG": 1139,
+    "Wafer": 6164,
+    "Wine": 54,
+    "WormsTwoClass": 77,
+    "Yoga": 3000
+  },
+  "selection": [
+    "Original univariate testFold0 in HC2. Four distinct approaches. Include every exact dataset-name match with two classes per UCR metadata except Chinatown and ItalyPowerDemand due to previous tsml-eval experiments. No model score filters. Track malformed or misaligned datasets, never substitute. Compare first two columns by test position, verify ordered truth vectors and reported accuracies. Exact same-label swaps may be undetectable.",
+    "Use all rows once. Within each dataset sort zero-based test indices i by SHA256 of UTF-8 string 'rc47/NAME/i' using decimal i and exact dataset name, break ties by i. Assign sorted row j to block j modulo ceil(n/32). Treat each short panel as a separate evaluation with fresh hidden labels. No overall order or scores published. Panels from the same dataset may be dependent. Aggregate coverage over blocks within dataset then macro-average over datasets."
+  ],
+  "model": [
+    "Public binary prediction table only. Every vector of binary truths is possible. Zero prior hit offsets. For each whole key form the four hit counts and competition ranks (number of strictly better models). Depth k=0,1,2,3 reports each rank clipped to k, so all ties at the cutoff are visible. Include k in every transcript. Coverage is the number of pairs with at least one rank < k, divided by six. No credit for inferring other pairs or new bits already known.",
+    "Two independent-row working priors, uniform and votes (probability of y proportional to 1 plus number of models predicting y). For every supported output, test that each row retains positive probability for both classes. Secondary stricter rule requires in addition each posterior label mass >= half its prior probability under BOTH working priors. These are illustrative controls, not privacy guarantees."
+  ],
+  "policies": [
+    "Full and silence controls. Fixed takes the largest common depth where every possible prefix passes the test. Local takes the deepest individually acceptable prefix for each full order, testing all keys compatible with that prefix alone. Audit the actual output by regrouping all keys by (depth, clipped rank vector) under the published policy, including silence.",
+    "Tree starts at silence. Reveal one additional position iff every attainable child passes, deciding from public predictions and prefix so far only. Repeat until stopped or full. Recalculate all policy fibers. Record violations before and after grouping, forced labels and pair coverage. Any Tree or Fixed breach or any Tree utility below Fixed for a realized order is a failure."
+  ],
+  "primary": [
+    "Support-only. On the actual original labels, does Local force at least one label through the choice of depth in any panel? Does Tree increase macro-mean coverage over Fixed by at least 0.05 absolute? Report both independently including nulls. Count panels and datasets affected and total forced rows. No hypothesis-test p-values.",
+    "Before evaluating realized orders, freeze public tables and a digest of all reachable outputs, policies and exact masses. No code for the planning step reads ground truth. Record whether any feasible key can fail, separately from realized failures. Check predictions against independent enumeration on small tables."
+  ],
+  "secondary": [
+    "Apply the half-prior floor. For both rules compute the change in correctly guessed individual labels using the votes posterior and half credit for ties, per-item deterministic tie range with unchanged ties coupled, and mean Brier loss reduction versus silent. Summarize pooled changes, do not pool for the primary coverage measure. No tuning on observed outcomes."
+  ]
+}
