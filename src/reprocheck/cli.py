@@ -142,6 +142,11 @@ def build_parser() -> argparse.ArgumentParser:
     )
     gap.add_argument("--factor", default="5/4", help="maximum multiplier of odds, for example 5/4")
     gap.add_argument("--sha256", help="expected SHA-256 of public input bytes")
+    gap.add_argument(
+        "--private-coin",
+        choices=("preserve", "unrestricted"),
+        help="optimize one randomized bit at the default settings, optionally keeping every deterministic positive",
+    )
     mode = gap.add_mutually_exclusive_group()
     mode.add_argument("--release", type=Path, help="read private labels and emit one bit")
     mode.add_argument("--check", type=Path, help="check whether a receipt is reachable")
@@ -645,6 +650,7 @@ def main(argv: list[str] | None = None) -> int:
                     args.factor,
                     args.release,
                     args.check,
+                    args.private_coin,
                 )
             elif args.command == "order-stop":
                 from .stopping import inspect_stop

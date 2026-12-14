@@ -154,6 +154,7 @@ def inspect_gap(
     multiplier: str,
     release: Path | None,
     check: Path | None,
+    private_coin: str | None = None,
 ) -> dict:
     require(
         re.fullmatch(r"[1-9][0-9]{0,5}(?:/[1-9][0-9]{0,5})?", multiplier) is not None,
@@ -190,6 +191,16 @@ def inspect_gap(
             min_gap=minimum,
             odds_factor=str(factor),
         )
+        channel = None
+        if private_coin is not None:
+            from .private_coin import optimize
+
+            require(
+                (known, minimum, factor) == (1, 2, Fraction(5, 4)),
+                "private coin requires known=1, min-gap=2, factor=5/4",
+            )
+            channel = optimize(d, private_coin)
+            common.update(schema="reprocheck.gap.coin.v1", policy=private_coin)
         if release is not None:
             labels = read_object(release.read_bytes(), {"labels"})["labels"]
             require(
@@ -197,17 +208,36 @@ def inspect_gap(
                 "invalid private labels",
             )
             diff = sum((r[0] == y) - (r[1] == y) for r, y in zip(rows, labels, strict=True))
-            return {**common, "certified": abs(diff) in allowed}
+            bit = channel.sample(abs(diff)) if channel else abs(diff) in allowed
+            return {**common, "certified": bit}
         if check is not None:
             msg = read_object(check.read_bytes(), set(common) | {"certified"})
+            # For these symmetric rules a small enough gap always gives no
+            # claim, unless every attainable gap is certified with certainty.
+            probs = [
+                channel.probabilities[g] if channel else Fraction(int(g in allowed))
+                for g in range(d % 2, d + 1, 2)
+            ]
             possible = {
-                encode({**common, "certified": g in allowed}) for g in range(d % 2, d + 1, 2)
+                encode({**common, "certified": bit})
+                for bit, ok in [(False, min(probs) < 1), (True, max(probs) > 0)]
+                if ok
             }
             require(encode(msg) in possible, "unreachable gap report")
             return {
                 **common,
                 "allowed": True,
                 "scope": "Reachability only. No authentication of labels or scores.",
+            }
+        if channel:
+            return {
+                **common,
+                "models": names,
+                "rows": len(rows),
+                "disagreements": d,
+                "deterministic": rule.report("optimal"),
+                "channel": channel.report(),
+                "scope": "One Boolean only. Keep the draw private. Never reroll, disclose the draw or publish a second message. Fair-label optimum under the specified independent product model. No proof of honest sampling.",
             }
         return {
             **common,
