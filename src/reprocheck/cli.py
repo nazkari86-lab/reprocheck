@@ -132,6 +132,21 @@ def build_parser() -> argparse.ArgumentParser:
         help="maximum forced answers over all possible rankings",
     )
     planner.add_argument("--sha256", help="expected SHA-256 of public input bytes")
+    stop = subparsers.add_parser(
+        "order-stop", help="account for information in the decision to shorten a ranking"
+    )
+    stop.add_argument("--panel", type=Path, required=True)
+    stop.add_argument("--sha256", help="expected SHA-256 of public input bytes")
+    stop.add_argument(
+        "--half", action="store_true", help="retain at least half of each prior label probability"
+    )
+    action = stop.add_mutually_exclusive_group()
+    action.add_argument(
+        "--release", type=Path, help="private labels file, print only the public tree leaf"
+    )
+    action.add_argument(
+        "--check", type=Path, help="check if a publication is permitted by the tree"
+    )
     for name, help_text in (
         ("link-bounds", "certify hit differences under unknown within-block row matching"),
         ("link-verify", "check both matching bounds without optimization"),
@@ -572,6 +587,7 @@ def main(argv: list[str] | None = None) -> int:
         "order-radius",
         "order-overlap",
         "order-plan",
+        "order-stop",
         "link-bounds",
         "link-verify",
         "table-match",
@@ -588,7 +604,11 @@ def main(argv: list[str] | None = None) -> int:
         from .paired_certificate import audit_inputs, load_outcomes, summarize, verify, write_bundle
 
         try:
-            if args.command == "order-plan":
+            if args.command == "order-stop":
+                from .stopping import inspect_stop
+
+                result = inspect_stop(args.panel, args.sha256, args.half, args.release, args.check)
+            elif args.command == "order-plan":
                 from .release_planner import inspect_plan
 
                 result = inspect_plan(
