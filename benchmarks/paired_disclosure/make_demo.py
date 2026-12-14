@@ -196,6 +196,7 @@ def write(output: Path):
             "external": external_evidence(),
             "vision": vision_evidence(),
             "lineage": lineage_evidence(),
+            "linkage": linkage_evidence(),
             "reassessment": {
                 key: json.loads(
                     (ROOT.parent / "reassessment/results" / (key + ".json")).read_bytes()
@@ -233,9 +234,18 @@ def write(output: Path):
         vision=(reader / "vision.js").read_text(),
         public=(reader / "public.js").read_text(),
         classes=(reader / "classes.js").read_text(),
+        linkage=(reader / "linkage.js").read_text(),
         digest=anchor["certificate_sha256"],
     )
     (output / "OPEN.html").write_text(html, encoding="utf-8")
+
+
+def linkage_evidence():
+    folder = ROOT.parent / "linkage/results"
+    return {
+        name: json.loads((folder / f"{name}.json").read_bytes())
+        for name in ("summary", "recovery", "endpoints")
+    }
 
 
 def lineage_evidence():

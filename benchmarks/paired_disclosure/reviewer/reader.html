@@ -205,9 +205,27 @@ th:first-child,td:first-child{text-align:left;padding-left:0}
 #codeMini tr.miss{background:#f5d4c5}
 #codeMini td:first-child{font-weight:700}
 #codeMatch{color:var(--green)}
+#links .grid{grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:22px 5%;margin:23px 0}
+#links .value{font-size:clamp(30px,3.4vw,40px);letter-spacing:-.025em}
+#links .brief{font-size:15px;margin:10px 0}
+#links .scale{position:relative;background:#ddd9cd;height:11px;margin:10px 1px 16px}
+#links .scale:after{content:"";position:absolute;left:50%;height:21px;top:-5px;width:2px;background:var(--ink)}
+#links .scale i{position:absolute;height:100%;min-width:2px;background:var(--green)}
+#links .scale i.crossing{background:var(--rust)}
+#links .scale i.equal{background:var(--ink)}
+#links .row{gap:3px 10px}
+#links .row b{font-variant-numeric:tabular-nums}
+#links .actions button{font-size:14px;flex:1 0 auto;padding:9px}
+#links .line{font-size:15px;font-weight:600;padding:10px 0;border-bottom:1px solid var(--line)}
+#links select{min-width:0;text-overflow:ellipsis}
+#links .take{margin-top:18px}
+#links .output{margin:12px 0}
+#links label{font-size:16px}
+#links .result{font-weight:700;color:var(--green)}
+@media(max-width:720px){ #links .grid{grid-template-columns:minmax(0,1fr)}#links .row b{font-size:15px}}
 </style>
 <main>
-<header><div class="brand">Repro<span>Check</span></div><nav aria-label="Разделы"><a href="#codes">ImageNet</a><a href="#vision">CIFAR</a><a href="#public">Минимум</a><a href="#sampling">Выборка</a><a href="#external">MMLU</a><a href="#boolq">BoolQ</a><a href="#scoring">Оценки</a><a href="#review">Разбор</a></nav></header>
+<header><div class="brand">Repro<span>Check</span></div><nav aria-label="Разделы"><a href="#codes">ImageNet</a><a href="#links">Связи</a><a href="#vision">CIFAR</a><a href="#public">Минимум</a><a href="#sampling">Выборка</a><a href="#external">MMLU</a><a href="#boolq">BoolQ</a><a href="#scoring">Оценки</a><a href="#review">Разбор</a></nav></header>
 <noscript>Для расчётов в этом файле нужен JavaScript. Отчёт без скриптов доступен в boolq/review.html.</noscript>
 <section id="codes">
 <div class="over">ImageNet &nbsp; · &nbsp; 50 000 изображений &nbsp; / &nbsp; 102 модели</div>
@@ -308,6 +326,62 @@ th:first-child,td:first-child{text-align:left;padding-left:0}
 <details><summary>Данные и воспроизведение</summary>
 <p class="compact">Для основной проверки нумерации нужны только три файла из <a href="https://github.com/DS3Lab/online-active-model-selection/tree/b56c7386e240f220600b3e1559b47993c8632c91/resources/datasets/imagenet">архива DS3Lab</a>. Связь с другими источниками нужна для проверки на новых метках. Числа пересчитываются по сохранённым парным итогам. Все проверки исходных файлов приведены в <a href="source/benchmarks/reassessment/README.md">описании эксперимента</a>.</p>
 <p class="compact"><a href="README-RU.md">Инструкция на русском</a> · <a href="source/benchmarks/reassessment/results/summary.json">Все результаты</a> · <a href="source/benchmarks/reassessment/protocol.json">План проверки</a></p>
+</details>
+</section>
+<section id="links">
+<div class="over">ImageNet · ModelSelector и Google ReaL · 46 837 учтённых изображений</div>
+<h2>Кто впереди, если исчезли имена файлов?</h2>
+<p>Известно, к какому из 1 000 исходных классов относится каждое изображение. Внутри класса есть 50 строк прогнозов и 50 пересмотренных наборов меток. Мы потеряли связь между ними. Есть ли допустимая перестановка, при которой меняется лидер?</p>
+<div class="grid">
+<div class="panel">
+<small>Пар с гарантированным порядком из 5 151</small>
+<div class="value" id="lkTotals"></div>
+<p class="brief" id="lkGain"></p>
+<label for="lkA">Модель A</label><select id="lkA"></select>
+<label for="lkB">Модель B</label><select id="lkB"></select>
+<div class="actions"><button id="lkNew">Пример выигрыша</button><button class="secondary" id="lkFlip">Смена лидера</button></div>
+<details id="lkNames"><summary>Полные названия моделей</summary>
+<p id="lkFullA" class="brief"></p><p id="lkFullB" class="brief"></p></details>
+</div>
+<div class="panel">
+<small>Разница в числе верных ответов · A минус B</small>
+<div class="line">При предполагаемом порядке &nbsp; <b id="lkNominal"></b></div>
+<div class="take" aria-live="polite">
+<div class="row"><small>Раздельная оценка</small><b id="lkSeparate"></b></div>
+<div class="scale" aria-hidden="true"><i id="lkWide"></i></div>
+<div class="row"><small>Общая перестановка</small><b id="lkJoint"></b></div>
+<div class="scale" aria-hidden="true"><i id="lkNarrow"></i></div>
+<div class="row"><small>← Впереди B</small><small>0</small><small>Впереди A →</small></div>
+<p id="lkConclusion" class="output"></p>
+</div>
+<p class="brief">Обе модели отвечали на одни и те же задания. Если искать лучший порядок для A и худший для B по отдельности, эти два порядка могут оказаться несовместимыми.</p>
+<small>Каждая полоса соединяет два достижимых предела при своём правиле. Не все промежуточные числа обязательно достижимы. Это границы для пары, без проверки статистической значимости.</small>
+</div>
+</div>
+<h3>Какие связи стоит восстановить первыми?</h3>
+<p>У четырёх моделей ImageNet-X имена файлов известны. Скроем их, а затем будем возвращать связи по одному классу. Каждый шаг открывает 50 соответствий. Длина полосы показывает, насколько ещё может измениться разрыв.</p>
+<div class="grid">
+<div class="panel">
+<label for="lkPair">Контрольная пара с известными файлами</label><select id="lkPair"></select>
+<label for="lkOrder">В каком порядке открывать классы</label>
+<select id="lkOrder"><option value="width">Сначала самый широкий диапазон</option><option value="synset">По номеру класса</option></select>
+<div class="row"><label for="lkBudget">Открыто классов</label><b id="lkCount"></b></div>
+<input id="lkBudget" type="range" min="0" max="1000" step="1" value="0">
+<div class="actions"><button id="lkLead">Узнать лидера</button><button class="secondary" id="lkTarget">Сузить до 1 п. п.</button><button class="secondary" id="lkReset">Скрыть</button></div>
+</div>
+<div class="panel" aria-live="polite">
+<small>Возможный разрыв в верных ответах</small>
+<div class="value" id="lkRemaining"></div>
+<div class="scale" aria-hidden="true"><i id="lkBand"></i></div>
+<p id="lkStatus" class="output"></p>
+<p id="lkCost" class="brief"></p>
+<small id="lkLimit"></small>
+</div>
+</div>
+<details><summary>Как проверить границы и прочитать результат</summary>
+<p class="brief">Для каждой пары мы отдельно нашли две перестановки, достигающие крайних значений. Числа для каждой строки и набора меток позволяют проверить, что лучшего результата добиться нельзя. Команды link-bounds и link-verify создают и проверяют эти доказательства на ваших CSV. Здесь браузер использует сохранённые границы и пересчитывает суммы при открытии связей.</p>
+<p class="brief">Класс с самой широкой неопределённостью уменьшает оставшийся диапазон сильнее всего. При равной цене классов так можно получить заданную ширину за минимальное число шагов. Для раннего определения лидера такой гарантии нет. Заранее выбранная цель уложиться в 499 классов для ширины в один процентный пункт не достигнута ни в одной из шести пар.</p>
+<p class="brief">В основной таблице отсутствуют имена файлов, поэтому порядок по имени внутри класса служит ориентиром. Достоверные имена есть только у отдельной контрольной группы. Перестановки, дающие крайние значения для разных пар, могут быть несовместимы друг с другом.</p>
 </details>
 </section>
 <section id="vision">
@@ -733,4 +807,5 @@ th:first-child,td:first-child{text-align:left;padding-left:0}
 <script>{{ vision | safe }}</script>
 <script>{{ public | safe }}</script>
 <script>{{ classes | safe }}</script>
+<script>{{ linkage | safe }}</script>
 </html>

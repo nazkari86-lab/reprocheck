@@ -129,6 +129,64 @@ def inspect(browser, directory, width, snapshots, issued):
     code.get_by_role("button", name="Как в файле").press("Space")
     expect(code.locator("#codeRank")).to_have_text("102")
     print(width, "PASS ImageNet ranks, peer, 303 thresholds, 48 holdout cells and keyboard")
+    links = page.locator("#links")
+    page.get_by_role("link", name="Связи", exact=True).press("Enter")
+    expect(links.locator("#lkTotals")).to_have_text("774 → 1 622")
+    expect(links.locator("#lkJoint")).to_have_text("−15 315 … −1 617")
+    expect(links.locator("#lkSeparate")).to_have_text("−21 931 … +1 618")
+    expect(links.locator("#lkConclusion")).to_contain_text("Модель B впереди")
+    links.locator("#lkNames summary").press("Enter")
+    expect(links.locator("#lkFullB")).to_contain_text("width 192")
+    links.locator("#lkNames summary").press("Space")
+    links.get_by_role("button", name="Смена лидера", exact=True).press("Enter")
+    expect(links.locator("#lkJoint")).to_have_text("−10 471 … +2 272")
+    left = links.get_by_role("combobox", name="Модель A", exact=True)
+    right = links.get_by_role("combobox", name="Модель B", exact=True)
+    left.select_option("22")
+    right.select_option("1")
+    expect(links.locator("#lkJoint")).to_have_text("0")
+    expect(links.locator("#lkConclusion")).to_contain_text("счёт равный")
+    left.select_option("5")
+    right.select_option("0")
+    expect(links.locator("#lkJoint")).to_have_text("+1 617 … +15 315")
+    links.get_by_role("button", name="Пример выигрыша").press("Space")
+    assert page.evaluate("""() => {
+      const rows=demo.linkage.endpoints;
+      let n=0;
+      rows.pairs.forEach(([i,j],k)=>{
+        if(j>=102)return;
+        const [a,b]=rows.bounds[k];
+        if (a>0||b<0) n++;
+        const gap=demo.linkage.summary.nominal_hits[i]-demo.linkage.summary.nominal_hits[j];
+        if(gap<a || gap>b) throw Error('Bad nominal gap');
+      });
+      return n===1622;
+    }""")
+    control = links.get_by_role("combobox", name="Контрольная пара с известными файлами")
+    order = links.get_by_role("combobox", name="В каком порядке открывать классы")
+    budget = links.get_by_role("slider", name="Открыто классов")
+    for index, case in enumerate(page.evaluate("demo.linkage.recovery.pairs")):
+        control.select_option(str(index))
+        for choice, key in [("synset", "synset"), ("width", "width_first")]:
+            order.select_option(choice)
+            links.get_by_role("button", name="Узнать лидера").press("Enter")
+            expect(budget).to_have_value(str(case[key][1]))
+            expect(links.locator("#lkStatus")).to_contain_text("впереди минимум")
+            budget.press("ArrowLeft")
+            expect(links.locator("#lkStatus")).not_to_contain_text("впереди минимум")
+            links.get_by_role("button", name="Сузить до 1 п. п.").press("Enter")
+            expect(budget).to_have_value(str(case[key][0]))
+            budget.press("End")
+            expect(links.locator("#lkLimit")).to_contain_text("0,00 п. п.")
+            fits()
+    control.select_option("0")
+    expect(links.locator("#lkRemaining")).to_have_text("−74")
+    links.get_by_role("button", name="Скрыть", exact=True).press("Space")
+    expect(links.locator("#lkRemaining")).to_have_text("−4 979 … +5 254")
+    links.get_by_role("button", name="Сузить до 1 п. п.").press("Enter")
+    if snapshots:
+        links.screenshot(path=snapshots / f"linkage-{width}.png")
+    print(width, "PASS 5151 linked gaps, endpoints, 12 recovery curves and keyboard")
     mode = page.get_by_role("combobox", name="Что известно о девятом задании")
     panel_choice = page.get_by_role("combobox", name="CIFAR-10H · те же первые 158 пар")
     expect(page.locator("#pubMin")).to_have_text("7–8")
