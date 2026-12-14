@@ -136,6 +136,9 @@ def build_parser() -> argparse.ArgumentParser:
         "order-stop", help="account for information in the decision to shorten a ranking"
     )
     stop.add_argument("--panel", type=Path, required=True)
+    stop.add_argument(
+        "--pool", action="store_true", help="allow pooling entire sibling branches at a stop"
+    )
     stop.add_argument("--sha256", help="expected SHA-256 of public input bytes")
     stop.add_argument(
         "--half", action="store_true", help="retain at least half of each prior label probability"
@@ -607,7 +610,9 @@ def main(argv: list[str] | None = None) -> int:
             if args.command == "order-stop":
                 from .stopping import inspect_stop
 
-                result = inspect_stop(args.panel, args.sha256, args.half, args.release, args.check)
+                result = inspect_stop(
+                    args.panel, args.sha256, args.half, args.release, args.check, args.pool
+                )
             elif args.command == "order-plan":
                 from .release_planner import inspect_plan
 

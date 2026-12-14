@@ -5,6 +5,7 @@ from __future__ import annotations
 from collections import defaultdict
 from dataclasses import dataclass
 from fractions import Fraction
+from itertools import combinations
 from math import comb
 from pathlib import Path
 
@@ -153,8 +154,82 @@ def policies(events: dict[Order, Mass], half: bool) -> dict[str, Result]:
     return results
 
 
+def pooled(events: dict[Order, Mass], half: bool) -> Result:
+    """Maximize vote-weighted explicit comparisons with one-child lookahead.
+
+    A node may hide a subset of whole children behind a shared stop output.
+    It may never move just some descendants of a child into this output.
+    """
+    m = len(next(iter(events)))
+    require(m <= 4 or not half, "half pooling supports at most four models")
+    base = combine(list(events.values()))
+    choices: dict[Node, set[Node]] = {}
+
+    def solve(prefix: Node, orders: list[Order]) -> int:
+        depth, _ = prefix
+        value = pairs(prefix)
+        if depth == m - 1:
+            return sum(events[o][1][0] for o in orders) * value
+        branches: dict[Node, list[Order]] = defaultdict(list)
+        for o in orders:
+            branches[clip(o, depth + 1)].append(o)
+        mass = {child: combine([events[o] for o in branch]) for child, branch in branches.items()}
+        # If a cylinder fails, no partition of that cylinder can pass
+        # everywhere. All its keys must land at this parent together.
+        stop = {c for c, v in mass.items() if violations(base, v, half)}
+        price = {}
+        for c in sorted(set(mass) - stop):
+            price[c] = solve(c, branches[c]) - value * mass[c][1][0]
+        if stop:
+            mandatory = combine([mass[c] for c in stop])
+            if violations(base, mandatory, half):
+                if not half:
+                    # Any passing child supplies both alternatives.
+                    stop.add(min(price, key=lambda c: (price[c], c)))
+                else:
+                    # At most 15 siblings, and at least one is mandatory.
+                    # Taking all siblings reproduces the passing parent.
+                    best = (sum(price.values()), len(price), tuple(price))
+                    for size in range(1, len(price)):
+                        for subset in combinations(price, size):
+                            key = (sum(price[c] for c in subset), size, subset)
+                            if key < best and not violations(
+                                base, combine([mandatory] + [mass[c] for c in subset]), True
+                            ):
+                                best = key
+                    stop.update(best[2])
+        choices[prefix] = stop
+        return value * sum(x[1][0] for x in mass.values()) + sum(
+            cost for c, cost in price.items() if c not in stop
+        )
+
+    root = clip(next(iter(events)), 0)
+    optimum = solve(root, list(events))
+    route = {}
+    landing: dict[Node, list[Mass]] = defaultdict(list)
+    for order, v in events.items():
+        node = root
+        for k in range(1, m):
+            child = clip(order, k)
+            if child in choices[node]:
+                break
+            node = child
+        route[order] = node
+        landing[node].append(v)
+    actual = {node: combine(xs) for node, xs in landing.items()}
+    failed = {node: violations(base, x, half) for node, x in actual.items()}
+    require(not any(failed.values()), "invalid stop group")
+    require(sum(pairs(n) * x[1][0] for n, x in actual.items()) == optimum, "objective mismatch")
+    return Result(route, actual, failed)
+
+
 def inspect_stop(
-    path: Path, pin: str | None, half: bool, release: Path | None, check: Path | None
+    path: Path,
+    pin: str | None,
+    half: bool,
+    release: Path | None,
+    check: Path | None,
+    pool: bool = False,
 ) -> dict:
     raw = path.read_bytes()
     require(len(raw) <= MAX_BYTES, "panel too large")
@@ -174,8 +249,11 @@ def inspect_stop(
             "invalid model names",
         )
         plans = policies(events, half)
-        tree = plans["tree"]
-        common = {"panel_sha256": digest, "rule": "half" if half else "support"}
+        if pool:
+            plans["pool"] = pooled(events, half)
+        policy = "pool" if pool else "tree"
+        tree = plans[policy]
+        common = {"panel_sha256": digest, "rule": "half" if half else "support", "policy": policy}
         if release is not None:
             key = read_object(release.read_bytes(), {"labels"})["labels"]
             require(
@@ -204,7 +282,7 @@ def inspect_stop(
             "items": len(rows),
             "possible_orders": len(events),
             "policies": {p: x.summary() for p, x in plans.items()},
-            "tree_leaves": [
+            "outputs": [
                 {"depth": k, "ranks": list(v), "keys": str(x[0][0])}
                 for (k, v), x in sorted(tree.groups.items())
             ],

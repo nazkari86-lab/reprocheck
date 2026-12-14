@@ -9,6 +9,34 @@ It checks the individual scores, examines the split and the notebook, and can
 certify a paired comparison without releasing the entire prediction table.
 Uploaded code is inspected statically.
 
+## Does the length of a leaderboard give away a test label?
+
+Version 0.47.0 audits the decision to stop revealing a ranking. In the
+eight-row example the same two positions can leave 13 possible keys or
+only four, depending on the rule for shortening the list. Under the local
+rule the four remaining keys agree on four answers.
+
+```sh
+reprocheck order-stop --panel examples/stop.json --pool
+reprocheck order-stop --panel examples/stop.json --pool --release examples/stop-key.json > public.json
+reprocheck order-stop --panel examples/stop.json --pool --check public.json
+```
+
+Rows are binary prediction strings in model order. The test key is separate.
+The planning report shows the possible outputs. Release emits only a public
+prefix. Check verifies that the rule permits that output. It does not
+authenticate the key or the reported performance. Use one precommitted
+policy per panel. Never expose private labels in the public panel.
+
+The default checks every next prefix before continuing. Optional `--pool`
+can hide several entire sibling branches together, optimizing expected
+pair coverage within a one-step lookahead policy class. Both enforce
+individual ambiguity under one release. Optional `--half` also retains
+at least half of each label's prior probability under two working priors.
+The [38-task audit](benchmarks/adaptive_prefix/README.md) separates
+the first comparison, its missed coverage target and the later optimization.
+These rules assume no other information about the hidden labels.
+
 ## Decide what to publish before seeing the leaderboard
 
 Version 0.46.0 computes the expected number of additional correct guesses
