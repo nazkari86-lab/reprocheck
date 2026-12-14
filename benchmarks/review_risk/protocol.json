@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "design": "Retrospective simulation. Scores, rankings and labels already seen in key_audit. Frozen before computing these comparisons.",
+  "matrix": "key_audit/order.lock.json, 42 target columns in locked order, 5653 rows",
+  "policies": {
+    "wrong_groundtruth": "wrong_groundtruth only",
+    "all_issues": "nonempty other than ok"
+  },
+  "scope": "remove flagged rows for all systems. Freeze scope and policy before drawing. No re-keying.",
+  "modes": [
+    "individual",
+    "holm",
+    "sign"
+  ],
+  "primary": "5 percent of 5653, wrong_groundtruth, disagreement-only uniform, joint vs global; number of certified Holm decisions matching full review",
+  "percent": [
+    5,
+    10,
+    20
+  ],
+  "trials": 128,
+  "seed_start": 340000,
+  "draw": "random.Random(seed).sample on increasing zero-based indices of eligible rows after prefix. Budget ceil(percent*5653/100). Seed reset for each design, same sample for both policies.",
+  "designs": [
+    "all rows SRS",
+    "disagreements SRS",
+    "first floor(budget/4) disagreements by order[1] + SRS on remaining disagreements"
+  ],
+  "control": "first budget disagreements in reversed order[1] falsely treated as SRS (invalid).",
+  "methods": {
+    "global": "1/20 total residual bound",
+    "joint": "1/40 total plus 1/(80*m) per oriented residual, m=861. Single fixed audit only."
+  },
+  "outcomes": "Report all trials, observed and residual counts, cap misses, any directional bound miss, protected decisions and any false protection against full review. Endpoint Holm re-sorted each time. No selection of seeds or nominal simultaneous validity across experiments."
+}
