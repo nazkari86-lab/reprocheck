@@ -335,6 +335,14 @@ header .jump{display:flex;align-items:center;gap:8px 20px;flex-wrap:wrap}
 #ksCombined label{display:block;margin:14px 0 8px;font-size:15px}
 #ksCombined select{display:block;margin:5px 0 0;max-width:100%}
 #ksBundle{color:var(--green);font-weight:650;margin:12px 0 4px}
+#ksVotes{padding:13px 0 16px;border-top:1px solid #b5b9ad}
+#ksVotes h2{font-size:clamp(24px,3vw,32px);margin:0 0 10px}
+#ksVotes .ksBar{display:grid;grid-template-columns:minmax(180px,265px) 1fr 112px;align-items:center;gap:6px 20px;padding:6px 0;font-size:15px}
+#ksVotes .ksBar b{text-align:right;font-variant-numeric:tabular-nums}
+#ksVotes .ksBar i{height:10px;background:#e0dfd3;display:block}
+#ksVotes .ksBar span{display:block;height:100%;background:#586963}
+#ksVotes .ksBar:last-child span{background:#a9341d}
+#ksVotes details{margin:6px 0 0}
 #ksRanks{font-size:15px;overflow-wrap:anywhere}
 #ksRanks li{padding:3px}
 #ksWorlds{overflow-wrap:anywhere}
@@ -344,6 +352,8 @@ header .jump{display:flex;align-items:center;gap:8px 20px;flex-wrap:wrap}
  #keys .ksHead label{width:100%} #keys select{display:block;width:100%;margin:5px 0 0}
  #keys .ksModes{gap:5px;margin-top:14px}#keys .ksModes button{font-size:14px;padding:7px 10px}
  #ksGrid{gap:4px} #ksGrid button{min-height:30px}
+ #ksVotes .ksBar{grid-template-columns:minmax(0,1fr) 92px;gap:5px}
+ #ksVotes .ksBar i{grid-row:2;grid-column:1/-1}
  #keys .over{font-size:12px}
 }
 </style>
@@ -385,6 +395,15 @@ header .jump{display:flex;align-items:center;gap:8px 20px;flex-wrap:wrap}
 <ol id="ksRanks"></ol><p id="ksGap" class="ksNote"></p>
 <p class="ksNote">Для каждой пары моделей берём наихудшую разницу баллов в каждом блоке и складываем. Если лидер всё равно впереди, порядок доказан для всех сочетаний. Для ничьей проверяем оба направления.</p></details>
 </div></div>
+<div id="ksVotes">
+<h2>Сколько ответов можно угадать?</h2>
+<p class="ksNote" id="ksCaption"></p>
+<div id="ksBars"></div>
+<details class="ksInfo"><summary>Как считаются совпадения</summary>
+<p>Для каждого разрешённого варианта считаем, сколько раз модели дали такой ответ. Для связанных заданий складываем голоса по группе. Выбираем вариант с наибольшей суммой. Если лидеров несколько, берём среднее по ним. Дробные числа округлены до сотых.</p>
+<p>В первой строке равновероятны все разрешённые варианты в каждой группе. Во второй модели голосуют без подсказок из публикации, зная только номера исправленных заданий и старые ключи. В третьей учитываются и голоса, и опубликованные варианты. Учитываем также ответы, известные сразу.</p>
+<p>Эталон используется для подсчёта совпадений после выбора. Совпадение по голосам не доказывает правильность ответа. Альтернативы подбирались с доступом к эталону и могут быть неправдоподобны.</p></details>
+</div>
 <details class="ksInfo" id="ksCombined"><summary>Что выдадут две публикации вместе?</summary>
 <label>Сопоставить два способа проверки<select id="ksMerge"></select></label>
 <div aria-live="polite" aria-atomic="true"><p id="ksSeparate" class="ksNote"></p>

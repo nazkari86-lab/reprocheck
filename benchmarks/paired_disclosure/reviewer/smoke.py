@@ -3,6 +3,7 @@
 import argparse
 import csv
 import json
+from fractions import Fraction
 from pathlib import Path
 
 from playwright.sync_api import expect, sync_playwright
@@ -48,6 +49,11 @@ def keys_check(page, directory, width, snapshots):
         (directory / "source/benchmarks/key_sets/composition.json").read_bytes()
     )
     methods = probes = merges = 0
+    votes = json.loads((directory / "source/benchmarks/key_sets/votes.json").read_bytes())
+    bars = ui.locator(".ksBar")
+    ui.locator("#ksVotes summary").press("Enter")
+    expect(ui.locator("#ksVotes details p").first).to_be_visible()
+    ui.locator("#ksVotes summary").press("Space")
     combo = ui.get_by_role("combobox", name="Сопоставить два способа проверки")
     bundle = ui.locator("#ksBundle")
     summary = ui.locator("#ksCombined summary")
@@ -76,6 +82,17 @@ def keys_check(page, directory, width, snapshots):
             expect(ui.locator("#ksWorlds")).to_have_attribute("data-count", case["worlds"])
             expect(ui.locator("#ksStats")).to_have_attribute("data-count", str(len(case["fixed"])))
             expect(ui.locator("#ksStatus")).to_contain_text("подтверждён")
+            predictions = votes[panel][method]
+            numbers = [
+                predictions["uniform_hits"],
+                votes[panel]["unrestricted"]["expected_hits"],
+                predictions["expected_hits"],
+            ]
+            observed = bars.evaluate_all("rows=>rows.map(r=>Number(r.dataset.hits))")
+            assert all(
+                abs(float(Fraction(wanted)) - got) < 1e-10
+                for wanted, got in zip(numbers, observed, strict=True)
+            )
             result = ui.evaluate("""section=>{
               const get=id=>section.querySelector("#ks"+id);
               const questions=Array.from(get("Grid").children);
@@ -98,6 +115,7 @@ def keys_check(page, directory, width, snapshots):
             probes += result[1]
     summary.press("Space")
     assert merges == 40
+    print(width, "PASS vote comparisons", methods * 3, flush=True)
     print(width, "PASS publication pairs", merges, flush=True)
     choose.select_option("human-4070")
     print(width, "PASS public keys", methods, "cases", probes, "openings", flush=True)

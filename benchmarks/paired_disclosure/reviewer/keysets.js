@@ -112,10 +112,45 @@
     render();
     if(focus) el("Grid").children[ids.indexOf(id)].focus();
   }
+  function vote(panel,description) {
+    const rows=new Map(panel.rows.map(([id,old,pred])=>[id,pred]));
+    return description.map(({items,options})=>{
+      const support=options.map(v=>items.reduce((sum,id,j)=>
+        sum+rows.get(id).filter(pred=>pred===v[j]).length,0));
+      const best=Math.max(...support);
+      return {items,options:options.filter((v,j)=>support[j]===best)};
+    });
+  }
+  function agreement(description,reference) {
+    return description.reduce((s,{items,options})=>s+options.reduce((z,v)=>
+      z+items.filter((id,j)=>v[j]===reference.get(id)).length,0)/options.length,0);
+  }
+  function votes() {
+    const all=data.panel.rows.map(([id,old])=>({
+      items:[id],options:Array.from({length:data.panel.classes},(_,x)=>[x]).filter(v=>v[0]!==old)
+    }));
+    const methods=[blocks,vote(data.panel,all),vote(data.panel,blocks)];
+    const labels=["Случайно из вариантов","Голоса без публикации","Голоса с публикацией"];
+    put("Caption","Среднее число совпадений с эталоном до открытия ответа. Выбран способ «"+el(modes[mode]).textContent+"».");
+    el("Bars").replaceChildren(...methods.map((m,j)=>{
+      const x=agreement(m,values);
+      const bar=document.createElement("div"),track=document.createElement("i");
+      bar.className="ksBar";
+      bar.dataset.hits=String(x);
+      const fill=document.createElement("span"),number=document.createElement("b");
+      track.setAttribute("aria-hidden","true");
+      fill.style.width=(100*x/ids.length)+"%";
+      track.append(fill);
+      number.textContent=x.toLocaleString("ru-RU",{maximumFractionDigits:2})+" из "+ids.length;
+      bar.append(labels[j],track,number);
+      return bar;
+    }));
+  }
   function choose(method,reset=false) {
     mode=method;
     blocks=data.methods[mode].blocks;
     const proof=audit(data.panel,blocks);
+    votes();
     base=state(blocks,null,null);
     for(const [key,id] of Object.entries(modes)){
       el(id).hidden=!(key in data.methods);
