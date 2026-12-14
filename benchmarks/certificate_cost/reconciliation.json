@@ -1,0 +1,14 @@
+{
+  "chronology": "Exploratory addition after source reconciliation failed, before running comparisons on the alternative label sets. Main protocol unchanged.",
+  "publication": "https://arxiv.org/pdf/1908.07086",
+  "location": "Section on human classifications, PDF pages 3-4",
+  "paper": {
+    "participants": 2571,
+    "sessions_removed": 14,
+    "decisions": 511400,
+    "cutoff_percent": 75
+  },
+  "file": "annotations.zip / cifar10h-raw.csv with cifar10_test_test_idx, published anonymous session id. Discard attention trials, then drop sessions below 75 percent correct on attention checks, verify every remaining choice count against votes.npy. Initial check without session filtering gave 514200 choices and disagreed on 2834 images. The 75 percent rule gave 511000 choices, all matched.",
+  "stress": "Aggregates only. Hypothetical way to obtain the paper count by restoring any two of the sixteen filtered sessions out of the archived votes. All 120 equally enumerated possibilities. This is not evidence about which votes the authors actually used. Also compare retaining all non-attention trials separately. Both decision policies and panels; exact individual decisions, number of affected items and pairs, worst single case, no selection or inference on participants.",
+  "limits": "Current archive need not match paper-era data. Do not name or export session IDs. No inference of misconduct or reported model result errors."
+}
