@@ -1,0 +1,5144 @@
+{
+  "gsm8k": {
+    "affected_columns": {
+      "meta-llama_Llama-2-70b-chat-hf": 3
+    },
+    "aligned_records": 52912,
+    "deletion_sensitive": {
+      "no_record": 3
+    },
+    "effects": {
+      "cases": [
+        {
+          "alternative": {
+            "gap": -17,
+            "minimum": 26,
+            "p": 0.1897585579067378,
+            "reject": false
+          },
+          "changed": [
+            "minimum"
+          ],
+          "models": [
+            "01-ai_Yi-1.5-34B-Chat",
+            "DeepSeek-V3-0324"
+          ],
+          "original": {
+            "gap": -13,
+            "minimum": 13,
+            "p": 0.3156248974433412,
+            "reject": false
+          }
+        },
+        {
+          "alternative": {
+            "gap": -25,
+            "minimum": 63,
+            "p": 0.0661429101428119,
+            "reject": false
+          },
+          "changed": [
+            "minimum"
+          ],
+          "models": [
+            "01-ai_Yi-1.5-34B-Chat",
+            "Qwen_Qwen2.5-32B-Instruct"
+          ],
+          "original": {
+            "gap": -26,
+            "minimum": 69,
+            "p": 0.0534324045812875,
+            "reject": false
+          }
+        },
+        {
+          "alternative": {
+            "gap": 12,
+            "minimum": 10,
+            "p": 0.3961333413963789,
+            "reject": false
+          },
+          "changed": [
+            "minimum"
+          ],
+          "models": [
+            "01-ai_Yi-1.5-34B-Chat",
+            "Qwen_Qwen3-4B-Instruct-2507"
+          ],
+          "original": {
+            "gap": 17,
+            "minimum": 26,
+            "p": 0.20999518680228427,
+            "reject": false
+          }
+        },
+        {
+          "alternative": {
+            "gap": -9,
+            "minimum": 5,
+            "p": 0.536005062379635,
+            "reject": false
+          },
+          "changed": [
+            "minimum"
+          ],
+          "models": [
+            "01-ai_Yi-1.5-34B-Chat",
+            "allenai_OLMo-2-1124-13B-Instruct"
+          ],
+          "original": {
+            "gap": -7,
+            "minimum": 2,
+            "p": 0.6385215487731519,
+            "reject": false
+          }
+        },
+        {
+          "alternative": {
+            "gap": -2,
+            "minimum": 0,
+            "p": 0.9340795771546334,
+            "reject": false
+          },
+          "changed": [
+            "minimum"
+          ],
+          "models": [
+            "01-ai_Yi-1.5-34B-Chat",
+            "google_gemma-2-27b-it"
+          ],
+          "original": {
+            "gap": -7,
+            "minimum": 2,
+            "p": 0.6255036238897113,
+            "reject": false
+          }
+        },
+        {
+          "alternative": {
+            "gap": -22,
+            "minimum": 47,
+            "p": 0.05072955668288316,
+            "reject": false
+          },
+          "changed": [
+            "minimum"
+          ],
+          "models": [
+            "01-ai_Yi-1.5-34B-Chat",
+            "microsoft_Phi-3.5-MoE-instruct"
+          ],
+          "original": {
+            "gap": -21,
+            "minimum": 42,
+            "p": 0.06170860823922418,
+            "reject": false
+          }
+        },
+        {
+          "alternative": {
+            "gap": 33,
+            "minimum": 27,
+            "p": 0.004024733785229442,
+            "reject": true
+          },
+          "changed": [
+            "minimum"
+          ],
+          "models": [
+            "01-ai_Yi-1.5-34B-Chat",
+            "microsoft_Phi-3.5-mini-instruct"
+          ],
+          "original": {
+            "gap": 32,
+            "minimum": 40,
+            "p": 0.005161224901988052,
+            "reject": true
+          }
+        },
+        {
+          "alternative": {
+            "gap": -25,
+            "minimum": 57,
+            "p": 0.034186728347739004,
+            "reject": true
+          },
+          "changed": [
+            "minimum"
+          ],
+          "models": [
+            "01-ai_Yi-1.5-34B-Chat",
+            "mistralai_Mistral-Small-3.1-24B-Instruct-2503"
+          ],
+          "original": {
+            "gap": -26,
+            "minimum": 55,
+            "p": 0.026735172855975448,
+            "reject": true
+          }
+        },
+        {
+          "alternative": {
+            "gap": -22,
+            "minimum": 47,
+            "p": 0.06300878260833416,
+            "reject": false
+          },
+          "changed": [
+            "minimum"
+          ],
+          "models": [
+            "01-ai_Yi-1.5-34B-Chat",
+            "tiiuae_Falcon3-10B-Instruct"
+          ],
+          "original": {
+            "gap": -21,
+            "minimum": 42,
+            "p": 0.07321432008545252,
+            "reject": false
+          }
+        },
+        {
+          "alternative": {
+            "gap": 17,
+            "minimum": 26,
+            "p": 0.18070108584148603,
+            "reject": false
+          },
+          "changed": [
+            "minimum"
+          ],
+          "models": [
+            "01-ai_Yi-1.5-34B-Chat",
+            "tiiuae_Falcon3-7B-Instruct"
+          ],
+          "original": {
+            "gap": 15,
+            "minimum": 19,
+            "p": 0.23828700628615218,
+            "reject": false
+          }
+        },
+        {
+          "alternative": {
+            "gap": -9,
+            "minimum": 5,
+            "p": 0.6270732074162922,
+            "reject": false
+          },
+          "changed": [
+            "minimum"
+          ],
+          "models": [
+            "01-ai_Yi-1.5-6B-Chat",
+            "Qwen_Qwen2-7B-Instruct"
+          ],
+          "original": {
+            "gap": -8,
+            "minimum": 3,
+            "p": 0.6701820966417666,
+            "reject": false
+          }
+        },
+        {
+          "alternative": {
+            "gap": 0,
+            "minimum": 0,
+            "p": 1.0,
+            "reject": false
+          },
+          "changed": [
+            "direction"
+          ],
+          "models": [
+            "01-ai_Yi-1.5-6B-Chat",
+            "dbrx"
+          ],
+          "original": {
+            "gap": -2,
+            "minimum": 0,
+            "p": 0.9514872319029754,
+            "reject": false
+          }
+        },
+        {
+          "alternative": {
+            "gap": 47,
+            "minimum": 40,
+            "p": 0.005968726153719272,
+            "reject": true
+          },
+          "changed": [
+            "minimum"
+          ],
+          "models": [
+            "01-ai_Yi-1.5-6B-Chat",
+            "meta-llama_Llama-3.2-3B-Instruct"
+          ],
+          "original": {
+            "gap": 46,
+            "minimum": 54,
+            "p": 0.006849966322085273,
+            "reject": true
+          }
+        },
+        {
+          "alternative": {
+            "gap": -1,
+            "minimum": 0,
+            "p": 1.0,
+            "reject": false
+          },
+          "changed": [
+            "direction"
+          ],
+          "models": [
+            "01-ai_Yi-1.5-6B-Chat",
+            "moonshotai_Moonlight-16B-A3B-Instruct"
+          ],
+          "original": {
+            "gap": 2,
+            "minimum": 0,
+            "p": 0.9525287688334272,
+            "reject": false
+          }
+        },
+        {
+          "alternative": {
+            "gap": 30,
+            "minimum": 95,
+            "p": 0.07738939898021845,
+            "reject": false
+          },
+          "changed": [
+            "minimum"
+          ],
+          "models": [
+            "01-ai_Yi-1.5-9B-Chat",
+            "allenai_OLMo-2-0325-32B-Instruct"
+          ],
+          "original": {
+            "gap": 31,
+            "minimum": 102,
+            "p": 0.06616079491946619,
+            "reject": false
+          }
+        },
+        {
+          "alternative": {
+            "gap": 24,
+            "minimum": 58,
+            "p": 0.10537058996890115,
+            "reject": false
+          },
+          "changed": [
+            "minimum"
+          ],
+          "models": [
+            "01-ai_Yi-1.5-9B-Chat",
+            "allenai_OLMo-2-1124-7B-Instruct"
+          ],
+          "original": {
+            "gap": 22,
+            "minimum": 47,
+            "p": 0.13736665086863076,
+            "reject": false
+          }
+        },
+        {
+          "alternative": {
+            "gap": -21,
+            "minimum": 42,
+            "p": 0.16229353786914655,
+            "reject": false
+          },
+          "changed": [
+            "minimum"
+          ],
+          "models": [
+            "01-ai_Yi-1.5-9B-Chat",
+            "google_gemma-2-9b-it"
+          ],
+          "original": {
+            "gap": -20,
+            "minimum": 38,
+            "p": 0.17896403953325157,
+            "reject": false
+          }
+        },
+        {
+          "alternative": {
+            "gap": 9,
+            "minimum": 5,
+            "p": 0.6033972369843799,
+            "reject": false
+          },
+          "changed": [
+            "minimum"
+          ],
+          "models": [
+            "01-ai_Yi-1.5-9B-Chat",
+            "gpt-4o-mini_2024-07-18"
+          ],
+          "original": {
+            "gap": 10,
+            "minimum": 6,
+            "p": 0.5546949971025648,
+            "reject": false
+          }
+        },
+        {
+          "alternative": {
+            "gap": -27,
+            "minimum": 103,
+            "p": 0.035211020179808955,
+            "reject": true
+          },
+          "changed": [
+            "minimum"
+          ],
+          "models": [
+            "01-ai_Yi-1.5-9B-Chat",
+            "microsoft_Phi-3.5-mini-instruct"
+          ],
+          "original": {
+            "gap": -28,
+            "minimum": 100,
+            "p": 0.028192841817642887,
+            "reject": true
+          }
+        },
+        {
+          "alternative": {
+            "gap": -16,
+            "minimum": 22,
+            "p": 0.24138955165620354,
+            "reject": false
+          },
+          "changed": [
+            "minimum"
+          ],
+          "models": [
+            "01-ai_Yi-1.5-9B-Chat",
+            "microsoft_Phi-4-mini-instruct"
+          ],
+          "original": {
+            "gap": -18,
+            "minimum": 29,
+            "p": 0.18148987392878657,
+            "reject": false
+          }
+        },
+        {
+          "alternative": {
+            "gap": 21,
+            "minimum": 42,
+            "p": 0.12144802122959862,
+            "reject": false
+          },
+          "changed": [
+            "minimum"
+          ],
+          "models": [
+            "DeepSeek-V3-0324",
+            "Qwen_Qwen1.5-110B-Chat"
+          ],
+          "original": {
+            "gap": 17,
+            "minimum": 26,
+            "p": 0.20717984725922245,
+            "reject": false
+          }
+        },
+        {
+          "alternative": {
+            "gap": -8,
+            "minimum": 3,
+            "p": 0.5703330633303956,
+            "reject": false
+          },
+          "changed": [
+            "minimum"
+          ],
+          "models": [
+            "DeepSeek-V3-0324",
+            "Qwen_Qwen2.5-32B-Instruct"
+          ],
+          "original": {
+            "gap": -13,
+            "minimum": 13,
+            "p": 0.322307648608775,
+            "reject": false
+          }
+        },
+        {
+          "alternative": {
+            "gap": 29,
+            "minimum": 40,
+            "p": 0.01723638286712924,
+            "reject": true
+          },
+          "changed": [
+            "minimum"
+          ],
+          "models": [
+            "DeepSeek-V3-0324",
+            "Qwen_Qwen3-4B-Instruct-2507"
+          ],
+          "original": {
+            "gap": 30,
+            "minimum": 42,
+            "p": 0.013273216041919191,
+            "reject": true
+          }
+        },
+        {
+          "alternative": {
+            "gap": 8,
+            "minimum": 3,
+            "p": 0.5870535639169909,
+            "reject": false
+          },
+          "changed": [
+            "minimum"
+          ],
+          "models": [
+            "DeepSeek-V3-0324",
+            "allenai_OLMo-2-1124-13B-Instruct"
+          ],
+          "original": {
+            "gap": 6,
+            "minimum": 1,
+            "p": 0.6945673674329704,
+            "reject": false
+          }
+        },
+        {
+          "alternative": {
+            "gap": 15,
+            "minimum": 19,
+            "p": 0.2545002933425908,
+            "reject": false
+          },
+          "changed": [
+            "minimum"
+          ],
+          "models": [
+            "DeepSeek-V3-0324",
+            "google_gemma-2-27b-it"
+          ],
+          "original": {
+            "gap": 6,
+            "minimum": 1,
+            "p": 0.687149218768653,
+            "reject": false
+          }
+        },
+        {
+          "alternative": {
+            "gap": -21,
+            "minimum": 42,
+            "p": 0.0940833302452329,
+            "reject": false
+          },
+          "changed": [
+            "minimum"
+          ],
+          "models": [
+            "DeepSeek-V3-0324",
+            "google_gemma-3-12b-it"
+          ],
+          "original": {
+            "gap": -22,
+            "minimum": 47,
+            "p": 0.07555082875265642,
+            "reject": false
+          }
+        },
+        {
+          "alternative": {
+            "gap": -20,
+            "minimum": 38,
+            "p": 0.08240747932752648,
+            "reject": false
+          },
+          "changed": [
+            "minimum"
+          ],
+          "models": [
+            "DeepSeek-V3-0324",
+            "gpt-4_turbo-2024-04-09"
+          ],
+          "original": {
+            "gap": -21,
+            "minimum": 42,
+            "p": 0.06629133125279586,
+            "reject": false
+          }
+        },
+        {
+          "alternative": {
+            "gap": -5,
+            "minimum": 0,
+            "p": 0.7481109519787568,
+            "reject": false
+          },
+          "changed": [
+            "minimum"
+          ],
+          "models": [
+            "DeepSeek-V3-0324",
+            "microsoft_Phi-3.5-MoE-instruct"
+          ],
+          "original": {
+            "gap": -8,
+            "minimum": 3,
+            "p": 0.5677754876753278,
+            "reject": false
+          }
+        },
+        {
+          "alternative": {
+            "gap": -8,
+            "minimum": 3,
+            "p": 0.5514132796665467,
+            "reject": false
+          },
+          "changed": [
+            "minimum"
+          ],
+          "models": [
+            "DeepSeek-V3-0324",
+            "mistralai_Mistral-Small-3.1-24B-Instruct-2503"
+          ],
+          "original": {
+            "gap": -13,
+            "minimum": 13,
+            "p": 0.29440615652351326,
+            "reject": false
+          }
+        },
+        {
+          "alternative": {
+            "gap": -5,
+            "minimum": 0,
+            "p": 0.7449138782509728,
+            "reject": false
+          },
+          "changed": [
+            "minimum"
+          ],
+          "models": [
+            "DeepSeek-V3-0324",
+            "tiiuae_Falcon3-10B-Instruct"
+          ],
+          "original": {
+            "gap": -8,
+            "minimum": 3,
+            "p": 0.5651719099883429,
+            "reject": false
+          }
+        },
+        {
+          "alternative": {
+            "gap": 34,
+            "minimum": 3,
+            "p": 0.010212663152631519,
+            "reject": true
+          },
+          "changed": [
+            "minimum"
+          ],
+          "models": [
+            "DeepSeek-V3-0324",
+            "tiiuae_Falcon3-7B-Instruct"
+          ],
+          "original": {
+            "gap": 28,
+            "minimum": 55,
+            "p": 0.03247409141667115,
+            "reject": true
+          }
+        },
+        {
+          "alternative": {
+            "gap": 22,
+            "minimum": 10,
+            "p": 0.012774595538064901,
+            "reject": true
+          },
+          "changed": [
+            "minimum"
+          ],
+          "models": [
+            "Llama-3.3-70B-Instruct",
+            "Qwen_Qwen2-72B-Instruct"
+          ],
+          "original": {
+            "gap": 30,
+            "minimum": 0,
+            "p": 0.0007645817391550476,
+            "reject": true
+          }
+        },
+        {
+          "alternative": {
+            "gap": 6,
+            "minimum": 1,
+            "p": 0.5118423084381691,
+            "reject": false
+          },
+          "changed": [
+            "minimum"
+          ],
+          "models": [
+            "Llama-3.3-70B-Instruct",
+            "Qwen_Qwen2.5-14B-Instruct"
+          ],
+          "original": {
+            "gap": 16,
+            "minimum": 22,
+            "p": 0.05994118956699923,
+            "reject": false
+          }
+        },
+        {
+          "alternative": {
+            "gap": 23,
+            "minimum": 5,
+            "p": 0.01058211705170527,
+            "reject": true
+          },
+          "changed": [
+            "minimum"
+          ],
+          "models": [
+            "Llama-3.3-70B-Instruct",
+            "Qwen_Qwen3-30B-A3B-Instruct-2507-FP8"
+          ],
+          "original": {
+            "gap": 31,
+            "minimum": 0,
+            "p": 0.000752126064634077,
+            "reject": true
+          }
+        },
+        {
+          "alternative": {
+            "gap": -21,
+            "minimum": 0,
+            "p": 0.005486344876760141,
+            "reject": true
+          },
+          "changed": [
+            "decision",
+            "minimum"
+          ],
+          "models": [
+            "Llama-3.3-70B-Instruct",
+            "claude-sonnet-4-5-20250929"
+          ],
+          "original": {
+            "gap": -12,
+            "minimum": 10,
+            "p": 0.14800580076020603,
+            "reject": false
+          }
+        },
+        {
+          "alternative": {
+            "gap": -13,
+            "minimum": 13,
+            "p": 0.09837064844049181,
+            "reject": false
+          },
+          "changed": [
+            "minimum"
+          ],
+          "models": [
+            "Llama-3.3-70B-Instruct",
+            "deepseek-v4-flash"
+          ],
+          "original": {
+            "gap": -5,
+            "minimum": 0,
+            "p": 0.6029232012571504,
+            "reject": false
+          }
+        },
+        {
+          "alternative": {
+            "gap": 15,
+            "minimum": 19,
+            "p": 0.06744461190078899,
+            "reject": false
+          },
+          "changed": [
+            "decision",
+            "minimum"
+          ],
+          "models": [
+            "Llama-3.3-70B-Instruct",
+            "google_gemma-3-27b-it"
+          ],
+          "original": {
+            "gap": 24,
+            "minimum": 0,
+            "p": 0.0036899642765400487,
+            "reject": true
+          }
+        },
+        {
+          "alternative": {
+            "gap": -10,
+            "minimum": 6,
+            "p": 0.25285439418811073,
+            "reject": false
+          },
+          "changed": [
+            "minimum"
+          ],
+          "models": [
+            "Llama-3.3-70B-Instruct",
+            "gpt-5-nano-2025-08-07"
+          ],
+          "original": {
+            "gap": -1,
+            "minimum": 0,
+            "p": 1.0,
+            "reject": false
+          }
+        },
+        {
+          "alternative": {
+            "gap": 4,
+            "minimum": 0,
+            "p": 0.7375543089843226,
+            "reject": false
+          },
+          "changed": [
+            "minimum"
+          ],
+          "models": [
+            "Llama-3.3-70B-Instruct",
+            "grok-4-1-fast-reasoning"
+          ],
+          "original": {
+            "gap": 12,
+            "minimum": 10,
+            "p": 0.2353798622110552,
+            "reject": false
+          }
+        },
+        {
+          "alternative": {
+            "gap": -9,
+            "minimum": 5,
+            "p": 0.2975952082844287,
+            "reject": false
+          },
+          "changed": [
+            "minimum"
+          ],
+          "models": [
+            "Llama-3.3-70B-Instruct",
+            "o1-mini_2024-09-12"
+          ],
+          "original": {
+            "gap": -2,
+            "minimum": 0,
+            "p": 0.9006532462520334,
+            "reject": false
+          }
+        },
+        {
+          "alternative": {
+            "gap": -22,
+            "minimum": 0,
+            "p": 0.004561532746408219,
+            "reject": true
+          },
+          "changed": [
+            "decision",
+            "minimum"
+          ],
+          "models": [
+            "Llama-3.3-70B-Instruct",
+            "o1_2024-12-17"
+          ],
+          "original": {
+            "gap": -13,
+            "minimum": 13,
+            "p": 0.12373144253809215,
+            "reject": false
+          }
+        },
+        {
+          "alternative": {
+            "gap": -21,
+            "minimum": 0,
+            "p": 0.0046013097117665325,
+            "reject": true
+          },
+          "changed": [
+            "decision",
+            "minimum"
+          ],
+          "models": [
+            "Llama-3.3-70B-Instruct",
+            "o3-mini_2025-01-31"
+          ],
+          "original": {
+            "gap": -11,
+            "minimum": 8,
+            "p": 0.18485048241641844,
+            "reject": false
+          }
+        },
+        {
+          "alternative": {
+            "gap": -29,
+            "minimum": 32,
+            "p": 0.03502815419120747,
+            "reject": true
+          },
+          "changed": [
+            "minimum"
+          ],
+          "models": [
+            "Qwen_Qwen1.5-110B-Chat",
+            "Qwen_Qwen2.5-32B-Instruct"
+          ],
+          "original": {
+            "gap": -30,
+            "minimum": 29,
+            "p": 0.027626051149795074,
+            "reject": true
+          }
+        },
+        {
+          "alternative": {
+            "gap": 8,
+            "minimum": 3,
+            "p": 0.5824757301133331,
+            "reject": false
+          },
+          "changed": [
+            "minimum"
+          ],
+          "models": [
+            "Qwen_Qwen1.5-110B-Chat",
+            "Qwen_Qwen3-4B-Instruct-2507"
+          ],
+          "original": {
+            "gap": 13,
+            "minimum": 13,
+            "p": 0.33823533079501195,
+            "reject": false
+          }
+        },
+        {
+          "alternative": {
+            "gap": -13,
+            "minimum": 13,
+            "p": 0.36438838640898524,
+            "reject": false
+          },
+          "changed": [
+            "minimum"
+          ],
+          "models": [
+            "Qwen_Qwen1.5-110B-Chat",
+            "allenai_OLMo-2-1124-13B-Instruct"
+          ],
+          "original": {
+            "gap": -11,
+            "minimum": 8,
+            "p": 0.44717787709952905,
+            "reject": false
+          }
+        },
+        {
+          "alternative": {
+            "gap": -6,
+            "minimum": 1,
+            "p": 0.6812170868939293,
+            "reject": false
+          },
+          "changed": [
+            "minimum"
+          ],
+          "models": [
+            "Qwen_Qwen1.5-110B-Chat",
+            "google_gemma-2-27b-it"
+          ],
+          "original": {
+            "gap": -11,
+            "minimum": 8,
+            "p": 0.4158554937643098,
+            "reject": false
+          }
+        },
+        {
+          "alternative": {
+            "gap": 35,
+            "minimum": 15,
+            "p": 0.013183368381607287,
+            "reject": true
+          },
+          "changed": [
+            "minimum"
+          ],
+          "models": [
+            "Qwen_Qwen1.5-110B-Chat",
+            "google_gemma-2-9b-it"
+          ],
+          "original": {
+            "gap": 36,
+            "minimum": 12,
+            "p": 0.009683555095331009,
+            "reject": true
+          }
+        },
+        {
+          "alternative": {
+            "gap": -26,
+            "minimum": 54,
+            "p": 0.036852264522837304,
+            "reject": true
+          },
+          "changed": [
+            "minimum"
+          ],
+          "models": [
+            "Qwen_Qwen1.5-110B-Chat",
+            "microsoft_Phi-3.5-MoE-instruct"
+          ],
+          "original": {
+            "gap": -25,
+            "minimum": 66,
+            "p": 0.04287961522740877,
+            "reject": true
+          }
+        },
+        {
+          "alternative": {
+            "gap": 29,
+            "minimum": 61,
+            "p": 0.01974093986302582,
+            "reject": true
+          },
+          "changed": [
+            "minimum"
+          ],
+          "models": [
+            "Qwen_Qwen1.5-110B-Chat",
+            "microsoft_Phi-3.5-mini-instruct"
+          ],
+          "original": {
+            "gap": 28,
+            "minimum": 72,
+            "p": 0.024111364776137827,
+            "reject": true
+          }
+        },
+        {
+          "alternative": {
+            "gap": -29,
+            "minimum": 32,
+            "p": 0.01411787521251578,
+            "reject": true
+          },
+          "changed": [
+            "minimum"
+          ],
+          "models": [
+            "Qwen_Qwen1.5-110B-Chat",
+            "mistralai_Mistral-Small-3.1-24B-Instruct-2503"
+          ],
+          "original": {
+            "gap": -30,
+            "minimum": 29,
+            "p": 0.01009013980943857,
+            "reject": true
+          }
+        },
+        {
+          "alternative": {
+            "gap": -26,
+            "minimum": 54,
+            "p": 0.04498016418904383,
+            "reject": true
+          },
+          "changed": [
+            "decision",
+            "minimum"
+          ],
+          "models": [
+            "Qwen_Qwen1.5-110B-Chat",
+            "tiiuae_Falcon3-10B-Instruct"
+          ],
+          "original": {
+            "gap": -25,
+            "minimum": 63,
+            "p": 0.051988852826861866,
+            "reject": false
+          }
+        },
+        {
+          "alternative": {
+            "gap": 13,
+            "minimum": 13,
+            "p": 0.3560041265046844,
+            "reject": false
+          },
+          "changed": [
+            "minimum"
+          ],
+          "models": [
+            "Qwen_Qwen1.5-110B-Chat",
+            "tiiuae_Falcon3-7B-Instruct"
+          ],
+          "original": {
+            "gap": 11,
+            "minimum": 8,
+            "p": 0.43636822805371367,
+            "reject": false
+          }
+        },
+        {
+          "alternative": {
+            "gap": -16,
+            "minimum": 22,
+            "p": 0.05589722669971112,
+            "reject": false
+          },
+          "changed": [
+            "minimum"
+          ],
+          "models": [
+            "Qwen_Qwen2-72B-Instruct",
+            "Qwen_Qwen2.5-14B-Instruct"
+          ],
+          "original": {
+            "gap": -14,
+            "minimum": 16,
+            "p": 0.09246098107292373,
+            "reject": false
+          }
+        },
+        {
+          "alternative": {
+            "gap": 28,
+            "minimum": 0,
+            "p": 0.00609262967206472,
+            "reject": true
+          },
+          "changed": [
+            "minimum"
+          ],
+          "models": [
+            "Qwen_Qwen2-72B-Instruct",
+            "google_gemma-3-12b-it"
+          ],
+          "original": {
+            "gap": 28,
+            "minimum": 5,
+            "p": 0.00507843581282981,
+            "reject": true
+          }
+        },
+        {
+          "alternative": {
+            "gap": -7,
+            "minimum": 2,
+            "p": 0.5052364407669357,
+            "reject": false
+          },
+          "changed": [
+            "minimum"
+          ],
+          "models": [
+            "Qwen_Qwen2-72B-Instruct",
+            "google_gemma-3-27b-it"
+          ],
+          "original": {
+            "gap": -6,
+            "minimum": 1,
+            "p": 0.5715867180030723,
+            "reject": false
+          }
+        },
+        {
+          "alternative": {
+            "gap": 9,
+            "minimum": 5,
+            "p": 0.6150831119049538,
+            "reject": false
+          },
+          "changed": [
+            "minimum"
+          ],
+          "models": [
+            "Qwen_Qwen2-7B-Instruct",
+            "dbrx"
+          ],
+          "original": {
+            "gap": 6,
+            "minimum": 1,
+            "p": 0.7537986384660678,
+            "reject": false
+          }
+        },
+        {
+          "alternative": {
+            "gap": 8,
+            "minimum": 3,
+            "p": 0.6768674798115437,
+            "reject": false
+          },
+          "changed": [
+            "minimum"
+          ],
+          "models": [
+            "Qwen_Qwen2-7B-Instruct",
+            "moonshotai_Moonlight-16B-A3B-Instruct"
+          ],
+          "original": {
+            "gap": 10,
+            "minimum": 6,
+            "p": 0.5894255859909161,
+            "reject": false
+          }
+        },
+        {
+          "alternative": {
+            "gap": 17,
+            "minimum": 26,
+            "p": 0.08568897435916664,
+            "reject": false
+          },
+          "changed": [
+            "minimum"
+          ],
+          "models": [
+            "Qwen_Qwen2.5-14B-Instruct",
+            "Qwen_Qwen3-30B-A3B-Instruct-2507-FP8"
+          ],
+          "original": {
+            "gap": 15,
+            "minimum": 19,
+            "p": 0.12839640292640084,
+            "reject": false
+          }
+        },
+        {
+          "alternative": {
+            "gap": -19,
+            "minimum": 11,
+            "p": 0.0204147137996349,
+            "reject": true
+          },
+          "changed": [
+            "minimum"
+          ],
+          "models": [
+            "Qwen_Qwen2.5-14B-Instruct",
+            "deepseek-v4-flash"
+          ],
+          "original": {
+            "gap": -21,
+            "minimum": 10,
+            "p": 0.008641499683281734,
+            "reject": true
+          }
+        },
+        {
+          "alternative": {
+            "gap": 9,
+            "minimum": 5,
+            "p": 0.3284320626971897,
+            "reject": false
+          },
+          "changed": [
+            "minimum"
+          ],
+          "models": [
+            "Qwen_Qwen2.5-14B-Instruct",
+            "google_gemma-3-27b-it"
+          ],
+          "original": {
+            "gap": 8,
+            "minimum": 3,
+            "p": 0.3890524605477928,
+            "reject": false
+          }
+        },
+        {
+          "alternative": {
+            "gap": -16,
+            "minimum": 22,
+            "p": 0.06401750413722565,
+            "reject": false
+          },
+          "changed": [
+            "decision",
+            "minimum"
+          ],
+          "models": [
+            "Qwen_Qwen2.5-14B-Instruct",
+            "gpt-5-nano-2025-08-07"
+          ],
+          "original": {
+            "gap": -17,
+            "minimum": 30,
+            "p": 0.0463534743329112,
+            "reject": true
+          }
+        },
+        {
+          "alternative": {
+            "gap": 18,
+            "minimum": 34,
+            "p": 0.04739297550405176,
+            "reject": true
+          },
+          "changed": [
+            "decision",
+            "minimum"
+          ],
+          "models": [
+            "Qwen_Qwen2.5-14B-Instruct",
+            "mistralai_Mistral-Large-Instruct-2411"
+          ],
+          "original": {
+            "gap": 15,
+            "minimum": 19,
+            "p": 0.09592363141082376,
+            "reject": false
+          }
+        },
+        {
+          "alternative": {
+            "gap": -15,
+            "minimum": 19,
+            "p": 0.06744461190078899,
+            "reject": false
+          },
+          "changed": [
+            "decision",
+            "minimum"
+          ],
+          "models": [
+            "Qwen_Qwen2.5-14B-Instruct",
+            "o1-mini_2024-09-12"
+          ],
+          "original": {
+            "gap": -18,
+            "minimum": 26,
+            "p": 0.022241389472860106,
+            "reject": true
+          }
+        },
+        {
+          "alternative": {
+            "gap": 16,
+            "minimum": 22,
+            "p": 0.27135236737309887,
+            "reject": false
+          },
+          "changed": [
+            "minimum"
+          ],
+          "models": [
+            "Qwen_Qwen2.5-32B-Instruct",
+            "allenai_OLMo-2-1124-13B-Instruct"
+          ],
+          "original": {
+            "gap": 19,
+            "minimum": 33,
+            "p": 0.18076160320203438,
+            "reject": false
+          }
+        },
+        {
+          "alternative": {
+            "gap": 23,
+            "minimum": 52,
+            "p": 0.0845430581843451,
+            "reject": false
+          },
+          "changed": [
+            "minimum"
+          ],
+          "models": [
+            "Qwen_Qwen2.5-32B-Instruct",
+            "google_gemma-2-27b-it"
+          ],
+          "original": {
+            "gap": 19,
+            "minimum": 33,
+            "p": 0.16092184628215234,
+            "reject": false
+          }
+        },
+        {
+          "alternative": {
+            "gap": -13,
+            "minimum": 13,
+            "p": 0.3156248974433412,
+            "reject": false
+          },
+          "changed": [
+            "minimum"
+          ],
+          "models": [
+            "Qwen_Qwen2.5-32B-Instruct",
+            "google_gemma-3-12b-it"
+          ],
+          "original": {
+            "gap": -9,
+            "minimum": 5,
+            "p": 0.4975641415966093,
+            "reject": false
+          }
+        },
+        {
+          "alternative": {
+            "gap": -12,
+            "minimum": 10,
+            "p": 0.3559998259151082,
+            "reject": false
+          },
+          "changed": [
+            "minimum"
+          ],
+          "models": [
+            "Qwen_Qwen2.5-32B-Instruct",
+            "gpt-4_turbo-2024-04-09"
+          ],
+          "original": {
+            "gap": -8,
+            "minimum": 3,
+            "p": 0.5514132796665467,
+            "reject": false
+          }
+        },
+        {
+          "alternative": {
+            "gap": 27,
+            "minimum": 5,
+            "p": 0.014964671136824382,
+            "reject": true
+          },
+          "changed": [
+            "minimum"
+          ],
+          "models": [
+            "Qwen_Qwen3-30B-A3B-Instruct-2507-FP8",
+            "google_gemma-3-12b-it"
+          ],
+          "original": {
+            "gap": 27,
+            "minimum": 13,
+            "p": 0.014087495523758039,
+            "reject": true
+          }
+        },
+        {
+          "alternative": {
+            "gap": -8,
+            "minimum": 3,
+            "p": 0.45054757600158946,
+            "reject": false
+          },
+          "changed": [
+            "minimum"
+          ],
+          "models": [
+            "Qwen_Qwen3-30B-A3B-Instruct-2507-FP8",
+            "google_gemma-3-27b-it"
+          ],
+          "original": {
+            "gap": -7,
+            "minimum": 2,
+            "p": 0.5154257318839001,
+            "reject": false
+          }
+        },
+        {
+          "alternative": {
+            "gap": 28,
+            "minimum": 0,
+            "p": 0.0033532746580679047,
+            "reject": true
+          },
+          "changed": [
+            "minimum"
+          ],
+          "models": [
+            "Qwen_Qwen3-30B-A3B-Instruct-2507-FP8",
+            "gpt-4_turbo-2024-04-09"
+          ],
+          "original": {
+            "gap": 28,
+            "minimum": 6,
+            "p": 0.0033532746580679047,
+            "reject": true
+          }
+        },
+        {
+          "alternative": {
+            "gap": 1,
+            "minimum": 0,
+            "p": 1.0,
+            "reject": false
+          },
+          "changed": [
+            "direction"
+          ],
+          "models": [
+            "Qwen_Qwen3-30B-A3B-Instruct-2507-FP8",
+            "mistralai_Mistral-Large-Instruct-2411"
+          ],
+          "original": {
+            "gap": 0,
+            "minimum": 0,
+            "p": 1.0,
+            "reject": false
+          }
+        },
+        {
+          "alternative": {
+            "gap": -21,
+            "minimum": 42,
+            "p": 0.11015726076112271,
+            "reject": false
+          },
+          "changed": [
+            "minimum"
+          ],
+          "models": [
+            "Qwen_Qwen3-4B-Instruct-2507",
+            "allenai_OLMo-2-1124-13B-Instruct"
+          ],
+          "original": {
+            "gap": -24,
+            "minimum": 58,
+            "p": 0.06347521517753654,
+            "reject": false
+          }
+        },
+        {
+          "alternative": {
+            "gap": -14,
+            "minimum": 16,
+            "p": 0.29793364454191973,
+            "reject": false
+          },
+          "changed": [
+            "minimum"
+          ],
+          "models": [
+            "Qwen_Qwen3-4B-Instruct-2507",
+            "google_gemma-2-27b-it"
+          ],
+          "original": {
+            "gap": -24,
+            "minimum": 58,
+            "p": 0.06868229204120638,
+            "reject": false
+          }
+        },
+        {
+          "alternative": {
+            "gap": 27,
+            "minimum": 82,
+            "p": 0.04905527867125767,
+            "reject": true
+          },
+          "changed": [
+            "decision",
+            "minimum"
+          ],
+          "models": [
+            "Qwen_Qwen3-4B-Instruct-2507",
+            "google_gemma-2-9b-it"
+          ],
+          "original": {
+            "gap": 23,
+            "minimum": 52,
+            "p": 0.09220360536584875,
+            "reject": false
+          }
+        },
+        {
+          "alternative": {
+            "gap": 21,
+            "minimum": 42,
+            "p": 0.12144802122959862,
+            "reject": false
+          },
+          "changed": [
+            "minimum"
+          ],
+          "models": [
+            "Qwen_Qwen3-4B-Instruct-2507",
+            "microsoft_Phi-3.5-mini-instruct"
+          ],
+          "original": {
+            "gap": 15,
+            "minimum": 19,
+            "p": 0.26982115209234053,
+            "reject": false
+          }
+        },
+        {
+          "alternative": {
+            "gap": 32,
+            "minimum": 47,
+            "p": 0.014612363079529686,
+            "reject": true
+          },
+          "changed": [
+            "decision",
+            "minimum"
+          ],
+          "models": [
+            "Qwen_Qwen3-4B-Instruct-2507",
+            "microsoft_Phi-4-mini-instruct"
+          ],
+          "original": {
+            "gap": 25,
+            "minimum": 63,
+            "p": 0.053537575840436086,
+            "reject": false
+          }
+        },
+        {
+          "alternative": {
+            "gap": 5,
+            "minimum": 0,
+            "p": 0.7611429709016684,
+            "reject": false
+          },
+          "changed": [
+            "direction"
+          ],
+          "models": [
+            "Qwen_Qwen3-4B-Instruct-2507",
+            "tiiuae_Falcon3-7B-Instruct"
+          ],
+          "original": {
+            "gap": -2,
+            "minimum": 0,
+            "p": 0.9381653419480137,
+            "reject": false
+          }
+        },
+        {
+          "alternative": {
+            "gap": -6,
+            "minimum": 1,
+            "p": 0.7659588350956377,
+            "reject": false
+          },
+          "changed": [
+            "minimum"
+          ],
+          "models": [
+            "allenai_OLMo-2-0325-32B-Instruct",
+            "allenai_OLMo-2-1124-7B-Instruct"
+          ],
+          "original": {
+            "gap": -9,
+            "minimum": 5,
+            "p": 0.6308282143258462,
+            "reject": false
+          }
+        },
+        {
+          "alternative": {
+            "gap": -27,
+            "minimum": 75,
+            "p": 0.12073960485853226,
+            "reject": false
+          },
+          "changed": [
+            "minimum"
+          ],
+          "models": [
+            "allenai_OLMo-2-0325-32B-Instruct",
+            "claude-3-5-haiku-20241022"
+          ],
+          "original": {
+            "gap": -28,
+            "minimum": 82,
+            "p": 0.10520207303556432,
+            "reject": false
+          }
+        },
+        {
+          "alternative": {
+            "gap": -14,
+            "minimum": 16,
+            "p": 0.4322976616871553,
+            "reject": false
+          },
+          "changed": [
+            "minimum"
+          ],
+          "models": [
+            "allenai_OLMo-2-0325-32B-Instruct",
+            "google_gemma-3-4b-it"
+          ],
+          "original": {
+            "gap": -15,
+            "minimum": 19,
+            "p": 0.39160320223690215,
+            "reject": false
+          }
+        },
+        {
+          "alternative": {
+            "gap": 7,
+            "minimum": 2,
+            "p": 0.6321848782933391,
+            "reject": false
+          },
+          "changed": [
+            "direction",
+            "minimum"
+          ],
+          "models": [
+            "allenai_OLMo-2-1124-13B-Instruct",
+            "google_gemma-2-27b-it"
+          ],
+          "original": {
+            "gap": 0,
+            "minimum": 0,
+            "p": 1.0,
+            "reject": false
+          }
+        },
+        {
+          "alternative": {
+            "gap": -29,
+            "minimum": 19,
+            "p": 0.018056145052700954,
+            "reject": true
+          },
+          "changed": [
+            "minimum"
+          ],
+          "models": [
+            "allenai_OLMo-2-1124-13B-Instruct",
+            "google_gemma-3-12b-it"
+          ],
+          "original": {
+            "gap": -28,
+            "minimum": 33,
+            "p": 0.02119954969233919,
+            "reject": true
+          }
+        },
+        {
+          "alternative": {
+            "gap": -28,
+            "minimum": 26,
+            "p": 0.03468069745563246,
+            "reject": true
+          },
+          "changed": [
+            "minimum"
+          ],
+          "models": [
+            "allenai_OLMo-2-1124-13B-Instruct",
+            "gpt-4_turbo-2024-04-09"
+          ],
+          "original": {
+            "gap": -27,
+            "minimum": 41,
+            "p": 0.040120543722473666,
+            "reject": true
+          }
+        },
+        {
+          "alternative": {
+            "gap": -13,
+            "minimum": 13,
+            "p": 0.3412944918305006,
+            "reject": false
+          },
+          "changed": [
+            "minimum"
+          ],
+          "models": [
+            "allenai_OLMo-2-1124-13B-Instruct",
+            "microsoft_Phi-3.5-MoE-instruct"
+          ],
+          "original": {
+            "gap": -14,
+            "minimum": 16,
+            "p": 0.29481351399329214,
+            "reject": false
+          }
+        },
+        {
+          "alternative": {
+            "gap": -16,
+            "minimum": 22,
+            "p": 0.24138955165620354,
+            "reject": false
+          },
+          "changed": [
+            "minimum"
+          ],
+          "models": [
+            "allenai_OLMo-2-1124-13B-Instruct",
+            "mistralai_Mistral-Small-3.1-24B-Instruct-2503"
+          ],
+          "original": {
+            "gap": -19,
+            "minimum": 33,
+            "p": 0.15321494676013286,
+            "reject": false
+          }
+        },
+        {
+          "alternative": {
+            "gap": -13,
+            "minimum": 13,
+            "p": 0.3189894748159886,
+            "reject": false
+          },
+          "changed": [
+            "minimum"
+          ],
+          "models": [
+            "allenai_OLMo-2-1124-13B-Instruct",
+            "tiiuae_Falcon3-10B-Instruct"
+          ],
+          "original": {
+            "gap": -14,
+            "minimum": 16,
+            "p": 0.27184203624171216,
+            "reject": false
+          }
+        },
+        {
+          "alternative": {
+            "gap": 26,
+            "minimum": 69,
+            "p": 0.0534324045812875,
+            "reject": false
+          },
+          "changed": [
+            "minimum"
+          ],
+          "models": [
+            "allenai_OLMo-2-1124-13B-Instruct",
+            "tiiuae_Falcon3-7B-Instruct"
+          ],
+          "original": {
+            "gap": 22,
+            "minimum": 47,
+            "p": 0.09866088299307307,
+            "reject": false
+          }
+        },
+        {
+          "alternative": {
+            "gap": -21,
+            "minimum": 42,
+            "p": 0.20307696612399262,
+            "reject": false
+          },
+          "changed": [
+            "minimum"
+          ],
+          "models": [
+            "allenai_OLMo-2-1124-7B-Instruct",
+            "claude-3-5-haiku-20241022"
+          ],
+          "original": {
+            "gap": -19,
+            "minimum": 33,
+            "p": 0.24620429468798702,
+            "reject": false
+          }
+        },
+        {
+          "alternative": {
+            "gap": -8,
+            "minimum": 3,
+            "p": 0.6275255016466618,
+            "reject": false
+          },
+          "changed": [
+            "minimum"
+          ],
+          "models": [
+            "allenai_OLMo-2-1124-7B-Instruct",
+            "google_gemma-3-4b-it"
+          ],
+          "original": {
+            "gap": -6,
+            "minimum": 1,
+            "p": 0.7276586764549051,
+            "reject": false
+          }
+        },
+        {
+          "alternative": {
+            "gap": -15,
+            "minimum": 19,
+            "p": 0.3570086314360984,
+            "reject": false
+          },
+          "changed": [
+            "minimum"
+          ],
+          "models": [
+            "allenai_OLMo-2-1124-7B-Instruct",
+            "gpt-4o-mini_2024-07-18"
+          ],
+          "original": {
+            "gap": -12,
+            "minimum": 10,
+            "p": 0.4644237162970141,
+            "reject": false
+          }
+        },
+        {
+          "alternative": {
+            "gap": -40,
+            "minimum": 10,
+            "p": 0.005931940298369424,
+            "reject": true
+          },
+          "changed": [
+            "minimum"
+          ],
+          "models": [
+            "allenai_OLMo-2-1124-7B-Instruct",
+            "microsoft_Phi-4-mini-instruct"
+          ],
+          "original": {
+            "gap": -40,
+            "minimum": 13,
+            "p": 0.005444076256877153,
+            "reject": true
+          }
+        },
+        {
+          "alternative": {
+            "gap": -24,
+            "minimum": 58,
+            "p": 0.09493839319796057,
+            "reject": false
+          },
+          "changed": [
+            "minimum"
+          ],
+          "models": [
+            "claude-3-5-haiku-20241022",
+            "google_gemma-2-9b-it"
+          ],
+          "original": {
+            "gap": -23,
+            "minimum": 52,
+            "p": 0.10741108743413678,
+            "reject": false
+          }
+        },
+        {
+          "alternative": {
+            "gap": 6,
+            "minimum": 1,
+            "p": 0.7140111628842967,
+            "reject": false
+          },
+          "changed": [
+            "minimum"
+          ],
+          "models": [
+            "claude-3-5-haiku-20241022",
+            "gpt-4o-mini_2024-07-18"
+          ],
+          "original": {
+            "gap": 7,
+            "minimum": 2,
+            "p": 0.6574989153775926,
+            "reject": false
+          }
+        },
+        {
+          "alternative": {
+            "gap": -30,
+            "minimum": 83,
+            "p": 0.041041382738497494,
+            "reject": true
+          },
+          "changed": [
+            "minimum"
+          ],
+          "models": [
+            "claude-3-5-haiku-20241022",
+            "microsoft_Phi-3.5-mini-instruct"
+          ],
+          "original": {
+            "gap": -31,
+            "minimum": 80,
+            "p": 0.03142191449014982,
+            "reject": true
+          }
+        },
+        {
+          "alternative": {
+            "gap": -19,
+            "minimum": 33,
+            "p": 0.21735610630420701,
+            "reject": false
+          },
+          "changed": [
+            "minimum"
+          ],
+          "models": [
+            "claude-3-5-haiku-20241022",
+            "microsoft_Phi-4-mini-instruct"
+          ],
+          "original": {
+            "gap": -21,
+            "minimum": 42,
+            "p": 0.16637942032321046,
+            "reject": false
+          }
+        },
+        {
+          "alternative": {
+            "gap": 8,
+            "minimum": 3,
+            "p": 0.2558750795433298,
+            "reject": false
+          },
+          "changed": [
+            "minimum"
+          ],
+          "models": [
+            "claude-sonnet-4-5-20250929",
+            "deepseek-v4-flash"
+          ],
+          "original": {
+            "gap": 7,
+            "minimum": 2,
+            "p": 0.31050465907901537,
+            "reject": false
+          }
+        },
+        {
+          "alternative": {
+            "gap": 12,
+            "minimum": 10,
+            "p": 0.09614175442061423,
+            "reject": false
+          },
+          "changed": [
+            "minimum"
+          ],
+          "models": [
+            "claude-sonnet-4-5-20250929",
+            "o1-mini_2024-09-12"
+          ],
+          "original": {
+            "gap": 10,
+            "minimum": 6,
+            "p": 0.16414940178310644,
+            "reject": false
+          }
+        },
+        {
+          "alternative": {
+            "gap": 0,
+            "minimum": 0,
+            "p": 1.0,
+            "reject": false
+          },
+          "changed": [
+            "direction"
+          ],
+          "models": [
+            "claude-sonnet-4-5-20250929",
+            "o3-mini_2025-01-31"
+          ],
+          "original": {
+            "gap": 1,
+            "minimum": 0,
+            "p": 1.0,
+            "reject": false
+          }
+        },
+        {
+          "alternative": {
+            "gap": 47,
+            "minimum": 40,
+            "p": 0.005790478142358977,
+            "reject": true
+          },
+          "changed": [
+            "minimum"
+          ],
+          "models": [
+            "dbrx",
+            "meta-llama_Llama-3.2-3B-Instruct"
+          ],
+          "original": {
+            "gap": 48,
+            "minimum": 29,
+            "p": 0.004730989962632666,
+            "reject": true
+          }
+        },
+        {
+          "alternative": {
+            "gap": -1,
+            "minimum": 0,
+            "p": 1.0,
+            "reject": false
+          },
+          "changed": [
+            "direction"
+          ],
+          "models": [
+            "dbrx",
+            "moonshotai_Moonlight-16B-A3B-Instruct"
+          ],
+          "original": {
+            "gap": 4,
+            "minimum": 0,
+            "p": 0.8647397156679187,
+            "reject": false
+          }
+        },
+        {
+          "alternative": {
+            "gap": 17,
+            "minimum": 18,
+            "p": 0.030028945411892487,
+            "reject": true
+          },
+          "changed": [
+            "minimum"
+          ],
+          "models": [
+            "deepseek-v4-flash",
+            "grok-4-1-fast-reasoning"
+          ],
+          "original": {
+            "gap": 17,
+            "minimum": 26,
+            "p": 0.024092907698449295,
+            "reject": true
+          }
+        },
+        {
+          "alternative": {
+            "gap": -9,
+            "minimum": 5,
+            "p": 0.175465248990804,
+            "reject": false
+          },
+          "changed": [
+            "minimum"
+          ],
+          "models": [
+            "deepseek-v4-flash",
+            "o1_2024-12-17"
+          ],
+          "original": {
+            "gap": -8,
+            "minimum": 3,
+            "p": 0.21532714972272515,
+            "reject": false
+          }
+        },
+        {
+          "alternative": {
+            "gap": -8,
+            "minimum": 3,
+            "p": 0.20048842206597334,
+            "reject": false
+          },
+          "changed": [
+            "minimum"
+          ],
+          "models": [
+            "deepseek-v4-flash",
+            "o3-mini_2025-01-31"
+          ],
+          "original": {
+            "gap": -6,
+            "minimum": 1,
+            "p": 0.34492845088243484,
+            "reject": false
+          }
+        },
+        {
+          "alternative": {
+            "gap": -36,
+            "minimum": 0,
+            "p": 0.0025587348996300016,
+            "reject": true
+          },
+          "changed": [
+            "minimum"
+          ],
+          "models": [
+            "google_gemma-2-27b-it",
+            "google_gemma-3-12b-it"
+          ],
+          "original": {
+            "gap": -28,
+            "minimum": 33,
+            "p": 0.02215495598055953,
+            "reject": true
+          }
+        },
+        {
+          "alternative": {
+            "gap": -35,
+            "minimum": 0,
+            "p": 0.0040306285215119895,
+            "reject": true
+          },
+          "changed": [
+            "minimum"
+          ],
+          "models": [
+            "google_gemma-2-27b-it",
+            "gpt-4_turbo-2024-04-09"
+          ],
+          "original": {
+            "gap": -27,
+            "minimum": 41,
+            "p": 0.02933159453346612,
+            "reject": true
+          }
+        },
+        {
+          "alternative": {
+            "gap": -20,
+            "minimum": 38,
+            "p": 0.09269003089837799,
+            "reject": false
+          },
+          "changed": [
+            "minimum"
+          ],
+          "models": [
+            "google_gemma-2-27b-it",
+            "microsoft_Phi-3.5-MoE-instruct"
+          ],
+          "original": {
+            "gap": -14,
+            "minimum": 16,
+            "p": 0.26135029662495074,
+            "reject": false
+          }
+        },
+        {
+          "alternative": {
+            "gap": 35,
+            "minimum": 9,
+            "p": 0.004581353958249255,
+            "reject": true
+          },
+          "changed": [
+            "minimum"
+          ],
+          "models": [
+            "google_gemma-2-27b-it",
+            "microsoft_Phi-3.5-mini-instruct"
+          ],
+          "original": {
+            "gap": 39,
+            "minimum": 0,
+            "p": 0.001756558946264747,
+            "reject": true
+          }
+        },
+        {
+          "alternative": {
+            "gap": -23,
+            "minimum": 52,
+            "p": 0.05232353322391846,
+            "reject": false
+          },
+          "changed": [
+            "minimum"
+          ],
+          "models": [
+            "google_gemma-2-27b-it",
+            "mistralai_Mistral-Small-3.1-24B-Instruct-2503"
+          ],
+          "original": {
+            "gap": -19,
+            "minimum": 33,
+            "p": 0.11824011046976068,
+            "reject": false
+          }
+        },
+        {
+          "alternative": {
+            "gap": -20,
+            "minimum": 38,
+            "p": 0.09781221450141872,
+            "reject": false
+          },
+          "changed": [
+            "minimum"
+          ],
+          "models": [
+            "google_gemma-2-27b-it",
+            "tiiuae_Falcon3-10B-Instruct"
+          ],
+          "original": {
+            "gap": -14,
+            "minimum": 16,
+            "p": 0.26489299040582126,
+            "reject": false
+          }
+        },
+        {
+          "alternative": {
+            "gap": 19,
+            "minimum": 33,
+            "p": 0.1373777662491239,
+            "reject": false
+          },
+          "changed": [
+            "minimum"
+          ],
+          "models": [
+            "google_gemma-2-27b-it",
+            "tiiuae_Falcon3-7B-Instruct"
+          ],
+          "original": {
+            "gap": 22,
+            "minimum": 47,
+            "p": 0.08607110318597111,
+            "reject": false
+          }
+        },
+        {
+          "alternative": {
+            "gap": 37,
+            "minimum": 33,
+            "p": 0.012581926444506017,
+            "reject": true
+          },
+          "changed": [
+            "minimum"
+          ],
+          "models": [
+            "google_gemma-2-9b-it",
+            "google_gemma-3-4b-it"
+          ],
+          "original": {
+            "gap": 36,
+            "minimum": 48,
+            "p": 0.014545848821428183,
+            "reject": true
+          }
+        },
+        {
+          "alternative": {
+            "gap": 30,
+            "minimum": 89,
+            "p": 0.02944597506751645,
+            "reject": true
+          },
+          "changed": [
+            "minimum"
+          ],
+          "models": [
+            "google_gemma-2-9b-it",
+            "gpt-4o-mini_2024-07-18"
+          ],
+          "original": {
+            "gap": 30,
+            "minimum": 95,
+            "p": 0.02944597506751645,
+            "reject": true
+          }
+        },
+        {
+          "alternative": {
+            "gap": -6,
+            "minimum": 1,
+            "p": 0.7125307737127088,
+            "reject": false
+          },
+          "changed": [
+            "minimum"
+          ],
+          "models": [
+            "google_gemma-2-9b-it",
+            "microsoft_Phi-3.5-mini-instruct"
+          ],
+          "original": {
+            "gap": -8,
+            "minimum": 3,
+            "p": 0.5999362771492708,
+            "reject": false
+          }
+        },
+        {
+          "alternative": {
+            "gap": -22,
+            "minimum": 47,
+            "p": 0.12135284705944045,
+            "reject": false
+          },
+          "changed": [
+            "minimum"
+          ],
+          "models": [
+            "google_gemma-2-9b-it",
+            "tiiuae_Falcon3-7B-Instruct"
+          ],
+          "original": {
+            "gap": -25,
+            "minimum": 63,
+            "p": 0.07254166975912608,
+            "reject": false
+          }
+        },
+        {
+          "alternative": {
+            "gap": 16,
+            "minimum": 22,
+            "p": 0.19818134136296864,
+            "reject": false
+          },
+          "changed": [
+            "minimum"
+          ],
+          "models": [
+            "google_gemma-3-12b-it",
+            "microsoft_Phi-3.5-MoE-instruct"
+          ],
+          "original": {
+            "gap": 14,
+            "minimum": 16,
+            "p": 0.25776108784325424,
+            "reject": false
+          }
+        },
+        {
+          "alternative": {
+            "gap": -26,
+            "minimum": 12,
+            "p": 0.01987910373823392,
+            "reject": true
+          },
+          "changed": [
+            "minimum"
+          ],
+          "models": [
+            "google_gemma-3-12b-it",
+            "mistralai_Mistral-Large-Instruct-2411"
+          ],
+          "original": {
+            "gap": -27,
+            "minimum": 13,
+            "p": 0.014087495523758039,
+            "reject": true
+          }
+        },
+        {
+          "alternative": {
+            "gap": 13,
+            "minimum": 13,
+            "p": 0.28691460720309875,
+            "reject": false
+          },
+          "changed": [
+            "minimum"
+          ],
+          "models": [
+            "google_gemma-3-12b-it",
+            "mistralai_Mistral-Small-3.1-24B-Instruct-2503"
+          ],
+          "original": {
+            "gap": 9,
+            "minimum": 5,
+            "p": 0.46720710207696564,
+            "reject": false
+          }
+        },
+        {
+          "alternative": {
+            "gap": 16,
+            "minimum": 22,
+            "p": 0.184682627059663,
+            "reject": false
+          },
+          "changed": [
+            "minimum"
+          ],
+          "models": [
+            "google_gemma-3-12b-it",
+            "tiiuae_Falcon3-10B-Instruct"
+          ],
+          "original": {
+            "gap": 14,
+            "minimum": 16,
+            "p": 0.23908881247691507,
+            "reject": false
+          }
+        },
+        {
+          "alternative": {
+            "gap": -11,
+            "minimum": 8,
+            "p": 0.2836071084054854,
+            "reject": false
+          },
+          "changed": [
+            "minimum"
+          ],
+          "models": [
+            "google_gemma-3-27b-it",
+            "grok-4-1-fast-reasoning"
+          ],
+          "original": {
+            "gap": -12,
+            "minimum": 10,
+            "p": 0.2353798622110552,
+            "reject": false
+          }
+        },
+        {
+          "alternative": {
+            "gap": 9,
+            "minimum": 5,
+            "p": 0.40181279606987963,
+            "reject": false
+          },
+          "changed": [
+            "minimum"
+          ],
+          "models": [
+            "google_gemma-3-27b-it",
+            "mistralai_Mistral-Large-Instruct-2411"
+          ],
+          "original": {
+            "gap": 7,
+            "minimum": 2,
+            "p": 0.5202915935750735,
+            "reject": false
+          }
+        },
+        {
+          "alternative": {
+            "gap": -7,
+            "minimum": 2,
+            "p": 0.6752771314199636,
+            "reject": false
+          },
+          "changed": [
+            "minimum"
+          ],
+          "models": [
+            "google_gemma-3-4b-it",
+            "gpt-4o-mini_2024-07-18"
+          ],
+          "original": {
+            "gap": -6,
+            "minimum": 1,
+            "p": 0.7250853387900504,
+            "reject": false
+          }
+        },
+        {
+          "alternative": {
+            "gap": -32,
+            "minimum": 79,
+            "p": 0.029724067777956723,
+            "reject": true
+          },
+          "changed": [
+            "minimum"
+          ],
+          "models": [
+            "google_gemma-3-4b-it",
+            "microsoft_Phi-4-mini-instruct"
+          ],
+          "original": {
+            "gap": -34,
+            "minimum": 67,
+            "p": 0.01878902246536713,
+            "reject": true
+          }
+        },
+        {
+          "alternative": {
+            "gap": -19,
+            "minimum": 33,
+            "p": 0.34346291043102034,
+            "reject": false
+          },
+          "changed": [
+            "minimum"
+          ],
+          "models": [
+            "gpt-35-turbo-instruct_0914",
+            "tiiuae_Falcon3-3B-Instruct"
+          ],
+          "original": {
+            "gap": -17,
+            "minimum": 26,
+            "p": 0.3997611071816128,
+            "reject": false
+          }
+        },
+        {
+          "alternative": {
+            "gap": 15,
+            "minimum": 19,
+            "p": 0.23828700628615218,
+            "reject": false
+          },
+          "changed": [
+            "minimum"
+          ],
+          "models": [
+            "gpt-4_turbo-2024-04-09",
+            "microsoft_Phi-3.5-MoE-instruct"
+          ],
+          "original": {
+            "gap": 13,
+            "minimum": 13,
+            "p": 0.30168250274562936,
+            "reject": false
+          }
+        },
+        {
+          "alternative": {
+            "gap": 12,
+            "minimum": 10,
+            "p": 0.3593644032877548,
+            "reject": false
+          },
+          "changed": [
+            "minimum"
+          ],
+          "models": [
+            "gpt-4_turbo-2024-04-09",
+            "mistralai_Mistral-Small-3.1-24B-Instruct-2503"
+          ],
+          "original": {
+            "gap": 8,
+            "minimum": 3,
+            "p": 0.548502361486737,
+            "reject": false
+          }
+        },
+        {
+          "alternative": {
+            "gap": 15,
+            "minimum": 19,
+            "p": 0.22810347806601328,
+            "reject": false
+          },
+          "changed": [
+            "minimum"
+          ],
+          "models": [
+            "gpt-4_turbo-2024-04-09",
+            "tiiuae_Falcon3-10B-Instruct"
+          ],
+          "original": {
+            "gap": 13,
+            "minimum": 13,
+            "p": 0.29440615652351326,
+            "reject": false
+          }
+        },
+        {
+          "alternative": {
+            "gap": -36,
+            "minimum": 36,
+            "p": 0.013595039417212212,
+            "reject": true
+          },
+          "changed": [
+            "minimum"
+          ],
+          "models": [
+            "gpt-4o-mini_2024-07-18",
+            "microsoft_Phi-3.5-mini-instruct"
+          ],
+          "original": {
+            "gap": -38,
+            "minimum": 22,
+            "p": 0.00805713712855236,
+            "reject": true
+          }
+        },
+        {
+          "alternative": {
+            "gap": -25,
+            "minimum": 63,
+            "p": 0.10304600517656179,
+            "reject": false
+          },
+          "changed": [
+            "minimum"
+          ],
+          "models": [
+            "gpt-4o-mini_2024-07-18",
+            "microsoft_Phi-4-mini-instruct"
+          ],
+          "original": {
+            "gap": -28,
+            "minimum": 82,
+            "p": 0.06343187528222903,
+            "reject": false
+          }
+        },
+        {
+          "alternative": {
+            "gap": 14,
+            "minimum": 16,
+            "p": 0.07039422106706228,
+            "reject": false
+          },
+          "changed": [
+            "minimum"
+          ],
+          "models": [
+            "gpt-5-nano-2025-08-07",
+            "grok-4-1-fast-reasoning"
+          ],
+          "original": {
+            "gap": 13,
+            "minimum": 13,
+            "p": 0.09191454981585423,
+            "reject": false
+          }
+        },
+        {
+          "alternative": {
+            "gap": 1,
+            "minimum": 0,
+            "p": 1.0,
+            "reject": false
+          },
+          "changed": [
+            "direction"
+          ],
+          "models": [
+            "gpt-5-nano-2025-08-07",
+            "o1-mini_2024-09-12"
+          ],
+          "original": {
+            "gap": -1,
+            "minimum": 0,
+            "p": 1.0,
+            "reject": false
+          }
+        },
+        {
+          "alternative": {
+            "gap": -11,
+            "minimum": 8,
+            "p": 0.10812902140605732,
+            "reject": false
+          },
+          "changed": [
+            "minimum"
+          ],
+          "models": [
+            "gpt-5-nano-2025-08-07",
+            "o3-mini_2025-01-31"
+          ],
+          "original": {
+            "gap": -10,
+            "minimum": 6,
+            "p": 0.14330665429588407,
+            "reject": false
+          }
+        },
+        {
+          "alternative": {
+            "gap": 20,
+            "minimum": 38,
+            "p": 0.05191052214883844,
+            "reject": false
+          },
+          "changed": [
+            "minimum"
+          ],
+          "models": [
+            "grok-4-1-fast-reasoning",
+            "mistralai_Mistral-Large-Instruct-2411"
+          ],
+          "original": {
+            "gap": 19,
+            "minimum": 33,
+            "p": 0.058573528410188855,
+            "reject": false
+          }
+        },
+        {
+          "alternative": {
+            "gap": -13,
+            "minimum": 13,
+            "p": 0.1420713794263756,
+            "reject": false
+          },
+          "changed": [
+            "minimum"
+          ],
+          "models": [
+            "grok-4-1-fast-reasoning",
+            "o1-mini_2024-09-12"
+          ],
+          "original": {
+            "gap": -14,
+            "minimum": 16,
+            "p": 0.09795444051950736,
+            "reject": false
+          }
+        },
+        {
+          "alternative": {
+            "gap": -52,
+            "minimum": 0,
+            "p": 0.0017849283466971858,
+            "reject": true
+          },
+          "changed": [
+            "minimum"
+          ],
+          "models": [
+            "meta-llama_Llama-3.2-3B-Instruct",
+            "mistralai_Mistral-Nemo-Instruct-2407"
+          ],
+          "original": {
+            "gap": -49,
+            "minimum": 16,
+            "p": 0.003118237790868361,
+            "reject": true
+          }
+        },
+        {
+          "alternative": {
+            "gap": -48,
+            "minimum": 28,
+            "p": 0.006560163284721937,
+            "reject": true
+          },
+          "changed": [
+            "minimum"
+          ],
+          "models": [
+            "meta-llama_Llama-3.2-3B-Instruct",
+            "moonshotai_Moonlight-16B-A3B-Instruct"
+          ],
+          "original": {
+            "gap": -44,
+            "minimum": 78,
+            "p": 0.012018586451224573,
+            "reject": true
+          }
+        },
+        {
+          "alternative": {
+            "gap": 11,
+            "minimum": 8,
+            "p": 0.40310390913216987,
+            "reject": false
+          },
+          "changed": [
+            "minimum"
+          ],
+          "models": [
+            "microsoft_Phi-3.5-mini-instruct",
+            "microsoft_Phi-4-mini-instruct"
+          ],
+          "original": {
+            "gap": 10,
+            "minimum": 6,
+            "p": 0.4469896132741676,
+            "reject": false
+          }
+        },
+        {
+          "alternative": {
+            "gap": -16,
+            "minimum": 22,
+            "p": 0.22665066200791295,
+            "reject": false
+          },
+          "changed": [
+            "minimum"
+          ],
+          "models": [
+            "microsoft_Phi-3.5-mini-instruct",
+            "tiiuae_Falcon3-7B-Instruct"
+          ],
+          "original": {
+            "gap": -17,
+            "minimum": 26,
+            "p": 0.19272591017542953,
+            "reject": false
+          }
+        },
+        {
+          "alternative": {
+            "gap": -27,
+            "minimum": 87,
+            "p": 0.03642275253765168,
+            "reject": true
+          },
+          "changed": [
+            "minimum"
+          ],
+          "models": [
+            "microsoft_Phi-4-mini-instruct",
+            "tiiuae_Falcon3-7B-Instruct"
+          ],
+          "original": {
+            "gap": -27,
+            "minimum": 90,
+            "p": 0.035211020179808955,
+            "reject": true
+          }
+        },
+        {
+          "alternative": {
+            "gap": -13,
+            "minimum": 22,
+            "p": 0.03508203336969018,
+            "reject": true
+          },
+          "changed": [
+            "decision",
+            "minimum"
+          ],
+          "models": [
+            "o1-mini_2024-09-12",
+            "o1_2024-12-17"
+          ],
+          "original": {
+            "gap": -11,
+            "minimum": 8,
+            "p": 0.07075554598122835,
+            "reject": false
+          }
+        },
+        {
+          "alternative": {
+            "gap": -12,
+            "minimum": 10,
+            "p": 0.05761267291381955,
+            "reject": false
+          },
+          "changed": [
+            "minimum"
+          ],
+          "models": [
+            "o1-mini_2024-09-12",
+            "o3-mini_2025-01-31"
+          ],
+          "original": {
+            "gap": -9,
+            "minimum": 5,
+            "p": 0.14961278438568115,
+            "reject": false
+          }
+        }
+      ],
+      "changes": {
+        "decision": 11,
+        "direction": 8,
+        "minimum": 133
+      },
+      "complete_pairs": 1326
+    },
+    "equivalent_zeros": [
+      {
+        "cleaned_response": "5600",
+        "item": "::id7722",
+        "label": "5,600",
+        "model": "01-ai_Yi-1.5-34B-Chat",
+        "score": 0
+      },
+      {
+        "cleaned_response": "1875",
+        "item": "::id8482",
+        "label": "1,875",
+        "model": "01-ai_Yi-1.5-34B-Chat",
+        "score": 0
+      },
+      {
+        "cleaned_response": "1600",
+        "item": "::id7978",
+        "label": "1,600",
+        "model": "01-ai_Yi-1.5-34B-Chat",
+        "score": 0
+      },
+      {
+        "cleaned_response": "10800",
+        "item": "::id8115",
+        "label": "10,800",
+        "model": "01-ai_Yi-1.5-34B-Chat",
+        "score": 0
+      },
+      {
+        "cleaned_response": "6600",
+        "item": "::id8470",
+        "label": "6,600",
+        "model": "01-ai_Yi-1.5-34B-Chat",
+        "score": 0
+      },
+      {
+        "cleaned_response": "5600",
+        "item": "::id7722",
+        "label": "5,600",
+        "model": "01-ai_Yi-1.5-6B-Chat",
+        "score": 0
+      },
+      {
+        "cleaned_response": "1875",
+        "item": "::id8482",
+        "label": "1,875",
+        "model": "01-ai_Yi-1.5-6B-Chat",
+        "score": 0
+      },
+      {
+        "cleaned_response": "10800",
+        "item": "::id8115",
+        "label": "10,800",
+        "model": "01-ai_Yi-1.5-9B-Chat",
+        "score": 0
+      },
+      {
+        "cleaned_response": "6600",
+        "item": "::id8470",
+        "label": "6,600",
+        "model": "01-ai_Yi-1.5-9B-Chat",
+        "score": 0
+      },
+      {
+        "cleaned_response": "5600",
+        "item": "::id7722",
+        "label": "5,600",
+        "model": "01-ai_Yi-1.5-9B-Chat",
+        "score": 0
+      },
+      {
+        "cleaned_response": "1875",
+        "item": "::id8482",
+        "label": "1,875",
+        "model": "01-ai_Yi-1.5-9B-Chat",
+        "score": 0
+      },
+      {
+        "cleaned_response": "1600",
+        "item": "::id7978",
+        "label": "1,600",
+        "model": "01-ai_Yi-1.5-9B-Chat",
+        "score": 0
+      },
+      {
+        "cleaned_response": "5600",
+        "item": "::id7722",
+        "label": "5,600",
+        "model": "DeepSeek-V3-0324",
+        "score": 0
+      },
+      {
+        "cleaned_response": "65960",
+        "item": "::id8083",
+        "label": "65,960",
+        "model": "DeepSeek-V3-0324",
+        "score": 0
+      },
+      {
+        "cleaned_response": "1875",
+        "item": "::id8482",
+        "label": "1,875",
+        "model": "DeepSeek-V3-0324",
+        "score": 0
+      },
+      {
+        "cleaned_response": "10800",
+        "item": "::id8115",
+        "label": "10,800",
+        "model": "DeepSeek-V3-0324",
+        "score": 0
+      },
+      {
+        "cleaned_response": "43500",
+        "item": "::id8113",
+        "label": "43,500",
+        "model": "DeepSeek-V3-0324",
+        "score": 0
+      },
+      {
+        "cleaned_response": "6600",
+        "item": "::id8470",
+        "label": "6,600",
+        "model": "DeepSeek-V3-0324",
+        "score": 0
+      },
+      {
+        "cleaned_response": "276000",
+        "item": "::id7703",
+        "label": "276,000",
+        "model": "DeepSeek-V3-0324",
+        "score": 0
+      },
+      {
+        "cleaned_response": "14000",
+        "item": "::id8302",
+        "label": "14,000",
+        "model": "DeepSeek-V3-0324",
+        "score": 0
+      },
+      {
+        "cleaned_response": "40000",
+        "item": "::id8679",
+        "label": "40,000",
+        "model": "DeepSeek-V3-0324",
+        "score": 0
+      },
+      {
+        "cleaned_response": "5600",
+        "item": "::id7722",
+        "label": "5,600",
+        "model": "Qwen_Qwen1.5-110B-Chat",
+        "score": 0
+      },
+      {
+        "cleaned_response": "1875",
+        "item": "::id8482",
+        "label": "1,875",
+        "model": "Qwen_Qwen1.5-110B-Chat",
+        "score": 0
+      },
+      {
+        "cleaned_response": "1600",
+        "item": "::id7978",
+        "label": "1,600",
+        "model": "Qwen_Qwen1.5-110B-Chat",
+        "score": 0
+      },
+      {
+        "cleaned_response": "276000",
+        "item": "::id7703",
+        "label": "276,000",
+        "model": "Qwen_Qwen1.5-110B-Chat",
+        "score": 0
+      },
+      {
+        "cleaned_response": "10800",
+        "item": "::id8115",
+        "label": "10,800",
+        "model": "Qwen_Qwen1.5-110B-Chat",
+        "score": 0
+      },
+      {
+        "cleaned_response": "5600",
+        "item": "::id7722",
+        "label": "5,600",
+        "model": "Qwen_Qwen2-72B-Instruct",
+        "score": 0
+      },
+      {
+        "cleaned_response": "1875",
+        "item": "::id8482",
+        "label": "1,875",
+        "model": "Qwen_Qwen2-72B-Instruct",
+        "score": 0
+      },
+      {
+        "cleaned_response": "1600",
+        "item": "::id7978",
+        "label": "1,600",
+        "model": "Qwen_Qwen2-72B-Instruct",
+        "score": 0
+      },
+      {
+        "cleaned_response": "43500",
+        "item": "::id8113",
+        "label": "43,500",
+        "model": "Qwen_Qwen2-72B-Instruct",
+        "score": 0
+      },
+      {
+        "cleaned_response": "6600",
+        "item": "::id8470",
+        "label": "6,600",
+        "model": "Qwen_Qwen2-72B-Instruct",
+        "score": 0
+      },
+      {
+        "cleaned_response": "276000",
+        "item": "::id7703",
+        "label": "276,000",
+        "model": "Qwen_Qwen2-72B-Instruct",
+        "score": 0
+      },
+      {
+        "cleaned_response": "10800",
+        "item": "::id8115",
+        "label": "10,800",
+        "model": "Qwen_Qwen2-72B-Instruct",
+        "score": 0
+      },
+      {
+        "cleaned_response": "40000",
+        "item": "::id8679",
+        "label": "40,000",
+        "model": "Qwen_Qwen2-72B-Instruct",
+        "score": 0
+      },
+      {
+        "cleaned_response": "5600",
+        "item": "::id7722",
+        "label": "5,600",
+        "model": "Qwen_Qwen2-7B-Instruct",
+        "score": 0
+      },
+      {
+        "cleaned_response": "1875",
+        "item": "::id8482",
+        "label": "1,875",
+        "model": "Qwen_Qwen2-7B-Instruct",
+        "score": 0
+      },
+      {
+        "cleaned_response": "10800",
+        "item": "::id8115",
+        "label": "10,800",
+        "model": "Qwen_Qwen2-7B-Instruct",
+        "score": 0
+      },
+      {
+        "cleaned_response": "14000",
+        "item": "::id8302",
+        "label": "14,000",
+        "model": "Qwen_Qwen2.5-14B-Instruct",
+        "score": 0
+      },
+      {
+        "cleaned_response": "65960",
+        "item": "::id8083",
+        "label": "65,960",
+        "model": "Qwen_Qwen2.5-14B-Instruct",
+        "score": 0
+      },
+      {
+        "cleaned_response": "276000",
+        "item": "::id7703",
+        "label": "276,000",
+        "model": "Qwen_Qwen2.5-14B-Instruct",
+        "score": 0
+      },
+      {
+        "cleaned_response": "10800",
+        "item": "::id8115",
+        "label": "10,800",
+        "model": "Qwen_Qwen2.5-14B-Instruct",
+        "score": 0
+      },
+      {
+        "cleaned_response": "40000",
+        "item": "::id8679",
+        "label": "40,000",
+        "model": "Qwen_Qwen2.5-14B-Instruct",
+        "score": 0
+      },
+      {
+        "cleaned_response": "5600",
+        "item": "::id7722",
+        "label": "5,600",
+        "model": "Qwen_Qwen2.5-14B-Instruct",
+        "score": 0
+      },
+      {
+        "cleaned_response": "1875",
+        "item": "::id8482",
+        "label": "1,875",
+        "model": "Qwen_Qwen2.5-14B-Instruct",
+        "score": 0
+      },
+      {
+        "cleaned_response": "1600",
+        "item": "::id7978",
+        "label": "1,600",
+        "model": "Qwen_Qwen2.5-14B-Instruct",
+        "score": 0
+      },
+      {
+        "cleaned_response": "43500",
+        "item": "::id8113",
+        "label": "43,500",
+        "model": "Qwen_Qwen2.5-14B-Instruct",
+        "score": 0
+      },
+      {
+        "cleaned_response": "6600",
+        "item": "::id8470",
+        "label": "6,600",
+        "model": "Qwen_Qwen2.5-14B-Instruct",
+        "score": 0
+      },
+      {
+        "cleaned_response": "14000",
+        "item": "::id8302",
+        "label": "14,000",
+        "model": "Qwen_Qwen2.5-32B-Instruct",
+        "score": 0
+      },
+      {
+        "cleaned_response": "10800",
+        "item": "::id8115",
+        "label": "10,800",
+        "model": "Qwen_Qwen2.5-32B-Instruct",
+        "score": 0
+      },
+      {
+        "cleaned_response": "5600",
+        "item": "::id7722",
+        "label": "5,600",
+        "model": "Qwen_Qwen2.5-32B-Instruct",
+        "score": 0
+      },
+      {
+        "cleaned_response": "1875",
+        "item": "::id8482",
+        "label": "1,875",
+        "model": "Qwen_Qwen2.5-32B-Instruct",
+        "score": 0
+      },
+      {
+        "cleaned_response": "1875",
+        "item": "::id8482",
+        "label": "1,875",
+        "model": "Qwen_Qwen3-30B-A3B-Instruct-2507-FP8",
+        "score": 0
+      },
+      {
+        "cleaned_response": "10800",
+        "item": "::id8115",
+        "label": "10,800",
+        "model": "Qwen_Qwen3-30B-A3B-Instruct-2507-FP8",
+        "score": 0
+      },
+      {
+        "cleaned_response": "276000",
+        "item": "::id7703",
+        "label": "276,000",
+        "model": "Qwen_Qwen3-30B-A3B-Instruct-2507-FP8",
+        "score": 0
+      },
+      {
+        "cleaned_response": "14000",
+        "item": "::id8302",
+        "label": "14,000",
+        "model": "Qwen_Qwen3-30B-A3B-Instruct-2507-FP8",
+        "score": 0
+      },
+      {
+        "cleaned_response": "65960",
+        "item": "::id8083",
+        "label": "65,960",
+        "model": "Qwen_Qwen3-30B-A3B-Instruct-2507-FP8",
+        "score": 0
+      },
+      {
+        "cleaned_response": "43500",
+        "item": "::id8113",
+        "label": "43,500",
+        "model": "Qwen_Qwen3-30B-A3B-Instruct-2507-FP8",
+        "score": 0
+      },
+      {
+        "cleaned_response": "40000",
+        "item": "::id8679",
+        "label": "40,000",
+        "model": "Qwen_Qwen3-30B-A3B-Instruct-2507-FP8",
+        "score": 0
+      },
+      {
+        "cleaned_response": "5600",
+        "item": "::id7722",
+        "label": "5,600",
+        "model": "Qwen_Qwen3-30B-A3B-Instruct-2507-FP8",
+        "score": 0
+      },
+      {
+        "cleaned_response": "65960",
+        "item": "::id8083",
+        "label": "65,960",
+        "model": "Qwen_Qwen3-4B-Instruct-2507",
+        "score": 0
+      },
+      {
+        "cleaned_response": "43500",
+        "item": "::id8113",
+        "label": "43,500",
+        "model": "Qwen_Qwen3-4B-Instruct-2507",
+        "score": 0
+      },
+      {
+        "cleaned_response": "6600",
+        "item": "::id8470",
+        "label": "6,600",
+        "model": "Qwen_Qwen3-4B-Instruct-2507",
+        "score": 0
+      },
+      {
+        "cleaned_response": "40000",
+        "item": "::id8679",
+        "label": "40,000",
+        "model": "Qwen_Qwen3-4B-Instruct-2507",
+        "score": 0
+      },
+      {
+        "cleaned_response": "5600",
+        "item": "::id7722",
+        "label": "5,600",
+        "model": "Qwen_Qwen3-4B-Instruct-2507",
+        "score": 0
+      },
+      {
+        "cleaned_response": "1875",
+        "item": "::id8482",
+        "label": "1,875",
+        "model": "Qwen_Qwen3-4B-Instruct-2507",
+        "score": 0
+      },
+      {
+        "cleaned_response": "1600",
+        "item": "::id7978",
+        "label": "1,600",
+        "model": "Qwen_Qwen3-4B-Instruct-2507",
+        "score": 0
+      },
+      {
+        "cleaned_response": "10800",
+        "item": "::id8115",
+        "label": "10,800",
+        "model": "Qwen_Qwen3-4B-Instruct-2507",
+        "score": 0
+      },
+      {
+        "cleaned_response": "276000",
+        "item": "::id7703",
+        "label": "276,000",
+        "model": "Qwen_Qwen3-4B-Instruct-2507",
+        "score": 0
+      },
+      {
+        "cleaned_response": "14000",
+        "item": "::id8302",
+        "label": "14,000",
+        "model": "Qwen_Qwen3-4B-Instruct-2507",
+        "score": 0
+      },
+      {
+        "cleaned_response": "65960",
+        "item": "::id8083",
+        "label": "65,960",
+        "model": "allenai_OLMo-2-0325-32B-Instruct",
+        "score": 0
+      },
+      {
+        "cleaned_response": "276000",
+        "item": "::id7703",
+        "label": "276,000",
+        "model": "allenai_OLMo-2-0325-32B-Instruct",
+        "score": 0
+      },
+      {
+        "cleaned_response": "5600",
+        "item": "::id7722",
+        "label": "5,600",
+        "model": "allenai_OLMo-2-0325-32B-Instruct",
+        "score": 0
+      },
+      {
+        "cleaned_response": "1875",
+        "item": "::id8482",
+        "label": "1,875",
+        "model": "allenai_OLMo-2-0325-32B-Instruct",
+        "score": 0
+      },
+      {
+        "cleaned_response": "1600",
+        "item": "::id7978",
+        "label": "1,600",
+        "model": "allenai_OLMo-2-0325-32B-Instruct",
+        "score": 0
+      },
+      {
+        "cleaned_response": "6600",
+        "item": "::id8470",
+        "label": "6,600",
+        "model": "allenai_OLMo-2-0325-32B-Instruct",
+        "score": 0
+      },
+      {
+        "cleaned_response": "5600",
+        "item": "::id7722",
+        "label": "5,600",
+        "model": "allenai_OLMo-2-1124-13B-Instruct",
+        "score": 0
+      },
+      {
+        "cleaned_response": "1875",
+        "item": "::id8482",
+        "label": "1,875",
+        "model": "allenai_OLMo-2-1124-13B-Instruct",
+        "score": 0
+      },
+      {
+        "cleaned_response": "1600",
+        "item": "::id7978",
+        "label": "1,600",
+        "model": "allenai_OLMo-2-1124-13B-Instruct",
+        "score": 0
+      },
+      {
+        "cleaned_response": "43500",
+        "item": "::id8113",
+        "label": "43,500",
+        "model": "allenai_OLMo-2-1124-13B-Instruct",
+        "score": 0
+      },
+      {
+        "cleaned_response": "276000",
+        "item": "::id7703",
+        "label": "276,000",
+        "model": "allenai_OLMo-2-1124-13B-Instruct",
+        "score": 0
+      },
+      {
+        "cleaned_response": "10800",
+        "item": "::id8115",
+        "label": "10,800",
+        "model": "allenai_OLMo-2-1124-13B-Instruct",
+        "score": 0
+      },
+      {
+        "cleaned_response": "40000",
+        "item": "::id8679",
+        "label": "40,000",
+        "model": "allenai_OLMo-2-1124-13B-Instruct",
+        "score": 0
+      },
+      {
+        "cleaned_response": "5600",
+        "item": "::id7722",
+        "label": "5,600",
+        "model": "allenai_OLMo-2-1124-7B-Instruct",
+        "score": 0
+      },
+      {
+        "cleaned_response": "1875",
+        "item": "::id8482",
+        "label": "1,875",
+        "model": "allenai_OLMo-2-1124-7B-Instruct",
+        "score": 0
+      },
+      {
+        "cleaned_response": "10800",
+        "item": "::id8115",
+        "label": "10,800",
+        "model": "allenai_OLMo-2-1124-7B-Instruct",
+        "score": 0
+      },
+      {
+        "cleaned_response": "5600",
+        "item": "::id7722",
+        "label": "5,600",
+        "model": "allenai_OLMoE-1B-7B-0125-Instruct",
+        "score": 0
+      },
+      {
+        "cleaned_response": "43500",
+        "item": "::id8113",
+        "label": "43,500",
+        "model": "allenai_OLMoE-1B-7B-0125-Instruct",
+        "score": 0
+      },
+      {
+        "cleaned_response": "65960",
+        "item": "::id8083",
+        "label": "65,960",
+        "model": "claude-3-5-haiku-20241022",
+        "score": 0
+      },
+      {
+        "cleaned_response": "5600",
+        "item": "::id7722",
+        "label": "5,600",
+        "model": "claude-3-5-haiku-20241022",
+        "score": 0
+      },
+      {
+        "cleaned_response": "276000",
+        "item": "::id7703",
+        "label": "276,000",
+        "model": "claude-3-5-haiku-20241022",
+        "score": 0
+      },
+      {
+        "cleaned_response": "43500",
+        "item": "::id8113",
+        "label": "43,500",
+        "model": "claude-3-5-haiku-20241022",
+        "score": 0
+      },
+      {
+        "cleaned_response": "6600",
+        "item": "::id8470",
+        "label": "6,600",
+        "model": "claude-3-5-haiku-20241022",
+        "score": 0
+      },
+      {
+        "cleaned_response": "65960",
+        "item": "::id8083",
+        "label": "65,960",
+        "model": "claude-sonnet-4-5-20250929",
+        "score": 0
+      },
+      {
+        "cleaned_response": "1600",
+        "item": "::id7978",
+        "label": "1,600",
+        "model": "claude-sonnet-4-5-20250929",
+        "score": 0
+      },
+      {
+        "cleaned_response": "40000",
+        "item": "::id8679",
+        "label": "40,000",
+        "model": "claude-sonnet-4-5-20250929",
+        "score": 0
+      },
+      {
+        "cleaned_response": "5600",
+        "item": "::id7722",
+        "label": "5,600",
+        "model": "claude-sonnet-4-5-20250929",
+        "score": 0
+      },
+      {
+        "cleaned_response": "1875",
+        "item": "::id8482",
+        "label": "1,875",
+        "model": "claude-sonnet-4-5-20250929",
+        "score": 0
+      },
+      {
+        "cleaned_response": "276000",
+        "item": "::id7703",
+        "label": "276,000",
+        "model": "claude-sonnet-4-5-20250929",
+        "score": 0
+      },
+      {
+        "cleaned_response": "10800",
+        "item": "::id8115",
+        "label": "10,800",
+        "model": "claude-sonnet-4-5-20250929",
+        "score": 0
+      },
+      {
+        "cleaned_response": "43500",
+        "item": "::id8113",
+        "label": "43,500",
+        "model": "claude-sonnet-4-5-20250929",
+        "score": 0
+      },
+      {
+        "cleaned_response": "6600",
+        "item": "::id8470",
+        "label": "6,600",
+        "model": "claude-sonnet-4-5-20250929",
+        "score": 0
+      },
+      {
+        "cleaned_response": "65960",
+        "item": "::id8083",
+        "label": "65,960",
+        "model": "deepseek-v4-flash",
+        "score": 0
+      },
+      {
+        "cleaned_response": "5600",
+        "item": "::id7722",
+        "label": "5,600",
+        "model": "deepseek-v4-flash",
+        "score": 0
+      },
+      {
+        "cleaned_response": "1875",
+        "item": "::id8482",
+        "label": "1,875",
+        "model": "deepseek-v4-flash",
+        "score": 0
+      },
+      {
+        "cleaned_response": "10800",
+        "item": "::id8115",
+        "label": "10,800",
+        "model": "deepseek-v4-flash",
+        "score": 0
+      },
+      {
+        "cleaned_response": "1600",
+        "item": "::id7978",
+        "label": "1,600",
+        "model": "deepseek-v4-flash",
+        "score": 0
+      },
+      {
+        "cleaned_response": "276000",
+        "item": "::id7703",
+        "label": "276,000",
+        "model": "deepseek-v4-flash",
+        "score": 0
+      },
+      {
+        "cleaned_response": "14000",
+        "item": "::id8302",
+        "label": "14,000",
+        "model": "deepseek-v4-flash",
+        "score": 0
+      },
+      {
+        "cleaned_response": "6600",
+        "item": "::id8470",
+        "label": "6,600",
+        "model": "deepseek-v4-flash",
+        "score": 0
+      },
+      {
+        "cleaned_response": "276000",
+        "item": "::id7703",
+        "label": "276,000",
+        "model": "google_gemma-2-9b-it",
+        "score": 0
+      },
+      {
+        "cleaned_response": "43500",
+        "item": "::id8113",
+        "label": "43,500",
+        "model": "google_gemma-2-9b-it",
+        "score": 0
+      },
+      {
+        "cleaned_response": "6600",
+        "item": "::id8470",
+        "label": "6,600",
+        "model": "google_gemma-2-9b-it",
+        "score": 0
+      },
+      {
+        "cleaned_response": "10800",
+        "item": "::id8115",
+        "label": "10,800",
+        "model": "google_gemma-2-9b-it",
+        "score": 0
+      },
+      {
+        "cleaned_response": "40000",
+        "item": "::id8679",
+        "label": "40,000",
+        "model": "google_gemma-2-9b-it",
+        "score": 0
+      },
+      {
+        "cleaned_response": "5600",
+        "item": "::id7722",
+        "label": "5,600",
+        "model": "google_gemma-2-9b-it",
+        "score": 0
+      },
+      {
+        "cleaned_response": "14000",
+        "item": "::id8302",
+        "label": "14,000",
+        "model": "google_gemma-3-12b-it",
+        "score": 0
+      },
+      {
+        "cleaned_response": "65960",
+        "item": "::id8083",
+        "label": "65,960",
+        "model": "google_gemma-3-12b-it",
+        "score": 0
+      },
+      {
+        "cleaned_response": "10800",
+        "item": "::id8115",
+        "label": "10,800",
+        "model": "google_gemma-3-12b-it",
+        "score": 0
+      },
+      {
+        "cleaned_response": "40000",
+        "item": "::id8679",
+        "label": "40,000",
+        "model": "google_gemma-3-12b-it",
+        "score": 0
+      },
+      {
+        "cleaned_response": "5600",
+        "item": "::id7722",
+        "label": "5,600",
+        "model": "google_gemma-3-12b-it",
+        "score": 0
+      },
+      {
+        "cleaned_response": "1875",
+        "item": "::id8482",
+        "label": "1,875",
+        "model": "google_gemma-3-12b-it",
+        "score": 0
+      },
+      {
+        "cleaned_response": "1600",
+        "item": "::id7978",
+        "label": "1,600",
+        "model": "google_gemma-3-12b-it",
+        "score": 0
+      },
+      {
+        "cleaned_response": "43500",
+        "item": "::id8113",
+        "label": "43,500",
+        "model": "google_gemma-3-12b-it",
+        "score": 0
+      },
+      {
+        "cleaned_response": "5600",
+        "item": "::id7722",
+        "label": "5,600",
+        "model": "google_gemma-3-27b-it",
+        "score": 0
+      },
+      {
+        "cleaned_response": "1875",
+        "item": "::id8482",
+        "label": "1,875",
+        "model": "google_gemma-3-27b-it",
+        "score": 0
+      },
+      {
+        "cleaned_response": "1600",
+        "item": "::id7978",
+        "label": "1,600",
+        "model": "google_gemma-3-27b-it",
+        "score": 0
+      },
+      {
+        "cleaned_response": "14000",
+        "item": "::id8302",
+        "label": "14,000",
+        "model": "google_gemma-3-27b-it",
+        "score": 0
+      },
+      {
+        "cleaned_response": "65960",
+        "item": "::id8083",
+        "label": "65,960",
+        "model": "google_gemma-3-27b-it",
+        "score": 0
+      },
+      {
+        "cleaned_response": "276000",
+        "item": "::id7703",
+        "label": "276,000",
+        "model": "google_gemma-3-27b-it",
+        "score": 0
+      },
+      {
+        "cleaned_response": "10800",
+        "item": "::id8115",
+        "label": "10,800",
+        "model": "google_gemma-3-27b-it",
+        "score": 0
+      },
+      {
+        "cleaned_response": "43500",
+        "item": "::id8113",
+        "label": "43,500",
+        "model": "google_gemma-3-27b-it",
+        "score": 0
+      },
+      {
+        "cleaned_response": "40000",
+        "item": "::id8679",
+        "label": "40,000",
+        "model": "google_gemma-3-27b-it",
+        "score": 0
+      },
+      {
+        "cleaned_response": "10800",
+        "item": "::id8115",
+        "label": "10,800",
+        "model": "google_gemma-3-4b-it",
+        "score": 0
+      },
+      {
+        "cleaned_response": "40000",
+        "item": "::id8679",
+        "label": "40,000",
+        "model": "google_gemma-3-4b-it",
+        "score": 0
+      },
+      {
+        "cleaned_response": "5600",
+        "item": "::id7722",
+        "label": "5,600",
+        "model": "google_gemma-3-4b-it",
+        "score": 0
+      },
+      {
+        "cleaned_response": "1875",
+        "item": "::id8482",
+        "label": "1,875",
+        "model": "google_gemma-3-4b-it",
+        "score": 0
+      },
+      {
+        "cleaned_response": "43500",
+        "item": "::id8113",
+        "label": "43,500",
+        "model": "google_gemma-3-4b-it",
+        "score": 0
+      },
+      {
+        "cleaned_response": "276000",
+        "item": "::id7703",
+        "label": "276,000",
+        "model": "gpt-4_turbo-2024-04-09",
+        "score": 0
+      },
+      {
+        "cleaned_response": "14000",
+        "item": "::id8302",
+        "label": "14,000",
+        "model": "gpt-4_turbo-2024-04-09",
+        "score": 0
+      },
+      {
+        "cleaned_response": "40000",
+        "item": "::id8679",
+        "label": "40,000",
+        "model": "gpt-4_turbo-2024-04-09",
+        "score": 0
+      },
+      {
+        "cleaned_response": "5600",
+        "item": "::id7722",
+        "label": "5,600",
+        "model": "gpt-4_turbo-2024-04-09",
+        "score": 0
+      },
+      {
+        "cleaned_response": "65960",
+        "item": "::id8083",
+        "label": "65,960",
+        "model": "gpt-4_turbo-2024-04-09",
+        "score": 0
+      },
+      {
+        "cleaned_response": "1875",
+        "item": "::id8482",
+        "label": "1,875",
+        "model": "gpt-4_turbo-2024-04-09",
+        "score": 0
+      },
+      {
+        "cleaned_response": "10800",
+        "item": "::id8115",
+        "label": "10,800",
+        "model": "gpt-4_turbo-2024-04-09",
+        "score": 0
+      },
+      {
+        "cleaned_response": "43500",
+        "item": "::id8113",
+        "label": "43,500",
+        "model": "gpt-4_turbo-2024-04-09",
+        "score": 0
+      },
+      {
+        "cleaned_response": "6600",
+        "item": "::id8470",
+        "label": "6,600",
+        "model": "gpt-4o-mini_2024-07-18",
+        "score": 0
+      },
+      {
+        "cleaned_response": "276000",
+        "item": "::id7703",
+        "label": "276,000",
+        "model": "gpt-4o-mini_2024-07-18",
+        "score": 0
+      },
+      {
+        "cleaned_response": "40000",
+        "item": "::id8679",
+        "label": "40,000",
+        "model": "gpt-4o-mini_2024-07-18",
+        "score": 0
+      },
+      {
+        "cleaned_response": "5600",
+        "item": "::id7722",
+        "label": "5,600",
+        "model": "gpt-4o-mini_2024-07-18",
+        "score": 0
+      },
+      {
+        "cleaned_response": "10800",
+        "item": "::id8115",
+        "label": "10,800",
+        "model": "gpt-4o-mini_2024-07-18",
+        "score": 0
+      },
+      {
+        "cleaned_response": "43500",
+        "item": "::id8113",
+        "label": "43,500",
+        "model": "gpt-4o-mini_2024-07-18",
+        "score": 0
+      },
+      {
+        "cleaned_response": "65960",
+        "item": "::id8083",
+        "label": "65,960",
+        "model": "gpt-5-nano-2025-08-07",
+        "score": 0
+      },
+      {
+        "cleaned_response": "14000",
+        "item": "::id8302",
+        "label": "14,000",
+        "model": "gpt-5-nano-2025-08-07",
+        "score": 0
+      },
+      {
+        "cleaned_response": "40000",
+        "item": "::id8679",
+        "label": "40,000",
+        "model": "gpt-5-nano-2025-08-07",
+        "score": 0
+      },
+      {
+        "cleaned_response": "5600",
+        "item": "::id7722",
+        "label": "5,600",
+        "model": "gpt-5-nano-2025-08-07",
+        "score": 0
+      },
+      {
+        "cleaned_response": "1875",
+        "item": "::id8482",
+        "label": "1,875",
+        "model": "gpt-5-nano-2025-08-07",
+        "score": 0
+      },
+      {
+        "cleaned_response": "276000",
+        "item": "::id7703",
+        "label": "276,000",
+        "model": "gpt-5-nano-2025-08-07",
+        "score": 0
+      },
+      {
+        "cleaned_response": "10800",
+        "item": "::id8115",
+        "label": "10,800",
+        "model": "gpt-5-nano-2025-08-07",
+        "score": 0
+      },
+      {
+        "cleaned_response": "43500",
+        "item": "::id8113",
+        "label": "43,500",
+        "model": "gpt-5-nano-2025-08-07",
+        "score": 0
+      },
+      {
+        "cleaned_response": "6600",
+        "item": "::id8470",
+        "label": "6,600",
+        "model": "gpt-5-nano-2025-08-07",
+        "score": 0
+      },
+      {
+        "cleaned_response": "14000",
+        "item": "::id8302",
+        "label": "14,000",
+        "model": "grok-4-1-fast-reasoning",
+        "score": 0
+      },
+      {
+        "cleaned_response": "40000",
+        "item": "::id8679",
+        "label": "40,000",
+        "model": "grok-4-1-fast-reasoning",
+        "score": 0
+      },
+      {
+        "cleaned_response": "5600",
+        "item": "::id7722",
+        "label": "5,600",
+        "model": "grok-4-1-fast-reasoning",
+        "score": 0
+      },
+      {
+        "cleaned_response": "65960",
+        "item": "::id8083",
+        "label": "65,960",
+        "model": "grok-4-1-fast-reasoning",
+        "score": 0
+      },
+      {
+        "cleaned_response": "1875",
+        "item": "::id8482",
+        "label": "1,875",
+        "model": "grok-4-1-fast-reasoning",
+        "score": 0
+      },
+      {
+        "cleaned_response": "10800",
+        "item": "::id8115",
+        "label": "10,800",
+        "model": "grok-4-1-fast-reasoning",
+        "score": 0
+      },
+      {
+        "cleaned_response": "43500",
+        "item": "::id8113",
+        "label": "43,500",
+        "model": "grok-4-1-fast-reasoning",
+        "score": 0
+      },
+      {
+        "cleaned_response": "276000",
+        "item": "::id7703",
+        "label": "276,000",
+        "model": "grok-4-1-fast-reasoning",
+        "score": 0
+      },
+      {
+        "cleaned_response": "5600",
+        "item": "::id7722",
+        "label": "5,600",
+        "model": "meta-llama_Llama-3.2-1B-Instruct",
+        "score": 0
+      },
+      {
+        "cleaned_response": "10800",
+        "item": "::id8115",
+        "label": "10,800",
+        "model": "meta-llama_Llama-3.2-3B-Instruct",
+        "score": 0
+      },
+      {
+        "cleaned_response": "5600",
+        "item": "::id7722",
+        "label": "5,600",
+        "model": "microsoft_Phi-3.5-MoE-instruct",
+        "score": 0
+      },
+      {
+        "cleaned_response": "1875",
+        "item": "::id8482",
+        "label": "1,875",
+        "model": "microsoft_Phi-3.5-MoE-instruct",
+        "score": 0
+      },
+      {
+        "cleaned_response": "1600",
+        "item": "::id7978",
+        "label": "1,600",
+        "model": "microsoft_Phi-3.5-MoE-instruct",
+        "score": 0
+      },
+      {
+        "cleaned_response": "6600",
+        "item": "::id8470",
+        "label": "6,600",
+        "model": "microsoft_Phi-3.5-MoE-instruct",
+        "score": 0
+      },
+      {
+        "cleaned_response": "65960",
+        "item": "::id8083",
+        "label": "65,960",
+        "model": "microsoft_Phi-3.5-MoE-instruct",
+        "score": 0
+      },
+      {
+        "cleaned_response": "10800",
+        "item": "::id8115",
+        "label": "10,800",
+        "model": "microsoft_Phi-3.5-MoE-instruct",
+        "score": 0
+      },
+      {
+        "cleaned_response": "5600",
+        "item": "::id7722",
+        "label": "5,600",
+        "model": "microsoft_Phi-3.5-mini-instruct",
+        "score": 0
+      },
+      {
+        "cleaned_response": "1875",
+        "item": "::id8482",
+        "label": "1,875",
+        "model": "microsoft_Phi-3.5-mini-instruct",
+        "score": 0
+      },
+      {
+        "cleaned_response": "1600",
+        "item": "::id7978",
+        "label": "1,600",
+        "model": "microsoft_Phi-3.5-mini-instruct",
+        "score": 0
+      },
+      {
+        "cleaned_response": "10800",
+        "item": "::id8115",
+        "label": "10,800",
+        "model": "microsoft_Phi-3.5-mini-instruct",
+        "score": 0
+      },
+      {
+        "cleaned_response": "6600",
+        "item": "::id8470",
+        "label": "6,600",
+        "model": "microsoft_Phi-4-mini-instruct",
+        "score": 0
+      },
+      {
+        "cleaned_response": "5600",
+        "item": "::id7722",
+        "label": "5,600",
+        "model": "microsoft_Phi-4-mini-instruct",
+        "score": 0
+      },
+      {
+        "cleaned_response": "1600",
+        "item": "::id7978",
+        "label": "1,600",
+        "model": "microsoft_Phi-4-mini-instruct",
+        "score": 0
+      },
+      {
+        "cleaned_response": "43500",
+        "item": "::id8113",
+        "label": "43,500",
+        "model": "mistralai_Mistral-Large-Instruct-2411",
+        "score": 0
+      },
+      {
+        "cleaned_response": "65960",
+        "item": "::id8083",
+        "label": "65,960",
+        "model": "mistralai_Mistral-Large-Instruct-2411",
+        "score": 0
+      },
+      {
+        "cleaned_response": "6600",
+        "item": "::id8470",
+        "label": "6,600",
+        "model": "mistralai_Mistral-Large-Instruct-2411",
+        "score": 0
+      },
+      {
+        "cleaned_response": "10800",
+        "item": "::id8115",
+        "label": "10,800",
+        "model": "mistralai_Mistral-Large-Instruct-2411",
+        "score": 0
+      },
+      {
+        "cleaned_response": "5600",
+        "item": "::id7722",
+        "label": "5,600",
+        "model": "mistralai_Mistral-Large-Instruct-2411",
+        "score": 0
+      },
+      {
+        "cleaned_response": "1600",
+        "item": "::id7978",
+        "label": "1,600",
+        "model": "mistralai_Mistral-Large-Instruct-2411",
+        "score": 0
+      },
+      {
+        "cleaned_response": "1875",
+        "item": "::id8482",
+        "label": "1,875",
+        "model": "mistralai_Mistral-Large-Instruct-2411",
+        "score": 0
+      },
+      {
+        "cleaned_response": "10800",
+        "item": "::id8115",
+        "label": "10,800",
+        "model": "mistralai_Mistral-Nemo-Instruct-2407",
+        "score": 0
+      },
+      {
+        "cleaned_response": "5600",
+        "item": "::id7722",
+        "label": "5,600",
+        "model": "mistralai_Mistral-Nemo-Instruct-2407",
+        "score": 0
+      },
+      {
+        "cleaned_response": "1875",
+        "item": "::id8482",
+        "label": "1,875",
+        "model": "mistralai_Mistral-Nemo-Instruct-2407",
+        "score": 0
+      },
+      {
+        "cleaned_response": "1600",
+        "item": "::id7978",
+        "label": "1,600",
+        "model": "mistralai_Mistral-Nemo-Instruct-2407",
+        "score": 0
+      },
+      {
+        "cleaned_response": "5600",
+        "item": "::id7722",
+        "label": "5,600",
+        "model": "mistralai_Mistral-Small-3.1-24B-Instruct-2503",
+        "score": 0
+      },
+      {
+        "cleaned_response": "1875",
+        "item": "::id8482",
+        "label": "1,875",
+        "model": "mistralai_Mistral-Small-3.1-24B-Instruct-2503",
+        "score": 0
+      },
+      {
+        "cleaned_response": "1600",
+        "item": "::id7978",
+        "label": "1,600",
+        "model": "mistralai_Mistral-Small-3.1-24B-Instruct-2503",
+        "score": 0
+      },
+      {
+        "cleaned_response": "6600",
+        "item": "::id8470",
+        "label": "6,600",
+        "model": "mistralai_Mistral-Small-3.1-24B-Instruct-2503",
+        "score": 0
+      },
+      {
+        "cleaned_response": "65960",
+        "item": "::id8083",
+        "label": "65,960",
+        "model": "moonshotai_Moonlight-16B-A3B-Instruct",
+        "score": 0
+      },
+      {
+        "cleaned_response": "276000",
+        "item": "::id7703",
+        "label": "276,000",
+        "model": "moonshotai_Moonlight-16B-A3B-Instruct",
+        "score": 0
+      },
+      {
+        "cleaned_response": "5600",
+        "item": "::id7722",
+        "label": "5,600",
+        "model": "moonshotai_Moonlight-16B-A3B-Instruct",
+        "score": 0
+      },
+      {
+        "cleaned_response": "1875",
+        "item": "::id8482",
+        "label": "1,875",
+        "model": "moonshotai_Moonlight-16B-A3B-Instruct",
+        "score": 0
+      },
+      {
+        "cleaned_response": "1600",
+        "item": "::id7978",
+        "label": "1,600",
+        "model": "moonshotai_Moonlight-16B-A3B-Instruct",
+        "score": 0
+      },
+      {
+        "cleaned_response": "65960",
+        "item": "::id8083",
+        "label": "65,960",
+        "model": "o1-mini_2024-09-12",
+        "score": 0
+      },
+      {
+        "cleaned_response": "1875",
+        "item": "::id8482",
+        "label": "1,875",
+        "model": "o1-mini_2024-09-12",
+        "score": 0
+      },
+      {
+        "cleaned_response": "10800",
+        "item": "::id8115",
+        "label": "10,800",
+        "model": "o1-mini_2024-09-12",
+        "score": 0
+      },
+      {
+        "cleaned_response": "43500",
+        "item": "::id8113",
+        "label": "43,500",
+        "model": "o1-mini_2024-09-12",
+        "score": 0
+      },
+      {
+        "cleaned_response": "6600",
+        "item": "::id8470",
+        "label": "6,600",
+        "model": "o1-mini_2024-09-12",
+        "score": 0
+      },
+      {
+        "cleaned_response": "276000",
+        "item": "::id7703",
+        "label": "276,000",
+        "model": "o1-mini_2024-09-12",
+        "score": 0
+      },
+      {
+        "cleaned_response": "1600",
+        "item": "::id7978",
+        "label": "1,600",
+        "model": "o1-mini_2024-09-12",
+        "score": 0
+      },
+      {
+        "cleaned_response": "40000",
+        "item": "::id8679",
+        "label": "40,000",
+        "model": "o1_2024-12-17",
+        "score": 0
+      },
+      {
+        "cleaned_response": "5600",
+        "item": "::id7722",
+        "label": "5,600",
+        "model": "o1_2024-12-17",
+        "score": 0
+      },
+      {
+        "cleaned_response": "65960",
+        "item": "::id8083",
+        "label": "65,960",
+        "model": "o1_2024-12-17",
+        "score": 0
+      },
+      {
+        "cleaned_response": "1875",
+        "item": "::id8482",
+        "label": "1,875",
+        "model": "o1_2024-12-17",
+        "score": 0
+      },
+      {
+        "cleaned_response": "10800",
+        "item": "::id8115",
+        "label": "10,800",
+        "model": "o1_2024-12-17",
+        "score": 0
+      },
+      {
+        "cleaned_response": "43500",
+        "item": "::id8113",
+        "label": "43,500",
+        "model": "o1_2024-12-17",
+        "score": 0
+      },
+      {
+        "cleaned_response": "6600",
+        "item": "::id8470",
+        "label": "6,600",
+        "model": "o1_2024-12-17",
+        "score": 0
+      },
+      {
+        "cleaned_response": "276000",
+        "item": "::id7703",
+        "label": "276,000",
+        "model": "o1_2024-12-17",
+        "score": 0
+      },
+      {
+        "cleaned_response": "1600",
+        "item": "::id7978",
+        "label": "1,600",
+        "model": "o1_2024-12-17",
+        "score": 0
+      },
+      {
+        "cleaned_response": "40000",
+        "item": "::id8679",
+        "label": "40,000",
+        "model": "o3-mini_2025-01-31",
+        "score": 0
+      },
+      {
+        "cleaned_response": "5600",
+        "item": "::id7722",
+        "label": "5,600",
+        "model": "o3-mini_2025-01-31",
+        "score": 0
+      },
+      {
+        "cleaned_response": "65960",
+        "item": "::id8083",
+        "label": "65,960",
+        "model": "o3-mini_2025-01-31",
+        "score": 0
+      },
+      {
+        "cleaned_response": "1875",
+        "item": "::id8482",
+        "label": "1,875",
+        "model": "o3-mini_2025-01-31",
+        "score": 0
+      },
+      {
+        "cleaned_response": "10800",
+        "item": "::id8115",
+        "label": "10,800",
+        "model": "o3-mini_2025-01-31",
+        "score": 0
+      },
+      {
+        "cleaned_response": "43500",
+        "item": "::id8113",
+        "label": "43,500",
+        "model": "o3-mini_2025-01-31",
+        "score": 0
+      },
+      {
+        "cleaned_response": "6600",
+        "item": "::id8470",
+        "label": "6,600",
+        "model": "o3-mini_2025-01-31",
+        "score": 0
+      },
+      {
+        "cleaned_response": "276000",
+        "item": "::id7703",
+        "label": "276,000",
+        "model": "o3-mini_2025-01-31",
+        "score": 0
+      },
+      {
+        "cleaned_response": "1600",
+        "item": "::id7978",
+        "label": "1,600",
+        "model": "o3-mini_2025-01-31",
+        "score": 0
+      },
+      {
+        "cleaned_response": "14000",
+        "item": "::id8302",
+        "label": "14,000",
+        "model": "o3-mini_2025-01-31",
+        "score": 0
+      },
+      {
+        "cleaned_response": "5600",
+        "item": "::id7722",
+        "label": "5,600",
+        "model": "tiiuae_Falcon3-10B-Instruct",
+        "score": 0
+      },
+      {
+        "cleaned_response": "1875",
+        "item": "::id8482",
+        "label": "1,875",
+        "model": "tiiuae_Falcon3-10B-Instruct",
+        "score": 0
+      },
+      {
+        "cleaned_response": "6600",
+        "item": "::id8470",
+        "label": "6,600",
+        "model": "tiiuae_Falcon3-10B-Instruct",
+        "score": 0
+      },
+      {
+        "cleaned_response": "65960",
+        "item": "::id8083",
+        "label": "65,960",
+        "model": "tiiuae_Falcon3-10B-Instruct",
+        "score": 0
+      },
+      {
+        "cleaned_response": "276000",
+        "item": "::id7703",
+        "label": "276,000",
+        "model": "tiiuae_Falcon3-10B-Instruct",
+        "score": 0
+      },
+      {
+        "cleaned_response": "10800",
+        "item": "::id8115",
+        "label": "10,800",
+        "model": "tiiuae_Falcon3-10B-Instruct",
+        "score": 0
+      },
+      {
+        "cleaned_response": "1875",
+        "item": "::id8482",
+        "label": "1,875",
+        "model": "tiiuae_Falcon3-3B-Instruct",
+        "score": 0
+      },
+      {
+        "cleaned_response": "1600",
+        "item": "::id7978",
+        "label": "1,600",
+        "model": "tiiuae_Falcon3-3B-Instruct",
+        "score": 0
+      },
+      {
+        "cleaned_response": "5600",
+        "item": "::id7722",
+        "label": "5,600",
+        "model": "tiiuae_Falcon3-7B-Instruct",
+        "score": 0
+      },
+      {
+        "cleaned_response": "1875",
+        "item": "::id8482",
+        "label": "1,875",
+        "model": "tiiuae_Falcon3-7B-Instruct",
+        "score": 0
+      },
+      {
+        "cleaned_response": "6600",
+        "item": "::id8470",
+        "label": "6,600",
+        "model": "tiiuae_Falcon3-7B-Instruct",
+        "score": 0
+      }
+    ],
+    "item_count": 10,
+    "items": 1000,
+    "label_format_variants": 10,
+    "missing": {
+      "meta-llama_Llama-2-70b-chat-hf": {
+        "no_record": 88
+      }
+    },
+    "model_count": 41,
+    "models": 53,
+    "same_answer": [
+      {
+        "answer": "276000",
+        "item": "id7703",
+        "one": {
+          "label": "276000",
+          "models": [
+            "Llama-3.3-70B-Instruct"
+          ]
+        },
+        "zero": {
+          "label": "276,000",
+          "models": [
+            "DeepSeek-V3-0324",
+            "Qwen_Qwen1.5-110B-Chat",
+            "Qwen_Qwen2-72B-Instruct",
+            "Qwen_Qwen2.5-14B-Instruct",
+            "Qwen_Qwen3-30B-A3B-Instruct-2507-FP8",
+            "Qwen_Qwen3-4B-Instruct-2507",
+            "allenai_OLMo-2-0325-32B-Instruct",
+            "allenai_OLMo-2-1124-13B-Instruct",
+            "claude-3-5-haiku-20241022",
+            "claude-sonnet-4-5-20250929",
+            "deepseek-v4-flash",
+            "google_gemma-2-9b-it",
+            "google_gemma-3-27b-it",
+            "gpt-4_turbo-2024-04-09",
+            "gpt-4o-mini_2024-07-18",
+            "gpt-5-nano-2025-08-07",
+            "grok-4-1-fast-reasoning",
+            "moonshotai_Moonlight-16B-A3B-Instruct",
+            "o1-mini_2024-09-12",
+            "o1_2024-12-17",
+            "o3-mini_2025-01-31",
+            "tiiuae_Falcon3-10B-Instruct"
+          ]
+        }
+      },
+      {
+        "answer": "5600",
+        "item": "id7722",
+        "one": {
+          "label": "5600",
+          "models": [
+            "Llama-3.3-70B-Instruct",
+            "dbrx",
+            "google_gemma-2-27b-it"
+          ]
+        },
+        "zero": {
+          "label": "5,600",
+          "models": [
+            "01-ai_Yi-1.5-34B-Chat",
+            "01-ai_Yi-1.5-6B-Chat",
+            "01-ai_Yi-1.5-9B-Chat",
+            "DeepSeek-V3-0324",
+            "Qwen_Qwen1.5-110B-Chat",
+            "Qwen_Qwen2-72B-Instruct",
+            "Qwen_Qwen2-7B-Instruct",
+            "Qwen_Qwen2.5-14B-Instruct",
+            "Qwen_Qwen2.5-32B-Instruct",
+            "Qwen_Qwen3-30B-A3B-Instruct-2507-FP8",
+            "Qwen_Qwen3-4B-Instruct-2507",
+            "allenai_OLMo-2-0325-32B-Instruct",
+            "allenai_OLMo-2-1124-13B-Instruct",
+            "allenai_OLMo-2-1124-7B-Instruct",
+            "allenai_OLMoE-1B-7B-0125-Instruct",
+            "claude-3-5-haiku-20241022",
+            "claude-sonnet-4-5-20250929",
+            "deepseek-v4-flash",
+            "google_gemma-2-9b-it",
+            "google_gemma-3-12b-it",
+            "google_gemma-3-27b-it",
+            "google_gemma-3-4b-it",
+            "gpt-4_turbo-2024-04-09",
+            "gpt-4o-mini_2024-07-18",
+            "gpt-5-nano-2025-08-07",
+            "grok-4-1-fast-reasoning",
+            "meta-llama_Llama-3.2-1B-Instruct",
+            "microsoft_Phi-3.5-MoE-instruct",
+            "microsoft_Phi-3.5-mini-instruct",
+            "microsoft_Phi-4-mini-instruct",
+            "mistralai_Mistral-Large-Instruct-2411",
+            "mistralai_Mistral-Nemo-Instruct-2407",
+            "mistralai_Mistral-Small-3.1-24B-Instruct-2503",
+            "moonshotai_Moonlight-16B-A3B-Instruct",
+            "o1_2024-12-17",
+            "o3-mini_2025-01-31",
+            "tiiuae_Falcon3-10B-Instruct",
+            "tiiuae_Falcon3-7B-Instruct"
+          ]
+        }
+      },
+      {
+        "answer": "1600",
+        "item": "id7978",
+        "one": {
+          "label": "1600",
+          "models": [
+            "Mixtral-8x7B-Instruct-v0.1",
+            "google_gemma-2-27b-it",
+            "gpt-35-turbo-instruct_0914"
+          ]
+        },
+        "zero": {
+          "label": "1,600",
+          "models": [
+            "01-ai_Yi-1.5-34B-Chat",
+            "01-ai_Yi-1.5-9B-Chat",
+            "Qwen_Qwen1.5-110B-Chat",
+            "Qwen_Qwen2-72B-Instruct",
+            "Qwen_Qwen2.5-14B-Instruct",
+            "Qwen_Qwen3-4B-Instruct-2507",
+            "allenai_OLMo-2-0325-32B-Instruct",
+            "allenai_OLMo-2-1124-13B-Instruct",
+            "claude-sonnet-4-5-20250929",
+            "deepseek-v4-flash",
+            "google_gemma-3-12b-it",
+            "google_gemma-3-27b-it",
+            "microsoft_Phi-3.5-MoE-instruct",
+            "microsoft_Phi-3.5-mini-instruct",
+            "microsoft_Phi-4-mini-instruct",
+            "mistralai_Mistral-Large-Instruct-2411",
+            "mistralai_Mistral-Nemo-Instruct-2407",
+            "mistralai_Mistral-Small-3.1-24B-Instruct-2503",
+            "moonshotai_Moonlight-16B-A3B-Instruct",
+            "o1-mini_2024-09-12",
+            "o1_2024-12-17",
+            "o3-mini_2025-01-31",
+            "tiiuae_Falcon3-3B-Instruct"
+          ]
+        }
+      },
+      {
+        "answer": "65960",
+        "item": "id8083",
+        "one": {
+          "label": "65960",
+          "models": [
+            "Llama-3.3-70B-Instruct",
+            "google_gemma-2-27b-it",
+            "gpt-35-turbo-instruct_0914"
+          ]
+        },
+        "zero": {
+          "label": "65,960",
+          "models": [
+            "DeepSeek-V3-0324",
+            "Qwen_Qwen2.5-14B-Instruct",
+            "Qwen_Qwen3-30B-A3B-Instruct-2507-FP8",
+            "Qwen_Qwen3-4B-Instruct-2507",
+            "allenai_OLMo-2-0325-32B-Instruct",
+            "claude-3-5-haiku-20241022",
+            "claude-sonnet-4-5-20250929",
+            "deepseek-v4-flash",
+            "google_gemma-3-12b-it",
+            "google_gemma-3-27b-it",
+            "gpt-4_turbo-2024-04-09",
+            "gpt-5-nano-2025-08-07",
+            "grok-4-1-fast-reasoning",
+            "microsoft_Phi-3.5-MoE-instruct",
+            "mistralai_Mistral-Large-Instruct-2411",
+            "moonshotai_Moonlight-16B-A3B-Instruct",
+            "o1-mini_2024-09-12",
+            "o1_2024-12-17",
+            "o3-mini_2025-01-31",
+            "tiiuae_Falcon3-10B-Instruct"
+          ]
+        }
+      },
+      {
+        "answer": "43500",
+        "item": "id8113",
+        "one": {
+          "label": "43500",
+          "models": [
+            "Llama-3.3-70B-Instruct",
+            "Mixtral-8x7B-Instruct-v0.1",
+            "google_gemma-2-27b-it"
+          ]
+        },
+        "zero": {
+          "label": "43,500",
+          "models": [
+            "DeepSeek-V3-0324",
+            "Qwen_Qwen2-72B-Instruct",
+            "Qwen_Qwen2.5-14B-Instruct",
+            "Qwen_Qwen3-30B-A3B-Instruct-2507-FP8",
+            "Qwen_Qwen3-4B-Instruct-2507",
+            "allenai_OLMo-2-1124-13B-Instruct",
+            "allenai_OLMoE-1B-7B-0125-Instruct",
+            "claude-3-5-haiku-20241022",
+            "claude-sonnet-4-5-20250929",
+            "google_gemma-2-9b-it",
+            "google_gemma-3-12b-it",
+            "google_gemma-3-27b-it",
+            "google_gemma-3-4b-it",
+            "gpt-4_turbo-2024-04-09",
+            "gpt-4o-mini_2024-07-18",
+            "gpt-5-nano-2025-08-07",
+            "grok-4-1-fast-reasoning",
+            "mistralai_Mistral-Large-Instruct-2411",
+            "o1-mini_2024-09-12",
+            "o1_2024-12-17",
+            "o3-mini_2025-01-31"
+          ]
+        }
+      },
+      {
+        "answer": "10800",
+        "item": "id8115",
+        "one": {
+          "label": "10800",
+          "models": [
+            "Llama-3.3-70B-Instruct",
+            "google_gemma-2-27b-it"
+          ]
+        },
+        "zero": {
+          "label": "10,800",
+          "models": [
+            "01-ai_Yi-1.5-34B-Chat",
+            "01-ai_Yi-1.5-9B-Chat",
+            "DeepSeek-V3-0324",
+            "Qwen_Qwen1.5-110B-Chat",
+            "Qwen_Qwen2-72B-Instruct",
+            "Qwen_Qwen2-7B-Instruct",
+            "Qwen_Qwen2.5-14B-Instruct",
+            "Qwen_Qwen2.5-32B-Instruct",
+            "Qwen_Qwen3-30B-A3B-Instruct-2507-FP8",
+            "Qwen_Qwen3-4B-Instruct-2507",
+            "allenai_OLMo-2-1124-13B-Instruct",
+            "allenai_OLMo-2-1124-7B-Instruct",
+            "claude-sonnet-4-5-20250929",
+            "deepseek-v4-flash",
+            "google_gemma-2-9b-it",
+            "google_gemma-3-12b-it",
+            "google_gemma-3-27b-it",
+            "google_gemma-3-4b-it",
+            "gpt-4_turbo-2024-04-09",
+            "gpt-4o-mini_2024-07-18",
+            "gpt-5-nano-2025-08-07",
+            "grok-4-1-fast-reasoning",
+            "meta-llama_Llama-3.2-3B-Instruct",
+            "microsoft_Phi-3.5-MoE-instruct",
+            "microsoft_Phi-3.5-mini-instruct",
+            "mistralai_Mistral-Large-Instruct-2411",
+            "mistralai_Mistral-Nemo-Instruct-2407",
+            "o1-mini_2024-09-12",
+            "o1_2024-12-17",
+            "o3-mini_2025-01-31",
+            "tiiuae_Falcon3-10B-Instruct"
+          ]
+        }
+      },
+      {
+        "answer": "14000",
+        "item": "id8302",
+        "one": {
+          "label": "14000",
+          "models": [
+            "Llama-3.3-70B-Instruct"
+          ]
+        },
+        "zero": {
+          "label": "14,000",
+          "models": [
+            "DeepSeek-V3-0324",
+            "Qwen_Qwen2.5-14B-Instruct",
+            "Qwen_Qwen2.5-32B-Instruct",
+            "Qwen_Qwen3-30B-A3B-Instruct-2507-FP8",
+            "Qwen_Qwen3-4B-Instruct-2507",
+            "deepseek-v4-flash",
+            "google_gemma-3-12b-it",
+            "google_gemma-3-27b-it",
+            "gpt-4_turbo-2024-04-09",
+            "gpt-5-nano-2025-08-07",
+            "grok-4-1-fast-reasoning",
+            "o3-mini_2025-01-31"
+          ]
+        }
+      },
+      {
+        "answer": "6600",
+        "item": "id8470",
+        "one": {
+          "label": "6600",
+          "models": [
+            "Llama-3.3-70B-Instruct",
+            "dbrx",
+            "google_gemma-2-27b-it"
+          ]
+        },
+        "zero": {
+          "label": "6,600",
+          "models": [
+            "01-ai_Yi-1.5-34B-Chat",
+            "01-ai_Yi-1.5-9B-Chat",
+            "DeepSeek-V3-0324",
+            "Qwen_Qwen2-72B-Instruct",
+            "Qwen_Qwen2.5-14B-Instruct",
+            "Qwen_Qwen3-4B-Instruct-2507",
+            "allenai_OLMo-2-0325-32B-Instruct",
+            "claude-3-5-haiku-20241022",
+            "claude-sonnet-4-5-20250929",
+            "deepseek-v4-flash",
+            "google_gemma-2-9b-it",
+            "gpt-4o-mini_2024-07-18",
+            "gpt-5-nano-2025-08-07",
+            "microsoft_Phi-3.5-MoE-instruct",
+            "microsoft_Phi-4-mini-instruct",
+            "mistralai_Mistral-Large-Instruct-2411",
+            "mistralai_Mistral-Small-3.1-24B-Instruct-2503",
+            "o1-mini_2024-09-12",
+            "o1_2024-12-17",
+            "o3-mini_2025-01-31",
+            "tiiuae_Falcon3-10B-Instruct",
+            "tiiuae_Falcon3-7B-Instruct"
+          ]
+        }
+      },
+      {
+        "answer": "1875",
+        "item": "id8482",
+        "one": {
+          "label": "1875",
+          "models": [
+            "Llama-3.3-70B-Instruct",
+            "Mixtral-8x7B-Instruct-v0.1",
+            "dbrx",
+            "google_gemma-2-27b-it"
+          ]
+        },
+        "zero": {
+          "label": "1,875",
+          "models": [
+            "01-ai_Yi-1.5-34B-Chat",
+            "01-ai_Yi-1.5-6B-Chat",
+            "01-ai_Yi-1.5-9B-Chat",
+            "DeepSeek-V3-0324",
+            "Qwen_Qwen1.5-110B-Chat",
+            "Qwen_Qwen2-72B-Instruct",
+            "Qwen_Qwen2-7B-Instruct",
+            "Qwen_Qwen2.5-14B-Instruct",
+            "Qwen_Qwen2.5-32B-Instruct",
+            "Qwen_Qwen3-30B-A3B-Instruct-2507-FP8",
+            "Qwen_Qwen3-4B-Instruct-2507",
+            "allenai_OLMo-2-0325-32B-Instruct",
+            "allenai_OLMo-2-1124-13B-Instruct",
+            "allenai_OLMo-2-1124-7B-Instruct",
+            "claude-sonnet-4-5-20250929",
+            "deepseek-v4-flash",
+            "google_gemma-3-12b-it",
+            "google_gemma-3-27b-it",
+            "google_gemma-3-4b-it",
+            "gpt-4_turbo-2024-04-09",
+            "gpt-5-nano-2025-08-07",
+            "grok-4-1-fast-reasoning",
+            "microsoft_Phi-3.5-MoE-instruct",
+            "microsoft_Phi-3.5-mini-instruct",
+            "mistralai_Mistral-Large-Instruct-2411",
+            "mistralai_Mistral-Nemo-Instruct-2407",
+            "mistralai_Mistral-Small-3.1-24B-Instruct-2503",
+            "moonshotai_Moonlight-16B-A3B-Instruct",
+            "o1-mini_2024-09-12",
+            "o1_2024-12-17",
+            "o3-mini_2025-01-31",
+            "tiiuae_Falcon3-10B-Instruct",
+            "tiiuae_Falcon3-3B-Instruct",
+            "tiiuae_Falcon3-7B-Instruct"
+          ]
+        }
+      },
+      {
+        "answer": "40000",
+        "item": "id8679",
+        "one": {
+          "label": "40000",
+          "models": [
+            "Mixtral-8x7B-Instruct-v0.1"
+          ]
+        },
+        "zero": {
+          "label": "40,000",
+          "models": [
+            "DeepSeek-V3-0324",
+            "Qwen_Qwen2-72B-Instruct",
+            "Qwen_Qwen2.5-14B-Instruct",
+            "Qwen_Qwen3-30B-A3B-Instruct-2507-FP8",
+            "Qwen_Qwen3-4B-Instruct-2507",
+            "allenai_OLMo-2-1124-13B-Instruct",
+            "claude-sonnet-4-5-20250929",
+            "google_gemma-2-9b-it",
+            "google_gemma-3-12b-it",
+            "google_gemma-3-27b-it",
+            "google_gemma-3-4b-it",
+            "gpt-4_turbo-2024-04-09",
+            "gpt-4o-mini_2024-07-18",
+            "gpt-5-nano-2025-08-07",
+            "grok-4-1-fast-reasoning",
+            "o1_2024-12-17",
+            "o3-mini_2025-01-31"
+          ]
+        }
+      }
+    ]
+  },
+  "lsat": {
+    "affected_columns": {
+      "deepseek-v4-flash": 27,
+      "meta-llama_Llama-2-7b-chat-hf": 5,
+      "microsoft_Phi-4-mini-instruct": 22
+    },
+    "aligned_records": 23511,
+    "deletion_sensitive": {
+      "score_null": 54
+    },
+    "items": 461,
+    "label_format_variants": 0,
+    "missing": {
+      "01-ai_Yi-1.5-34B-Chat": {
+        "score_null": 2
+      },
+      "01-ai_Yi-1.5-9B-Chat": {
+        "score_null": 9
+      },
+      "Llama-3.3-70B-Instruct": {
+        "score_null": 1
+      },
+      "Mixtral-8x7B-Instruct-v0.1": {
+        "score_null": 2
+      },
+      "Qwen_Qwen1.5-110B-Chat": {
+        "score_null": 4
+      },
+      "Qwen_Qwen2-72B-Instruct": {
+        "score_null": 1
+      },
+      "Qwen_Qwen3-4B-Instruct-2507": {
+        "score_null": 46
+      },
+      "claude-sonnet-4-5-20250929": {
+        "score_null": 10
+      },
+      "dbrx": {
+        "score_null": 41
+      },
+      "deepseek-v4-flash": {
+        "score_null": 257
+      },
+      "google_gemma-2-9b-it": {
+        "score_null": 2
+      },
+      "meta-llama_Llama-2-7b-chat-hf": {
+        "score_null": 67
+      },
+      "microsoft_Phi-3.5-mini-instruct": {
+        "score_null": 1
+      },
+      "microsoft_Phi-4-mini-instruct": {
+        "score_null": 101
+      },
+      "mistralai_Mistral-7B-Instruct-v0.2": {
+        "score_null": 23
+      },
+      "mistralai_Mistral-Large-Instruct-2411": {
+        "score_null": 1
+      },
+      "mistralai_Mistral-Nemo-Instruct-2407": {
+        "score_null": 1
+      },
+      "mistralai_Mistral-Small-3.1-24B-Instruct-2503": {
+        "score_null": 1
+      },
+      "moonshotai_Moonlight-16B-A3B-Instruct": {
+        "score_null": 9
+      }
+    },
+    "models": 51
+  }
+}

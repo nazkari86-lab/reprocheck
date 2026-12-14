@@ -6,6 +6,23 @@ a deterministic claim-to-evidence audit that combines numerical recomputation,
 concrete split checks, bounded notebook analysis, provenance, and an
 integrity-checked graph inside one certificate.
 
+## Comparing two scores on the same test items
+
+Exact bounds under unknown pairing have prior examples. The statistical
+analysis in [MCA 31(6), 270](https://www.mdpi.com/2297-8747/31/6/270)
+enumerates compatible discordances for an exact two-sided McNemar analysis.
+The [DentalPair-Cert preprint](https://www.medrxiv.org/content/10.64898/2026.09.01.26361874v1)
+describes three decision regions and recovery from one additional joint
+count. [mlscorecheck](https://github.com/FalseNegativeLab/mlscorecheck)
+already checks consistency of reported machine-learning scores.
+
+The narrower [paired disclosure experiment](../benchmarks/paired_disclosure/README.md)
+asks for a shortest set of authenticated individual paired outcomes, assuming
+trusted exact totals. It specifies a cost model, supplies two executable
+verifiers, compares inspection orders, and separates this question from a
+sensitivity analysis of missing scores. It makes no priority claim for
+the test, the endpoint idea, authentication trees or missing-data bounds.
+
 ## Closest leakage analyzers
 
 | Work | Documented focus | Evaluation reported by its authors | Boundary relative to ReproCheck |

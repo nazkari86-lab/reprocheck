@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; object-src 'none'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>ReproCheck · Доказательство из пяти строк</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#142720;--paper:#f7f3e9;--rust:#a9341d;--green:#155e4b;--line:#b1b6a8;--dim:#435449}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
+main{max-width:1060px;margin:auto;padding:20px clamp(17px,4vw,48px) 62px}
+header,nav,.row{display:flex;align-items:center;justify-content:space-between;gap:10px 20px;flex-wrap:wrap}
+header{border-bottom:2px solid;padding-bottom:14px}
+.brand{font:bold 24px/1 Arial,sans-serif;letter-spacing:-.04em}.brand span{color:var(--rust)}
+nav,small,.over{font-size:14px;color:var(--dim);font-weight:550}
+a{color:var(--green);text-decoration-thickness:1px;text-underline-offset:4px}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{font-family:"Iowan Old Style",Georgia,serif;font-weight:500;line-height:1.08;letter-spacing:-.03em;text-wrap:balance}
+h1{font-size:clamp(37px,5vw,62px);margin:10px 0 15px}
+h2{font-size:clamp(30px,4vw,43px);margin:10px 0 15px}
+h3{font-size:clamp(26px,3vw,34px);margin:12px 0}
+p{max-width:75ch;overflow-wrap:anywhere}
+.over{font-size:13px;text-transform:uppercase;letter-spacing:.09em;color:var(--rust)}
+section{padding:30px 0;border-bottom:1px solid var(--ink)}
+.grid{display:grid;grid-template-columns:1.1fr 1fr;align-items:start;gap:26px 5%;margin:24px 0}
+.panel{border-top:2px solid;padding-top:13px;min-width:0}
+.value,.numbers{font-variant-numeric:tabular-nums}
+.value{font:500 clamp(32px,4.3vw,53px)/1.12 Georgia,serif;letter-spacing:-.035em}
+.big{font-size:22px;font-weight:600}
+#matrix{display:block;width:100%;margin:12px 0}
+.ink{color:var(--green)}.alert{color:var(--rust)}
+input,button{font:inherit;max-width:100%;min-width:0}
+input[type=range]{width:100%;margin:10px 0;height:30px;cursor:pointer;accent-color:var(--green)}
+button{background:var(--green);color:white;border:1px solid var(--green);padding:10px 15px;border-radius:6px;cursor:pointer;font-weight:600;font-size:16px}
+button:hover{background:var(--ink);color:white}button:disabled{opacity:.65}
+.secondary{color:var(--ink);background:transparent;border-color:currentColor}
+button,input,summary,a{touch-action:manipulation}
+:focus-visible{outline:3px solid #ac410f;outline-offset:4px}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0}
+.output{border-left:4px solid currentColor;padding:5px 0 5px 14px;margin:16px 0 10px;font-weight:600;overflow-wrap:anywhere}
+details{margin:18px 0 0;padding:14px 0;border-top:1px solid var(--line)}
+summary{cursor:pointer;color:var(--green);font-weight:650}
+details p,footer p{margin-top:10px}
+label{display:block;font-weight:600}
+select{width:100%;margin:8px 0 12px;font:inherit;font-size:clamp(13px,3.6vw,16px);padding:10px 6px;background:#fffef9;color:var(--ink);border:1px solid var(--dim);border-radius:4px}
+#models{overflow-wrap:anywhere;font-size:15px}
+#numbers tbody td{font-family:ui-monospace,monospace}
+#scoring .metrics{margin:16px 0}
+.files{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0}
+.files label{min-width:0}
+input[type=file],input[type=text]{display:block;width:100%;font-size:15px;margin-top:6px;background:#fffef9;padding:10px;color:var(--ink);border:1px solid var(--dim);border-radius:4px}
+code{font:14px/1.4 ui-monospace,monospace;overflow-wrap:anywhere}
+.metrics{display:grid;grid-template-columns:1fr 1fr;gap:12px;border-block:1px solid var(--line);padding:16px 0;margin:22px 0}
+.metrics div{display:grid;gap:5px}
+#axis{height:8px;background:#dedbcc;position:relative;margin:26px 4px 5px;border-radius:2px}
+#axis i{display:block;height:8px;position:absolute;left:0;background:currentColor}
+#axis:after{content:"";position:absolute;left:28.571428%;height:24px;top:-8px;border-left:2px dashed var(--ink)}
+#axis i:after{content:"";background:currentColor;width:14px;height:14px;border-radius:100%;position:absolute;right:-7px;top:-3px}
+footer{font-size:14px;color:var(--dim);padding-top:12px}
+table{border-collapse:collapse;width:100%;margin:15px 0;font-variant-numeric:tabular-nums}
+th,td{padding:9px 6px;text-align:right;border-bottom:1px solid var(--line)}
+th:first-child,td:first-child{text-align:left;padding-left:0}
+@media(max-width:720px){body{font-size:16px}.grid,.files{grid-template-columns:1fr}.grid{gap:20px}.metrics{font-size:14px}section{padding:25px 0}.row{gap:5px 13px}nav{gap:8px 16px}table{font-size:14px}th,td{padding:8px 3px}.value{font-size:34px}}
+</style>
+<main>
+<header><div class="brand">Repro<span>Check</span></div><nav aria-label="Разделы"><a href="#proof">Файлы</a><a href="#scoring">Оценки</a><a href="#gaps">Пропуски</a><a href="#study">Результаты</a></nav></header>
+<noscript>Для расчётов в этом файле нужен JavaScript. Отчёт без скриптов доступен в boolq/review.html.</noscript>
+<section id="boolq">
+<div class="over">01 &nbsp; / &nbsp; BoolQ &nbsp; · &nbsp; 1 000 вопросов</div>
+<h1>Что доказывают пять общих ошибок?</h1>
+<p>Две модели отвечали на одни и те же вопросы. Llama 3.3 получила <b>894</b> правильных ответа, o1-mini — <b>863</b>. Хватит ли этих чисел, чтобы признать разницу статистически значимой?</p>
+<div class="grid">
+<div class="panel">
+<div class="row"><label for="show">Открытые строки</label><output class="big numbers" id="opened" for="show"></output></div>
+<canvas id="matrix" width="1000" height="400" role="img" aria-label="Тысяча вопросов. Отмечены только открытые общие ошибки"></canvas>
+<small id="positions"></small>
+<input type="range" id="show" min="0" max="5" value="4" step="1">
+<div class="row"><button class="secondary" id="reset">Только итоги</button><button id="last">Открыть пятую</button></div>
+</div>
+<div class="panel">
+<div class="row"><b>Наибольшее возможное p</b><small>α = 0,05</small></div>
+<div class="value numbers" id="upper"></div>
+<div id="axis" aria-hidden="true"><i id="bar"></i></div>
+<div class="row"><small>0,048</small><small>0,055</small></div>
+<div aria-live="polite"><h3 id="verdict"></h3><p id="reason"></p></div>
+</div>
+</div>
+<details><summary>Почему четырёх строк недостаточно</summary>
+<p>Если известны только итоги, обе модели могли ответить правильно на любое число вопросов от 757 до 863. Каждая общая ошибка поднимает нижнюю границу на один. Четыре ошибки оставляют вариант с 761 общим успехом, при котором p выше 0,05. Ни одна другая комбинация четырёх строк не поднимает эту границу сильнее.</p>
+<p>С пятью общими ошибками остаётся как минимум 762 общих успеха. При любом допустимом совпадении точный двусторонний тест Мак-Немара отвергает равенство точностей. Это свойство всех 1 000 ответов. Тест по пяти выбранным ответам здесь никто не проводит.</p>
+<a href="boolq/review.html">Открыть таблицы на границах диапазона</a>
+</details>
+</section>
+<section id="proof">
+<div class="over">02 &nbsp; / &nbsp; Независимый расчёт в браузере</div>
+<h2>Выдержит ли доказательство подмену?</h2>
+<p>Браузер сверяет открытые строки с деревом хешей SHA-256 и заново считает точный тест целыми числами. При подмене изменится один ответ в копии доказательства. Ваши файлы останутся прежними.</p>
+<div class="actions"><button id="original">Проверить оригинал</button><button class="secondary" id="tamper">Подменить ответ</button></div>
+<p id="status" class="output" role="status">Проверка…</p>
+<small>Для примера используется встроенная контрольная сумма. Она позволяет проверить согласованность файлов. Происхождение итогов нужно подтверждать отдельно.</small>
+<details><summary>Проверить свои файлы ReproCheck</summary>
+<p>Получите контрольную сумму от доверенного источника отдельно от доказательства. Файлы обрабатываются на вашем устройстве. Связанные отчёты и подпись проверяются отдельно через командную строку.</p>
+<div class="files"><label>Итоги и корневой хеш<input type="file" id="anchor" accept=".json"></label><label>Доказательство<input type="file" id="witness" accept=".json"></label></div>
+<label for="pin">Доверенная сумма certificate_sha256</label><input id="pin" type="text" autocomplete="off" maxlength="64" spellcheck="false">
+<div class="actions"><button id="upload">Проверить два файла</button></div>
+<p id="custom" role="status"></p>
+<p>Данные примера · <a href="boolq/anchor.json" download>anchor.json</a> · <a href="boolq/witness.json" download>witness.json</a></p>
+<code>{{ digest }}</code>
+</details>
+</section>
+<section id="scoring">
+<div class="over">03 &nbsp; / &nbsp; GSM8K &nbsp; · &nbsp; Правило проверки</div>
+<h2>Один ответ, две оценки</h2>
+<p>В задании id7722 у 41 модели в поле обработанного ответа стоит одно и то же число <b>5600</b>. Из них 38 получили ноль, а три получили балл. Полный эталон совпадает. Краткая запись эталона отличается запятой.</p>
+<details open><summary>Сопоставить записи в исходных данных</summary>
+<label for="item" style="margin-top:14px">Задание GSM8K</label><select id="item"></select>
+<table><thead><tr><th scope="col">Ответ</th><th scope="col">Эталон</th><th scope="col">Балл</th><th scope="col">Моделей</th></tr></thead><tbody id="matched"></tbody></table>
+<small>По всем десяти заданиям · <a href="same-answer.csv" download>264 записи с идентификаторами моделей</a></small>
+</details>
+<p>На десяти заданиях у 41 модели нашлось 240 нулевых оценок с таким различием в формате. Что изменится, если засчитать эти ответы?</p>
+<div class="metrics">
+<div><span class="value">11 из 1 326</span><span>пар меняют вывод теста при α = 0,05</span></div>
+<div><span class="value">8 и 3</span><span>в восьми разница становится значимой, в трёх значимость пропадает</span></div>
+</div>
+<label for="case">Сравнения, в которых изменился вывод</label>
+<select id="case"></select>
+<p id="models"></p>
+<div class="grid" aria-live="polite">
+<div class="panel"><b>Исходные оценки</b><div class="value" id="before"></div><p id="beforeCounts"></p></div>
+<div class="panel"><b>Без разделителей разрядов</b><div class="value" id="after"></div><p id="afterCounts"></p></div>
+</div>
+<details><summary id="trace">Какие ответы получили бы балл</summary>
+<table id="numbers"><thead><tr><th scope="col">Задание</th><th scope="col">Модель</th><th scope="col">Эталон</th><th scope="col">Ответ</th></tr></thead><tbody></tbody></table>
+<p>Проверены только неотрицательные целые числа со строгой группировкой по три цифры. Пробелы, единицы измерения и дробные значения не преобразовывались. Каждая строка таблицы получает один балл вместо нуля при альтернативном правиле.</p>
+</details>
+<p>Это дополнительный анализ чувствительности. Исходная методика могла требовать точного формата ответа. Наблюдение не доказывает ошибку в публикации. Сравнения зависимы, поправка на множественное тестирование не применялась.</p>
+</section>
+<section id="gaps">
+<div class="over">04 &nbsp; / &nbsp; GSM8K &nbsp; · &nbsp; 88 пропусков из 1 000</div>
+<h2>Если пропущенные ответы меняют вывод</h2>
+<p>На 912 заданиях с обеими оценками только Mixtral справилась 194 раза, только Llama 2 — 142 раза. После удаления пропусков получается p ≈ 0,00532. Но что, если пропуски заполнить?</p>
+<div class="grid">
+<div class="panel">
+<label for="fill">Добавить победы Llama 2</label>
+<div id="additional" class="value"></div>
+<input type="range" min="0" max="65" value="14" id="fill">
+<div class="row"><button class="secondary" id="noextra">0 побед</button><button id="tip">15 побед</button></div>
+</div>
+<div class="panel">
+<div class="row"><b>p при таком заполнении</b><small>α = 0,05</small></div>
+<div class="value" id="conditional"></div>
+<div aria-live="polite"><h3 id="missingVerdict"></h3><p id="missingReason"></p></div>
+</div>
+</div>
+<p>У 65 из 88 неполных пар возможна победа Llama 2. Ползунок меняет только их, остальные пропуски дают ничьи. Это допустимые сценарии, а не восстановленные факты. По всем заполнениям p лежит от 0,000089 до 1. <a href="gsm8k.csv" download>Данные с пропусками</a></p>
+</section>
+<section id="study">
+<div class="over">05 &nbsp; / &nbsp; Проверка на двух коллекциях</div>
+<h2>Сколько строк нужно показать?</h2>
+<p>У 3 624 из 4 653 полных пар уже хватало точных итогов. В остальных 1 029 случаях сравнили три способа выбора строк. Проценты показывают долю открытых строк. Сначала усредняли внутри задачи, затем между задачами.</p>
+<table>
+<thead><tr><th scope="col">Выбор строк</th><th scope="col">Языковые модели</th><th scope="col">Временные ряды</th></tr></thead>
+<tbody>
+<tr><th scope="row">Случайный порядок</th><td>42,86%</td><td>46,83%</td></tr>
+<tr><th scope="row">Редкие исходы одной модели</th><td>7,80%</td><td>10,74%</td></tr>
+<tr class="ink"><th scope="row">Минимум ReproCheck</th><td><b>4,33%</b></td><td><b>6,34%</b></td></tr>
+</tbody>
+</table>
+<p>Для второго способа взяли лучший из двух порядков после расчёта. Эту проверку добавили позже. Доказательства открывают меньше ответов, но во всех 1 029 случаях занимают больше байтов, чем два бита на вопрос без проверки подлинности.</p>
+<details><summary>Условия и ограничения</summary>
+<p>Автор видит все ответы. Проверяющий доверяет числу вопросов, точным итогам и отдельно полученной контрольной сумме. Минимум относится к индивидуально открываемым парным исходам. Если доверять ещё и числу общих успехов, строки вообще не нужны.</p>
+<p>Сравнения используют одни и те же модели и задания. Это описательный расчёт для отдельных пар без поправки на множественное тестирование. Статистическая интерпретация требует независимости заданий. Здесь нельзя установить общее превосходство моделей.</p>
+<p>В отдельной проверке 7 204 неполных пар вывод зависел от заполнения в 1 601 случае. В 57 из них удаление пропусков давало p ≤ 0,05. Из этих 57 случаев 54 приходятся на LSAT с пустыми оценками в существующих записях и три на GSM8K с отсутствующими записями. Три пары используют одни и те же 88 пропусков.</p>
+</details>
+</section>
+<footer>
+<p>ReproCheck 0.31.0 · Локальный проверяющий модуль. Примеры выбраны после анализа. Авторы источников предоставили данные, сравнения выполнил ReproCheck.</p>
+<p><a href="https://huggingface.co/datasets/madesai/what-ai-benchmarks-actually-measure/tree/312b2fc765628cadbdc6117afee77f76803f2ba1">Desai и соавторы</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · <a href="https://www.timeseriesclassification.com/HC2.php">HIVE-COTE 2.0</a> · <a href="README-RU.md">Инструкция</a></p>
+</footer>
+</main>
+<script>{{ verifier | safe }}</script>
+<script id="evidence" type="application/octet-stream">{{ encoded }}</script>
+<script>{{ logic | safe }}</script>
+</html>

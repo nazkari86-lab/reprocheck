@@ -1,0 +1,143 @@
+"""Build a local, self-contained browser reader from a real CLI-issued example."""
+
+from __future__ import annotations
+
+import argparse
+import base64
+import csv
+import json
+from pathlib import Path
+
+import pyarrow.parquet as pq
+from fetch import ROOT, SOURCES, digest
+from jinja2 import Environment, FileSystemLoader
+
+from reprocheck.paired import exact_p
+from reprocheck.paired_certificate import read_partial, verify
+
+BOOLQ = ("Llama-3.3-70B-Instruct", "o1-mini_2024-09-12")
+GSM = ("Mixtral-8x7B-Instruct-v0.1", "meta-llama_Llama-2-70b-chat-hf")
+
+
+def columns(task, models):
+    name = f"scores/{task}.parquet"
+    lock = json.loads((ROOT / "sources.lock.json").read_text())
+    path = SOURCES / name
+    if digest(path) != lock[name]:
+        raise ValueError("Source mismatch")
+    data = pq.read_table(path).to_pydict()
+    for i in sorted(range(len(data["item_key"])), key=data["item_key"].__getitem__):
+        yield tuple("?" if data[k][i] is None else str(int(data[k][i])) for k in models)
+
+
+def scoring_examples():
+    source = json.loads((ROOT / "results/format_check.json").read_text())["gsm8k"]
+    matrix = pq.read_table(SOURCES / "scores/gsm8k.parquet").to_pydict()
+    ids = matrix.pop("item_key")
+    changes = {(r["model"], r["item"]): r for r in source["equivalent_zeros"]}
+    examples = []
+    for case in source["effects"]["cases"]:
+        if "decision" not in case["changed"]:
+            continue
+        a, b = case["models"]
+        counts = [0] * 4
+        edits = []
+        for key, x, y in zip(ids, matrix[a], matrix[b], strict=True):
+            code = int(2 * x + y)
+            counts[code] += 1
+            for side, model in (("A", a), ("B", b)):
+                if (model, key) in changes:
+                    r = changes[model, key]
+                    edits.append([key, side, r["label"], r["cleaned_response"]])
+        new = counts.copy()
+        for key, x, y in zip(ids, matrix[a], matrix[b], strict=True):
+            old = int(2 * x + y)
+            new[old] -= 1
+            new[old | (2 if (a, key) in changes else 0) | int((b, key) in changes)] += 1
+        for table, state in ((counts, "original"), (new, "alternative")):
+            assert abs(float(exact_p(*table[1:3])) - case[state]["p"]) < 1e-12
+            assert table[2] - table[1] == case[state]["gap"]
+        examples.append({"models": [a, b], "before": counts, "after": new, "edits": edits})
+    assert len(examples) == 11
+    return examples
+
+
+def write(output: Path):
+    demo = output / "boolq"
+    anchor, witness = [
+        json.loads((demo / f"{file}.json").read_text()) for file in ("anchor", "witness")
+    ]
+    with (demo / "scores.csv").open() as handle:
+        items = list(csv.DictReader(handle))
+    assert [(r["correct_a"], r["correct_b"]) for r in items] == list(columns("boolq", BOOLQ))
+    assert verify(anchor, witness)["minimum_rows"] == 5
+    assert (anchor["n"], anchor["a"], anchor["b"], anchor["alpha"]) == (1000, 894, 863, "0.05")
+    ordered = sorted(items, key=lambda r: r["item_id"])
+    assert all(
+        code == 0 and ordered[i]["correct_a"] == ordered[i]["correct_b"] == "0"
+        for i, code, _ in witness["rows"]
+    )
+    missing_path = output / "gsm8k.csv"
+    with missing_path.open("w", newline="") as handle:
+        writer = csv.writer(handle, lineterminator="\n")
+        writer.writerow(["item_id", "correct_a", "correct_b"])
+        for i, pair in enumerate(columns("gsm8k", GSM)):
+            writer.writerow([f"item-{i:04d}", *pair])
+    partial = read_partial(missing_path)
+    limits = partial.analyze("0.05")
+    assert limits["decision"] == "undetermined" and limits["missing_pairs"] == 88
+    assert (partial.a_only, partial.b_only, partial.possible_b) == (194, 142, 65)
+    missing = {
+        "a": partial.a_only,
+        "b": partial.b_only,
+        "possibleB": partial.possible_b,
+        "complete_p": float(exact_p(partial.a_only, partial.b_only)),
+        "limits": limits,
+    }
+    (output / "gsm8k.json").write_text(json.dumps(missing, indent=2) + "\n")
+    cases = json.loads((ROOT / "results/format_check.json").read_text())["gsm8k"]["same_answer"]
+    assert len(cases) == 10
+    with (output / "same-answer.csv").open("w", newline="") as handle:
+        writer = csv.writer(handle, lineterminator="\n")
+        writer.writerow(["item_id", "model_id", "cleaned_response", "label", "score"])
+        for case in cases:
+            for score, name in enumerate(("zero", "one")):
+                for model in case[name]["models"]:
+                    writer.writerow(
+                        [case["item"], model, case["answer"], case[name]["label"], score]
+                    )
+    evidence = json.dumps(
+        {
+            "anchor": anchor,
+            "witness": witness,
+            "missing": missing,
+            "scoring": scoring_examples(),
+            "matched": [
+                [
+                    c["item"],
+                    c["answer"],
+                    c["zero"]["label"],
+                    len(c["zero"]["models"]),
+                    len(c["one"]["models"]),
+                ]
+                for c in cases
+            ],
+        }
+    )
+    reader = ROOT / "reviewer"
+    env = Environment(loader=FileSystemLoader(reader), autoescape=True)
+    html = env.get_template("reader.html").render(
+        encoded=base64.b64encode(evidence.encode()).decode(),
+        verifier=(reader / "check.js").read_text(),
+        logic=(reader / "demo.js").read_text(),
+        digest=anchor["certificate_sha256"],
+    )
+    (output / "OPEN.html").write_text(html, encoding="utf-8")
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser()
+    parser.add_argument(
+        "directory", type=Path, help="Contains boolq/{scores.csv,anchor.json,witness.json}"
+    )
+    write(parser.parse_args().directory)

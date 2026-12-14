@@ -1,0 +1,18 @@
+{
+  "hc2": {
+    "margins_only": 693,
+    "median_bitset_bytes": 52,
+    "median_witness_bytes": 1806,
+    "roundtrips": 936,
+    "substitutions_rejected": 243,
+    "witness_smaller_than_packed": 0
+  },
+  "llm": {
+    "margins_only": 2931,
+    "median_bitset_bytes": 250.0,
+    "median_witness_bytes": 4880.0,
+    "roundtrips": 3717,
+    "substitutions_rejected": 786,
+    "witness_smaller_than_packed": 0
+  }
+}
