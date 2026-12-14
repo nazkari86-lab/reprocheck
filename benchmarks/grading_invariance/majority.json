@@ -1,0 +1,15 @@
+{
+  "dataset": "CoffeeGitta/difficulty-gsm8k-generations",
+  "files": {
+    "Qwen--Qwen2.5-Math-1.5B-Instruct/test-00000-of-00001.parquet": "a86d75e12f00deed19a01bb9ede409e9f0e3e4cd5f31ac733e077a08730930ba",
+    "Qwen--Qwen2.5-Math-7B-Instruct/test-00000-of-00001.parquet": "4a0992ba59c7eb7b263cd5360d1b2d6f65eaaedc2da46b7ec5f4fa1f52f98a2b",
+    "Qwen--Qwen3-8B/test-00000-of-00001.parquet": "450a995a97beec6359f69fbb147829924b6e4bcc1425752977f01f525a19f8af",
+    "deepseek-ai--DeepSeek-R1-Distill-Qwen-7B/test-00000-of-00001.parquet": "65b369375aa485c2a0e9a4f39da0e1f91fa135e440091c82b0dc92799076849c",
+    "openai--gpt-oss-20b_high/test-00000-of-00001.parquet": "980de02828dd377d7c9a88bb12d567866e0402b61b4ef0f4ad7464d23bdeee98",
+    "openai--gpt-oss-20b_low/test-00000-of-00001.parquet": "ee4ad6a242d7fedbdeb00eddcfec87a76d20382ea32b4ac1fa9669336c021490",
+    "openai--gpt-oss-20b_medium/test-00000-of-00001.parquet": "c1d4f71e3e5531a098865114df47728449859d697a68aea3c32c84c9868f21c5"
+  },
+  "revision": "41690bf325a65cf90a1bece7ababb30de37ab981",
+  "scope": "Secondary transport check selected after locking H. Metadata only selection. Seven majority-vote systems across five distinct underlying models. Three GPT-OSS inference variants are related. Same GSM8K test items. No raw data redistribution.",
+  "selection": "Every test file from this pinned release. Match exactly by question text against the OpenAI main test split. Check problem IDs and target strings across systems. Preserve all 1319 expected rows per system, report omissions, abstentions, empty answers and conflicts. Use majority_vote_is_correct and majority_vote_extracted_answer at system level. No reranking or selection of trajectories. Identify literal equal-answer mixed groups and zero scores on strictly grouped integer equivalents against the supplied ground truth. Report natural null findings and separate counterfactuals. Do not impute empty strings."
+}
