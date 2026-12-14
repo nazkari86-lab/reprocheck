@@ -159,6 +159,19 @@ def test_command(tmp_path, capsys):
     check.write_text(json.dumps(receipt))
     assert success(cmd + ["--check", str(check)])["allowed"]
     assert main(cmd + ["--also-uniform", "--check", str(check)]) == 2
+    eq = cmd + ["--ties-only"]
+    stats = success(eq)
+    assert stats["pairs"] == [[0, 3], [1, 2]]
+    report_eq = success(eq + ["--release", str(EXAMPLE / "stop-key.json")])
+    assert "ranks" not in report_eq and "keys" not in report_eq and len(report_eq["equal"]) == 2
+    check.write_text(json.dumps(report_eq))
+    assert success(eq + ["--check", str(check)])["allowed"]
+    for field, val in [("equal", [0, True]), ("pairs", []), ("ranks", [1, 2])]:
+        check.write_text(json.dumps({**report_eq, field: val}))
+        assert main(eq + ["--check", str(check)]) == 2
+    assert main(eq + ["--pool"]) == 2
+    assert main(cmd[:-2] + ["--ties-only"]) == 2
+    assert main(eq + ["--release", str(check)]) == 2
     assert main(cmd[:-1] + ["2", "--check", str(check)]) == 2
     for field, v in [("observer", "uniform"), ("max_gain", True), ("depth", 99)]:
         check.write_text(json.dumps({**receipt, field: v}))
@@ -168,3 +181,39 @@ def test_command(tmp_path, capsys):
     for rows in [["00000"], ["0001"] * 33]:
         check.write_text(json.dumps({"models": [], "rows": rows}))
         assert main(["order-stop", "--panel", str(check), "--max-gain", "1"]) == 2
+
+
+def test_sharp_margin_and_ties():
+    for g in range(1, 8):
+        rows = ["01"] * (g + 2)
+        records = list(all_keys(rows))
+        # Announce the side only at the specified absolute margin.
+        for b in "01":
+            group = [x for x in records if x[1].count(b) == 1]
+            assert maximum(rows, group, False) == g + 1
+        rest = [x for x in records if min(x[1].count("0"), x[1].count("1")) != 1]
+        assert maximum(rows, rest, False) == 0
+
+
+def test_fixed_questions():
+    rng = random.Random(481)
+    for _ in range(30):
+        rows = ["".join(rng.choices("01", k=4)) for _ in range(rng.randint(1, 7))]
+        items = list(all_keys(rows))
+        candidates = [
+            (a, b)
+            for a, b in combinations(range(4), 2)
+            if len({o[a] == o[b] for o, _, _ in items}) == 2
+        ]
+        valid = []
+        for n in range(len(candidates) + 1):
+            for subset in combinations(candidates, n):
+                groups = defaultdict(list)
+                for o, key, w in items:
+                    groups[tuple(o[i] == o[j] for i, j in subset)].append((o, key, w))
+                assert all(maximum(rows, x, False) == 0 for x in groups.values())
+                if all(maximum(rows, x, True) <= 1 for x in groups.values()):
+                    valid.append(subset)
+        audit = Ceiling(rows, channel(rows), True)
+        pairs_eq, _ = audit.questions(1)
+        assert pairs_eq == min(valid, key=lambda q: (-len(q), q))

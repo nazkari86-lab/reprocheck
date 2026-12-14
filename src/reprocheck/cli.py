@@ -141,6 +141,11 @@ def build_parser() -> argparse.ArgumentParser:
     )
     stop.add_argument("--sha256", help="expected SHA-256 of public input bytes")
     stop.add_argument(
+        "--ties-only",
+        action="store_true",
+        help="use --max-gain to select fixed score equality questions instead of ranks",
+    )
+    stop.add_argument(
         "--also-uniform", action="store_true", help="apply --max-gain to uniform MAP too"
     )
     stop.add_argument(
@@ -627,6 +632,7 @@ def main(argv: list[str] | None = None) -> int:
                     args.pool,
                     args.max_gain,
                     args.also_uniform,
+                    args.ties_only,
                 )
             elif args.command == "order-plan":
                 from .release_planner import inspect_plan

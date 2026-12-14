@@ -20,10 +20,13 @@ on each row, with the same choice when tied both times.
 ```sh
 reprocheck order-stop --panel examples/stop.json --max-gain 1
 reprocheck order-stop --panel examples/stop.json --max-gain 1 --also-uniform
+reprocheck order-stop --panel examples/stop.json --max-gain 1 --ties-only
 ```
 
 The first rule bounds this vote observer. The second imposes the same
-limit on an observer starting with independent fair coins as well. Choose
+limit on an observer starting with independent fair coins as well. The
+third checks both observers and reports only whether selected pairs have
+the same number of hits. Its pair list is selected without answers. Choose
 one rule before consulting the private key. Use that same command with
 `--release examples/stop-key.json` once. Repeating disclosures can invalidate
 the limit. A limit applies to the increase in hits, not the number already

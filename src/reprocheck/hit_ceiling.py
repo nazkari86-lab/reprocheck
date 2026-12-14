@@ -77,6 +77,31 @@ class Ceiling:
     def group(self, orders: list[Order]) -> Mass:
         return combine([self.events[o] for o in orders])
 
+    def questions(
+        self, limit: int, half: bool = False
+    ) -> tuple[tuple[Order, ...], dict[Order, list[Order]]]:
+        """Largest fixed subset of nonconstant score equality questions."""
+        require(type(limit) is int and 0 <= limit <= 32, "expected gain limit from 0 to 32")
+        possible = [
+            pair
+            for pair in combinations(range(self.m), 2)
+            if len({o[pair[0]] == o[pair[1]] for o in self.events}) == 2
+        ]
+        for size in reversed(range(len(possible) + 1)):
+            for questions in combinations(possible, size):
+                bins: dict[Order, list[Order]] = defaultdict(list)
+                for o in self.events:
+                    answer = tuple(int(o[i] == o[j]) for i, j in questions)
+                    bins[answer].append(o)
+                if all(self.allowed(g, limit, half) for g in bins.values()):
+                    for g in bins.values():
+                        fair = self.group(g)[0]
+                        require(
+                            all(2 * x == fair[0] for x in fair[1:]), "complement symmetry failed"
+                        )
+                    return questions, dict(bins)
+        raise ValueError("no feasible questions")
+
     def allowed(self, orders: list[Order], limit: int, half: bool) -> bool:
         x = self.group(orders)
         return not violations(self.base, x, half) and all(

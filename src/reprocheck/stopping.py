@@ -232,7 +232,12 @@ def inspect_stop(
     pool: bool = False,
     max_gain: int | None = None,
     also_uniform: bool = False,
+    ties_only: bool = False,
 ) -> dict:
+    require(
+        not ties_only or (max_gain is not None and not pool),
+        "--ties-only requires --max-gain and cannot use --pool",
+    )
     require(not also_uniform or max_gain is not None, "--also-uniform requires --max-gain")
     raw = path.read_bytes()
     require(len(raw) <= MAX_BYTES, "panel too large")
@@ -256,6 +261,50 @@ def inspect_stop(
             and len(set(models)) == m,
             "invalid model names",
         )
+        if ties_only and max_gain is not None:
+            from .hit_ceiling import Ceiling
+
+            audit = Ceiling(rows, events, True)
+            questions, bins = audit.questions(max_gain, half)
+            header = dict(
+                panel_sha256=digest,
+                policy="ties-only",
+                rule="half" if half else "support",
+                max_gain=max_gain,
+                observer="votes-and-uniform-map-coupled-v1",
+                pairs=[list(pair) for pair in questions],
+            )
+            if release is not None:
+                ranks_private = private_order(release, rows)
+                answers = [int(ranks_private[i] == ranks_private[j]) for i, j in questions]
+                return {**header, "equal": answers}
+            if check is not None:
+                data = read_object(check.read_bytes(), set(header) | {"equal"})
+                require(
+                    encode(data) in {encode({**header, "equal": list(v)}) for v in bins},
+                    "impossible equality report",
+                )
+                return {
+                    **header,
+                    "allowed": True,
+                    "scope": "Possible output only. No authentication of scores or labels.",
+                }
+            return {
+                **header,
+                "models": models,
+                "items": len(rows),
+                "possible_orders": len(events),
+                "outputs": [
+                    dict(
+                        equal=list(v),
+                        keys=str(audit.group(g)[0][0]),
+                        worst_extra_hits=audit.worst(g, audit.group(g)),
+                    )
+                    for v, g in sorted(bins.items())
+                ],
+                "uniform_sensitivity": 0,
+                "scope": "One joint release of score equality bits for zero-based model pairs. 1 means tied, 0 means unequal with direction hidden. Gain limit covers smoothed vote MAP and uniform MAP with coupled per-row ties only. No repeated disclosures or auxiliary facts.",
+            }
         plans = policies(events, half)
         if pool or max_gain is not None:
             plans["pool"] = pooled(events, half)
@@ -282,15 +331,7 @@ def inspect_stop(
                 else "votes-map-coupled-v1",
             )
         if release is not None:
-            key = read_object(release.read_bytes(), {"labels"})["labels"]
-            require(
-                type(key) is str and len(key) == len(rows) and set(key) <= set("01"),
-                "invalid private labels",
-            )
-            hits = [
-                sum(row[j] == bit for row, bit in zip(rows, key, strict=True)) for j in range(m)
-            ]
-            order = event_of(hits, hits)[0]
+            order = private_order(release, rows)
             k, ranks = tree.route[order]
             # No private order, key, score, or hash thereof in the output.
             return {**common, "depth": k, "ranks": list(ranks)}
@@ -337,3 +378,15 @@ def inspect_stop(
         }
     except RecursionError as exc:
         raise ValueError("excessive nesting") from exc
+
+
+def private_order(path: Path, rows: list[str]) -> Order:
+    key = read_object(path.read_bytes(), {"labels"})["labels"]
+    require(
+        type(key) is str and len(key) == len(rows) and set(key) <= set("01"),
+        "invalid private labels",
+    )
+    hits = [
+        sum(row[j] == bit for row, bit in zip(rows, key, strict=True)) for j in range(len(rows[0]))
+    ]
+    return event_of(hits, hits)[0]
