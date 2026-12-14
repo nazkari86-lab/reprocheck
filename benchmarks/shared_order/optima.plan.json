@@ -1,0 +1,5 @@
+{
+  "timing":"Exploratory. The primary 836-row solution, its extra 107 rows and all nine combinations of minimum single proofs are known. The number of optimal shared sets is unknown.",
+  "question":"Is the primary 836-row shared set unique? If several are optimal, what is the least total number of opened rows that certifies both the order and optimality, across all optimal sets?",
+  "method":"Enumerate all shared optima by residual-demand dynamic programming with suffix gain pruning. For each, test whether the saved challenges against its cheaper possible competitors survive. If necessary, generate more challenges. Keep the previously studied fixed proof unchanged. Public supplementary information is arbitrary whole batches and each competitor still pays full batch cost. Report any unresolved cases."
+}
