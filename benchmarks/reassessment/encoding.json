@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "prior": "93cd7ce",
+  "reason": "Pre-ReaL format mismatch. After pinning and reading the original predictors and oracle, DS3Lab is 1-based, with an exception. Each column spans exactly 1000 distinct classes. The oracle and 101 columns use 1..1000. Only zero-based column index 58, overview line 59 named ResNet 50, spans 0..999. Its raw accuracy is 556/50000 as in overview. Adding one to its predictions gives 37387/50000 against original labels. No ReaL values, within-class alignment diagnostics or changed-decision outcomes have been examined. No evidence from the source author about the cause.",
+  "overview": {
+    "url": "https://raw.githubusercontent.com/DS3Lab/online-active-model-selection/b56c7386e240f220600b3e1559b47993c8632c91/resources/datasets/imagenet/overview.csv",
+    "bytes": 4418,
+    "git_blob": "2d3453bf2537f0710c78a474bfde4c3eb0e68da6"
+  },
+  "primary": "Retain the original numeric scoring of every column and cross-check all 102 overview values. Subtract 1 from oracle and ALL predictions to join the common external 0-based labels. In the literal branch, the 47 raw zeros in column 58 become an out-of-vocabulary sentinel and can never match a revised class. Report this as an amended test on the literal artifact, not a clean replication of the planned 0..999 encoding. The revision radius is an unrestricted stress model in that branch. Equal numbers are treated as identical predictions.",
+  "sensitivity": "Apply the sole range-implied offset (+1 to raw column 58) in a second, separate panel. Do not fit an offset by maximizing accuracy. Also omit the column entirely. Keep same policy, baselines, budgets and success rule for all panels. Report before/after accuracy, ranks, number of affected binary decisions and raw-numeric to shifted change on previously unseen ReaL scoring. The shifted result is a diagnostic hypothesis, not an official correction. For an additional check count per-original-class direction and paired shifts, plus compare predicted class agreement with the four named models. No same-model equivalence assumed.",
+  "identity": "Use all 102 literal correctness columns in original correlation gate. If DS3Lab gate fails report range mismatch and results vs original labels, no claims using DS3Lab with ReaL. Named controls use explicit filename and their original 0-based predictions. Original source artifacts and earlier registration remain unchanged."
+}
