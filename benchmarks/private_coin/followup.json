@@ -1,0 +1,24 @@
+{
+  "parent": "99cb33d",
+  "purpose": "Follow-up prompted by 1451 first-model hits among 8610 disagreements on fold 0. These descriptive rates do not estimate every reader prior. Explored LP feasibility vs prior widths without fold 1 data. Before requesting fold 1 model objects, labels or any published performance table. No external registration.",
+  "tasks": "All 43 of protocol.json, fold 1. Same binary model-major range retrieval, threshold, rc51 ordering, 64-row chunks and recursive halves as before. For each pairing keep exactly the available panels with both named models. Report unavailable tasks with no replacements, minimum 35 per pair. Check intersection of OpenML row IDs with fold 0 when observed; report overlaps and do not call these observations independent.",
+  "fold": 1,
+  "pairs": {
+    "repeat": [
+      "KNeighbors_c1_BAG_L1",
+      "CatBoost_c1_BAG_L1"
+    ],
+    "transfer": [
+      "RandomForest_c1_BAG_L1",
+      "LightGBM_c1_BAG_L1"
+    ]
+  },
+  "prior": [
+    3,
+    6,
+    10
+  ],
+  "comparison": "For q=3,6,10 define the product box [1/q,1-1/q]. Use d<=32, up to one known answer, 5/4 and threshold 2 as in protocol. Optimize both private-coin variants by the same exact algorithm, preserving that width's own deterministic optimum when in preserve mode. Report expectation only. Separate what-if analyses on shared rows, never a combined release. Save forecasts and hashes before labels. No parameter selection using fold 1 outcomes.",
+  "test": "Does preserving each incumbent improve equal-task expected coverage by >=1 percentage point at q=6 vs its own deterministic rule in BOTH pairings? Descriptive replication at q=3, stress q=10. Also check whether preserve outperforms the unrestricted fair optimum empirically in both pairs at q=3. Retain failures. Report exact counts and equal-task summaries separately, not pooled across the pairings.",
+  "checks": "Verify all new probability tables and dual certificates, odds factors across all corners, and deterministic policy optima. After both folds are frozen, cross-check official prediction metrics when available. No direct assumption test or inference of population privacy from empirical frequencies."
+}
