@@ -1,0 +1,52 @@
+<section id="double" aria-labelledby="drTitle">
+<div class="drLine">
+<span class="drTag">ReproCheck &nbsp; / &nbsp; Публикация результатов</span>
+<label>Пример <select id="drData" aria-label="Пример двух рейтингов">
+<option value="toy">Два задания</option>
+<option value="SNLI_test">SNLI · test</option><option value="MNLI_test">MNLI · test</option>
+<option value="SNLI_dev">SNLI · dev</option><option value="MNLI_dev">MNLI · dev</option>
+</select></label>
+</div>
+<h1 id="drTitle">Что выдаёт второй рейтинг?</h1>
+<p id="drLead"></p>
+<div class="drGrid">
+<div>
+<div id="drPick">
+<div class="drTabs" role="group" aria-label="Доступные рейтинги">
+<button type="button" data-dr="A">Только A</button>
+<button type="button" data-dr="B">Только B</button>
+<button type="button" data-dr="AB">Оба</button>
+</div>
+<div id="drKeys"></div>
+</div>
+<div id="drReal" hidden>
+<div class="drTabs" role="group" aria-label="Глубина публикации">
+<button type="button" id="drWin">Победитель</button>
+<button type="button" id="drFull">Все места</button>
+</div>
+<div id="drBars"></div>
+</div>
+<p id="drLegend" class="drNote"></p>
+</div>
+<div class="drTake">
+<div class="drTag" id="drMeasure"></div>
+<div id="drNumber" aria-live="polite"></div>
+<p id="drMeaning"></p>
+<div class="drRule" id="drViewA"></div>
+<div class="drRule" id="drViewB"></div>
+</div>
+</div>
+<div class="drActions">
+<button type="button" id="drVerify">Проверить обе таблицы</button>
+<button type="button" id="drSwap">Подменить вторую таблицу</button>
+<button type="button" id="drReset" hidden>Вернуть исходную пару</button>
+</div>
+<p id="drStatus" role="status"></p>
+<details id="drMore"><summary>Как проверить расчёт самостоятельно</summary>
+<p id="drHow"></p><div id="drExact"></div>
+<p>Скачайте открытые данные и выполните команду <code>reprocheck order-overlap --views views.json</code>. В файле указаны прогнозы моделей, баллы на неизменённых заданиях и опубликованные места.</p>
+<button type="button" id="drSave">Скачать views.json</button>
+<p class="drNote">Модуль WebAssembly проверяет доказательства для обеих таблиц и сверяет криптографические обязательства для каждого ответа. Контрольные суммы включены в этот пример. В независимом испытании организатору нужно передать их заранее по доверенному каналу.</p>
+</details>
+<p id="drSource" class="drNote"></p>
+</section>

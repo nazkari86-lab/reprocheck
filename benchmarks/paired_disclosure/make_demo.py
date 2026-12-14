@@ -12,6 +12,7 @@ import pyarrow.parquet as pq
 from fetch import ROOT, SOURCES, digest
 from jinja2 import Environment, FileSystemLoader
 from sealed import fragment
+from double import double_fragment
 
 from reprocheck.paired import exact_p
 from reprocheck.paired_certificate import read_partial, verify
@@ -257,6 +258,7 @@ def write(output: Path):
     env = Environment(loader=FileSystemLoader(reader), autoescape=True)
     html = env.get_template("reader.html").render(
         **fragment(output),
+        **double_fragment(output),
         encoded=base64.b64encode(evidence.encode()).decode(),
         verifier=(reader / "check.js").read_text(),
         logic=(reader / "demo.js").read_text(),

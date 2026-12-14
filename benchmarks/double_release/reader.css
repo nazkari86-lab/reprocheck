@@ -1,0 +1,41 @@
+#double{padding:26px 0 28px;border-bottom:1px solid #142720;color:#142720;line-height:1.5}
+#double [hidden]{display:none!important}
+#double .drLine,#double .drActions{display:flex;gap:8px 12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+#double .drTag{color:#9e321c;letter-spacing:.08em;text-transform:uppercase;font-size:12px;font-weight:650}
+#drTitle,#drNumber{font:500 clamp(35px,4.6vw,57px)/1.06 "Iowan Old Style",Georgia,serif;letter-spacing:-.035em;margin:12px 0 15px;text-wrap:balance}
+#double p{margin:0;max-width:78ch;overflow-wrap:anywhere}
+#double button,#double select{border:1px solid #6b8376;border-radius:5px;background:#fffcf4;color:#174d40;padding:9px 14px;font:600 15px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;cursor:pointer;min-height:42px}
+#double label{font-size:15px}#drData{margin-left:5px}
+#double button:focus-visible,#double summary:focus-visible,#double select:focus-visible{outline:3px solid #ae381e;outline-offset:3px}
+#double button[aria-pressed=true],#double #drVerify{background:#155e4b;border-color:#155e4b;color:#fff}
+#double button:hover:not(:disabled){box-shadow:0 0 0 2px #bb8c59}
+#double button:disabled{opacity:.62;cursor:progress}
+#double .drGrid{display:grid;grid-template-columns:1.05fr 1fr;gap:22px 5%;margin:24px 0 16px}
+#double .drGrid>div{min-width:0}
+#double .drTabs{display:flex;gap:6px;margin-bottom:12px}
+#double .drTabs button{flex:1;padding:7px 3px}
+#drKeys{display:grid;gap:8px;grid-template-columns:1fr 1fr}
+#double .drKey{display:flex;gap:7px;align-items:center;justify-content:space-between;padding:14px;color:#155e4b;background:#e0eadc;border:1px solid #748e76;border-radius:5px;font-size:14px}
+#double .drKey b{font:600 23px/1.4 ui-monospace,monospace}
+#double .drKey[data-match="false"]{background:transparent;border:1px dashed #a19f92;color:#605f55}
+#double .drKey[data-match="false"] b{text-decoration:line-through;text-decoration-thickness:1px}
+#double .drNote{margin-top:12px;color:#45584c;font-size:14px}
+#double .drTake{border-left:2px solid #9caa9a;padding:4px 0 0 24px}
+#drNumber{font-variant-numeric:tabular-nums;font-size:clamp(38px,4vw,52px);margin:8px 0 10px}
+#double #drMeaning{margin-bottom:15px}
+#double .drRule{font-size:15px;border-top:1px solid #b1b6a8;padding:8px 0;overflow-wrap:anywhere}
+#double .drActions{justify-content:flex-start;gap:10px;margin:16px 0 12px}
+#double #drStatus{padding:11px 14px;font-size:15px;background:#eae6d9;max-width:none;border-left:4px solid #9da894}
+#double #drStatus[data-state="ok"]{background:#e0eadc;border-color:#155e4b}
+#double #drStatus[data-state="bad"]{background:#f5e1d8;border-color:#a9341d}
+#double #drMore{border-top:1px solid #b1b6a8;padding:13px 0 0;margin-top:16px;font-size:15px}
+#double summary{font-size:16px;font-weight:600;color:#155e4b;cursor:pointer}
+#double #drMore p,#double #drMore button{margin-top:12px}
+#drExact{overflow-wrap:anywhere;font:14px/1.55 ui-monospace,monospace;margin-top:12px}
+#drBars>div{padding:3px 0 8px}
+#drBars span{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:15px;font-variant-numeric:tabular-nums}
+#drBars i{display:block;height:11px;margin-top:5px;background:#deddd1;border-radius:2px;overflow:hidden}
+#drBars i b{display:block;background:#155e4b;height:100%}
+#drBars>div:last-child i b{background:#aa4125}
+@media(max-width:740px){#double .drGrid{grid-template-columns:1fr;gap:16px;margin-top:18px}#double .drTake{padding:13px 0 0;border-left:0;border-top:1px solid #9caa9a}#double .drKey{padding:10px 8px}#double .drKey b{font-size:20px}#double .drActions button{width:100%}#double .drTag{font-size:11px}#double .drTabs button{font-size:14px}#double .drNote{margin-top:8px}}
+@media(max-width:385px){#double .drKey{flex-direction:column;gap:2px;padding:6px}}
