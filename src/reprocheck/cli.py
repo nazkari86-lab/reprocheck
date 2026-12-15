@@ -138,6 +138,17 @@ def build_parser() -> argparse.ArgumentParser:
     errata.add_argument("--panel", type=Path, required=True)
     errata.add_argument("--sha256", help="required canonical panel hash")
     errata.add_argument("--check", type=Path, help="recompute a complete public errata audit")
+    swap = subparsers.add_parser(
+        "order-swap", help="certify an ordered top k with selective reversed judgments"
+    )
+    swap.add_argument("--panel", type=Path, required=True)
+    swap.add_argument("--policy", choices=("sided", "neutral", "loss"), default="sided")
+    swap.add_argument("--sha256", help="expected canonical panel hash")
+    swap.add_argument("--reverse", type=Path, help="replay a fixed, complete reverse table")
+    swap.add_argument("--session", type=Path, help="resume ordered answers")
+    swap.add_argument("--reply", nargs=3, metavar=("MODEL", "UID", "CODE"))
+    swap.add_argument("--save", type=Path, help="write the sparse session to a new file")
+    swap.add_argument("--check", type=Path, help="recompute a report, including completion state")
     session = subparsers.add_parser(
         "order-session", help="review one shared question at a time until all rankings are fixed"
     )
@@ -689,6 +700,7 @@ def main(argv: list[str] | None = None) -> int:
         "order-winner",
         "order-translations",
         "order-errata",
+        "order-swap",
         "order-session",
         "link-bounds",
         "link-verify",
@@ -706,7 +718,20 @@ def main(argv: list[str] | None = None) -> int:
         from .paired_certificate import audit_inputs, load_outcomes, summarize, verify, write_bundle
 
         try:
-            if args.command == "order-session" and args.ballots is not None:
+            if args.command == "order-swap":
+                from .swap import inspect_swap
+
+                result = inspect_swap(
+                    args.panel,
+                    args.policy,
+                    args.sha256,
+                    args.reverse,
+                    args.session,
+                    args.reply,
+                    args.save,
+                    args.check,
+                )
+            elif args.command == "order-session" and args.ballots is not None:
                 from .ballot_review import inspect_ballots
 
                 if args.policy is not None or args.percent is not None or args.one_error:
