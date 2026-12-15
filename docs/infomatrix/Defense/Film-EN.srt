@@ -1,0 +1,67 @@
+1
+00:00:00,000 --> 00:00:06,000
+Column 59 comes last on a public ImageNet panel. Would you discard it?
+
+2
+00:00:06,000 --> 00:00:13,000
+Adding one to its class codes exactly reproduces the other release.
+
+3
+00:00:13,000 --> 00:00:20,000
+A full set of codes from 0 to 999 flags a possible offset before scoring.
+
+4
+00:00:20,000 --> 00:00:27,000
+ReproCheck links the claim to the underlying file and counts the correct answers.
+
+5
+00:00:27,000 --> 00:00:34,000
+Only C matches the test labels. ReproCheck flags the two conflicting labels.
+
+6
+00:00:34,000 --> 00:00:42,000
+We test this prediction on all 5,151 pairs of columns in one fixed panel.
+
+7
+00:00:42,000 --> 00:00:48,000
+Both models get the last two answers right.
+
+8
+00:00:48,000 --> 00:00:54,000
+Now both lose two hits together. A still wins by one.
+
+9
+00:00:54,000 --> 00:01:02,000
+Every reassignment must stay within the original class and use each slot once.
+
+10
+00:01:02,000 --> 00:01:10,000
+Find the smallest and largest possible gap for each class. Add the class bounds.
+
+11
+00:01:10,000 --> 00:01:18,000
+The result supports the hypothesis on this panel.
+
+12
+00:01:18,000 --> 00:01:26,000
+A strict order holds only when the entire interval lies on one side of zero.
+
+13
+00:01:26,000 --> 00:01:33,000
+The certificate supplies a matching and an independent check of its optimality.
+
+14
+00:01:33,000 --> 00:01:40,000
+The variants were designed to test linkage. Their frequencies are artificial.
+
+15
+00:01:40,000 --> 00:01:48,000
+Even the best class recovery plan needed more than half the classes.
+
+16
+00:01:48,000 --> 00:01:54,000
+A pilot will compare manual and assisted review. No people have been tested yet.
+
+17
+00:01:54,000 --> 00:02:01,000
+The paper and the source files document the assumptions and limits.
