@@ -1,0 +1,5 @@
+{
+  "before": "16c4422",
+  "observed": "Global mode across all 500-UID sets was locked in prepare.py before any transfer costs. Preparing transfer data stopped on out-of-domain IDs in Claude Opus. GPT primary results known. File-level flags and UID counts inspected, transfer rankings and costs still unobserved.",
+  "decision": "Keep the global 500-UID modal set as implemented for every primary transfer, including the 7 Opus candidates on that set. Other 21 complete Opus files form a second 500-UID cohort, differing at 3 UIDs in each direction. Score that cohort separately and all 28 complete Opus candidates on the 497-UID intersection as post-design sensitivities. Neither contributes to the four-judge thresholds. For padding only use each judge's complete union of UIDs (503 for Opus) and charge two ties per absent pair. Do not silently discard out-of-domain verdicts. Report the sparsest file count. No 10-place metric for a seven-candidate panel."
+}
