@@ -75,6 +75,6 @@ def translations(output):
         + "</style><main><noscript>Для расчётов нужен JavaScript.</noscript>"
         + html
         + js
-        + "<footer>ReproCheck 0.56.0 · MMLU-ProX · Публичные результаты gililior · CC BY 4.0</footer></main></html>"
+        + "<footer>ReproCheck 0.57.0 · MMLU-ProX · Публичные результаты gililior · CC BY 4.0</footer></main></html>"
     )
     return dict(tr_css=css, tr_html=html, tr_js=js)

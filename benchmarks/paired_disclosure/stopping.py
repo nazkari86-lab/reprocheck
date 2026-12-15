@@ -61,6 +61,6 @@ def stopping(output):
         + "</style><main><noscript>Для расчёта включите JavaScript.</noscript>"
         + html
         + js
-        + "<footer>ReproCheck 0.56.0 · Открытые данные UCR · Архив HIVE-COTE 2.0 · Расчёт без сети</footer></main></html>"
+        + "<footer>ReproCheck 0.57.0 · Открытые данные UCR · Архив HIVE-COTE 2.0 · Расчёт без сети</footer></main></html>"
     )
     return dict(stopping_css=css, stopping_html=html, stopping_js=js)

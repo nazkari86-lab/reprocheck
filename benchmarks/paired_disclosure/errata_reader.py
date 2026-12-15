@@ -33,6 +33,6 @@ def errata(output):
         + "</style><main><noscript>Для пересчёта нужен JavaScript.</noscript>"
         + html
         + js
-        + "<footer>ReproCheck 0.56.0 · Аудит спорных вопросов · Работа без сети</footer></main></html>"
+        + "<footer>ReproCheck 0.57.0 · Аудит спорных вопросов · Работа без сети</footer></main></html>"
     )
     return dict(er_html=html, er_css=css, er_js=js)

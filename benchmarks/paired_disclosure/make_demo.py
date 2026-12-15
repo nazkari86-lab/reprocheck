@@ -23,6 +23,7 @@ from winner import winner
 from translations import translations
 from errata_reader import errata
 from review_tree import review_tree
+from guard_reader import guard
 
 from reprocheck.paired import exact_p
 from reprocheck.paired_certificate import read_partial, verify
@@ -279,6 +280,7 @@ def write(output: Path):
         **translations(output),
         **errata(output),
         **review_tree(output),
+        **guard(output),
         encoded=base64.b64encode(evidence.encode()).decode(),
         verifier=(reader / "check.js").read_text(),
         logic=(reader / "demo.js").read_text(),

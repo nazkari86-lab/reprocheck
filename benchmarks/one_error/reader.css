@@ -1,0 +1,44 @@
+#guard{--grInk:#142720;--grRust:#9a361e;--grGreen:#155e4b;--grLine:#aab5aa;padding:28px 0 21px;color:var(--grInk);font:17px/1.46 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;font-variant-numeric:tabular-nums;border-bottom:1px solid var(--grInk)}
+#guard :is(h2,h3,p){margin:0;text-wrap:pretty;max-width:76ch;overflow-wrap:anywhere}
+#guard h2{font:500 clamp(36px,5vw,54px)/1.08 Georgia,serif;letter-spacing:-.035em;margin:9px 0 13px;text-wrap:balance}
+#guard h3{font:500 clamp(25px,3vw,32px)/1.14 Georgia,serif;letter-spacing:-.026em;margin:10px 0}
+#grLead{font-size:clamp(17px,2.1vw,20px)}
+#guard .grOver{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--grRust);font-weight:700}
+#guard .grSwitch,#guard .grTools{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}
+#guard :is(select,button){max-width:100%;min-width:0;padding:10px 13px;min-height:43px;border-radius:4px;font:600 16px/1.3 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;color:var(--grGreen);background:transparent;border:1px solid var(--grGreen);cursor:pointer;white-space:normal}
+#guard select{display:block;width:100%;margin:5px 0 0;padding:10px 8px;background:#fffef9;color:var(--grInk);border-color:#68796e;font-weight:400;white-space:nowrap}
+#guard label{display:block;font-size:15px;font-weight:650;margin-top:16px;min-width:0}
+#guard button[aria-pressed=true],#guard .grTools button:first-child{background:var(--grGreen);color:white}
+#guard button:hover{background:var(--grInk);color:white}
+#guard :focus-visible{outline:3px solid #a14118;outline-offset:3px}
+#guard [hidden]{display:none!important}
+#guard .grLayout,#guard .grSettings{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:17px 5%}
+#guard .grPane{border-top:2px solid var(--grInk);padding:13px 0 15px;min-width:0}
+#guard .grMetric{font:500 clamp(27px,3.2vw,35px)/1.16 Georgia,serif;letter-spacing:-.025em;margin:6px 0 13px}
+#guard .grDivider{height:1px;background:var(--grLine);margin:15px 0}
+#guard #grFinal,#guard #grAfter{color:var(--grGreen)}
+#guard #grAfter.grBad,#guard #grFinal.grBad{color:var(--grRust)}
+#guard #grCost{font-weight:650;margin-top:12px}
+#guard .grHint{font-size:15px;color:#415749;margin-top:12px}
+#grTrail{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+#grTrail span{display:inline-block;background:#e6ebdf;border:1px solid #8b998c;border-radius:3px;font-size:14px;padding:3px 6px}
+#grTrail .grWrong{background:#fae4d7;border-color:var(--grRust);color:var(--grRust);font-weight:650}
+#grTrail .grFixed{background:var(--grGreen);color:white}
+#grGrid{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:4px;margin:13px 0;max-width:350px}
+#guard #grGrid button{display:block;min-height:0;aspect-ratio:1;width:100%;padding:0;border:1px solid #929f95;background:#fffef9;color:var(--grInk);font-size:13px;font-weight:500;border-radius:3px}
+#guard #grGrid button.grYes{background:#d5e6d9;border:1px solid #729582}
+#guard #grGrid button[aria-pressed=true]{background:var(--grRust);color:white;border:1px solid var(--grRust);font-weight:700}
+#guard #grGrid button:hover{box-shadow:inset 0 0 0 2px var(--grInk)}
+#guard .grLegend{font-size:14px;display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:9px 0 15px}
+#guard .grLegend i{width:13px;height:13px;background:#d5e6d9;border:1px solid #729582}
+#guard .grLegend i:nth-child(2){background:#fffef9;border-color:#929f95;margin-left:7px}
+#guard .grLegend i:nth-child(3){background:var(--grRust);margin-left:7px;border-color:var(--grRust)}
+#guard details{border-top:1px solid var(--grLine);padding:14px 0;margin:0}
+#guard summary{font-weight:650;color:var(--grGreen);cursor:pointer}
+#guard details p,#guard code{display:block;margin:12px 0;overflow-wrap:anywhere}
+#grSteps{max-height:260px;overflow:auto;font-size:15px}
+#grSteps div{padding:7px 0;border-bottom:1px solid var(--grLine)}
+#grBars>div{display:grid;grid-template-columns:1fr auto;gap:4px 8px;font-size:16px;margin:13px 0}
+#grBars i{display:block;grid-column:1/-1;height:8px;background:var(--grGreen)}
+#grBars>div:last-child i{height:2px;background:#8d9b8e}
+@media(max-width:700px){#guard .grLayout,#guard .grSettings{grid-template-columns:minmax(0,1fr);gap:5px}#guard .grOver{font-size:12px}#guard .grSwitch{margin:15px 0}#guard .grSwitch button{flex:1;padding:10px 6px;font-size:15px}#guard select{font-size:15px}#guard .grPane{padding:12px 0 13px}#guard .grTools button{width:100%}#guard #grGrid button{font-size:12px}}

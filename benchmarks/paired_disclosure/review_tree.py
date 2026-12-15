@@ -42,6 +42,6 @@ def review_tree(output):
         + "</style><main><noscript>Для пересчёта нужен JavaScript.</noscript>"
         + html
         + js
-        + "<footer>ReproCheck 0.56.0 · MMLU-ProX, ChaosNLI и прогнозы Baan и соавторов · Работа без сети</footer></main></html>"
+        + "<footer>ReproCheck 0.57.0 · MMLU-ProX, ChaosNLI и прогнозы Baan и соавторов · Работа без сети</footer></main></html>"
     )
     return dict(ar_css=css, ar_html=html, ar_js=js)

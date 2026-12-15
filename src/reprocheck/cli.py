@@ -147,13 +147,23 @@ def build_parser() -> argparse.ArgumentParser:
         action="store_true",
         help="tolerate one wrong reply over the entire session, fair prior",
     )
+    session.add_argument(
+        "--ballots",
+        type=int,
+        help="strict majority over 1 to 101 fixed votes, one wrong reading allowed",
+    )
     session.add_argument("--sha256", help="expected canonical panel hash")
     session.add_argument("--policy", choices=("adaptive", "priority", "minimax"))
     session.add_argument(
         "--percent", type=int, help="common design probability of applying an edit, 1 to 99"
     )
     session.add_argument("--session", type=Path, help="resume a strict ordered decision file")
-    session.add_argument("--decide", nargs=2, metavar=("ID", "keep/apply"))
+    session.add_argument(
+        "--decide",
+        nargs=2,
+        metavar=("ID", "ACTION"),
+        help="ID keep/apply, or ID:SLOT support/oppose in ballot mode",
+    )
     session.add_argument("--save", type=Path, help="write decisions to a new file")
     session.add_argument("--check", type=Path, help="verify a complete exported report")
     multi = subparsers.add_parser(
@@ -696,7 +706,21 @@ def main(argv: list[str] | None = None) -> int:
         from .paired_certificate import audit_inputs, load_outcomes, summarize, verify, write_bundle
 
         try:
-            if args.command == "order-session" and args.one_error:
+            if args.command == "order-session" and args.ballots is not None:
+                from .ballot_review import inspect_ballots
+
+                if args.policy is not None or args.percent is not None or args.one_error:
+                    raise ValueError("ballots uses its own one-error policy")
+                result = inspect_ballots(
+                    args.panel,
+                    args.ballots,
+                    args.sha256,
+                    args.session,
+                    args.decide,
+                    args.save,
+                    args.check,
+                )
+            elif args.command == "order-session" and args.one_error:
                 from .one_error import inspect_one
 
                 if args.policy is not None or args.percent is not None:

@@ -9,6 +9,29 @@ It checks the individual scores, examines the split and the notebook, and can
 certify a paired comparison without releasing the entire prediction table.
 Uploaded code is inspected statically.
 
+## Can the ranking survive one wrong response?
+
+Version 0.57.0 extends the same review session to a single incorrect reply
+anywhere in the transcript, including a repeat. The protected policy chooses
+which answers to confirm. On a conflict it asks a third time and resolves
+any remaining uncertainty. With numbered ballots instead of a fixed ruling,
+it tolerates arbitrary disagreement among voters and one transcription
+error. Ballots must remain available to be read again by ID.
+
+```sh
+reprocheck order-session --one-error --panel examples/errata.json --decide q1 keep --save once.json
+reprocheck order-session --one-error --panel examples/errata.json --session once.json --decide q1 apply --save twice.json
+reprocheck order-session --one-error --panel examples/errata.json --session twice.json --decide q1 keep
+reprocheck order-session --ballots 100 --panel examples/errata.json --decide q1:1 support
+```
+
+For the 50 proposed interventions below the exact minimum expected cost
+on clean paths with one-error protection is 17.90454 under the fair design.
+The strong comparator needs 17.93579. The 5% saving target failed. A
+second experiment separates disagreement among people from mistakes in
+reading recorded votes. See [the checks and limitations](benchmarks/one_error/README.md).
+Two matching wrong replies can defeat the guarantee.
+
 ## When can the reviewer stop?
 
 Version 0.56.0 turns the fixed set below into a resumable sequence of

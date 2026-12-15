@@ -1,0 +1,66 @@
+<section id="guard" aria-labelledby="grTitle">
+  <div class="grOver">ReproCheck &nbsp; / &nbsp; Аудит рейтингов ИИ</div>
+  <h2 id="grTitle">Что изменит одна ошибка?</h2>
+  <p id="grLead">Из-за одной неверной записи лидером может стать другая модель. Проверьте, как программа выбирает, какие ответы запросить повторно.</p>
+  <div class="grSwitch" role="group" aria-label="Вид проверки">
+    <button id="grKeys" type="button" aria-pressed="true">Ключи теста</button>
+    <button id="grVotes" type="button" aria-pressed="false">100 голосов</button>
+  </div>
+  <div class="grLayout">
+    <div class="grPane">
+      <div id="grOver" class="grOver"></div>
+      <h3 id="grCase"></h3>
+      <p id="grSetup"></p>
+      <div id="grScenario">
+        <label for="grFault">Где исказить ответ</label>
+        <select id="grFault">
+          <option value="-1">Нигде, все ответы верны</option>
+          <option value="0">Шаг 1 · № 5985</option>
+          <option value="1" selected>Шаг 2 · № 6192</option>
+          <option value="2">Повторный ответ · № 5985</option>
+          <option value="3">Повторный ответ · № 6192</option>
+          <option value="-2">Две одинаковые ошибки · № 6192</option>
+        </select>
+      </div>
+      <div id="grVotePanel" hidden>
+        <p class="grHint">Выберите голос, который будет прочитан наоборот. Стрелки перемещают выбор.</p>
+        <div id="grGrid" role="group" aria-label="Сто голосов в условном порядке"></div>
+        <div class="grLegend"><i></i>За ключ <i></i>Против <i></i>Ошибка</div>
+        <button type="button" id="grClear">Прочитать без ошибки</button>
+      </div>
+      <p id="grSource" class="grHint"></p>
+    </div>
+    <div class="grPane">
+      <div class="grOver" id="grInitial"></div>
+      <div id="grBefore" class="grMetric"></div>
+      <div class="grDivider"></div>
+      <div class="grOver" id="grFinal">После проверки</div>
+      <div id="grAfter" class="grMetric"></div>
+      <p id="grOutcome" role="status" aria-live="polite" aria-atomic="true"></p>
+      <p id="grCost"></p>
+      <div id="grTrail"></div>
+      <p id="grHow" class="grHint"></p>
+    </div>
+  </div>
+  <details id="grEvidence">
+    <summary>История проверки и выгрузка для пересчёта</summary>
+    <div class="grTools"><button id="grSave" type="button">Скачать журнал проверки</button><button id="grPanel" type="button">Скачать исходную таблицу</button></div>
+    <p id="grCaption"></p>
+    <code id="grCommand"></code>
+    <div id="grSteps" role="region" aria-label="Все шаги проверки" tabindex="0"></div>
+  </details>
+  <details id="grResults">
+    <summary>Когда гарантия перестаёт работать?</summary>
+    <p>Для каждой позиции должен существовать неизменный ответ. За всю проверку допускается одна неверная запись. Если опрашивать разные группы людей, ответы могут расходиться чаще. Это можно проверить по 3 083 примерам с опубликованными голосами из ChaosNLI.</p>
+    <div class="grSettings">
+      <label>Часть архива<select id="grSplit"><option value="test">Тест · 176 групп</option><option value="dev">Разработка · 168 групп</option></select></label>
+      <label>Голосов в каждом ответе<select id="grSize"><option>1</option><option>5</option><option>15</option><option selected>33</option></select></label>
+    </div>
+    <p>Вероятность, что хотя бы одна пара в группе получит другой исход по сравнению с подсчётом всех 100 голосов</p>
+    <div id="grBars"></div>
+    <p id="grRisk" role="status"></p>
+    <p class="grHint">Усреднение по всем группам, включая те, где сравнения известны заранее. Голоса одного примера мысленно перемешаны и разделены на непересекающиеся группы одинакового размера. Это точный расчёт по опубликованным частотам, без нового опроса.</p>
+    <p>Чтение отдельных пронумерованных голосов позволяет проверить итог при любом распределении мнений. На тестовой части в среднем потребовалось 32 618 чтений против 31 809 без защиты. Проверка всех запрошенных вопросов с тем же запасом потребовала 32 684. Цель сэкономить 2% не достигнута.</p>
+    <p>Для 50 предложенных правок MMLU-ProX защищённая стратегия требует в среднем 17,905 ответа при равновероятных независимых решениях без ошибок. Сильный контрольный метод требует 17,936. Цель сэкономить 5% также не достигнута. Саму защиту проверили для всех вариантов одиночной ошибки.</p>
+  </details>
+</section>
