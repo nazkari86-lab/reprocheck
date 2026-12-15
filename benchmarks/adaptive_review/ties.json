@@ -1,0 +1,5 @@
+{
+  "stage": "Secondary diagnostic, after generating forecast before scoring archived outcomes.",
+  "forecast": "f70ddef0515a3d0467d9c9361b05a14c7c200bec58021968feddf1b3a28f5644",
+  "question": "Are the observed query savings robust to tie-breaking among policies with the same fair optimal expected cost? Independently compute sharp shortest/longest realized paths over all fair-optimal adaptive trees and over all fair-optimal skipping permutations per batch. These extrema are hindsight bounds and may not be used to choose the primary policy. Sum over split and report forced wins, losses and ambiguity. Also evaluate costs under uniformly random priority with the same free skips."
+}
