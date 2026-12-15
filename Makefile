@@ -1,5 +1,5 @@
 SOURCE_DATE_EPOCH ?= 1704067200
-UV_VERSION ?= 0.12.1
+UV_VERSION ?= 0.13.4
 LOCKED_DEV_REQUIREMENTS ?= /tmp/reprocheck-dev-lock.txt
 LOCKED_RUNTIME_REQUIREMENTS ?= /tmp/reprocheck-runtime-lock.txt
 

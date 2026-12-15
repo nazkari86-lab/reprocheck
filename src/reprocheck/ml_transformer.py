@@ -8,6 +8,7 @@ import platform
 import random
 import sys
 from dataclasses import asdict, dataclass
+from importlib import import_module
 from pathlib import Path
 from typing import Any, Protocol, Sequence
 
@@ -81,8 +82,8 @@ def _sha256(path: Path) -> str:
 
 def _require_ml_dependencies() -> tuple[Any, Any]:  # pragma: no cover - optional runtime
     try:
-        import torch
-        import transformers
+        torch = import_module("torch")
+        transformers = import_module("transformers")
     except ImportError as error:
         raise RuntimeError("transformer support requires: pip install 'reprocheck[ml]'") from error
     return torch, transformers
