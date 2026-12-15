@@ -33,6 +33,26 @@ def translations(output):
     plan = inputs["protocol"]
     panels = {**inputs["panels"], **inputs["transfer_panels"]}
     forms = inputs["formats"]
+    folder = HERE.parent / "errata"
+    current = json.loads((folder / "panel.json").read_bytes())
+    masks = {i: letters for s in panels for i, _, _, letters in current["subjects"][s]}
+    for p in panels.values():
+        for row in p["items"]:
+            row.append(masks[row[0]])
+    repairs = json.loads((folder / "slots.json").read_bytes())
+    if repairs["summary"].get("changed_radius", 0) or repairs["summary"].get("changed_curve", 0):
+        raise ValueError("masked frontier drift")
+    for key, pair, d, q, alt, _, replacement in repairs["diff"]:
+        name, mode = key.split("/")
+        if mode in ("none", *plan["languages"]):
+            record = inputs["results"][key]
+        else:
+            group = "primary" if name == "primary" or name in plan["subjects"] else "transfer"
+            record = forms[group]["decisions"][name][mode]
+        matches = [s for s in record["pairs"][pair]["settings"] if s["d"] == d]
+        if len(matches) != 1 or matches[0]["q"] != q or matches[0]["loose"] != alt:
+            raise ValueError("incorrect example repair")
+        matches[0]["example"] = replacement
     data = dict(
         subjects=dict(primary=plan["subjects"], transfer=inputs["format_protocol"]["new_subjects"]),
         panels=panels,
@@ -55,6 +75,6 @@ def translations(output):
         + "</style><main><noscript>Для расчётов нужен JavaScript.</noscript>"
         + html
         + js
-        + "<footer>ReproCheck 0.54.0 · MMLU-ProX · Публичные результаты gililior · CC BY 4.0</footer></main></html>"
+        + "<footer>ReproCheck 0.55.0 · MMLU-ProX · Публичные результаты gililior · CC BY 4.0</footer></main></html>"
     )
     return dict(tr_css=css, tr_html=html, tr_js=js)

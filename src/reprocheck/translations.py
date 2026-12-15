@@ -157,26 +157,29 @@ def _curve(groups: list[list[Option]], m: int, z: int) -> Curve:
     return Curve(local, selected, first, second, extra, shortcut)
 
 
-def _worst(w: str, v: str, old: str) -> str:
+def _worst(w: str, v: str, old: str, letters: str = LETTERS) -> str:
     if w == v:
         return old
     if v != "-":
         return v
-    return "B" if w == "A" else "A"
+    return letters[1] if w == letters[0] else letters[0]
 
 
-def profiles(items: list[Item], winner: int, rival: int) -> tuple[Curve, Curve]:
+def profiles(
+    items: list[Item], winner: int, rival: int, slots: dict[str, str] | None = None
+) -> tuple[Curve, Curve]:
     common = []
     loose = []
     m = z = 0
-    for i, (_, key, rows) in enumerate(items):
+    for i, (idx, key, rows) in enumerate(items):
+        letters = slots[idx] if slots else LETTERS
         scores = [0] * 10
         unit = [0] * 10
         worst = 0
         code = ""
         for row in rows:
             u, v = row[winner], row[rival]
-            code += _worst(u, v, key)
+            code += _worst(u, v, key, letters)
             if u == v:
                 continue
             if u != "-":
@@ -192,7 +195,11 @@ def profiles(items: list[Item], winner: int, rival: int) -> tuple[Curve, Curve]:
         m += x
         z += y
         choices = _prune(
-            [(x - scores[j], y - unit[j], i, k) for j, k in enumerate(LETTERS) if j != pos]
+            [
+                (x - scores[j], y - unit[j], i, k)
+                for j, k in enumerate(LETTERS)
+                if j != pos and k in letters
+            ]
         )
         if choices:
             common.append(choices)
@@ -203,7 +210,13 @@ def profiles(items: list[Item], winner: int, rival: int) -> tuple[Curve, Curve]:
 
 
 def witness(
-    items: list[Item], languages: list[str], w: int, v: int, curve: Curve, q: int
+    items: list[Item],
+    languages: list[str],
+    w: int,
+    v: int,
+    curve: Curve,
+    q: int,
+    slots: dict[str, str] | None = None,
 ) -> dict[str, Any]:
     changes = {i: k for _, _, i, k in curve.edits(q)}
     overrides = []
@@ -215,7 +228,7 @@ def witness(
             u, r = row[w], row[v]
             x = int(u == target) - int(r == target)
             margin += x
-            worst = _worst(u, r, target)
+            worst = _worst(u, r, target, slots[idx] if slots else LETTERS)
             gain = x - int(u == worst) + int(r == worst)
             if gain > 0:
                 overrides.append((-gain, idx, languages[j], worst))
@@ -227,9 +240,32 @@ def witness(
     )
 
 
+def normalize_items(obj: Panel) -> tuple[list[Item], dict[str, str]]:
+    if not isinstance(obj.get("items"), list):
+        raise ValueError("invalid item")
+    raw: list[list[Any]] = obj["items"]
+    require(all(isinstance(row, list) and len(row) in (3, 4) for row in raw), "invalid item")
+    validate(dict(obj, items=[row[:3] for row in raw]))
+    slots = {}
+    items: list[Item] = []
+    for item in raw:
+        idx, key, rows = item[:3]
+        letters = item[3] if len(item) == 4 else LETTERS
+        require(
+            type(letters) is str
+            and 2 <= len(letters) <= 10
+            and key in letters
+            and letters == "".join(c for c in LETTERS if c in letters),
+            "invalid available choices",
+        )
+        slots[idx] = letters
+        items.append((idx, key, ["".join(c if c in letters else "-" for c in row) for row in rows]))
+    return items, slots
+
+
 def summarize(obj: Panel, common: int, local: int) -> dict[str, Any]:
-    validate(obj)
-    names, langs, items = obj["models"], obj["languages"], obj["items"]
+    items, slots = normalize_items(obj)
+    names, langs = obj["models"], obj["languages"]
     require(
         type(common) is int
         and 0 <= common <= len(items)
@@ -258,7 +294,7 @@ def summarize(obj: Panel, common: int, local: int) -> dict[str, Any]:
     for v in range(len(names)):
         if v == w:
             continue
-        exact, loose = profiles(items, w, v)
+        exact, loose = profiles(items, w, v, slots)
         q = exact.radius(local)
         if q is not None:
             radii.append(q)
@@ -271,7 +307,7 @@ def summarize(obj: Panel, common: int, local: int) -> dict[str, Any]:
                 required_local=exact.local[min(common, len(exact.local) - 1)],
                 minimum_at_radius=None if q is None else exact.local[q],
                 previous_minimum=None if q is None or not q else exact.local[q - 1],
-                example=None if q is None else witness(items, langs, w, v, exact, q),
+                example=None if q is None else witness(items, langs, w, v, exact, q, slots),
             )
         )
     radius = min(radii, default=None)

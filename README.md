@@ -9,6 +9,26 @@ It checks the individual scores, examines the split and the notebook, and can
 certify a paired comparison without releasing the entire prediction table.
 Uploaded code is inspected statically.
 
+## Which disputed questions must a reviewer settle?
+
+Version 0.55.0 finds the smallest fixed list of decisions that determines
+every win, loss and tie in every subject, language and pooled view. Keep the
+key or apply one proposed replacement or withdrawal per source. For every
+necessary question it exhibits two scenarios differing only on that question.
+It also counts the exact number of contexts in which the decision matters.
+
+```sh
+reprocheck order-errata --panel examples/errata.json > audit.json
+reprocheck order-errata --panel examples/errata.json --check audit.json
+```
+
+In this example neither q1 nor q2 changes a comparison by itself. Together
+they turn a lead into a tie. Both need review. q4 can affect scores without
+changing the order. This certificate concerns rankings under the listed
+actions. It cannot determine factual correctness. The [external audit
+replay](benchmarks/errata/README.md) includes the complete input format,
+evidence and limitations. Keep the report private if the data are private.
+
 ## Can a multilingual ranking survive corrections to the same question?
 
 Version 0.54.0 adds a public sensitivity audit. A source key change applies
@@ -23,7 +43,10 @@ reprocheck order-translations --panel examples/translations.json --common 1 --lo
 reprocheck order-translations --panel examples/translations.json --common 1 --local 1 --check audit.json
 ```
 
-The example survives one shared and one local change. Two shared changes
+An optional fourth item field lists the available answer letters in increasing
+order, such as `"ABCDF"`. A prediction outside that list stays wrong. Omission
+retains the original A–J stress test. The example survives one shared and
+one local change. Two shared changes
 can destroy its lead. The checker recomputes the public report. Use this
 only with public data or in a private analysis environment since the report
 reveals scores and edits. The [translation experiment](benchmarks/translations/README.md)

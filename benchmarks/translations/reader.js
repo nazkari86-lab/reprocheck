@@ -15,7 +15,7 @@
     const base=panels[keys[0]], omitLang=Object.hasOwn(language,mode);
     const languages=base.languages.filter(l=>l!==mode);
     const cols=languages.map(l=>base.languages.indexOf(l));
-    const items=keys.flatMap(k=>panels[k].items.map(([i,y,rows])=>[i,y,cols.map(j=>rows[j])]));
+    const items=keys.flatMap(k=>panels[k].items.map(([i,y,rows,choices])=>[i,y,cols.map(j=>rows[j]),choices]));
     const lookup=new Map(items.map(r=>[r[0],r]));
     let revised=0;
     if(!omitLang)for(const k of keys)for(const [idx,j,i,p] of source.edits[k][mode]){
@@ -43,14 +43,14 @@
     save(a===b?"В этой паре уже ничья.":"Показаны баллы до исправлений.");
     for(const [id,y] of example.shared){
       const [,key,rows]=view.lookup.get(id);
-      assert(!assigned.has(id)&&key!==y&&/^[A-J]$/.test(y),"duplicate source edit");
+      assert(view.lookup.get(id)[3].includes(y)&&!assigned.has(id)&&key!==y&&/^[A-J]$/.test(y),"duplicate source edit");
       assigned.set(id,y);
       cols.forEach((_,j)=>step(rows,j,key,y));
       save("Вопрос "+id+". Во всех версиях "+key+" → "+y+".");
     }
     for(const [id,l,y] of example.local){
       const [,key,rows]=view.lookup.get(id), old=assigned.get(id)??key, j=cols.indexOf(l);
-      assert(j>=0&&old!==y&&!local.has(id+l)&&/^[A-J]$/.test(y),"invalid override");
+      assert(j>=0&&view.lookup.get(id)[3].includes(y)&&old!==y&&!local.has(id+l)&&/^[A-J]$/.test(y),"invalid override");
       local.add(id+l);step(rows,j,old,y);
       save("Вопрос "+id+", "+language[l]+". Изменена одна версия "+old+" → "+y+".");
     }
@@ -155,7 +155,7 @@
       setTimeout(()=>URL.revokeObjectURL(url),1500);
     };
     display();
-    set("Status","Браузер пересчитал баллы и применил "+count+" наборов правок. Минимальность отдельно проверяет программа verify.py.");
+    set("Status","Браузер пересчитал баллы и применил "+count+" наборов правок. Каждая буква есть среди вариантов. Расчёт границ доступен в исходниках.");
   }catch(e){
     set("First","Ошибка проверки");
     set("Status","Нарушена согласованность данных. Откройте исходный архив.");

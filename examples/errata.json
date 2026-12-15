@@ -1,0 +1,11 @@
+{
+  "models":["Atlas","Beryl"],
+  "languages":["en","ru"],
+  "subjects":{"logic":[
+    ["q1","A",["AB","AB"]],
+    ["q2","A",["AB","AB"]],
+    ["q3","A",["AB","AB"]],
+    ["q4","C",["CC","--"]]
+  ]},
+  "edits":[["q1","B"],["q2","~"],["q4","A"]]
+}

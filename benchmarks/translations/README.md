@@ -1,5 +1,13 @@
 # Sensitivity of multilingual rankings to shared keys, local overrides and score extraction
 
+**Update in 0.55.0.** The frozen 0.54 files below permit all ten letters for
+stress tests. In 48 of 846 examples at least one letter points to an empty
+slot. The [populated-slot replay](../errata/README.md) recomputes all
+curves and examples with actual choices. All radii remain unchanged. The
+current browser and its exports include the real slot masks and corrected
+examples. Use the historical JSON files only for the original unconstrained
+experiment.
+
 AI-assisted software and verification record for ReproCheck 0.54.0. The analysis replays public data. It has no independent human adjudication, external timestamp or priority claim.
 
 ## Observable question

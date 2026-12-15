@@ -1,0 +1,72 @@
+<section id="errata" aria-labelledby="erHead">
+  <div class="erOver">ReproCheck &nbsp; / &nbsp; Изменения в тестах &nbsp; · &nbsp; MMLU-ProX</div>
+  <h2 id="erHead">Одна буква меняет победителя</h2>
+  <p class="erLead">В двух выпусках теста у одного и того же вопроса разные ключи. Примените замену ко всем моделям, а затем проверьте весь набор исправлений.</p>
+  <div class="erGrid">
+    <div class="erPanel">
+      <div class="erOver">Китайский язык &nbsp; · &nbsp; Здоровье &nbsp; · &nbsp; 687 вопросов</div>
+      <h3>Вопрос № 6192</h3>
+      <p>В исходном MMLU-Pro это № 6491. В ноябре 2024 года ключом была F, в апреле 2025 года — G. В архиве переводов осталась F.</p>
+      <div class="erRow" role="group" aria-label="Как пересчитать рейтинг">
+        <button type="button" id="erOriginal" aria-pressed="true">Исходные баллы</button>
+        <button type="button" id="erOne" aria-pressed="false">Только F → G</button>
+        <button type="button" id="erAll" aria-pressed="false">Все 13 замен</button>
+      </div>
+      <p class="erNote">Из 13 точно сопоставленных замен 12 относятся к этому предмету. Ответы моделей во всех трёх сценариях одни и те же.</p>
+    </div>
+    <div class="erPanel" aria-live="polite">
+      <div class="erOver" id="erCaption">Баллы моделей</div>
+      <div id="erRank"></div>
+      <p id="erLead"></p>
+      <p class="erNote" id="erDiff"></p>
+    </div>
+  </div>
+  <details id="erCounts">
+    <summary>Что будет, если принять лишь часть замен?</summary>
+    <p id="erDistribution"></p>
+    <p>Это подсчёт всех сочетаний, без предположения о том, как часто их выбирают. Обновление ключей в переводах смоделировано. Фактические версии исходного теста сохранены в журнале проверки.</p>
+  </details>
+  <div class="erGrid">
+    <div class="erPanel">
+      <div class="erOver">Отдельный опыт &nbsp; / &nbsp; Сторонний аудит</div>
+      <h3>Что нужно перепроверить?</h3>
+      <div class="erNum" id="erN"></div>
+      <p>Для всех 630 сравнений достаточно решить судьбу этих вопросов. Остальные могут изменить баллы, но исход каждой пары уже будет известен.</p>
+      <div class="erDots" id="erDots" role="group" aria-label="50 вопросов. Для выбора используйте стрелки"></div>
+      <div class="erLeg"><b style="color:#155e4b">5 поодиночке</b> &nbsp;·&nbsp; <b style="color:#a2331b">16 только в сочетании</b> &nbsp;·&nbsp; <b>29 можно пропустить</b></div>
+      <p class="erNote">Нажмите на номер в списке, чтобы увидеть его роль. Для каждого вопроса есть два решения — сохранить ключ или применить указанную правку на шести языках.</p>
+    </div>
+    <div class="erPanel">
+      <label for="erItem">Вопрос и предлагаемое действие</label>
+      <select id="erItem"></select>
+      <div aria-live="polite">
+        <h3 id="erTitle"></h3>
+        <p id="erWhy"></p>
+        <div class="erBoard" id="erBoard"></div>
+        <p id="erResult"></p>
+      </div>
+      <div class="erRow">
+        <button type="button" class="erPrimary" id="erApply">Применить правку</button>
+        <button type="button" id="erReset">Вернуть пример</button>
+      </div>
+    </div>
+  </div>
+  <details id="erEvidence">
+    <summary>Откуда взялись 50 вопросов и что показал пересчёт?</summary>
+    <p>Список Джонни Надо содержит 89 замечаний к MMLU-Pro. В архиве нет одного дубликата, а вопрос № 6192 вынесен в отдельный опыт выше. Для 13 замечаний есть конкретная замена буквы. Ещё 37 заданий мы разрешили исключить из-за сообщения об отсутствии правильного варианта. Для остальных 37 замечаний такой сценарий не задан.</p>
+    <p>При одновременном применении всех 50 правок меняются четыре исхода из 630. В физике на шести языках Aya опережала Gemma со счётом 1897 против 1891. При пересчёте Gemma оказывается впереди со счётом 1887 против 1886. В этой дисциплине первой остаётся Phi-4 mini.</p>
+    <p>Сравнения охватывают все шесть пар четырёх моделей, отдельно по 14 предметам и вместе, для каждого из шести языков и в сумме. Они зависимы. Эксперты не проверяли эквивалентность всех переводов. Ни изменение ключа, ни стороннее замечание само по себе не устанавливает верность ответа.</p>
+    <p>Для вопроса № 3787 в химии ключ C расходится с индексом 1, указывающим на B. Использование индекса меняет баллы, но сохраняет все сравнения. В расчёте использованы реальные варианты ответов. Пустые позиции исключены.</p>
+    <p class="erSource"><a href="https://github.com/nadeaujonny/physics-benchmark-audit/tree/726d37035aa87ac994f9be13bfaf9006ec1a6afc/mmlu-prox">Список замечаний Jonny Nadeau</a> · <a href="https://huggingface.co/datasets/gililior/mmlu-prox-eval-predictions/tree/7ed529332cc75dfa3700ee35cbfb802d54f779a3">Ответы моделей gililior</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. ReproCheck объединил идентификаторы и пересчитал баллы.</p>
+  </details>
+  <details id="erCLI">
+    <summary>Воспроизвести и проверить результаты</summary>
+    <p id="erStatus" role="status">Выполняется локальная проверка…</p>
+    <div class="erRow">
+      <button type="button" id="erSave">Скачать данные</button>
+      <button type="button" id="erProof">Скачать расчёт</button>
+    </div>
+    <code>reprocheck order-errata --panel panel.json --check report.json</code>
+    <p>В коротком архиве скрипт check.py проверяет обе серии с помощью стандартной библиотеки Python. Данные открытые. Запросов к моделям нет.</p>
+  </details>
+</section>

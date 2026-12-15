@@ -52,6 +52,6 @@ def winner(output):
         + "</style><main><noscript>Для расчётов нужен JavaScript.</noscript>"
         + html
         + js
-        + "<footer>ReproCheck 0.54.0 · TabRepo · Все расчёты выполняются локально</footer></main></html>"
+        + "<footer>ReproCheck 0.55.0 · TabRepo · Все расчёты выполняются локально</footer></main></html>"
     )
     return dict(winner_css=css, winner_html=html, winner_js=js)

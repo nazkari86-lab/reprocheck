@@ -81,7 +81,13 @@ def run(browser, folder, out, width, single):
             with page.expect_download() as download:
                 sec.get_by_role("button", name="Скачать таблицу для ReproCheck").press("Enter")
             raw = download.value.path().read_bytes()
-            assert sha256(raw).hexdigest() == ref[part]["decisions"][sub][policy]["panel"]
+            full = json.loads(raw)
+            mask = json.loads((Path(__file__).parents[1] / "errata/panel.json").read_bytes())
+            slots = {i: t for block in mask["subjects"].values() for i, _, _, t in block}
+            for item in full["items"]:
+                assert item.pop() == slots[item[0]]
+            original = (json.dumps(full, sort_keys=True, separators=(",", ":")) + "\n").encode()
+            assert sha256(original).hexdigest() == ref[part]["decisions"][sub][policy]["panel"]
             (out / ("tr-" + sub + ".json")).write_bytes(raw)
         shot("methods")
         assert not errors, errors
