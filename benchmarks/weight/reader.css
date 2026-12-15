@@ -1,0 +1,36 @@
+#weight{--wgreen:#105840;--wrust:#9d341b;--wline:#a5aa99;--wmute:#46594e;line-height:1.45;border-bottom:1px solid #142720;padding:30px 0 25px;overflow-wrap:anywhere}
+#weight h2,#weight h3{margin:10px 0 14px;font:500 clamp(33px,5vw,53px)/1.06 "Iowan Old Style",Georgia,serif;letter-spacing:-.03em;text-wrap:balance}
+#weight h3{font-size:27px;margin:0 0 9px}
+#weight p{margin:10px 0;max-width:82ch}
+#weight .rcWgtLead{font-size:18px;max-width:70ch}
+#weight .rcWgtKicker{color:var(--wrust);font-size:13px;letter-spacing:.1em;text-transform:uppercase;font-weight:650}
+#weight .rcWgtTools,#weight .rcWgtGrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.06fr);gap:20px 5%;margin:18px 0}
+#weight .rcWgtTools{grid-template-columns:minmax(0,1fr) auto;align-items:end;margin-bottom:8px;gap:10px 18px}
+#weight label,#weight summary{font-weight:650;display:block}
+#weight label{font-size:15px}
+#weight button,#weight select{max-width:100%;min-height:44px;cursor:pointer;border-radius:6px;border:1px solid var(--wgreen);font:600 16px/1.25 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;padding:10px 13px;background:transparent;color:var(--wgreen)}
+#weight select{width:100%;background:#fffdf6;color:#15271f;margin-top:5px;text-overflow:ellipsis}
+#weight button:hover{box-shadow:0 0 0 1px var(--wgreen)}
+#weight button[aria-pressed=true],#weight #rcWgtExample,#weight #rcWgtReport{background:var(--wgreen);color:white}
+#weight :focus-visible{outline:3px solid var(--wrust);outline-offset:3px}
+#weight .rcWgtButtons{display:flex;gap:7px;flex-wrap:wrap;margin:10px 0}
+#weight .rcWgtPanel{border-top:2px solid #142720;padding-top:14px;min-width:0}
+#weight .rcWgtBar,#weight .rcWgtScale{display:flex;justify-content:space-between;align-items:baseline}
+#weight .rcWgtMuted,#weight .rcWgtScale,#weight #rcWgtAbout{font-size:15px;color:var(--wmute)}
+#weight #rcWgtValue{font:500 36px/1.1 Georgia,serif;color:var(--wgreen)}
+#weight .rcWgtScale{margin-top:7px}
+#weight input{width:100%;margin:0;cursor:pointer;accent-color:var(--wgreen);height:31px}
+#weight #rcWgtPlot svg{width:100%;display:block;height:auto}
+#weight #rcWgtExact,#weight code{font-size:14px;color:var(--wmute);word-break:break-word;white-space:normal}
+#weight .rcWgtRow{display:grid;grid-template-columns:1.65em minmax(0,1fr) auto;align-items:baseline;gap:8px;border-bottom:1px solid var(--wline);font-size:16px;padding:9px 0}
+#weight .rcWgtRow b{font-weight:600}
+#weight .rcWgtRow strong{color:var(--wrust);white-space:nowrap}
+#weight #rcWgtStatus{font-size:16px;padding:12px 14px;background:#e1ede1;color:#104536;border-left:4px solid var(--wgreen)}
+#weight #rcWgtStatus.rcWgtWarn{border-color:var(--wrust);background:#f5e3d5;color:#812d16}
+#weight .rcWgtNumbers{display:grid;grid-template-columns:1.3fr 1fr 1fr;padding:16px 0 20px;gap:12px 25px;border-top:1px solid #142720;font-size:15px;line-height:1.2}
+#weight .rcWgtNumbers b{display:block;font:500 clamp(25px,3.6vw,36px)/1.26 Georgia,serif;letter-spacing:-.025em;color:var(--wgreen);margin-top:5px}
+#weight details{padding:14px 0 10px;border-top:1px solid var(--wline);margin:0}
+#weight summary{cursor:pointer;color:var(--wgreen);display:list-item}
+#weight .rcWgtTrack{height:10px;background:#ebd6c6;margin:5px 0 13px}
+#weight .rcWgtTrack i{display:block;background:var(--wgreen);height:100%}
+@media(max-width:740px){#weight .rcWgtTools,#weight .rcWgtGrid{grid-template-columns:minmax(0,1fr)}#weight .rcWgtNumbers{grid-template-columns:1fr 1fr}#weight .rcWgtNumbers>div:first-child{grid-column:1/-1}#weight .rcWgtGrid{margin:15px 0}#weight .rcWgtRow{font-size:15px}#weight .rcWgtNumbers b{font-size:27px}}

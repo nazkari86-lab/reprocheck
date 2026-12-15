@@ -1,0 +1,43 @@
+<section id="weight" aria-labelledby="rcWgtTitle">
+<div class="rcWgtKicker">ReproCheck &nbsp; / &nbsp; Проверка рейтинга</div>
+<h2 id="rcWgtTitle">Сколько стоит уверенная победа?</h2>
+<p class="rcWgtLead">ИИ-судья сравнил два ответа в обоих порядках. Если уверенная победа или поражение весит втрое больше обычного, изменится ли первая пятёрка? Передвиньте ползунок или выберите точку равенства.</p>
+<div class="rcWgtTools">
+<label>Архив и судья<select id="rcWgtSelect"></select></label>
+<button type="button" id="rcWgtExample">Пример со сменой победителя</button>
+</div>
+<p id="rcWgtAbout"></p>
+<div class="rcWgtGrid">
+<div class="rcWgtPanel">
+<div class="rcWgtBar"><label for="rcWgtRange">Вес результата</label><span id="rcWgtValue"></span></div>
+<div class="rcWgtScale"><span>1 · одинаковый</span><span>3 · тройной</span></div>
+<input type="range" id="rcWgtRange" min="1000" max="3000" step="1">
+<div id="rcWgtPlot" aria-hidden="true"></div>
+<p class="rcWgtMuted" id="rcWgtPrompt"></p>
+<div class="rcWgtButtons" id="rcWgtMarks" role="group" aria-label="Границы и точки равенства"></div>
+<div id="rcWgtExact"></div>
+</div>
+<div class="rcWgtPanel">
+<h3 id="rcWgtRank"></h3>
+<div id="rcWgtRanking" role="list" aria-labelledby="rcWgtRank"></div>
+<p id="rcWgtStatus" role="status"></p>
+</div>
+</div>
+<div class="rcWgtNumbers">
+<div><span>Повторных оценок открыто</span><b id="rcWgtCount"></b></div>
+<div><span>Экономия за оба тура</span><b id="rcWgtSaving"></b></div>
+<div><span>Пропусков в двух турах</span><b id="rcWgtAbsent"></b></div>
+</div>
+<details id="rcWgtRobust"><summary>Где пропуски влияют на результат?</summary>
+<p>В основном расчёте неизвестная оценка считается ничьей. Для проверки устойчивости каждому пропуску разрешены все пять исходов. Ниже показана доля диапазона весов, на которой ответ одинаков при любом их заполнении. Отдельные точки имеют нулевую длину.</p>
+<div id="rcWgtBars"></div>
+<p class="rcWgtMuted">Доля диапазона не задаёт вероятность ошибки. Этот анализ использует весь архив, включая закрытые при проверке оценки.</p></details>
+<details id="rcWgtProof"><summary>Можно ли проверить результат самостоятельно?</summary>
+<p id="rcWgtCost"></p>
+<p>За победу начисляется один балл, за ничью половина, за поражение ноль. Уверенные исходы входят в сумму баллов и сумму весов с выбранным множителем. Рейтинг строится по их отношению за оба тура. При равенстве сохраняются все модели с общим местом.</p>
+<p>Для каждого ещё закрытого результата берём крайние варианты, от уверенного поражения до уверенной победы. После умножения на положительные знаменатели сравнение двух моделей сводится к многочлену степени не выше двух. Файл verify.py проверяет неравенства на каждом промежутке и равенства на его границах.</p>
+<div class="rcWgtButtons"><button type="button" id="rcWgtPanel">Первый тур</button><button type="button" id="rcWgtReport">Доказательство</button><button type="button" id="rcWgtReverse">Второй тур</button></div>
+<p class="rcWgtMuted">Проверка в папке weight с сохранёнными файлами</p>
+<code>python3 verify.py panel.json report.json --reverse reverse.json</code>
+<p class="rcWgtMuted">График показывает сохранённые результаты. Выгружаемые данные позволяют проверить их отдельно. Для архивов источник оценок — Arena-Hard-Auto. Расчёт ReproCheck отличается от официального рейтинга. При разработке метода и анализе использован ИИ.</p>
+</details></section>

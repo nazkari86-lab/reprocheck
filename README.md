@@ -9,6 +9,43 @@ It checks the individual scores, examines the split and the notebook, and can
 certify a paired comparison without releasing the entire prediction table.
 Uploaded code is inspected statically.
 
+## Can the scoring rule change the top five?
+
+**ReproCheck 0.59.0** certifies the ordered top five, including ties,
+for every real weight from 1 to 3 assigned to decisive wins and losses.
+The ranking can change within that range. On the GPT-4.1 hard-prompt
+panel, GPT-4.1 and Gemini 2.5 Flash switch fourth and fifth place at
+approximately **1.02181**. A certificate identifies the exact point and
+shows which judgments were needed to find it.
+
+[Download the offline demo in Russian](https://raw.githubusercontent.com/nazkari86-lab/reprocheck/main/docs/weight/WEIGHT.html)
+ · [Русское руководство](benchmarks/weight/README-RU.md)
+ · [Method and evidence](benchmarks/weight/README.md)
+ · [Research materials](docs/weight/)
+
+Save the HTML file and open it in a browser. To check a published example
+using Python 3.11+ without installing ReproCheck, run these commands from the repository.
+
+```sh
+cd benchmarks/weight
+python3 -I -B -S verify.py panel.json report.json --reverse reverse.json
+python3 -B -S check.py
+python3 -B -S repair.py
+```
+
+On two Arena-Hard v2.0 hard-prompt panels, a replay opened **11,475 of
+26,973** reverse judgments. Including the first pass, this saves **28.73%**
+against evaluating both orders everywhere, or **5.33%** against a neutral
+query order with the same stopping rule. All four new panels and five
+previous panels match full enumeration of the score intervals. In three
+of the four new panels, combining the logs for the two endpoint weights
+still left plausible alternative orders inside the interval.
+
+These are fixed public judgments under a pooled score defined in this
+repository. The experiment measures how much evidence determines a ranking.
+It does not measure human preference, dollars saved or live model performance.
+AI assisted with research, code, analysis and documentation.
+
 ## Must a judge read every pair in both orders?
 
 ReproCheck 0.58.0 recovers the ordered top five, including ties, against

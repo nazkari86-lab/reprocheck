@@ -190,7 +190,7 @@ external-regenerate:
 build:
 	SOURCE_DATE_EPOCH=$(SOURCE_DATE_EPOCH) python3 -m build
 
-gate: lock-check lint type coverage benchmark evidence-ablation witness-benchmark witness-source-benchmark upstream-corrections upstream-discovery-v2 upstream-discovery-v3 upstream-discovery-v4 upstream-discovery-v5 upstream-discovery-v7 upstream-discovery-v8 cross-project-holdout-v10-development cross-project-holdout-v11-development cross-project-holdout-v12-development external-holdout-registration human-study-master expanded-experiments near-duplicate-benchmark text-index-benchmark paws-study study-replay study-current-report challenge challenge-replay holdout holdout-replay holdout-development holdout-v07 holdout-v08-development evidence-trial-v19-local demo external build
+gate: lock-check lint type coverage weight-check benchmark evidence-ablation witness-benchmark witness-source-benchmark upstream-corrections upstream-discovery-v2 upstream-discovery-v3 upstream-discovery-v4 upstream-discovery-v5 upstream-discovery-v7 upstream-discovery-v8 cross-project-holdout-v10-development cross-project-holdout-v11-development cross-project-holdout-v12-development external-holdout-registration human-study-master expanded-experiments near-duplicate-benchmark text-index-benchmark paws-study study-replay study-current-report challenge challenge-replay holdout holdout-replay holdout-development holdout-v07 holdout-v08-development evidence-trial-v19-local demo external build
 
 evidence-trial-v19-local:
 	python3 -m reprocheck.cli trial-validate-sample --protocol benchmarks/evidence_trial_v19/protocol.json --sample benchmarks/evidence_trial_v19/demo/sample.json --exclusions benchmarks/evidence_trial_v19/exclusions.json
@@ -229,3 +229,9 @@ rknp-demo:
 
 serve:
 	python3 -m reprocheck.cli serve
+
+.PHONY: weight-check
+weight-check:
+	python3 -B benchmarks/weight/check.py
+	python3 -B benchmarks/weight/repair.py
+	python3 -B benchmarks/weight/small.py
