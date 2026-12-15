@@ -1,0 +1,16 @@
+{
+  "type": "Local plan for controlled engineering tests, written before running this extension. Sources and expected behaviors were known. Not blind or independently time-stamped.",
+  "source": "../external_tsml_eval/protocol.json",
+  "include": "All 13 classification testResample0.csv entries, validating original Git blob hashes. No exclusions.",
+  "reference": "Copy truth from the first field of every record after three header lines. Use ordinal IDs. Keep the original predictions.",
+  "cases": {
+    "intact": "verified",
+    "reverse_predictions": "verified",
+    "swap_two_distinct_truths": "mismatch",
+    "duplicate_first_key": "mismatch",
+    "remove_last": "mismatch",
+    "without_keys": "inconclusive"
+  },
+  "comparator": "Recalculate a reported accuracy from the supplied prediction file alone. The claim is regenerated from those rows in each case. Also report the number of unmodified accuracies after swaps.",
+  "outcome": "For each type, tabulate the alignment status from run_audit, including failures. Arithmetic agreement is not a linkage test."
+}
