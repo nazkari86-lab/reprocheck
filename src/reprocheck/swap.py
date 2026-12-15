@@ -17,7 +17,7 @@ Panel = dict[str, Any]
 FIELDS = {"uids", "first", "weight", "top"}
 RECEIPT = {"schema", "panel_sha256", "policy", "replies"}
 SCHEMA = "reprocheck.swap.v1"
-POLICIES = ("sided", "neutral", "loss")
+POLICIES = ("sided", "neutral", "loss", "peers")
 ID = re.compile(r"[a-zA-Z0-9][a-zA-Z0-9_.:+/-]{0,95}")
 Bounds = tuple[Fraction, Fraction]
 
@@ -115,6 +115,9 @@ def schedule(panel: Panel, policy: str, ask: Callable[[str, int], str | None]) -
     pre = {m: Fraction(r.pts, r.total) for m, r in states.items()}
     order = sorted(pre, key=lambda m: (-pre[m], m))
     items = sorted(range(len(uids)), key=lambda i: (sha256(uids[i].encode()).digest(), i))
+    if policy == "peers":
+        # Stable sort. Within equal own outcomes the current model adds a constant.
+        items.sort(key=lambda i: sum(int(row[i]) for row in first.values()))
     bounds = {m: r.bounds() for m, r in states.items()}
     asked = 0
 

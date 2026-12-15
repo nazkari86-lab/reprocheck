@@ -84,7 +84,7 @@ def parse(panel, receipt):
         need(
             set(receipt) == {"schema", "panel_sha256", "policy", "replies"}
             and receipt["schema"] == "reprocheck.swap.v1"
-            and receipt["policy"] in ("neutral", "loss", "sided")
+            and receipt["policy"] in ("neutral", "loss", "sided", "peers")
             and type(receipt["replies"]) is list,
             "invalid receipt",
         )

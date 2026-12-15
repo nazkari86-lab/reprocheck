@@ -142,7 +142,7 @@ def build_parser() -> argparse.ArgumentParser:
         "order-swap", help="certify an ordered top k with selective reversed judgments"
     )
     swap.add_argument("--panel", type=Path, required=True)
-    swap.add_argument("--policy", choices=("sided", "neutral", "loss"), default="sided")
+    swap.add_argument("--policy", choices=("sided", "neutral", "loss", "peers"), default="sided")
     swap.add_argument("--sha256", help="expected canonical panel hash")
     swap.add_argument("--reverse", type=Path, help="replay a fixed, complete reverse table")
     swap.add_argument("--session", type=Path, help="resume ordered answers")

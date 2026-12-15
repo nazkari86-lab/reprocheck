@@ -1,0 +1,54 @@
+<section id="swap" aria-labelledby="swTitle">
+<div class="swEyebrow">ReproCheck &nbsp; / &nbsp; Arena-Hard v0.1</div>
+<h2 id="swTitle">Нужно ли судить каждый ответ дважды?</h2>
+<p class="swLead">ИИ сравнивает ответ модели с эталоном. Если поменять их местами, оценка может измениться. Попробуйте восстановить первую пятёрку, открывая только часть повторных оценок.</p>
+<div class="swControls">
+<label>ИИ-судья<select id="swJudge"></select></label>
+<label>Очередь запросов<select id="swPolicy">
+<option value="sided">По месту в первом туре</option>
+<option value="neutral">Без подсказки</option>
+<option value="loss">Сначала поражения</option>
+<option value="peers">С учётом других моделей</option>
+</select></label>
+</div>
+<div class="swLayout">
+<div class="swPane">
+<div class="swEyebrow" id="swSample"></div>
+<div class="swBig" id="swTotal"></div>
+<div id="swSaving"></div>
+<label for="swStep">Открыто повторных оценок</label>
+<input id="swStep" type="range" min="0" step="1">
+<div class="swActions">
+<button type="button" id="swBack">На шаг назад</button>
+<button type="button" id="swFinish">До доказательства</button>
+</div>
+<div class="swState" role="status" id="swStatus"></div>
+</div>
+<div class="swPane">
+<h3 id="swListTitle">Порядок моделей</h3>
+<div id="swRows" role="list" aria-labelledby="swListTitle"></div>
+<p class="swNote" id="swHint"></p>
+</div>
+</div>
+<details id="swDetail"><summary>Сколько запросов экономит каждый метод?</summary>
+<div id="swBars"></div>
+<p id="swRules"></p>
+<p class="swNote" id="swOptimal"></p>
+</details>
+<details id="swMissing"><summary>Что меняют пропуски в архиве?</summary>
+<p id="swRisk"></p>
+<div class="swActions"><button id="swAlt" type="button" aria-pressed="false">Изменить одну оценку</button></div>
+<p id="swChange" role="status"></p>
+</details>
+<details id="swExport"><summary>Данные и независимая проверка</summary>
+<p>Первый тур уже известен. Победа даёт один балл, ничья или пропуск — половину, поражение — ноль. Уверенные победы и поражения учитываются трижды. Балл модели равен сумме очков, делённой на сумму весов за оба тура.</p>
+<p>Для каждой модели подставим во все закрытые ячейки уверенные поражения. Затем по очереди дадим одной модели уверенные победы во всех её закрытых ячейках. Если в каждом варианте совпадают места и ничьи до пятого места включительно, то любой промежуточный результат даст ту же пятёрку.</p>
+<p>Здесь повторно анализируются архивные ответы одного судьи на одни и те же 500 заданий. Демо проигрывает сохранённую последовательность запросов. Браузер заново проверяет каждый выбранный шаг. Код проверки находится в файле verify.py. Источник оценок — опубликованный набор Arena-Hard-Auto. Это отдельный расчёт без округления и поправки на стиль.</p>
+<div class="swActions">
+<button type="button" id="swFirst">Первый тур</button>
+<button type="button" id="swLog">Журнал до шага</button>
+<button type="button" id="swAll">Весь второй тур</button>
+</div>
+<p class="swNote">При создании метода, программы и разборе данных использовался ИИ. Количество запросов рассчитано по архиву. Денежные затраты и качество модели по оценке людей здесь не измеряются.</p>
+</details>
+</section>

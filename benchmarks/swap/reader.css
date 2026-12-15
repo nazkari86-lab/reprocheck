@@ -1,0 +1,36 @@
+#swap{--swg:#125a45;--swr:#a33418;--swline:#a6ad9e;--swmuted:#485a50;line-height:1.45;padding:30px 0 26px;border-bottom:1px solid #142720}
+#swap h2,#swap h3{margin:10px 0 14px;font:500 clamp(33px,5vw,53px)/1.06 "Iowan Old Style",Georgia,serif;letter-spacing:-.03em;text-wrap:balance}
+#swap h3{font-size:27px;margin-top:0}
+#swap p{margin:10px 0;max-width:78ch;overflow-wrap:anywhere}
+#swap .swLead{font-size:18px;max-width:68ch}
+#swap .swEyebrow{font-size:13px;text-transform:uppercase;letter-spacing:.09em;color:var(--swr);font-weight:650}
+#swap .swControls,#swap .swLayout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:18px 5%;margin:23px 0}
+#swap .swControls{margin-bottom:17px}
+#swap .swPane{min-width:0;padding-top:16px;border-top:2px solid #142720}
+#swap label{display:block;font-size:15px;font-weight:650;min-width:0}
+#swap select,#swap button{max-width:100%;font:600 16px/1.3 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;padding:10px;border:1px solid var(--swg);border-radius:6px}
+#swap select{width:100%;margin-top:6px;min-height:44px;background:#fffcf6;color:#142720}
+#swap .swBig{font:500 clamp(34px,4.1vw,52px)/1.15 Georgia,serif;letter-spacing:-.04em;margin:8px 0 5px;color:var(--swg)}
+#swap .swBig,#swap .swCompare,#swap #swRows{font-variant-numeric:tabular-nums}
+#swap .swPane label{margin-top:20px}
+#swap input{accent-color:var(--swg);width:100%;height:30px;margin:4px 0;cursor:pointer}
+#swap .swActions{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 16px}
+#swap button{background:var(--swg);color:white;cursor:pointer;min-height:44px}
+#swap #swBack,#swap #swFirst,#swap #swAll{background:transparent;color:var(--swg)}
+#swap button:disabled{opacity:.55;cursor:default}
+#swap button:hover:enabled{box-shadow:0 0 0 1px var(--swg)}
+#swap :focus-visible{outline:3px solid var(--swr);outline-offset:4px}
+#swap .swState{padding:11px 14px;border-left:4px solid var(--swg);background:#e3ede3;color:#104536;font-weight:600;overflow-wrap:anywhere}
+#swap .swWait{background:#f5e4d5;color:#83311d;border-color:var(--swr)}
+#swap .swPair{display:grid;grid-template-columns:1.3em minmax(0,1fr) auto;align-items:baseline;gap:8px;padding:11px 0;border-bottom:1px solid var(--swline);font-size:16px;overflow-wrap:anywhere}
+#swap .swPair b{font-weight:600}
+#swap .swMark{color:var(--swr);font-weight:650}
+#swap .swNote{color:var(--swmuted);font-size:15px}
+#swap details{padding:14px 0 10px;border-top:1px solid var(--swline);margin:0}
+#swap summary{cursor:pointer;color:var(--swg);font-weight:650}
+#swap .swCompare{display:flex;gap:10px;justify-content:space-between;align-items:end;margin:14px 0 4px}
+#swap .swTrack{height:9px;background:#dedfd4}
+#swap .swTrack div{height:100%;background:var(--swg)}
+#swap .swTrack .swSelected{background:var(--swr)}
+#swap #swBars{max-width:680px;margin:16px 0 22px}
+@media(max-width:730px){#swap .swControls,#swap .swLayout{grid-template-columns:minmax(0,1fr);gap:14px}#swap .swPair{font-size:15px}#swap .swActions button{font-size:15px}#swap{padding-top:23px}#swap .swPane{padding-top:13px}#swap .swLead{font-size:16px}}

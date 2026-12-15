@@ -123,3 +123,14 @@ def test_swap_boundary_and_rejection() -> None:
     ):
         with pytest.raises(ValueError):
             swap.audit(dict(p, **bad))
+
+
+def test_public_peer_tiebreak_and_other_policies() -> None:
+    p = dict(first={"one": "33", "two": "00", "three": "43"}, weight=1, top=1, uids=["A", "B"])
+    first = swap.audit(p, policy="peers")
+    assert first["next"] == dict(model="one", uid="B")
+    rev = dict(panel_sha256=swap.validate(p), second={"one": "33", "two": "44", "three": "11"})
+    for policy in swap.POLICIES:
+        outcome = swap.audit(p, policy, reverse=rev)
+        assert outcome["tiers"] == [["one"]]
+        assert swap.audit(p, policy, session=outcome["session"]) == outcome

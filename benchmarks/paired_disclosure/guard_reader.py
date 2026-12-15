@@ -116,6 +116,6 @@ def guard(output):
         + "</style><main><noscript>Для пересчёта нужен JavaScript.</noscript>"
         + html
         + js
-        + "<footer>ReproCheck 0.57.0 · MMLU-ProX, ChaosNLI и ответы моделей Baan и соавторов · Работа без сети</footer></main></html>"
+        + "<footer>ReproCheck 0.58.0 · MMLU-ProX, ChaosNLI и ответы моделей Baan и соавторов · Работа без сети</footer></main></html>"
     )
     return dict(gr_css=css, gr_html=html, gr_js=js)

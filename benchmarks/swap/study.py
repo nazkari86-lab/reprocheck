@@ -89,7 +89,8 @@ def run(data, name, options, destination):
     panel = dict(uids=data["uids"], first=first, weight=1 if options == "equal" else 3, top=top)
     main, mask, calls = record(panel, second, "sided")
     stats = {
-        policy: record(panel, second, policy)[0]["reverse_calls"] for policy in ("neutral", "loss")
+        policy: record(panel, second, policy)[0]["reverse_calls"]
+        for policy in ("neutral", "loss", "peers")
     }
     stats.update(sided=len(calls), full=main["maximum"], cyclic=cyclic(panel, second))
     tiers = main["tiers"]
