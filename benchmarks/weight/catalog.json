@@ -1,5 +1,4 @@
 {
- "version": "15f3746e21432264ce9b453999bde4f3c946d2e6",
  "files": [
   "gemini-2.5/OpenThinker2-32B.jsonl",
   "gemini-2.5/Qwen2.5-72B-Instruct.jsonl",
@@ -55,5 +54,224 @@
   "gpt-4.1/o4-mini-2025-04-16.jsonl",
   "gpt-4.1/qwq-32b.jsonl",
   "gpt-4.1/s1.1-32B.jsonl"
- ]
+ ],
+ "pins": {
+  "gemini-2.5/OpenThinker2-32B.jsonl": {
+   "size": 148289667,
+   "source": "6ea9cc0fea82afe9577545a8ff171dad4b52d627fd607e512328926cb4b519a4"
+  },
+  "gemini-2.5/Qwen2.5-72B-Instruct.jsonl": {
+   "size": 26435186,
+   "source": "986082bb14d6e64364493882ba9bdfde63b786a70567478eaeb919155f7cb7c6"
+  },
+  "gemini-2.5/Qwen3-235B-A22B.jsonl": {
+   "size": 26733850,
+   "source": "95c2e3ca082a6b9f70c035ecf097c79a9b37259e02d7d63605b244d3a71a7832"
+  },
+  "gemini-2.5/Qwen3-30B-A3B.jsonl": {
+   "size": 27133518,
+   "source": "d0cee6fd7a33b1ba73f507662fdd6e3e1472f27ff429c90458d17e550725ea82"
+  },
+  "gemini-2.5/Qwen3-32B.jsonl": {
+   "size": 28161845,
+   "source": "60d1519784fa01eae3c8551cb427ed44dffa432d0d842611bd5d8627c1925255"
+  },
+  "gemini-2.5/Qwen3-4B.jsonl": {
+   "size": 28322714,
+   "source": "ac314725a5d58f040dd71882e8bef4e5f984dd470c58e6f2e27d6d69517a7dbf"
+  },
+  "gemini-2.5/athene-v2-chat.jsonl": {
+   "size": 27112285,
+   "source": "75933079126ee6ce2f64804639fb27fb2f748557f7e6df2f6a22dd353e1c02ce"
+  },
+  "gemini-2.5/claude-3-5-sonnet-20241022.jsonl": {
+   "size": 25060673,
+   "source": "b60734d0b095aa023fa07f297c18eaeebfa185b435b8df3b126e4402f5cafa87"
+  },
+  "gemini-2.5/claude-3-7-sonnet-20250219-thinking-16k.jsonl": {
+   "size": 27626025,
+   "source": "d5f62cb5edd1b8ffd11039ddd357ac644640e24443a5b30dd0687a5650b127e3"
+  },
+  "gemini-2.5/deepseek-r1.jsonl": {
+   "size": 25692489,
+   "source": "0fe96aadc0ce2a24da79c77761b3e4366dd6f5309c69613181cc0b7a2549001e"
+  },
+  "gemini-2.5/gemini-2.5-flash.jsonl": {
+   "size": 33047083,
+   "source": "9af7ae2be6ea63928997e1ae2b32e7aeda50ee1f8f25ce7e7112da66bad9fe0d"
+  },
+  "gemini-2.5/gemini-2.5.jsonl": {
+   "size": 33119340,
+   "source": "6dd95d4bdd645830d77af3fc960bb51158abf4b78f1d2707e7dc30a68e5800f4"
+  },
+  "gemini-2.5/gemma-3-27b-it.jsonl": {
+   "size": 29217602,
+   "source": "174f2884904df2f844736b3df17cb0a0d7f955b1c6db5832e06f718d8a0bf11a"
+  },
+  "gemini-2.5/gpt-4.1-mini.jsonl": {
+   "size": 27282716,
+   "source": "72e925e15c7802d7d6fd70836de504c515c555dd2458f4857a658d778ed6ea1d"
+  },
+  "gemini-2.5/gpt-4.1-nano.jsonl": {
+   "size": 26295383,
+   "source": "e35fd88976e4c2e79bf7a5122fc2c677be59051970054cf106c548c212c69d79"
+  },
+  "gemini-2.5/gpt-4.1.jsonl": {
+   "size": 26700678,
+   "source": "5ad3d107f4d72b35bb124b8dcafef03063565a49e107c17064589ac3d1871eab"
+  },
+  "gemini-2.5/gpt-4.5-preview.jsonl": {
+   "size": 26375389,
+   "source": "b14e0d2a3d68fbb74d35086af1fa5ad4e0d41385d547e68fb32b12c0d93e991a"
+  },
+  "gemini-2.5/llama-3.1-nemotron-70b-instruct-hf.jsonl": {
+   "size": 26770908,
+   "source": "b9a50bb234ecf83f2debb4ebf51c535e1135f1b666eed825f40923a6bb376ff5"
+  },
+  "gemini-2.5/llama4-maverick-instruct-basic.jsonl": {
+   "size": 26107532,
+   "source": "1e944ff211c606854f26ff9cfc37c51403357aeca07d172d7206ed3ec9d771f0"
+  },
+  "gemini-2.5/o1-2024-12-17-high.jsonl": {
+   "size": 28018662,
+   "source": "6d9215f2baa69473fc721e87c953531734d1157077eb6a51fe33f7ea5895d8da"
+  },
+  "gemini-2.5/o1-2024-12-17.jsonl": {
+   "size": 27889715,
+   "source": "208eb96e10f90978d3b36ae30012ecca6ac9d8b82b8a78c078e8cbeb5d1a8e7a"
+  },
+  "gemini-2.5/o3-2025-04-16.jsonl": {
+   "size": 26978153,
+   "source": "aca99e0444bde32f0524abef2147e688f61da3b1b2104fe15630d2f38c344f2b"
+  },
+  "gemini-2.5/o3-mini-2025-01-31-high.jsonl": {
+   "size": 27483803,
+   "source": "8f87b47b4cf0268befc4c261fbd85a673e0b93f2a4dfd8563e42fbdfe89850bb"
+  },
+  "gemini-2.5/o4-mini-2025-04-16-high.jsonl": {
+   "size": 25568586,
+   "source": "1f434b7b5f4292d2756eb9a605d4c7d83aa5e489b010bc644bb61af7595a75d9"
+  },
+  "gemini-2.5/o4-mini-2025-04-16.jsonl": {
+   "size": 25452520,
+   "source": "7515b731394f476e77d7dd5c8966fc3ee20c08417bad2d50acf10f8caa19c07b"
+  },
+  "gemini-2.5/qwq-32b.jsonl": {
+   "size": 26830505,
+   "source": "c02d70c9520dfb6249cc6635f862a43834b8a132e69f346c464d4b165e4b9e49"
+  },
+  "gemini-2.5/s1.1-32B.jsonl": {
+   "size": 28734136,
+   "source": "d1a2e19d359577ef993341d2e5a8c4a4d30c55c1975a76c39bf4fb5dd69fcd22"
+  },
+  "gpt-4.1/OpenThinker2-32B.jsonl": {
+   "size": 143678297,
+   "source": "eb5d99c0487f3d2760046f8e4589ffa962763d5b52e0190aaf9d81185866be92"
+  },
+  "gpt-4.1/Qwen2.5-72B-Instruct.jsonl": {
+   "size": 22398800,
+   "source": "87029c28424de2821cad7a5bb0b8f4b3363fc5d43060f3bd9f68628edf9b4426"
+  },
+  "gpt-4.1/Qwen3-235B-A22B.jsonl": {
+   "size": 22717130,
+   "source": "db58c8a720190ab26ed171b49025883303467c24950ac86070bdb11cff785ee0"
+  },
+  "gpt-4.1/Qwen3-30B-A3B.jsonl": {
+   "size": 22951300,
+   "source": "874fbbb4a6268282a88268407250b313eb4b47f1ecb0d60c8cdb8d86a6fd2f05"
+  },
+  "gpt-4.1/Qwen3-32B.jsonl": {
+   "size": 24190957,
+   "source": "cc2157b1d6363fd64e27b6f2faf75c6d2117da2279ade7715a79acdd6df8b31e"
+  },
+  "gpt-4.1/Qwen3-4B.jsonl": {
+   "size": 24237863,
+   "source": "8ab4f0566d16cd23fdc8ccba5e3668b00612c60f8ac3886d523116207ba13462"
+  },
+  "gpt-4.1/athene-v2-chat.jsonl": {
+   "size": 22886516,
+   "source": "a05bc0666f2acc0835ca8f5d6fddc2e1b14f4baf4468da78a520dee35b2b6e97"
+  },
+  "gpt-4.1/claude-3-5-sonnet-20241022.jsonl": {
+   "size": 20761203,
+   "source": "696ef655172bad6a7fd62588914d8b4eb99d5ce78405e3de6c1d2336b32cb1e7"
+  },
+  "gpt-4.1/claude-3-7-sonnet-20250219-thinking-16k.jsonl": {
+   "size": 23178621,
+   "source": "1caa44443085a256a2c61f84c014abacd560ede4fd87c51d2b062121590b7c06"
+  },
+  "gpt-4.1/deepseek-r1.jsonl": {
+   "size": 21459151,
+   "source": "82c00fe2b2bf256fc9ff1f3f6533b2f411340149bd217a719418c54bb9a18883"
+  },
+  "gpt-4.1/gemini-2.5-flash.jsonl": {
+   "size": 28944027,
+   "source": "8ce7fa8ff4790ca4ed40f9ceb4ab1e25f23cbb47fef594608560700e07714af8"
+  },
+  "gpt-4.1/gemini-2.5.jsonl": {
+   "size": 28647763,
+   "source": "58984ad24591cc013915747f6df7ae1d3fece63e8e3ccba48d4eb7c6a273bbd5"
+  },
+  "gpt-4.1/gemma-3-27b-it.jsonl": {
+   "size": 24682368,
+   "source": "daf391ab99c5e0799151fd00bdbd26c2e9c5e1328a3fcb1a8afa43d98ae97eeb"
+  },
+  "gpt-4.1/gpt-4.1-mini.jsonl": {
+   "size": 23171840,
+   "source": "d4cef2c02e9ca251832584caed32d5512bdf8b440f2d92e0a813f119429eb085"
+  },
+  "gpt-4.1/gpt-4.1-nano.jsonl": {
+   "size": 22329075,
+   "source": "1d93b71f4500f1322e26806733308a05b6490ceed57a532e0433d2b3dd375d85"
+  },
+  "gpt-4.1/gpt-4.1.jsonl": {
+   "size": 22699337,
+   "source": "dcb3b029cd88ca037cf3b78abbbb97fa965c255ca34e69707c17974ce4217606"
+  },
+  "gpt-4.1/gpt-4.5-preview.jsonl": {
+   "size": 22460689,
+   "source": "76c37166d22c8b6cbb7dbf97de3e92d9d6c7d094200a1710f0e2a91d6dd9f9ab"
+  },
+  "gpt-4.1/llama-3.1-nemotron-70b-instruct-hf.jsonl": {
+   "size": 22722914,
+   "source": "ea9f87872b6b2d9454da6dd07f67df76e7ea6f51e8a62ca7547b60c7d13f5817"
+  },
+  "gpt-4.1/llama4-maverick-instruct-basic.jsonl": {
+   "size": 21974573,
+   "source": "bb4ad9c171cf8954e8cddffd2230cd36ad07a3eb0a2710e86b4214849ed4e949"
+  },
+  "gpt-4.1/o1-2024-12-17-high.jsonl": {
+   "size": 23923235,
+   "source": "ab65f9126c09a099a0b0ed9ee69bfa855f6c1232c9c78c2c363bcf21a27756d0"
+  },
+  "gpt-4.1/o1-2024-12-17.jsonl": {
+   "size": 23717056,
+   "source": "00629328ca7d146f13266f5e2f809050ab4d9f93cadc8bc240aad8397cac259f"
+  },
+  "gpt-4.1/o3-2025-04-16.jsonl": {
+   "size": 22955827,
+   "source": "ab55dd08975b73259cda6f82b86cbc69ac823f9af0c5be1f188a83f58b4f9f11"
+  },
+  "gpt-4.1/o3-mini-2025-01-31-high.jsonl": {
+   "size": 23524429,
+   "source": "299a3f81dff838f275b9760e704fd31891237432aaf90872aa3a7fb015055d9b"
+  },
+  "gpt-4.1/o4-mini-2025-04-16-high.jsonl": {
+   "size": 21632491,
+   "source": "7ae0c5f08bf7f338fc0c2cc3482edb5db7aaa9ce19b1162608b956780f1889bc"
+  },
+  "gpt-4.1/o4-mini-2025-04-16.jsonl": {
+   "size": 21440748,
+   "source": "e92ccd3d824f303cecba68c5989d1468e87af675cd80e6d907d0208cab960731"
+  },
+  "gpt-4.1/qwq-32b.jsonl": {
+   "size": 22795736,
+   "source": "d01e19c562706c8d252a65a7374398a943d73905c3577aa310a7cf3a150a7c6d"
+  },
+  "gpt-4.1/s1.1-32B.jsonl": {
+   "size": 24654879,
+   "source": "2a7af68f42b6248266fbcd53215decc7edac29bb7eff33b05ca8657efb234fb7"
+  }
+ },
+ "version": "15f3746e21432264ce9b453999bde4f3c946d2e6"
 }

@@ -149,6 +149,18 @@ def build_parser() -> argparse.ArgumentParser:
     swap.add_argument("--reply", nargs=3, metavar=("MODEL", "UID", "CODE"))
     swap.add_argument("--save", type=Path, help="write the sparse session to a new file")
     swap.add_argument("--check", type=Path, help="recompute a report, including completion state")
+    weight = subparsers.add_parser(
+        "order-weight", help="certify the ordered top k for every decisive weight from 1 through 3"
+    )
+    weight.add_argument("--panel", type=Path, required=True)
+    weight.add_argument("--policy", choices=("loss", "neutral"), default="loss")
+    weight.add_argument("--sha256", help="expected canonical panel hash")
+    weight.add_argument("--reverse", type=Path, help="replay a fixed, complete reverse table")
+    weight.add_argument("--session", type=Path, help="resume ordered answers")
+    weight.add_argument("--reply", nargs=3, metavar=("MODEL", "UID", "CODE"))
+    weight.add_argument("--save", type=Path, help="write the sparse session to a new file")
+    weight.add_argument("--check", type=Path, help="recompute a report, including completion state")
+    weight.add_argument("--reuse", type=Path, help="reuse one compatible order-swap log")
     session = subparsers.add_parser(
         "order-session", help="review one shared question at a time until all rankings are fixed"
     )
@@ -701,6 +713,7 @@ def main(argv: list[str] | None = None) -> int:
         "order-translations",
         "order-errata",
         "order-swap",
+        "order-weight",
         "order-session",
         "link-bounds",
         "link-verify",
@@ -718,7 +731,21 @@ def main(argv: list[str] | None = None) -> int:
         from .paired_certificate import audit_inputs, load_outcomes, summarize, verify, write_bundle
 
         try:
-            if args.command == "order-swap":
+            if args.command == "order-weight":
+                from .weight import inspect_weight
+
+                result = inspect_weight(
+                    args.panel,
+                    args.policy,
+                    args.sha256,
+                    args.reverse,
+                    args.session,
+                    args.reply,
+                    args.save,
+                    args.check,
+                    args.reuse,
+                )
+            elif args.command == "order-swap":
                 from .swap import inspect_swap
 
                 result = inspect_swap(
