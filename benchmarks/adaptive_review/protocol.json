@@ -1,0 +1,12 @@
+{
+  "version": "fixed-priority-vs-conditional-v1",
+  "parent": "acdf1d63face325c17b7c75181d107cc75b28a77",
+  "panel": "424734d7baa528dcedc8995e935c1370237bf786ae4aed48122960da7d615753",
+  "report": "4015d2d97c8d54e4f5edc7f2c33243d97d72344a7032dd7c5ef9d64cf6679ed3",
+  "known": "Full 0.55 results including 21 necessary rulings, shifts, five sensitive comparisons, components and the individual witnesses known. Local design before computing adaptive costs or comparing policies. No independent preregistration.",
+  "contract": "Retain all 630 ternary pair results over 14 subjects, 6 languages and pooling. One question reveals keep or apply for all views. No error on any assignment. Unit cost, independent fair bits for expected costs. This is an explicit design distribution, not an estimate for humans.",
+  "primary": "Does choosing the next unresolved decision conditionally reduce the expected number of reviews by at least 5% relative to the optimal single priority order that can skip any currently irrelevant question for free? Both may stop once all answers are determined. Record exact integers even if the target fails. Compare the original full 21-question support and the best skip order separately. Use exact decision relevance, including ties. Break equal expected costs by fixed deterministic order. No stopping on statistical confidence.",
+  "secondary": "Compare exact optimal worst-case depth with 21. Compute the distribution of query counts, mean, maximum, cost for all keep and all apply. Report the same fair-designed policies under independent decisions with common P(apply) 1/4, 1/2 and 3/4. Re-optimize at each rate as a diagnostic. Repeat with the 13 official version changes from history, retaining original panel keys for all other actions. Distinguish true corrections and hypothetical transfers.",
+  "implementation": "Partition by the connected components of the bipartite graph of genuinely pivotal variables and ternary comparisons. Fair design can complement a variable to identify opposite columns. Use exact integer counts, no sampled assignment estimates. Independently verify costs with ungrouped, labeled states and output tables where tractable.",
+  "extension": "Separately lock a transfer experiment before computing policy outcomes on previously published annotations."
+}
