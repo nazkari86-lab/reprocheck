@@ -72,7 +72,16 @@ def exercise(browser, root, snaps, width, single):
                 assert int(get("Step").input_value()) == total
                 expect(get("Status")).to_contain_text("Порядок доказан")
                 assert get("Rows").locator("b").all_text_contents() == sum(v["main"]["tiers"], [])
-                if width == 390 and single:
+                # Spread the 20 downloads over the four tested browser contexts.
+                if (
+                    policy
+                    == {
+                        (390, False): "sided",
+                        (390, True): "loss",
+                        (1400, False): "neutral",
+                        (1400, True): "peers",
+                    }[width, single]
+                ):
                     get("Export").locator("summary").press("Enter")
                     export("Log", f"case-{j}-{policy}")
                     get("Export").locator("summary").press("Enter")

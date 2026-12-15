@@ -9,6 +9,30 @@ It checks the individual scores, examines the split and the notebook, and can
 certify a paired comparison without releasing the entire prediction table.
 Uploaded code is inspected statically.
 
+## Must a judge read every pair in both orders?
+
+ReproCheck 0.58.0 recovers the ordered top five, including ties, against
+a fixed reference. Start with the first pass. The next requested cell
+depends only on the first pass and the reverse judgments already supplied.
+You can replay an archive, save the sparse log and verify it without the
+complete reverse table.
+
+```sh
+B=benchmarks/swap
+reprocheck order-swap --panel "$B/panel.json" --reverse "$B/reverse.json" --save seen.json > result.json
+reprocheck order-swap --panel "$B/panel.json" --session seen.json --check result.json
+python3 -I -B -S "$B/verify.py" "$B/panel.json" seen.json
+```
+
+Across five Arena-Hard v0.1 judge panels this rule opened 28,336 of
+66,000 reverse judgments. Including the first pass, that is 94,336
+instead of 132,000 judgments. A much simpler loss-first order took
+28,339 reverse judgments. The useful reduction largely comes from early
+certification. The archive contains missing verdicts. For GPT-4 Turbo
+the same five candidates qualify under all replacements for nine missing
+votes, but their internal order can change. This target uses fixed
+weighted scores. See [the experiment, controls and limitations](benchmarks/swap/README.md).
+
 ## Can the ranking survive one wrong response?
 
 Version 0.57.0 extends the same review session to a single incorrect reply
