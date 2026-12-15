@@ -142,6 +142,11 @@ def build_parser() -> argparse.ArgumentParser:
         "order-session", help="review one shared question at a time until all rankings are fixed"
     )
     session.add_argument("--panel", type=Path, required=True)
+    session.add_argument(
+        "--one-error",
+        action="store_true",
+        help="tolerate one wrong reply over the entire session, fair prior",
+    )
     session.add_argument("--sha256", help="expected canonical panel hash")
     session.add_argument("--policy", choices=("adaptive", "priority", "minimax"))
     session.add_argument(
@@ -691,7 +696,15 @@ def main(argv: list[str] | None = None) -> int:
         from .paired_certificate import audit_inputs, load_outcomes, summarize, verify, write_bundle
 
         try:
-            if args.command == "order-session":
+            if args.command == "order-session" and args.one_error:
+                from .one_error import inspect_one
+
+                if args.policy is not None or args.percent is not None:
+                    raise ValueError("one-error uses its own policy and a fixed fair design")
+                result = inspect_one(
+                    args.panel, args.sha256, args.session, args.decide, args.save, args.check
+                )
+            elif args.command == "order-session":
                 from .adaptive_review import inspect_session
 
                 result = inspect_session(
