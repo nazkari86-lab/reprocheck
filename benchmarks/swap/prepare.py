@@ -39,6 +39,8 @@ def prepare(cache, dest, primary=False):
     for judge, models in sets.items():
         first, second, missing = {}, {}, {}
         full = []
+        union = sorted(set().union(*models.values()))
+        complete = sorted(m for m, table in models.items() if len(table) == 500)
         for m, row in sorted(models.items()):
             record = next(e for e in metadata if e["path"] == f"{judge}/{m}.jsonl")
             flags = record["flags"]
@@ -47,13 +49,40 @@ def prepare(cache, dest, primary=False):
                 full.append(m)
             if flags.get("baseline", 0):
                 continue
-            assert not (set(row) - set(uids))
-            missing[m] = 2 * (len(uids) - len(row)) + sum(
+            record["extra_uids"] = len(set(row) - set(uids))
+            missing[m] = 2 * (len(union) - len(row)) + sum(
                 flags.get("missing" + str(i), 0) for i in range(2)
             )
-            first[m], second[m] = ["".join(row.get(t, "22")[i] for t in uids) for i in range(2)]
+            first[m], second[m] = ["".join(row.get(t, "22")[i] for t in union) for i in range(2)]
         print(judge, len(full), "of", len(models), "missing incl padding", sum(missing.values()))
-        all_data[judge] = dict(first=first, second=second, missing=missing, full=full)
+        extra = dict(uids=union, first=first, second=second, complete=complete, missing=missing)
+
+        def subset(ids, world):
+            return [{m: "".join(models[m][t][i] for t in world) for m in ids} for i in range(2)]
+
+        if union != list(uids):
+            others = sorted(set(complete) - set(full))
+            alt = sorted(models[others[0]])
+            common = sorted(set(alt) & set(uids))
+            assert (
+                len(others) == 21
+                and len(common) == 497
+                and all(sorted(models[m]) == alt for m in others)
+            )
+            for key, ids, grid in [
+                ("alternative", others, alt),
+                ("intersection", complete, common),
+            ]:
+                x, y = subset(ids, grid)
+                extra[key] = dict(uids=grid, first=x, second=y)
+        x, y = subset(full, uids)
+        all_data[judge] = dict(
+            first=x,
+            second=y,
+            missing={m: missing[m] - 2 * (len(union) - len(uids)) for m in full},
+            full=full,
+            extra=extra,
+        )
     dest.mkdir(exist_ok=True, parents=True)
     dump(dest / "data.json", dict(uids=uids, judges=all_data))
     dump(dest / "sources.json", metadata)

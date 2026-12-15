@@ -77,7 +77,11 @@ def ambiguity(panel, second, missing, tiers):
 
 def run(data, name, options, destination):
     source = data["judges"][name]
-    members = source["full"] if options != "pad" else sorted(source["first"])
+    if options == "pad":
+        source = source["extra"]
+    if options in ("alternative", "intersection"):
+        source = source["extra"][options]
+    members = sorted(source["first"])
     top = {"one": 1, "ten": 10}.get(options, 5)
     if len(members) < top:
         return None
@@ -86,7 +90,12 @@ def run(data, name, options, destination):
         {m: source[part][m] for m in members}
         for part in (["second", "first"] if reverse else ["first", "second"])
     ]
-    panel = dict(uids=data["uids"], first=first, weight=1 if options == "equal" else 3, top=top)
+    panel = dict(
+        uids=source.get("uids", data["uids"]),
+        first=first,
+        weight=1 if options == "equal" else 3,
+        top=top,
+    )
     main, mask, calls = record(panel, second, "sided")
     stats = {
         policy: record(panel, second, policy)[0]["reverse_calls"]
@@ -155,6 +164,9 @@ def study(folder):
         results[name] = {
             o: run(data, name, o, folder) for o in ["main", "one", "ten", "equal", "reverse", "pad"]
         }
+        for o in ("alternative", "intersection"):
+            if o in data["judges"][name]["extra"]:
+                results[name][o] = run(data, name, o, folder)
     wins = sum(
         v["main"]["costs"]["sided"] < v["main"]["costs"]["neutral"]
         for name, v in results.items()
