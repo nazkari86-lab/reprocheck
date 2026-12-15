@@ -1,0 +1,9 @@
+{
+  "version": "conditional-vote-stress.v1",
+  "before": "fe7bfc6",
+  "question": "When replies are votes rather than consistent inspections with one slip, how often does the single-fault promise fail? When does the output actually change? Retrospective stress on archived count tables. Counts publicly available in previously used data. Lock before calculating error rates.",
+  "panels": "Every block of the prior transfer, include all 344, no outcome filtering. Report separate dev/test sums and the number needing at least one query. Full archive rule stays fixed. Hypothetical ordering of the 100 recorded votes per item is uniformly random independently across items. No population, participant, time, or blind experiment claim.",
+  "methods": "For each q=1,5,15,33 use three disjoint groups of size q in order for each item, without replacement within it. An answer keeps iff original key receives strict majority of group votes. Compare protected plan, prior fair adaptive without confirmation, and that prior with double check plus third as majority if conflicting on each queried bit. Unused votes cost zero. Treat the resulting ternary ranking disagreement with the full-100 rule as a mismatch, not human error. Score exact conditional probabilities by enumerating replies with integer hypergeometric weights, not simulated draws. Record probability of more than one disagreeing reply along each policy, of any incorrect final ranking, and expected replies per batch. Report both all-batch and active-only aggregates. No use of these rates in design. The model is deliberately a stress test.",
+  "protocol": "../double_release/protocol.json",
+  "sha256": "1f6828e0ac0146c0971b9133a2667f33ffe55488b5800f584c011e299701eb26"
+}
