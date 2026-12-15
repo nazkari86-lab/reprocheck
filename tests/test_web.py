@@ -69,6 +69,11 @@ def test_demo_endpoint_exposes_real_traceable_audit():
     relations = {edge["relation"] for edge in payload["evidence_graph"]["edges"]}
     assert {"contains", "recomputes", "supports", "contradicts", "flags"} <= relations
 
+    alignment = payload["parameters"]["prediction_alignment"]
+    assert alignment["status"] == "verified"
+    assert alignment["uniquely_matched_rows"] == 4
+    assert alignment["truth_conflicts"] == 0
+
     envelope = client.post("/api/demo?envelope=true").json()
     assert envelope["guide"]["derived_from_certificate_sha256"] == payload["certificate_sha256"]
 

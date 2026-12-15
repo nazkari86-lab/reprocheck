@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ReproCheck reviewer pilot</title>
+<style>
+:root{color-scheme:light;font:16px/1.5 system-ui,sans-serif;color:#172b37;background:#edf2f4}body{max-width:760px;margin:1.5rem auto;padding:0 1rem}main{background:white;padding:clamp(1rem,4vw,2rem);border:1px solid #ccd9df;border-radius:12px}h1,h2{line-height:1.2}button,select{font:inherit;padding:.55rem .8rem;border:1px solid #607b89;border-radius:6px;background:white;color:inherit}button{cursor:pointer}button.primary{background:#125c61;color:white;border-color:#125c61}button:disabled{opacity:.5;cursor:default}a{color:#075c75}label{display:block;margin:.6rem 0}input{accent-color:#125c61}header, .actions{display:flex;gap:.65rem;flex-wrap:wrap;align-items:center}header{justify-content:space-between}fieldset{border:1px solid #ccd9df;border-radius:8px;margin:1rem 0}output{font-variant-numeric:tabular-nums;font-weight:700}small,.muted{color:#425c69}.notice{background:#edf6f5;padding:.8rem;border-radius:6px}li{margin:.25rem 0}:focus-visible{outline:3px solid #007b9c;outline-offset:2px}[hidden]{display:none!important}
+</style>
+<main>
+<header><strong>ReproCheck · Pilot</strong><label><span id="languageLabel">Language</span> <select id="language"><option value="en">English</option><option value="ru">Русский</option></select></label></header>
+<h1 id="title"></h1>
+<p class="muted" id="code"></p>
+<p class="notice" id="preview" hidden></p>
+<section id="intro">
+<p id="introText"></p><p id="privacy"></p><p id="timing"></p>
+<label><input id="consent" type="checkbox"> <span id="consentLabel"></span></label>
+<label><input id="independent" type="checkbox"> <span id="independentLabel"></span></label>
+<button class="primary" id="begin" disabled></button>
+</section>
+<section id="task" hidden>
+<p id="progress" class="muted"></p><h2 id="caseTitle"></h2><p id="method" class="notice"></p>
+<p id="taskText"></p><p id="studioLine" hidden><a id="studioLink" target="_blank" rel="noopener">ReproCheck Studio</a></p><div id="sources" hidden><p><a id="zip" download></a></p>
+<details><summary id="filesLabel"></summary><ul id="files"></ul></details></div>
+<p><span id="timerLabel"></span> <output id="timer">00:00</output></p>
+<div class="actions"><button id="start" class="primary"></button><button id="pause" disabled></button></div>
+<fieldset id="decision" disabled>
+<legend id="verdictLabel"></legend>
+<label><input type="radio" name="verdict" value="clean"> <span id="cleanLabel"></span></label>
+<label><input type="radio" name="verdict" value="defect"> <span id="defectLabel"></span></label>
+<label><input type="radio" name="verdict" value="abstain"> <span id="abstainLabel"></span></label>
+<label><span id="confidenceLabel"></span> <select id="confidence"><option value="">—</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label>
+<button id="submit" class="primary" disabled></button>
+</fieldset>
+</section>
+<section id="done" hidden><h2 id="doneTitle"></h2><p id="doneText"></p><button id="export" class="primary"></button></section>
+<p role="status" aria-live="polite" id="status" class="muted"></p>
+</main>
+<script>
+'use strict';
+const packet = __PACKET__;
+const strings = {
+en:{languageLabel:'Language',title:'Review the evidence',introText:'For each project, decide whether the stated accuracy or train/test ID separation is contradicted by the files. Inspect the same project files in either mode. In assisted mode, also use ReproCheck Studio at http://127.0.0.1:8000/studio?lang=en and upload the ZIP. In manual mode, inspect the files yourself without ReproCheck or other automated audit tools.',privacy:'Participation is voluntary. Do not enter names or personal information. Responses stay in this browser until you download and share the JSON with the coordinator. Keep this tab open until export.',timing:'Start the timer before inspecting each case. It includes Studio use. Pause only for interruptions, then resume. Choose abstain if you cannot decide. Review independently and do not discuss cases.',consentLabel:'I voluntarily consent to this review.',independentLabel:'I will work independently and follow the assigned review modes.',begin:'Begin review',case:'Case',of:'of',manual:'Manual review',assisted:'ReproCheck-assisted review',taskText:'Inspect the project report, metrics, predictions and split files. Decide whether either stated condition is contradicted.',filesLabel:'Individual project files',timerLabel:'Active time',start:'Start / resume timer',pause:'Pause timer',verdictLabel:'Verdict',cleanLabel:'Clean — no contradiction found',defectLabel:'Defect — contradiction found',abstainLabel:'Abstain — unable to decide',confidenceLabel:'Confidence (1 low, 5 high)',submit:'Save case and continue',doneTitle:'Review finished',doneText:'Download your anonymous response and send it to the coordinator using the agreed private channel. The file contains your code, decisions and times.',export:'Download response JSON',preview:'Preview only. Responses from this page cannot be scored.',saved:'Case saved.',paused:'Timer paused.',running:'Timer running.',zip:'Download project ZIP',leave:'Keep this tab open until you export your response.'},
+ru:{languageLabel:'Язык',title:'Проверка материалов',introText:'Для каждого проекта определите, противоречат ли файлы заявленной точности или разделению ID между train и test. В обоих режимах изучайте одинаковые файлы. В режиме с помощью откройте ReproCheck Studio по адресу http://127.0.0.1:8000/studio?lang=ru и загрузите ZIP. В ручном режиме проверяйте файлы самостоятельно без ReproCheck и других автоматических средств аудита.',privacy:'Участие добровольное. Не вводите имена и личные данные. Ответы остаются в браузере до скачивания JSON. Держите вкладку открытой до экспорта.',timing:'Запускайте таймер до изучения каждого случая. Время включает работу со Studio. При отвлечении поставьте таймер на паузу, затем продолжите. Если решения нет, выберите «Воздержаться». Работайте независимо и не обсуждайте случаи.',consentLabel:'Я добровольно соглашаюсь участвовать.',independentLabel:'Я буду работать независимо и соблюдать назначенные режимы.',begin:'Начать проверку',case:'Случай',of:'из',manual:'Ручная проверка',assisted:'Проверка с ReproCheck',taskText:'Изучите отчёт, метрики, предсказания и файлы разделения. Определите, есть ли противоречие хотя бы одному утверждению.',filesLabel:'Отдельные файлы проекта',timerLabel:'Активное время',start:'Запустить / продолжить',pause:'Пауза',verdictLabel:'Решение',cleanLabel:'Чисто — противоречий нет',defectLabel:'Дефект — есть противоречие',abstainLabel:'Воздержаться — нет решения',confidenceLabel:'Уверенность (1 низкая, 5 высокая)',submit:'Сохранить и продолжить',doneTitle:'Проверка завершена',doneText:'Скачайте анонимный ответ и передайте координатору по согласованному закрытому каналу. Файл содержит код, решения и время.',export:'Скачать JSON с ответами',preview:'Предварительный просмотр. Эти ответы нельзя оценивать.',saved:'Случай сохранён.',paused:'Таймер на паузе.',running:'Таймер запущен.',zip:'Скачать ZIP проекта',leave:'Держите вкладку открытой до экспорта ответа.'}
+};
+const el = id => document.getElementById(id);
+let lang='en', index=0, started=false, finished=false, exported=false, running=false, elapsed=0, since=0;
+const responses=[];
+const filenames=['report.md','metrics.json','predictions.csv','train.csv','test.csv','reprocheck.json'];
+function label(){return strings[lang];}
+function updateLanguage(){
+  document.documentElement.lang=lang;
+  const s=label();
+  for(const id of ['languageLabel','title','introText','privacy','timing','consentLabel','independentLabel','begin','taskText','filesLabel','timerLabel','start','pause','verdictLabel','cleanLabel','defectLabel','abstainLabel','confidenceLabel','submit','doneTitle','doneText','export','preview']) el(id).textContent=s[id];
+  if(started&&!finished) showCase();
+}
+function showCase(){
+  const s=label(), c=packet.assignments[index];
+  el('sources').hidden=!running;
+  el('progress').textContent=`${s.case} ${index+1} ${s.of} ${packet.assignments.length}`;
+  el('caseTitle').textContent=c.id;
+  el('method').textContent=s[c.condition];
+  el('studioLine').hidden=c.condition!=='assisted'||!running;
+  el('studioLink').href='http://127.0.0.1:8000/studio?lang='+lang;
+  el('zip').href=`cases/${c.id}.zip`; el('zip').textContent=s.zip;
+  el('files').replaceChildren();
+  for(const name of filenames){const li=document.createElement('li'), a=document.createElement('a');a.href=`cases/${c.id}/${name}`;a.textContent=name;a.download=name;li.append(a);el('files').append(li);}
+}
+function refresh(){const ms=elapsed+(running?performance.now()-since:0);const sec=Math.floor(ms/1000);el('timer').textContent=`${String(Math.floor(sec/60)).padStart(2,'0')}:${String(sec%60).padStart(2,'0')}`;}
+function ready(){el('begin').disabled=!(el('consent').checked&&el('independent').checked);}
+function canSave(){el('submit').disabled=!(running&&document.querySelector('input[name="verdict"]:checked')&&el('confidence').value);}
+function stop(){if(running){elapsed+=performance.now()-since;running=false;}el('pause').disabled=true;el('start').disabled=false;el('decision').disabled=true;el('sources').hidden=true;el('studioLine').hidden=true;refresh();canSave();}
+el('language').addEventListener('change',e=>{lang=e.target.value;updateLanguage();});
+el('consent').addEventListener('change',ready);el('independent').addEventListener('change',ready);
+el('begin').onclick=()=>{started=true;el('intro').hidden=true;el('task').hidden=false;showCase();el('start').focus();};
+el('start').onclick=()=>{if(running)return;since=performance.now();running=true;el('start').disabled=true;el('pause').disabled=false;el('decision').disabled=false;el('sources').hidden=false;el('studioLine').hidden=packet.assignments[index].condition!=='assisted';el('status').textContent=label().running;canSave();el('pause').focus();};
+el('pause').onclick=()=>{stop();el('status').textContent=label().paused;el('start').focus();};
+el('decision').addEventListener('change',canSave);
+el('submit').onclick=()=>{
+  if(!running)return;
+  const v=document.querySelector('input[name="verdict"]:checked');if(!v||!el('confidence').value)return;
+  stop();
+  responses.push({id:packet.assignments[index].id,verdict:v.value,seconds:Math.round(elapsed)/1000,confidence:Number(el('confidence').value)});
+  index++;elapsed=0;el('timer').textContent='00:00';el('decision').disabled=true;
+  document.querySelectorAll('input[name="verdict"]').forEach(x=>x.checked=false);el('confidence').value='';el('submit').disabled=true;
+  if(index===packet.assignments.length){finished=true;el('task').hidden=true;el('done').hidden=false;el('status').textContent='';el('export').focus();}
+  else{showCase();el('status').textContent=label().saved;el('start').focus();}
+};
+el('export').onclick=()=>{
+  const data={schema:packet.schema,code:packet.code,preview:packet.preview,packet_sha256:packet.sha256,consent:el('consent').checked,independent:el('independent').checked,responses};
+  exported=true;
+  const url=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)+'\n'],{type:'application/json'}));
+  const a=document.createElement('a');a.href=url;a.download=`response-${packet.code}.json`;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+};
+window.addEventListener('beforeunload',e=>{if(started&&!exported){e.preventDefault();e.returnValue='';}});
+el('code').textContent=packet.code;el('preview').hidden=!packet.preview;updateLanguage();setInterval(refresh,200);
+</script>
+</html>

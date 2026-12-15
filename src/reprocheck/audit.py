@@ -6,6 +6,7 @@ import math
 from pathlib import Path
 import re
 
+from .alignment import audit_prediction_alignment
 from .certificate import seal_report
 from .claims import check_claims, extract_claims
 from .documents import extract_document_text
@@ -86,6 +87,7 @@ def run_audit(
     metric_evidence = {}
     metric_observations: list[tuple[str, MetricObservation]] = []
     evidence_conflicts: list[dict[str, object]] = []
+    prediction_observations: dict[str, MetricObservation] = {}
 
     _emit_progress(
         progress_callback,
@@ -114,18 +116,19 @@ def run_audit(
     if predictions_path:
         declared_metrics = set(metric_evidence) | {claim.metric for claim in claims}
         artifacts.append(describe_artifact(predictions_path, "predictions"))
+        prediction_observations = metric_evidence_from_predictions(
+            predictions_path,
+            positive_label=positive_label,
+            average=average,
+            task=prediction_task,
+            declared_averages=frozenset(declared_metrics & AVERAGED_CLASSIFICATION_METRICS),
+            include_balanced_accuracy=bool(
+                declared_metrics & {"balanced_accuracy", "adjusted_balanced_accuracy"}
+            ),
+        )
         _merge_metric_evidence(
             metric_evidence,
-            metric_evidence_from_predictions(
-                predictions_path,
-                positive_label=positive_label,
-                average=average,
-                task=prediction_task,
-                declared_averages=frozenset(declared_metrics & AVERAGED_CLASSIFICATION_METRICS),
-                include_balanced_accuracy=bool(
-                    declared_metrics & {"balanced_accuracy", "adjusted_balanced_accuracy"}
-                ),
-            ),
+            prediction_observations,
             tolerance=tolerance,
             conflicts=evidence_conflicts,
             observations=metric_observations,
@@ -158,6 +161,7 @@ def run_audit(
         notebook = audit_notebook(resolved_notebook_path)
 
     leakage = None
+    prediction_alignment = None
     if train_path and test_path:
         artifacts.extend(
             [describe_artifact(train_path, "train"), describe_artifact(test_path, "test")]
@@ -172,21 +176,81 @@ def run_audit(
             near_threshold=near_threshold,
             near_method=near_method,
         )
+        if predictions_path:
+            prediction_alignment = audit_prediction_alignment(
+                test_path,
+                predictions_path,
+                label_column=label_column,
+                identity_columns=identity_columns,
+                task=prediction_task,
+            )
 
     artifact_identities = [(item.role, item.filename) for item in artifacts]
     if len(set(artifact_identities)) != len(artifact_identities):
         raise ValueError("artifact roles and filenames must be unique")
 
+    claim_evidence = metric_evidence
+    if prediction_alignment and prediction_alignment["status"] == "mismatch":
+        # Keep the submitted metrics in the certificate for inspection, but
+        # never use misaligned predictions to verify a claim.
+        excluded = {id(item) for item in prediction_observations.values()}
+        claim_evidence = {}
+        for metric, observation in metric_observations:
+            if id(observation) in excluded:
+                continue
+            previous = claim_evidence.get(metric)
+            if (
+                previous is None
+                or observation.evidence_level == "recomputed"
+                or (previous.evidence_level == "reported")
+            ):
+                claim_evidence[metric] = observation
+        metric_evidence = claim_evidence
+        observed = {name: item.value for name, item in metric_evidence.items()}
     checks = check_claims(
         claims,
-        observed,
+        {name: item.value for name, item in claim_evidence.items()},
         tolerance,
-        evidence_levels={name: item.evidence_level for name, item in metric_evidence.items()},
-        evidence_contexts={name: item.context for name, item in metric_evidence.items()},
+        evidence_levels={name: item.evidence_level for name, item in claim_evidence.items()},
+        evidence_contexts={name: item.context for name, item in claim_evidence.items()},
         metric_tolerances=claim_tolerances,
     )
     findings: list[dict[str, object]] = []
     findings.extend(evidence_conflicts)
+    if prediction_alignment and prediction_alignment["status"] != "verified":
+        assert test_path is not None and predictions_path is not None
+        mismatch = prediction_alignment["status"] == "mismatch"
+        findings.append(
+            {
+                "severity": "high" if mismatch else "medium",
+                "code": (
+                    "prediction_alignment_mismatch"
+                    if mismatch
+                    else "prediction_alignment_inconclusive"
+                ),
+                "message": (
+                    "Prediction rows conflict with the supplied test data."
+                    if mismatch
+                    else "Prediction linkage to the supplied test data could not be established."
+                ),
+                "issues": prediction_alignment["issues"],
+                "sources": [test_path.name, predictions_path.name],
+            }
+        )
+    if (
+        predictions_path
+        and prediction_task == "classification"
+        and average == "auto"
+        and positive_label is None
+        and any(claim.metric == "f1" for claim in claims)
+    ):
+        findings.append(
+            {
+                "severity": "medium",
+                "code": "implicit_f1_average",
+                "message": "Unqualified F1 uses macro averaging here. Confirm the averaging rule or specify the positive class before accepting this comparison.",
+            }
+        )
     if not claims and metric_evidence:
         findings.append(
             {
@@ -292,6 +356,8 @@ def run_audit(
     }
     if claim_tolerances:
         parameters["metric_tolerances"] = claim_tolerances
+    if prediction_alignment is not None:
+        parameters["prediction_alignment"] = prediction_alignment
     status = "needs_review" if findings else "passed"
     _emit_progress(
         progress_callback,

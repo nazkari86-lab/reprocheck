@@ -24,8 +24,9 @@ def test_end_to_end_audit_reports_mismatch_and_leakage(tmp_path: Path):
     )
     assert result.status == "needs_review"
     assert {finding["code"] for finding in result.findings} == {
-        "claim_metric_mismatch",
+        "claim_without_evidence",
         "exact_split_overlap",
+        "prediction_alignment_mismatch",
     }
     assert len(result.artifacts) == 4
 

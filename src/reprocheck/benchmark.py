@@ -81,9 +81,9 @@ def run_controlled_benchmark(output: Path | None = None) -> dict[str, Any]:
 def _clean_case(root: Path) -> dict[str, Any]:
     root.mkdir(parents=True)
     report = _write(root / "report.md", "Accuracy: 100%")
-    predictions = _write(root / "predictions.csv", "y_true,y_pred\n0,0\n1,1\n")
-    train = _write(root / "train.csv", "text,label\nNorth,A\n")
-    test = _write(root / "test.csv", "text,label\nSouth,B\n")
+    predictions = _write(root / "predictions.csv", "id,y_true,y_pred\n2,B,B\n3,A,A\n")
+    train = _write(root / "train.csv", "id,text,label\n1,North,A\n")
+    test = _write(root / "test.csv", "id,text,label\n2,South,B\n3,West,A\n")
     result = run_audit(
         report_path=report,
         predictions_path=predictions,

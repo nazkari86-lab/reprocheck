@@ -62,10 +62,13 @@ def build_evidence_graph(
 
     artifacts_by_filename: dict[str, list[str]] = {}
     artifacts_by_role: dict[str, list[str]] = {}
+    prediction_filenames: set[str] = set()
     for index, artifact in enumerate(artifacts):
         node_id = f"artifact:{index}"
         artifacts_by_filename.setdefault(artifact.filename, []).append(node_id)
         artifacts_by_role.setdefault(artifact.role, []).append(node_id)
+        if artifact.role == "predictions":
+            prediction_filenames.add(artifact.filename)
         add_node(
             node_id,
             "artifact",
@@ -156,6 +159,14 @@ def build_evidence_graph(
             add_edge(context_ids[item], node_id, "qualifies")
         if check.status != "no_evidence":
             for metric_id, observation in metric_nodes.get(check.claim.metric, []):
+                alignment = parameters.get("prediction_alignment")
+                if (
+                    isinstance(alignment, dict)
+                    and alignment.get("status") == "mismatch"
+                    and observation.source in prediction_filenames
+                    and observation.evidence_level == "recomputed"
+                ):
+                    continue
                 if not _contexts_compatible(check.claim.context, observation.context):
                     continue
                 relation = (

@@ -22,10 +22,12 @@ from starlette.concurrency import run_in_threadpool
 
 from .audit import run_audit
 from .batch import load_project_manifest
+from .course import router as course_router
 from .guidance import build_audit_guide
 from .models import AuditReport
 from .paired_certificate import issue, load_outcomes
 from .paired_render import render_comparison
+from .studio import router as studio_router
 from .version import __version__
 
 
@@ -52,6 +54,8 @@ _jobs: dict[str, AuditJob] = {}
 _jobs_lock = threading.Lock()
 
 app = FastAPI(title="ReproCheck", version=__version__)
+app.include_router(studio_router)
+app.include_router(course_router)
 app.mount("/static", StaticFiles(directory=PACKAGE_ROOT / "static"), name="static")
 templates = Jinja2Templates(directory=PACKAGE_ROOT / "templates")
 
@@ -367,11 +371,11 @@ def _run_demo_audit() -> AuditReport:
         train = root / "train_split.csv"
         test = root / "test_split.csv"
         report.write_text(
-            "# Glacier classifier\n\nНа тестовой выборке Accuracy: 75%.\nЗаявленная F1: 0.90.\n",
+            "# Glacier classifier\n\nНа тестовой выборке Accuracy: 75%.\nMacro F1: 0.90.\n",
             encoding="utf-8",
         )
         predictions.write_text(
-            "y_true,y_pred\n0,0\n0,1\n1,1\n1,1\n",
+            "id,y_true,y_pred\nte-2,0,0\nte-3,0,1\nte-1,1,1\nte-4,1,1\n",
             encoding="utf-8",
         )
         train.write_text(
@@ -379,7 +383,7 @@ def _run_demo_audit() -> AuditReport:
             encoding="utf-8",
         )
         test.write_text(
-            "id,text,label\nte-1,south glacier tile,1\nte-2,east glacier tile,0\n",
+            "id,text,label\nte-1,south glacier tile,1\nte-2,east glacier tile,0\nte-3,west glacier tile,0\nte-4,central glacier tile,1\n",
             encoding="utf-8",
         )
         return run_audit(

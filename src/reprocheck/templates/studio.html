@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="{{ lang }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="data:,">
+  <title>ReproCheck Studio</title>
+  <link rel="stylesheet" href="/static/studio.css">
+  <script src="/static/studio.js" defer></script>
+</head>
+<body>
+  <header class="mast">
+    <div class="mast-inner">
+      <a href="/studio" class="brand" aria-label="ReproCheck Studio">
+        <span class="mark" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><path d="M7 24V8h9a5 5 0 0 1 0 10h-4m0-6v12m5-6 6 6" stroke="currentColor" stroke-width="2.5"/><path d="M25 7v10" stroke="#dc482b" stroke-width="3"/></svg></span>
+        <span>ReproCheck <b>Studio</b></span>
+      </a>
+      <nav class="mast-links" aria-label="ReproCheck">
+        <a href="/course" data-i18n="course">Batch workspace</a>
+        <a href="/" data-i18n="classic">Classic view</a>
+      </nav>
+      <div class="languages" aria-label="Language">
+        <a href="/studio?lang=en" lang="en" {% if lang == 'en' %}aria-current="true"{% endif %}>EN</a>
+        <a href="/studio?lang=ru" lang="ru" {% if lang == 'ru' %}aria-current="true"{% endif %}>RU</a>
+      </div>
+    </div>
+  </header>
+  <main>
+    <section class="hero">
+      <div>
+        <p class="eyebrow"><span class="rule"></span><span data-i18n="edition">RESEARCH WORKSPACE / 01</span></p>
+        <h1 data-i18n="headline">Follow the evidence.</h1>
+        <p class="intro" data-i18n="intro">Trace a reported result to its source rows. Review what the files support, what conflicts, and what still needs a person.</p>
+      </div>
+      <aside class="scope">
+        <span class="scope-icon" aria-hidden="true">↳</span>
+        <div><b data-i18n="scopeTitle">Scope of this review</b><p data-i18n="scope">Checks supplied files and declared settings. Scientific validity and unseen data remain outside the audit.</p></div>
+      </aside>
+    </section>
+    <div class="tabs" role="tablist" aria-label="Studio">
+      <button type="button" id="review-tab" role="tab" aria-selected="true" aria-controls="review-panel" data-i18n="reviewTab">Evidence review</button>
+      <button type="button" id="lab-tab" role="tab" aria-selected="false" aria-controls="lab-panel" tabindex="-1" data-i18n="labTab">Research lab</button>
+    </div>
+    <section id="review-panel" role="tabpanel" aria-labelledby="review-tab">
+      <div class="workspace">
+        <section class="input-panel">
+          <div class="section-kicker"><span>01</span><span data-i18n="inputs">INPUT FILES</span></div>
+          <h2 data-i18n="assemble">Assemble a review</h2>
+          <p class="muted" data-i18n="inputHelp">Start with a report. Add the evidence available for the same experiment.</p>
+          <form id="audit-form">
+            <label class="file-field required"><span><b data-i18n="archive">Project archive</b><small>ZIP</small></span><input name="project_archive" type="file" accept=".zip"></label>
+            <p class="file-hint" data-i18n="archiveHelp">Choose a project ZIP with reprocheck.json, or supply the report and files below.</p>
+            <label class="file-field required"><span><b data-i18n="report">Report</b><small data-i18n="required">Required without ZIP</small></span><input name="report" type="file" accept=".md,.txt,.rst,.docx,.pdf,.ipynb,.json" required></label>
+            <div class="file-grid">
+              <label class="file-field"><span><b data-i18n="predictions">Predictions</b><small>CSV</small></span><input name="predictions" type="file" accept=".csv"></label>
+              <label class="file-field"><span><b data-i18n="metrics">Metrics</b><small>JSON / CSV</small></span><input name="metrics" type="file" accept=".json,.csv"></label>
+              <label class="file-field"><span><b data-i18n="train">Train split</b><small>CSV</small></span><input name="train" type="file" accept=".csv"></label>
+              <label class="file-field"><span><b data-i18n="test">Test split</b><small>CSV</small></span><input name="test" type="file" accept=".csv"></label>
+              <label class="file-field wide"><span><b data-i18n="notebook">Notebook</b><small>IPYNB</small></span><input name="notebook" type="file" accept=".ipynb"></label>
+            </div>
+            <details class="settings">
+              <summary data-i18n="settings">Review settings</summary>
+              <div class="settings-body">
+                <label><span data-i18n="labelColumn">Label column</span><input name="label_column" placeholder="label"></label>
+                <label><span data-i18n="identity">Identity columns, comma separated</span><input name="identity_columns" placeholder="id,source_id"></label>
+                <label><span data-i18n="average">Classification averaging</span><select name="average"><option value="auto">auto</option><option value="macro">macro</option><option value="micro" disabled>micro</option><option value="weighted">weighted</option><option value="binary">binary</option></select></label>
+                <label><span data-i18n="positive">Positive label</span><input name="positive_label" placeholder="1"></label>
+              </div>
+            </details>
+            <button class="primary" type="submit" data-i18n="run">Run evidence review</button>
+          </form>
+          <button class="secondary" id="conflict" type="button">{{ 'Пример с подменой меток' if lang == 'ru' else 'Try conflicting test labels' }}</button>
+          <button class="secondary" id="demo" type="button" data-i18n="demo">Open a worked example</button>
+          <p class="privacy" data-i18n="privacy">Files are processed by this server. Uploaded notebooks are inspected without running their code. Maximum 20 MB per file.</p>
+        </section>
+        <section class="result-panel" aria-live="polite" aria-busy="false" id="results">
+          <div class="section-kicker"><span>02</span><span data-i18n="output">REVIEW RECORD</span></div>
+          <div id="result-content">
+            <div class="empty">
+              <div class="paper-icon" aria-hidden="true"><i></i><i></i><i></i><b>✓</b></div>
+              <h2 data-i18n="emptyTitle">Your evidence record</h2>
+              <p data-i18n="empty">Run a review to see claim values, source lines, supporting files and open questions here.</p>
+            </div>
+          </div>
+        </section>
+      </div>
+    </section>
+    <section id="lab-panel" role="tabpanel" aria-labelledby="lab-tab" hidden>
+      <div class="lab-heading"><div class="section-kicker"><span>03</span><span data-i18n="labTools">RESEARCH TOOLS</span></div><h2 data-i18n="labTitle">Investigate the assumptions</h2><p class="muted" data-i18n="labIntro">Run bounded checks on numeric class origins or uncertain item linkage.</p></div>
+      <div class="lab-grid">
+        <article class="lab-card">
+          <span class="number">A / 01</span><h3 data-i18n="classTitle">Class origins</h3>
+          <p data-i18n="classHelp">Check complete numeric vocabularies for a possible zero- or one-based offset. Candidates require confirmation from the class dictionary.</p>
+          <form id="class-form">
+            <label><span data-i18n="classFile">CSV with item_id, reference and model columns</span><input type="file" name="file" accept=".csv" required></label>
+            <label><span data-i18n="classes">Number of classes</span><input type="number" name="classes" min="2" max="50000" required></label>
+            <button class="primary" data-i18n="classRun">Check class origins</button>
+          </form>
+          <button class="secondary" type="button" id="imagenet" data-i18n="imagenet">View cached ImageNet example</button>
+          <div id="class-result" class="lab-result" aria-live="polite"></div>
+        </article>
+        <article class="lab-card">
+          <span class="number">B / 02</span><h3 data-i18n="linkTitle">Linkage bounds</h3>
+          <p data-i18n="linkHelp">Find the smallest and largest A minus B hit gap across shared assignments within each block. Empty label sets are excluded.</p>
+          <form id="link-form">
+            <label><span data-i18n="linkFile">CSV with block, a, b, accepted</span><input type="file" name="file" accept=".csv" required></label>
+            <button class="primary" data-i18n="linkRun">Calculate bounds</button>
+          </form>
+          <p class="privacy" data-i18n="labLimit">Lab uploads are limited to 2 MB. Linkage checks accept up to 2,000 rows and 32 per block.</p>
+          <div id="link-result" class="lab-result" aria-live="polite"></div>
+        </article>
+      </div>
+    </section>
+    <footer><span>ReproCheck Studio</span><span data-i18n="footer">Evidence stays tied to its source.</span></footer>
+  </main>
+</body>
+</html>

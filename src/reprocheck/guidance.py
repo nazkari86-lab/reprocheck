@@ -15,6 +15,8 @@ _ACTION_CATEGORY = {
     "normalized_split_overlap": "rebuild_splits",
     "group_split_overlap": "rebuild_splits",
     "near_text_split_overlap": "review_near_duplicates",
+    "prediction_alignment_mismatch": "align_predictions",
+    "prediction_alignment_inconclusive": "align_predictions",
     "preprocessing_before_split": "fix_training_order",
     "fit_on_test_data": "remove_test_training",
     "fit_on_test_dataflow": "remove_test_training",
@@ -25,6 +27,10 @@ _ACTION_CATEGORY = {
 }
 
 _ACTION_COPY = {
+    "align_predictions": (
+        "Сверьте predictions с test",
+        "Сохраните общие уникальные ID и истинные метки в обоих файлах, затем пересчитайте метрики.",
+    ),
     "reconcile_metrics": (
         "Сверьте числа в отчёте",
         "Пересчитайте метрики из тех же predictions и исправьте отчёт либо входные evidence.",
