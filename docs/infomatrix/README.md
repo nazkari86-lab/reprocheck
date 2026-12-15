@@ -8,6 +8,7 @@ the competition. The Russian version is for preparation.
 | Material | English | Русский |
 | --- | --- | --- |
 | Interactive slides | [Download HTML](Defense/ReproCheck-EN.html) | [Скачать HTML](Defense/ReproCheck-RU.html) |
+| Editable main slides | [PowerPoint](Defense/ReproCheck-EN.pptx) | English deck with speaker notes |
 | Slides for printing | [PDF](Defense/ReproCheck-EN.pdf) | [PDF](Defense/ReproCheck-RU.pdf) |
 | Script and jury questions | [Notes](Defense/Notes-EN.pdf) | [Речь и вопросы](Defense/Notes-RU.pdf) |
 | Scientific paper | [Word](Paper/ReproCheck-EN.docx) · [PDF](Paper/ReproCheck-EN.pdf) | [Word](Paper/ReproCheck-RU.docx) · [PDF](Paper/ReproCheck-RU.pdf) |
@@ -17,8 +18,14 @@ the competition. The Russian version is for preparation.
 Download the raw HTML file and open it in a browser. The presentation works
 offline. Arrow keys advance, F enters full screen, N shows notes, M opens
 contents, Z enlarges an application capture and Q jumps to the eight backup
-slides. P starts the timed main presentation. The first 17 slides take about
+slides. L switches languages. P starts the timed main presentation. The first 17 slides take about
 5 minutes 41 seconds in English. The film is a separate two-minute overview.
+
+On slide 4, click a prediction or press 1–4 to change it. On slides 5, 7,
+8, 11, 12 and Q2, use D to change the comparison. R resets the slide.
+V opens the original Studio captures on slides 3–5, 13, 16 and Q3.
+Use Z to zoom and Esc to return. The notes include a downloadable archive
+of the examples and supporting tables. Both languages work offline.
 
 ## Verify instead of taking the slides on trust
 
