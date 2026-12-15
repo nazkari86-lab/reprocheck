@@ -1,0 +1,7 @@
+{
+  "before": "322b800",
+  "seen": "GPT-4-1106 primary and all its sensitivities inspected. 4945 sided equals simple loss-first. File sizes and missing counts seen on some transfer judges. No transfer leaderboard or costs computed. Secondary and exploratory. No change to primary protocol.",
+  "idea": "The first candidate outcomes of all OTHER models on this UID are available at no extra cost. When two first-side losses have the same strength, a reference that beat many other models may be more likely to win again.",
+  "rule": "Use exactly the loss-first comparator for all models. Break ties by ascending sum of first-side five-level codes on that UID for all other models. Counting the current model is equivalent within equal-code blocks. Last tie by same SHA-256 and original index. No learned coefficients or second side values. Compare against loss, not just neutral. Goal fewer additional readings on at least three of four transfer judges and at least 2 percent reduction on their pooled reverse counts, with all orders and ties preserved. Report separately even if smaller or worse.",
+  "uncertainty": "When missing scores are recorded as ties, quantify all possible best/worst competition ranks by model, separate membership from internal order. Report an explicit single changed vote witness if it exists. Observing missing counts requires full archive access. Do not use this sensitivity as an online guarantee."
+}
