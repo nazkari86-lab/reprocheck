@@ -1,0 +1,10 @@
+{
+  "name": "Human-vote transfer of the review problem",
+  "base": "799e580",
+  "sources": "benchmarks/double_release/protocol.json",
+  "sha256": "1f6828e0ac0146c0971b9133a2667f33ffe55488b5800f584c011e299701eb26",
+  "known": "Prior projects used these labels and aggregate summaries. These are retrospective stress tests with empirical outcomes. No new participant or unseen human. Existing join counts and old coverage known. No readout of costs or outcomes for the new tasks during design.",
+  "data": "Reuse the published Baan et al. runs and ChaosNLI rows and class map. Include every joined disputed item, across both splits in SNLI and matched MNLI. Include all five and three runs respectively. Change means withdraw the item when the original label receives 50 or fewer votes out of 100. Otherwise retain the item. Compare retained hit counts with ties, including an all-dropped batch. No alternative key transported. The vote rule is a chosen policy, not a gold label.",
+  "cases": "Per corpus and split, sort UIDs by hex SHA-256 of UTF-8 rc56/ followed by the split name, slash, UID (ties by UID). Consecutive blocks of 9 items, keep every final partial block. All pair outcomes per block. Study these local comparisons only. Join and carry out optimization without using vote counts, pin recommendation and primary estimates before evaluating actual counts. Vote records already public, no blinding claim.",
+  "target": "On combined SNLI_test and MNLI_test, does the fair optimal adaptive schedule cost strictly fewer actual reviews in total than the fair optimal priority order with free skips? Use the same deterministic ordering and tie-breaking across runs. Include all cases, even determinate problems. Also give wins, losses and ties, the full support baseline, predicted and actual costs by split. Dev a separate diagnostic. No inferential claims, timing, or claims about the complete corpus rankings."
+}
