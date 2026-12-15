@@ -9,6 +9,28 @@ It checks the individual scores, examines the split and the notebook, and can
 certify a paired comparison without releasing the entire prediction table.
 Uploaded code is inspected statically.
 
+## When can the reviewer stop?
+
+Version 0.56.0 turns the fixed set below into a resumable sequence of
+questions. The reviewer can choose the next question based on earlier
+answers, use the best fixed priority with free skips, or minimize worst-case
+depth. All policies preserve win, tie and loss for every possible completion.
+
+```sh
+reprocheck order-session --panel examples/errata.json
+reprocheck order-session --panel examples/errata.json --decide q1 apply --save first.json
+reprocheck order-session --panel examples/errata.json --session first.json --decide q2 keep --save done.json > ranking.json
+reprocheck order-session --panel examples/errata.json --session done.json --check ranking.json
+```
+
+Under independent 50% decisions the best adaptive and skipping orders both
+need 10.0498 questions in expectation on the 21-question panel. The 5%
+improvement target failed. At worst 21 are still necessary. On 176 small
+test panels derived from published votes, the locked policies cost 424 and
+427 queries. Only one win survived all optimal tie choices.
+See the [technical record and offline checker](benchmarks/adaptive_review/README.md).
+The simulation concerns ordering, not the factual correctness of the keys.
+
 ## Which disputed questions must a reviewer settle?
 
 Version 0.55.0 finds the smallest fixed list of decisions that determines

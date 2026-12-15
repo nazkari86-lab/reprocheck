@@ -1,0 +1,73 @@
+<section id="adaptive" aria-labelledby="arHeading">
+  <div class="arOver">ReproCheck &nbsp; / &nbsp; Проверка рейтинга &nbsp; · &nbsp; MMLU-ProX</div>
+  <h2 id="arHeading">Когда можно закончить проверку?</h2>
+  <p class="arLead">Для 4 моделей есть 630 попарных сравнений по предметам и языкам. Выберите, какие правки принять. Как только оставшиеся решения уже не смогут изменить ни одной победы или ничьей, проверка закончится.</p>
+  <div class="arOptions">
+    <label>Список правок<select id="arPanel"><option value="primary">50 предложений аудита</option><option value="history">13 замен исходного ключа</option></select></label>
+    <label>Порядок проверки<select id="arMode"><option value="adaptive">По предыдущим ответам</option><option value="priority">Очередь с пропусками</option><option value="minimax">Для худшего случая</option></select></label>
+    <label>Шанс принятия<select id="arRate"><option>25%</option><option selected>50%</option><option>75%</option></select></label>
+  </div>
+  <div class="arGrid">
+    <div class="arPane">
+      <div id="arStep" class="arOver"></div>
+      <h3 id="arTitle" tabindex="-1"></h3>
+      <p id="arAction"></p>
+      <div class="arRow" id="arDecision" role="group" aria-label="Решение для всех шести языков">
+        <button type="button" id="arKeep">Оставить ключ</button>
+        <button type="button" id="arApply">Принять правку</button>
+      </div>
+      <div id="arTrack" aria-hidden="true"></div>
+      <div id="arPaid"></div>
+      <div class="arRow">
+        <button type="button" class="arMinor" id="arUndo">Отменить шаг</button>
+        <button type="button" class="arMinor" id="arReset">Начать заново</button>
+      </div>
+      <p class="arNote" id="arSource"></p>
+    </div>
+    <div class="arPane">
+      <div class="arOver">Исход уже определён</div>
+      <div class="arNum" id="arCount"></div>
+      <div id="arPairs"></div>
+      <p class="arNote">Здесь видны все пары, для которых правки имеют значение. Выше указано общее число определённых сравнений, включая устойчивые с самого начала.</p>
+    </div>
+  </div>
+  <div class="arReport" id="arNote" role="status" aria-atomic="true"></div>
+  <div id="arProofPane" hidden>
+    <h3>Что достаточно показать проверяющему?</h3>
+    <p id="arSmall"></p>
+    <div class="arRow"><button type="button" id="arProof">Скачать короткое доказательство</button></div>
+    <p class="arNote">В файле останутся выбранные решения и контрольная сумма данных. Программа проверяет, что остальные ответы уже не меняют порядок и что каждое оставленное решение необходимо в этом наборе. Подлинность самих решений устанавливается отдельно.</p>
+    <code>python3 -I -S -B evidence.py --proof proof.json</code>
+  </div>
+  <details id="arLog">
+    <summary>Сохранить или продолжить проверку</summary>
+    <p id="arDecisions"></p>
+    <p class="arNote">У каждого сочетания настроек своя история. При закрытии страницы она исчезнет. Загрузить можно сохранённый здесь или в консоли файл решений. Новая история заменит соответствующую после подтверждения.</p>
+    <div class="arRow"><button type="button" id="arSave">Скачать решения</button><button type="button" id="arDataFile" class="arMinor">Скачать данные</button></div>
+    <label>Загрузить решения из JSON<input type="file" id="arLoad" accept=".json,application/json"></label>
+    <p role="status" id="arStatus"></p>
+    <p>Для проверки через установленный ReproCheck поместите оба файла в одну папку. Когда проверка закончена, программа выведет все 105 рейтингов с учётом ничьих.</p>
+    <code>reprocheck order-session --panel panel.json --session decisions.json</code>
+  </details>
+  <details id="arTheory">
+    <summary>Сколько решений потребуется в среднем?</summary>
+    <p id="arModel"></p>
+    <div id="arBars"></div>
+    <p class="arNote" id="arStress"></p>
+    <p>В основном опыте при 50% оба оптимальных порядка дают одинаковое среднее. Цель выиграть 5% у лучшей очереди с пропусками не достигнута. Порог остановки всегда один и тот же. Итог должен совпасть для любого набора оставшихся ответов.</p>
+  </details>
+  <details id="arExternal">
+    <summary>Проверка на чужих данных · 3 083 примера с голосами людей</summary>
+    <p>Для каждого спорного примера в ChaosNLI опубликованы 100 голосов. По нашему правилу пример исключён, если исходную метку поддержали не более 50 человек. В каждой группе до девяти примеров сравниваем числа верных ответов всех систем из работы Baan и соавторов.</p>
+    <p><strong>На тестовой части получилось 424 запроса против 427.</strong> Из 176 групп только в одной выигрыш сохраняется при любом выборе между равноценными порядками. Возможные суммы составили 413–432 и 415–435. На оставшихся 168 группах обе выбранные стратегии потребовали по 383 решения.</p>
+    <p>После завершения проверки мы отдельно посчитали, сколько ответов достаточно предъявить для подтверждения всех сравнений в этих группах. Обе истории удалось сократить до одного и того же минимума в 413 решений на тесте и 373 на части для разработки. Это размер доказательства после поиска.</p>
+    <div class="arOptions arTwo">
+      <label>Архив ответов<select id="arCorpus"><option value="SNLI_test">SNLI · тест</option><option value="MNLI_test">MNLI · тест</option><option value="SNLI_dev">SNLI · разработка</option><option value="MNLI_dev">MNLI · разработка</option></select></label>
+      <label>Группа<select id="arBatch"></select></label>
+    </div>
+    <p id="arExample"></p>
+    <div id="arTrace"></div>
+    <p id="arRange"></p>
+    <p class="arNote">Первой показана единственная группа с устойчивым выигрышем. Номера обозначают позиции внутри группы. Данные уже использовались в проекте. Это повторный расчёт по архиву, измерений времени и новых участников не было. Выводы относятся к группам, а не ко всему тесту.</p>
+  </details>
+</section>

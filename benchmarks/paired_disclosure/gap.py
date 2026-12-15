@@ -62,6 +62,6 @@ def gap(output):
         + html
         + f'<script type="application/wasm" id="srModule">{wasm}</script>'
         + js
-        + '<footer>ReproCheck 0.55.0 · OpenML-CC18 · <a href="THIRD-PARTY.txt">Лицензии библиотек</a></footer></main></html>'
+        + '<footer>ReproCheck 0.56.0 · OpenML-CC18 · <a href="THIRD-PARTY.txt">Лицензии библиотек</a></footer></main></html>'
     )
     return dict(gap_css=css, gap_html=html, gap_js=js)

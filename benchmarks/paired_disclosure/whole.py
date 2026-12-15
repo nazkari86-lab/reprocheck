@@ -57,6 +57,6 @@ def whole(output):
         + "</style><main><noscript>Для пересчёта включите JavaScript.</noscript>"
         + html
         + js
-        + "<footer>ReproCheck 0.55.0 · TabRepo · Расчёты на этом устройстве</footer></main></html>"
+        + "<footer>ReproCheck 0.56.0 · TabRepo · Расчёты на этом устройстве</footer></main></html>"
     )
     return dict(whole_css=css, whole_html=html, whole_js=js)

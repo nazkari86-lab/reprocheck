@@ -138,6 +138,19 @@ def build_parser() -> argparse.ArgumentParser:
     errata.add_argument("--panel", type=Path, required=True)
     errata.add_argument("--sha256", help="required canonical panel hash")
     errata.add_argument("--check", type=Path, help="recompute a complete public errata audit")
+    session = subparsers.add_parser(
+        "order-session", help="review one shared question at a time until all rankings are fixed"
+    )
+    session.add_argument("--panel", type=Path, required=True)
+    session.add_argument("--sha256", help="expected canonical panel hash")
+    session.add_argument("--policy", choices=("adaptive", "priority", "minimax"))
+    session.add_argument(
+        "--percent", type=int, help="common design probability of applying an edit, 1 to 99"
+    )
+    session.add_argument("--session", type=Path, help="resume a strict ordered decision file")
+    session.add_argument("--decide", nargs=2, metavar=("ID", "keep/apply"))
+    session.add_argument("--save", type=Path, help="write decisions to a new file")
+    session.add_argument("--check", type=Path, help="verify a complete exported report")
     multi = subparsers.add_parser(
         "order-translations", help="audit shared answer keys and local translation exceptions"
     )
@@ -661,6 +674,7 @@ def main(argv: list[str] | None = None) -> int:
         "order-winner",
         "order-translations",
         "order-errata",
+        "order-session",
         "link-bounds",
         "link-verify",
         "table-match",
@@ -677,7 +691,20 @@ def main(argv: list[str] | None = None) -> int:
         from .paired_certificate import audit_inputs, load_outcomes, summarize, verify, write_bundle
 
         try:
-            if args.command == "order-errata":
+            if args.command == "order-session":
+                from .adaptive_review import inspect_session
+
+                result = inspect_session(
+                    args.panel,
+                    args.sha256,
+                    args.session,
+                    args.policy,
+                    args.percent,
+                    args.decide,
+                    args.save,
+                    args.check,
+                )
+            elif args.command == "order-errata":
                 from .errata import inspect_errata
 
                 result = inspect_errata(args.panel, args.sha256, args.check)

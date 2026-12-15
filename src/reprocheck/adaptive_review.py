@@ -136,7 +136,7 @@ def _build(block: Block, a: int, b: int) -> Panel:
             for j, d in enumerate(delta):
                 lo[j] += d * yes + min(0, rem * d)
                 hi[j] += d * yes + max(0, rem * d)
-        if all(sign(l) == sign(h) for l, h in zip(lo, hi, strict=True)):
+        if all(sign(lower) == sign(h) for lower, h in zip(lo, hi, strict=True)):
             value = Choice(tuple(sign(x) << unknown for x in lo), 0, 0, (), -1, -1)
         else:
             candidates = []
@@ -147,7 +147,7 @@ def _build(block: Block, a: int, b: int) -> Panel:
                 keep, take = children(r, y, i)
                 x, z = visit(keep), visit(take)
                 if not total:
-                    total = tuple(l + h for l, h in zip(x.signed, z.signed, strict=True))
+                    total = tuple(lower + h for lower, h in zip(x.signed, z.signed, strict=True))
                 # A sign coordinate is monotone in one bit, in its own direction.
                 # Equal sums imply pointwise equality for each coordinate.
                 if x.signed == z.signed:
@@ -270,3 +270,132 @@ def plan_panel(panel: Panel, percent: int = 50) -> Panel:
         events=events,
         components=components,
     )
+
+
+SESSION = {"panel_sha256", "percent", "policy", "decisions"}
+
+
+def _rankings(panel: Panel, decisions: dict[str, bool]) -> list[Panel]:
+    # A canonical completion supplies the common order. Hide the absolute
+    # scores, which can still depend on unqueried bits.
+    applied = [e for e in panel["edits"] if decisions.get(e[0])]
+    results = []
+    for scope in summarize_errata(dict(panel, edits=applied))["scopes"]:
+        scores = scope["after"]
+        groups = [
+            [name for name, x in zip(panel["models"], scores, strict=True) if x == score]
+            for score in sorted(set(scores), reverse=True)
+        ]
+        results.append(dict(subject=scope["subject"], language=scope["language"], tiers=groups))
+    return results
+
+
+def review_session(
+    panel: Panel,
+    receipt: Panel | None = None,
+    policy: str | None = None,
+    percent: int | None = None,
+    decide: list[str] | None = None,
+) -> Panel:
+    if receipt is not None:
+        require(type(receipt) is dict and set(receipt) == SESSION, "invalid session fields")
+        require(policy is None or policy == receipt["policy"], "policy mismatch")
+        require(percent is None or percent == receipt["percent"], "probability mismatch")
+        policy, percent = receipt["policy"], receipt["percent"]
+    if policy is None and receipt is None:
+        policy = "adaptive"
+    if percent is None and receipt is None:
+        percent = 50
+    require(policy in MODES, "invalid policy")
+    if not isinstance(percent, int):
+        raise ValueError("invalid probability")
+    plan = plan_panel(panel, percent)
+    if receipt is None:
+        receipt = dict(
+            panel_sha256=plan["panel_sha256"], policy=policy, percent=percent, decisions=[]
+        )
+    require(receipt["panel_sha256"] == plan["panel_sha256"], "session panel mismatch")
+    answers = receipt["decisions"]
+    require(type(answers) is list and len(answers) <= plan["fixed"], "invalid decision count")
+    if decide is not None:
+        require(len(decide) == 2 and decide[1] in ("keep", "apply"), "use ID keep or ID apply")
+        answers = [*answers, [decide[0], decide[1] == "apply"]]
+    seen: dict[str, bool] = {}
+    pending = None
+    for comp in plan["components"]:
+        tree = comp["trees"][policy]
+        node = len(tree) - 1
+        while node:
+            idx, lower, r = tree[node]
+            if len(seen) == len(answers):
+                pending = idx
+                break
+            pair = answers[len(seen)]
+            require(
+                type(pair) is list and len(pair) == 2 and pair[0] == idx and type(pair[1]) is bool,
+                "out-of-order or malformed decision",
+            )
+            seen[idx] = pair[1]
+            node = r if pair[1] else lower
+        if pending is not None:
+            break
+    require(len(seen) == len(answers), "decision after stop")
+    uncertain = []
+    for e in plan["events"]:
+        low = high = e["gap"]
+        for k, d in e["shifts"].items():
+            if k in seen:
+                low += int(seen[k]) * d
+                high += int(seen[k]) * d
+            else:
+                low += min(0, d)
+                high += max(0, d)
+        if sign(low) != sign(high):
+            uncertain.append(dict(subject=e["subject"], language=e["language"], pair=e["pair"]))
+    require(bool(uncertain) == (pending is not None), "stopping invariant")
+    question = None
+    if pending is not None:
+        name, old = next(
+            (name, row[1])
+            for name, items in panel["subjects"].items()
+            for row in items
+            if row[0] == pending
+        )
+        question = dict(id=pending, subject=name, key=old, proposed=dict(panel["edits"])[pending])
+    return dict(
+        session=dict(receipt, decisions=answers),
+        next=question,
+        finished=pending is None,
+        fixed=plan["fixed"],
+        comparisons=plan["comparisons"],
+        settled=plan["comparisons"] - len(uncertain),
+        uncertain=uncertain,
+        rankings=_rankings(panel, seen) if pending is None else [],
+    )
+
+
+def inspect_session(
+    path: Path,
+    expected: str | None,
+    session: Path | None,
+    policy: str | None,
+    percent: int | None,
+    decide: list[str] | None,
+    save: Path | None,
+    check: Path | None,
+) -> Panel:
+    receipt = _read(session, SESSION, 128_000) if session else None
+    obj = review_session(_read(path, FIELDS), receipt, policy, percent, decide)
+    digest = obj["session"]["panel_sha256"]
+    require(expected is None or expected == digest, "panel hash mismatch")
+    if check is not None:
+        proof = _read(check, set(obj))
+        require(encode(proof) == encode(obj), "incorrect session result")
+    if save is not None:
+        with save.open("xb") as f:
+            f.write(encode(obj["session"]))
+    if check is not None:
+        return dict(
+            verified=True, panel_sha256=digest, finished=obj["finished"], settled=obj["settled"]
+        )
+    return obj
