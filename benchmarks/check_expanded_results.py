@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import copy
 import hashlib
 import json
 from pathlib import Path
@@ -27,6 +28,14 @@ def main() -> int:
             OUTPUTS / "representation-robustness.json",
             BENCHMARKS / "representation_robustness/results/frozen-v1.json",
             _identity_projection,
+        )
+    )
+    failures.extend(
+        _compare(
+            OUTPUTS / "real-corruptions-legacy.json",
+            BENCHMARKS / "real_corruptions/results/frozen-v1.json",
+            _identity_projection,
+            version="0.16.0",
         )
     )
     failures.extend(
@@ -68,19 +77,53 @@ def _compare(
     current_path: Path,
     frozen_path: Path,
     projection,
+    *,
+    version: str = __version__,
 ) -> list[str]:
     if not current_path.is_file():
         return [f"current result missing: {current_path}"]
     current = json.loads(current_path.read_text(encoding="utf-8"))
     frozen = json.loads(frozen_path.read_text(encoding="utf-8"))
-    if current.get("tool_version") != __version__:
+    if current.get("tool_version") != version:
         return [
             f"current result version mismatch: {current_path.name} "
-            f"({current.get('tool_version')} != {__version__})"
+            f"({current.get('tool_version')} != {version})"
         ]
+    if current_path.name == "real-corruptions.json":
+        # Compare the complete current result to an explicit versioned expectation.
+        # The immutable v1 control files did not include prediction IDs.
+        frozen = _expected_with_linkage(frozen)
+        print(
+            "Current clean controls without findings:",
+            current["summary"]["negative_control_specificity"],
+            "(v1: 1.0). Two controls now require a prediction key.",
+        )
     if projection(current) != projection(frozen):
         return [f"result projection mismatch: {current_path.name}"]
     return []
+
+
+def _expected_with_linkage(original: dict[str, Any]) -> dict[str, Any]:
+    """Require the new coverage warning on every unkeyed run, preserving all v1 findings."""
+    expected = copy.deepcopy(original)
+    code = "prediction_alignment_inconclusive"
+    for case in expected["cases"]:
+        if case["domain"] not in {"iris", "diabetes"}:
+            continue
+        # Evidence conflicts precede linkage checks. Claim and split checks follow.
+        codes = case["actual_codes"]
+        codes.insert(codes.count("metric_evidence_conflict"), code)
+        case["unexpected_codes"] = sorted([*case["unexpected_codes"], code])
+        if case["expected_code"] is None:
+            case["passed"] = False
+    controls = [c for c in expected["cases"] if c["expected_code"] is None]
+    expected["summary"]["negative_control_specificity"] = sum(c["passed"] for c in controls) / len(
+        controls
+    )
+    expected["summary"]["unexpected_finding_count"] = sum(
+        len(c["unexpected_codes"]) for c in expected["cases"]
+    )
+    return expected
 
 
 def _identity_projection(payload: dict[str, Any]) -> dict[str, Any]:

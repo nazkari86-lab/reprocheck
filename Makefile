@@ -111,6 +111,8 @@ expanded-experiments:
 	python3 benchmarks/check_experiment_design_lock.py
 	python3 benchmarks/integrity_stress/run_benchmark.py --output outputs/integrity-stress.json
 	python3 benchmarks/representation_robustness/run_benchmark.py --output outputs/representation-robustness.json
+	cd benchmarks/real_artifacts/evaluator && shasum -a 256 -c SHA256SUMS
+	PYTHONPATH=benchmarks/real_artifacts/evaluator/reprocheck-0.16.0-py3-none-any.whl python3 benchmarks/real_corruptions/run_benchmark.py --output outputs/real-corruptions-legacy.json
 	python3 benchmarks/real_corruptions/run_benchmark.py --output outputs/real-corruptions.json
 	python3 benchmarks/scalability/run_benchmark.py --output outputs/scalability.json
 	python3 benchmarks/check_expanded_results.py
@@ -178,9 +180,11 @@ holdout-v08-development:
 external:
 	python3 -m reprocheck.cli audit --report benchmarks/external/yolo26n-coco8/report.md --metrics benchmarks/external/yolo26n-coco8/official_metrics_flat.json --detections benchmarks/external/yolo26n-coco8/coco8_detections.json --tolerance 0.001 --output outputs/yolo26n-coco8-audit.json
 	python3 -m reprocheck.cli verify --certificate outputs/yolo26n-coco8-audit.json --artifact-dir benchmarks/external/yolo26n-coco8
-	python3 -m reprocheck.cli audit --report benchmarks/external/sklearn-tabular/iris_report.md --metrics benchmarks/external/sklearn-tabular/official_metrics.json --metrics-selector iris --predictions benchmarks/external/sklearn-tabular/iris_predictions.csv --average macro --train benchmarks/external/sklearn-tabular/iris_train.csv --test benchmarks/external/sklearn-tabular/iris_test.csv --label-column target --identity-columns sample_id --tolerance 1e-9 --output outputs/iris-audit.json
+	python3 -m reprocheck.cli audit --report benchmarks/external/sklearn-tabular/iris_report.md --metrics benchmarks/external/sklearn-tabular/official_metrics.json --metrics-selector iris --predictions benchmarks/external/sklearn-tabular/iris_predictions.csv --average macro --train benchmarks/external/sklearn-tabular/iris_train.csv --test benchmarks/external/sklearn-tabular/iris_test.csv --label-column target --identity-columns sample_id --tolerance 1e-9 --output outputs/iris-audit.json || test $$? -eq 1
+	python3 benchmarks/infomatrix_2027/check_unlinked.py outputs/iris-audit.json
 	python3 -m reprocheck.cli verify --certificate outputs/iris-audit.json --artifact-dir benchmarks/external/sklearn-tabular
-	python3 -m reprocheck.cli audit --report benchmarks/external/sklearn-tabular/diabetes_report.md --metrics benchmarks/external/sklearn-tabular/official_metrics.json --metrics-selector diabetes --predictions benchmarks/external/sklearn-tabular/diabetes_predictions.csv --prediction-task regression --train benchmarks/external/sklearn-tabular/diabetes_train.csv --test benchmarks/external/sklearn-tabular/diabetes_test.csv --label-column target --identity-columns sample_id --tolerance 1e-9 --output outputs/diabetes-audit.json
+	python3 -m reprocheck.cli audit --report benchmarks/external/sklearn-tabular/diabetes_report.md --metrics benchmarks/external/sklearn-tabular/official_metrics.json --metrics-selector diabetes --predictions benchmarks/external/sklearn-tabular/diabetes_predictions.csv --prediction-task regression --train benchmarks/external/sklearn-tabular/diabetes_train.csv --test benchmarks/external/sklearn-tabular/diabetes_test.csv --label-column target --identity-columns sample_id --tolerance 1e-9 --output outputs/diabetes-audit.json || test $$? -eq 1
+	python3 benchmarks/infomatrix_2027/check_unlinked.py outputs/diabetes-audit.json
 	python3 -m reprocheck.cli verify --certificate outputs/diabetes-audit.json --artifact-dir benchmarks/external/sklearn-tabular
 
 external-regenerate:
@@ -190,7 +194,7 @@ external-regenerate:
 build:
 	SOURCE_DATE_EPOCH=$(SOURCE_DATE_EPOCH) python3 -m build
 
-gate: lock-check lint type coverage weight-check benchmark evidence-ablation witness-benchmark witness-source-benchmark upstream-corrections upstream-discovery-v2 upstream-discovery-v3 upstream-discovery-v4 upstream-discovery-v5 upstream-discovery-v7 upstream-discovery-v8 cross-project-holdout-v10-development cross-project-holdout-v11-development cross-project-holdout-v12-development external-holdout-registration human-study-master expanded-experiments near-duplicate-benchmark text-index-benchmark paws-study study-replay study-current-report challenge challenge-replay holdout holdout-replay holdout-development holdout-v07 holdout-v08-development evidence-trial-v19-local demo external build
+gate: replay-infomatrix lock-check lint type coverage weight-check benchmark evidence-ablation witness-benchmark witness-source-benchmark upstream-corrections upstream-discovery-v2 upstream-discovery-v3 upstream-discovery-v4 upstream-discovery-v5 upstream-discovery-v7 upstream-discovery-v8 cross-project-holdout-v10-development cross-project-holdout-v11-development cross-project-holdout-v12-development external-holdout-registration human-study-master expanded-experiments near-duplicate-benchmark text-index-benchmark paws-study study-replay study-current-report challenge challenge-replay holdout holdout-replay holdout-development holdout-v07 holdout-v08-development evidence-trial-v19-local demo external build
 
 evidence-trial-v19-local:
 	python3 -m reprocheck.cli trial-validate-sample --protocol benchmarks/evidence_trial_v19/protocol.json --sample benchmarks/evidence_trial_v19/demo/sample.json --exclusions benchmarks/evidence_trial_v19/exclusions.json
@@ -235,3 +239,7 @@ weight-check:
 	python3 -B benchmarks/weight/check.py
 	python3 -B benchmarks/weight/repair.py
 	python3 -B benchmarks/weight/small.py
+
+.PHONY: replay-infomatrix
+replay-infomatrix:
+	python3 -B benchmarks/infomatrix_2027/replay.py

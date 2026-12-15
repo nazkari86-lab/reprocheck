@@ -59,3 +59,25 @@ The raw panels and images are not redistributed.
 The [reviewer pilot](../reviewer_pilot/README.md) contains no participant results.
 See [sources and limitations](../linkage/README.md) for the failed recovery target,
 the six filename controls, and the two independent implementations.
+
+## Regression record for 0.60.0
+
+The original sklearn Iris and diabetes prediction files have no sample IDs.
+An alignment claim cannot be verified on either. Both now require review even
+when their arithmetic is correct. On the unchanged real-corruptions protocol,
+all eight seeded faults were still detected. The number of clean controls
+without any finding fell from 3/3 to **1/3**. The two new warnings are real
+coverage limits and have been kept in the current result.
+
+The full gate checks the original v1 experiment twice. The archived 0.16.0
+wheel has to reproduce all 0.15.0 case outcomes and totals exactly. For the
+current build the checker additionally requires precisely one inconclusive
+linkage finding on every unkeyed Iris and diabetes case. All other findings
+and the original data, runner, design lock and frozen results are preserved.
+The external audit checks require the missing-key issue, correct arithmetic,
+and a valid certificate in both cases. The 78-case extension tests inputs
+where ID linkage can actually be assessed.
+
+Only the optional ML dependency set changed in the follow-up maintenance
+commit. Historical registrations retain their original environment and
+hashes. Do not install requirements from archived third-party test inputs.
