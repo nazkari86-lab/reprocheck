@@ -1,0 +1,6 @@
+{
+  "before": "2f2ac67",
+  "seen": "Secondary diagnostic. First 21 v2 files by completion, structural flags inspected including some missing labels and unreadable prompt fields. No v2 scores or schedules computed. Prior GPT v0.1 session already found sufficient over the continuum. This analysis uses full data after retrieval, distinct from what a selective audit can see.",
+  "questions": "For each v2 judge by category and all five v0.1 main panels, hold every recorded verdict fixed. Give every missing or unmapped verdict any allowed code. Determine the exact weight sets in [1,3] where the winner, ordered top five, or top-five membership are fixed under every assignment, counting ties by competition rank. Give endpoints and ties explicitly, and total stable interval length divided by 2, assigning points zero length. This is geometric coverage of the chosen domain, not a probability or confidence score.",
+  "controls": "All panels report whether a 0.58 loss-first log for weight 3 automatically certifies the full map. Also reuse the original published GPT session as-is. Distinguish additional calls, total reverse and total two-pass cost. Grid diagnoses count distinct ordered outcomes on open regions separately from exact tied events. Missingness bounds use known counts of missing grades, no assumption that any are correct."
+}
