@@ -1,5 +1,7 @@
 # ReproCheck
 
+Start with the [0.61.0 sensitivity analysis](benchmarks/pairing_stress/) and [current research report](docs/infomatrix/Paper/ReproCheck-EN.pdf). The studies below retain their original version numbers and evaluation scopes.
+
 [![CI](https://github.com/nazkari86-lab/reprocheck/actions/workflows/ci.yml/badge.svg)](https://github.com/nazkari86-lab/reprocheck/actions/workflows/ci.yml)
 [![Python 3.11-3.14](https://img.shields.io/badge/python-3.11--3.14-3776ab.svg)](https://www.python.org/)
 [![License: MIT](https://img.shields.io/badge/license-MIT-2f855a.svg)](LICENSE)

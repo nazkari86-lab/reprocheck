@@ -15,7 +15,12 @@ const words = {
     classTitle:"Class origins", classHelp:"Check complete numeric vocabularies for a possible zero- or one-based offset. Candidates require confirmation from the class dictionary.",
     classFile:"CSV with item_id, reference and model columns", classes:"Number of classes", classRun:"Check class origins", imagenet:"View cached ImageNet example",
     linkTitle:"Linkage bounds", linkHelp:"Find the smallest and largest A minus B hit gap across shared assignments within each block. Empty label sets are excluded.",
-    linkFile:"CSV with block, a, b, accepted", linkRun:"Calculate bounds", labLimit:"Lab uploads are limited to 24 MB. Linkage checks accept up to 2,000 rows and 32 per block.",
+    linkFile:"CSV with block, a, b, accepted", linkRun:"Calculate bounds", labLimit:"Linkage CSVs are limited to 16 MB. Linkage checks accept up to 2,000 rows and 32 per block.",
+    stressRun:"Run pairing sensitivity", linkExample:"Load and calculate example", exampleDownload:"Download example CSV",
+    verifyTitle:"Verify a certificate", verifyHelp:"Check a downloaded certificate against its original CSV. Verification checks the supplied bounds without running the assignment solver.",
+    verifyCsv:"Original linkage CSV", verifyProof:"Certificate JSON", verifyRun:"Verify certificate", verifyLimit:"CSV up to 16 MB and certificate up to 32 MB. Linkage row limits also apply.",
+    sensitivity:"Pairing sensitivity", relaxed:"Maximum unpaired blocks (k)", stressNote:"Up to k blocks may match A and B independently. Other blocks retain shared matching. Bounds are hit differences.",
+    firstLoss:"First loss of a strict winner", never:"Lead survives every k", strictWinner:"Strict winner", aWinner:"A", bWinner:"B", noWinner:"None", verifiedProof:"Certificate verified", verifyScope:"Bounds and CSV hash checked without solving again.",
     footer:"Evidence stays tied to its source.", busy:"Review in progress…", loading:"Loading…", failure:"The request could not be completed.",
     review:"Evidence review", needs:"Needs review", passed:"Checks passed", verified:"Verified", supported:"Supported", mismatch:"Incorrect", no_evidence:"Unverified",
     claims:"Claim checks", incorrect:"Incorrect", unverified:"Unverified", verifiedCount:"Verified", supportedCount:"Supported",
@@ -54,7 +59,12 @@ const words = {
     classTitle:"Нумерация классов", classHelp:"Проверка полных числовых словарей на возможный сдвиг между нумерацией с нуля и с единицы. Сверьте словарь классов.",
     classFile:"CSV с item_id, reference и столбцами моделей", classes:"Число классов", classRun:"Проверить классы", imagenet:"Пример ImageNet из кеша",
     linkTitle:"Границы сопоставления", linkHelp:"Найдите минимальную и максимальную разность попаданий A и B при общих перестановках внутри блока. Пустые метки исключаются.",
-    linkFile:"CSV с block, a, b, accepted", linkRun:"Вычислить границы", labLimit:"До 24 МБ, 2 000 строк и 32 строк на блок.",
+    linkFile:"CSV с block, a, b, accepted", linkRun:"Вычислить границы", labLimit:"CSV до 16 МБ, до 2 000 строк и до 32 строк на блок.",
+    stressRun:"Проверить чувствительность", linkExample:"Показать пример на трёх строках", exampleDownload:"Скачать пример CSV",
+    verifyTitle:"Проверить сертификат", verifyHelp:"Сверьте скачанный сертификат с исходным CSV. Проверка границ выполняется без повторного поиска оптимального сопоставления.",
+    verifyCsv:"Исходный CSV сопоставления", verifyProof:"Сертификат JSON", verifyRun:"Проверить сертификат", verifyLimit:"CSV до 16 МБ, сертификат до 32 МБ. Действуют ограничения числа строк.",
+    sensitivity:"Устойчивость результата", relaxed:"Допустимое число таких блоков (k)", stressNote:"В любых k блоках прогнозы A и B можно переставлять независимо. В остальных блоках сопоставление общее. Границы показывают разность попаданий.",
+    firstLoss:"Минимум блоков для потери гарантии", never:"Гарантия сохраняется при любом k", strictWinner:"Гарантированный лидер", aWinner:"A", bWinner:"B", noWinner:"Нет", verifiedProof:"Сертификат проверен", verifyScope:"Границы и хеш CSV проверены без повторного решения.",
     footer:"Доказательства связаны с источником.", busy:"Идёт проверка…", loading:"Загрузка…", failure:"Не удалось выполнить запрос.",
     review:"Проверка данных", needs:"Нужна проверка", passed:"Проверки пройдены", verified:"Пересчитано", supported:"Подтверждено", mismatch:"Ошибка", no_evidence:"Нет доказательств",
     claims:"Проверка утверждений", incorrect:"Ошибки", unverified:"Без доказательств", verifiedCount:"Пересчитано", supportedCount:"Подтверждено",
@@ -219,13 +229,18 @@ function renderAudit(data, example = false, corrected = false) {
   const save = el("button", t("download"), "secondary"); save.type = "button"; save.addEventListener("click", () => download(data, "reprocheck-audit.json"));
   chain.append(save); root.append(chain);
 }
+let auditVersion = 0;
 async function auditRequest(url, options, example, corrected) {
+  const version = ++auditVersion;
   const panel = $("results");
   panel.setAttribute("aria-busy", "true");
   $("result-content").replaceChildren(el("p", t("busy"), "muted"));
-  try { renderAudit(await request(url, options), example, corrected); }
-  catch (error) { $("result-content").replaceChildren(el("p", error.message || t("failure"), "error")); }
-  finally { panel.setAttribute("aria-busy", "false"); }
+  try {
+    const result = await request(url, options);
+    if (version === auditVersion) renderAudit(result, example, corrected);
+  } catch (error) {
+    if (version === auditVersion) $("result-content").replaceChildren(el("p", error.message || t("failure"), "error"));
+  } finally { if (version === auditVersion) panel.setAttribute("aria-busy", "false"); }
 }
 function runDemo(corrected = false) {
   return auditRequest("/api/studio/demo?corrected=" + corrected, {method:"POST"}, true, corrected);
@@ -235,6 +250,11 @@ $("demo").addEventListener("click", () => runDemo());
 const auditForm = $("audit-form");
 const archiveInput = auditForm.elements.namedItem("project_archive");
 const reportInput = auditForm.elements.namedItem("report");
+auditForm.addEventListener("input", () => {
+  auditVersion++;
+  $("results").setAttribute("aria-busy", "false");
+  $("result-content").replaceChildren(el("p", t("empty"), "muted"));
+});
 archiveInput.addEventListener("change", () => {
   const usingArchive = Boolean(archiveInput.files.length);
   reportInput.required = !usingArchive;
@@ -243,6 +263,7 @@ archiveInput.addEventListener("change", () => {
   }
 });
 async function runArchive(form) {
+  const version = ++auditVersion;
   const panel = $("results");
   panel.setAttribute("aria-busy", "true");
   $("result-content").replaceChildren(el("p", t("busy"), "muted"));
@@ -254,10 +275,10 @@ async function runArchive(form) {
       snapshot = await request("/api/audit/jobs/" + encodeURIComponent(created.job_id));
     }
     if (snapshot.status === "failed") throw new Error(snapshot.error || t("failure"));
-    renderAudit(snapshot.result);
+    if (version === auditVersion) renderAudit(snapshot.result);
   } catch (error) {
-    $("result-content").replaceChildren(el("p", error.message || t("failure"), "error"));
-  } finally { panel.setAttribute("aria-busy", "false"); }
+    if (version === auditVersion) $("result-content").replaceChildren(el("p", error.message || t("failure"), "error"));
+  } finally { if (version === auditVersion) panel.setAttribute("aria-busy", "false"); }
 }
 auditForm.addEventListener("submit", event => {
   event.preventDefault();
@@ -306,20 +327,192 @@ function renderLink(data) {
     target.append(save);
   }
 }
+function renderVerified(data) {
+  const target = $("verify-result");
+  target.replaceChildren(el("h4", t("verifiedProof")), el("p", t("verifyScope"), "source"));
+  for (const [label, value] of [["lower", data.min_gap], ["upper", data.max_gap], ["order", t(data.order)]]) {
+    target.append(el("p", t(label) + " · " + value, "values"));
+  }
+  target.append(el("p", "SHA-256 " + data.sha256, "source"));
+}
+function renderStress(data) {
+  const target = $("stress-result");
+  target.replaceChildren(el("h4", t("sensitivity")), el("p", t("stressNote"), "source"));
+  const label = el("label", t("relaxed") + " ");
+  const slider = el("input");
+  slider.type = "range"; slider.min = "0"; slider.max = String(data.blocks); slider.step = "1";
+  slider.value = "0";
+  const count = el("output", "0 / " + data.blocks);
+  slider.id = "stress-budget";
+  label.htmlFor = slider.id;
+  count.setAttribute("for", slider.id);
+  const live = el("div");
+  live.setAttribute("aria-live", "polite");
+  const last = data.curve[data.blocks];
+  const span = Math.max(1, -last.min_gap, last.max_gap);
+  const graphic = el("div", null, "gap");
+  graphic.setAttribute("aria-hidden", "true");
+  const interval = el("div", null, "gap-interval");
+  graphic.append(interval);
+  const axis = el("div", null, "gap-scale");
+  axis.setAttribute("aria-hidden", "true");
+  axis.append(el("span", "−" + span), el("span", lang === "ru" ? "Ничья" : "Tie"), el("span", "+" + span));
+  function update() {
+    const k = Number(slider.value);
+    const point = data.curve[k];
+    count.textContent = k + " / " + data.blocks;
+    const winner = point.min_gap > 0 ? "aWinner" : point.max_gap < 0 ? "bWinner" : "noWinner";
+    interval.style.left = (50 + 50 * point.min_gap / span) + "%";
+    interval.style.width = (50 * (point.max_gap - point.min_gap) / span) + "%";
+    interval.style.background = winner === "noWinner" ? "var(--accent)" : "var(--green)";
+    slider.setAttribute("aria-valuetext", count.textContent);
+    live.replaceChildren(
+      el("p", t("lower") + " · " + point.min_gap, "values"),
+      el("p", t("upper") + " · " + point.max_gap, "values"),
+      el("p", t("order") + " · " + t(point.order), "values"),
+      el("p", t("strictWinner") + " · " + t(winner), "values")
+    );
+  }
+  slider.addEventListener("input", update);
+  const loss = data.first_loss === 0
+    ? (lang === "ru" ? "Лидер не гарантирован уже при k = 0." : "No guaranteed leader even at k = 0.")
+    : t("firstLoss") + " · " + (data.first_loss ?? t("never"));
+  target.append(label, count, slider, graphic, axis, live, el("p", loss, "source"));
+  if (data.critical_blocks.length) {
+    const detail = el("details", null, "trace");
+    detail.append(el("summary", lang === "ru" ? "Какие блоки проверить?" : "Which blocks should I check?"));
+    detail.append(el("p", lang === "ru"
+      ? "Один минимальный набор, при котором лидер может измениться или возникнет ничья. Блоки пронумерованы с 1 в порядке появления в CSV."
+      : "One smallest set that can remove the lead. Numbers start at 1 in order of first appearance in the CSV."));
+    detail.append(el("p", data.critical_blocks.join(", "), "values"));
+    target.append(detail);
+  }
+  const save = el("button", lang === "ru" ? "Скачать расчёт в JSON" : "Download analysis JSON", "secondary");
+  save.type = "button";
+  save.onclick = () => download(data, "reprocheck-pairing.json");
+  target.append(save);
+  target.append(el("p", "SHA-256 " + data.sha256, "source"));
+  update();
+}
+const labVersions = new Map();
+function invalidateLab(target) {
+  labVersions.set(target, (labVersions.get(target) || 0) + 1);
+  $(target).replaceChildren();
+  return labVersions.get(target);
+}
+async function submitLab(target, url, form, render) {
+  const version = invalidateLab(target);
+  const panel = $(target);
+  panel.replaceChildren(el("p", t("loading"), "muted"));
+  try {
+    const result = await request(url, {method:"POST", body:new FormData(form)});
+    if (labVersions.get(target) === version) render(result);
+  } catch (error) {
+    if (labVersions.get(target) === version) panel.replaceChildren(el("p", t("error") + " · " + error.message, "error"));
+  }
+}
 function labForm(id, target, url, render) {
-  $(id).addEventListener("submit", async event => {
+  $(id).addEventListener("input", () => invalidateLab(target));
+  $(id).addEventListener("submit", event => {
     event.preventDefault();
-    const panel = $(target);
-    panel.replaceChildren(el("p", t("loading"), "muted"));
-    try { render(await request(url, {method:"POST", body:new FormData(event.currentTarget)})); }
-    catch (error) { panel.replaceChildren(el("p", t("error") + " · " + error.message, "error")); }
+    submitLab(target, url, event.currentTarget, render);
   });
 }
 labForm("class-form", "class-result", "/api/studio/class-audit", data => renderClass(data));
 labForm("link-form", "link-result", "/api/studio/link-bounds", renderLink);
+labForm("verify-form", "verify-result", "/api/studio/link-verify", renderVerified);
+$("link-form").addEventListener("input", () => invalidateLab("stress-result"));
+$("stress-run").addEventListener("click", () => {
+  const form = $("link-form");
+  if (form.reportValidity()) submitLab("stress-result", "/api/studio/link-stress", form, renderStress);
+});
+$("link-example").addEventListener("click", async () => {
+  const version = invalidateLab("link-result");
+  invalidateLab("stress-result");
+  try {
+    const response = await fetch("/api/studio/link-example");
+    if (!response.ok) throw new Error(t("failure"));
+    const blob = await response.blob();
+    if (labVersions.get("link-result") !== version) return;
+    const transfer = new DataTransfer();
+    transfer.items.add(new File([blob], "link-example.csv", {type:"text/csv"}));
+    $("link-form").elements.namedItem("file").files = transfer.files;
+    invalidateLab("stress-result");
+    submitLab("link-result", "/api/studio/link-bounds", $("link-form"), renderLink);
+  } catch (error) {
+    if (labVersions.get("link-result") === version) $("link-result").replaceChildren(el("p", t("error") + " · " + error.message, "error"));
+  }
+});
 $("imagenet").addEventListener("click", async () => {
   const target = $("class-result");
+  const version = invalidateLab("class-result");
   target.replaceChildren(el("p", t("loading"), "muted"));
-  try { renderClass(await request("/static/imagenet.json"), true); }
-  catch (error) { target.replaceChildren(el("p", t("error") + " · " + error.message, "error")); }
+  try {
+    const data = await request("/static/imagenet.json");
+    if (labVersions.get("class-result") === version) renderClass(data, true);
+  } catch (error) {
+    if (labVersions.get("class-result") === version) target.replaceChildren(el("p", t("error") + " · " + error.message, "error"));
+  }
 });
+
+// This exploratory curve is computed from a fixed public panel, never from a user's CSV.
+async function pairingExplorer() {
+  const k = $("study-k"), limit = $("study-value"), distinct = $("distinct");
+  const ru = lang === "ru", text = (a,b) => ru ? b : a;
+  const fmt = n => n.toLocaleString(ru ? "ru-RU" : "en-US");
+  const response = await fetch("/static/pairing.csv");
+  if (!response.ok) throw new Error(t("failure"));
+  const rows = (await response.text()).trim().split(/\r?\n/).slice(1).map(line => line.split(",").map(Number));
+  if (rows.length !== 1001 || rows.some(([i,a,b],j) => i !== j || !Number.isInteger(a) || !Number.isInteger(b))) throw new Error(t("failure"));
+  const plot = document.createElementNS("http://www.w3.org/2000/svg","svg");
+  plot.setAttribute("viewBox", "0 0 580 248");
+  plot.setAttribute("role","img");
+  $("study-plot").append(plot);
+  function draw(tag, attributes, content) {
+    const shape = document.createElementNS(plot.namespaceURI,tag);
+    for (const [key,value] of Object.entries(attributes)) shape.setAttribute(key,String(value));
+    if (content !== undefined) shape.textContent = content;
+    plot.append(shape); return shape;
+  }
+  let dot, marker, col;
+  const X = n => 67 + 0.478*n, Y = n => 212 - (n-500)*.157;
+  function setup() {
+    col = distinct.checked ? 2 : 1;
+    plot.replaceChildren();
+    const start = rows[0][col], end = rows[1000][col];
+    plot.setAttribute("aria-label", text("Guaranteed winners fall from ","Число гарантированных победителей убывает от ")+fmt(start)+text(" to "," до ")+fmt(end));
+    for (const n of [start, 1000, end]) {
+      draw("line", {x1:67,y1:Y(n),x2:545,y2:Y(n),stroke:n===end?"#63533d":"#d7d0c0","stroke-dasharray":n===end?"5 4":"none"});
+      draw("text",{x:56,y:Y(n)+5,"text-anchor":"end"},fmt(n));
+    }
+    for (const n of [0,250,500,750,1000]) draw("text",{x:X(n),y:237,"text-anchor":"middle"},fmt(n));
+    const d = rows.map(r=>X(r[0])+","+Y(r[col])).join(" ");
+    draw("polygon",{points:d+" 545,"+Y(end)+" 67,"+Y(end),fill:"#dce8db"});
+    draw("polyline",{points:d,fill:"none",stroke:"#27634a","stroke-width":3.3});
+    marker=draw("line",{y1:18,y2:214,stroke:"#ad361c","stroke-width":1.7});
+    dot=draw("circle",{r:6.5,fill:"#b3391b",stroke:"#fff","stroke-width":2});
+    update();
+  }
+  function update() {
+    const i = Number(k.value), n = rows[i][col], base = rows[1000][col], extra = rows[0][col]-base;
+    limit.textContent = "k = "+fmt(i);
+    marker.setAttribute("x1",X(i));marker.setAttribute("x2",X(i));
+    dot.setAttribute("cx",X(i));dot.setAttribute("cy",Y(n));
+    const phrase = ru
+      ? "Из "+fmt(extra)+" дополнительных решений сохраняется "+fmt(n-base)+". Раздельный расчёт даёт "+fmt(base)+"."
+      : fmt(n-base)+" of "+fmt(extra)+" extra decisions remain. Separate ranges settle "+fmt(base)+".";
+    $("study-number").replaceChildren(el("strong", fmt(n)+" / "+fmt(col===1?5151:4186)),el("p",phrase));
+    for(const b of $("study-preset").children) b.setAttribute("aria-pressed", String(+b.value===i));
+  }
+  for (const value of [0,1,10,50,100,500,1000]) {
+    const b = el("button",fmt(value),"secondary");b.value=value;b.type="button";
+    b.onclick=()=>{k.value=value;update()};$("study-preset").append(b);
+  }
+  k.disabled=false;k.oninput=update;distinct.onchange=setup;setup();
+}
+$("pairing").addEventListener("toggle", () => {
+  if ($("pairing").open && !$("study-plot").firstChild) pairingExplorer().catch(e=>{$("study-number").textContent=e.message});
+});
+if (location.hash==="#pairing") {
+  selectTab("lab");$("pairing").open=true;$("pairing").scrollIntoView();
+}

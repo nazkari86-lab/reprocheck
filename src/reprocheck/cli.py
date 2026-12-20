@@ -274,6 +274,10 @@ def build_parser() -> argparse.ArgumentParser:
         links = subparsers.add_parser(name, help=help_text)
         links.add_argument("--rows", type=Path, required=True)
         links.add_argument("--proof", type=Path, required=True)
+    stress = subparsers.add_parser(
+        "link-stress", help="bound paired gaps with up to k blocks independently permuted"
+    )
+    stress.add_argument("--rows", type=Path, required=True)
     for name, help_text in (
         ("table-match", "find a correspondence between prediction matrices"),
         ("table-verify", "verify a correspondence against both original files"),
@@ -717,6 +721,7 @@ def main(argv: list[str] | None = None) -> int:
         "order-session",
         "link-bounds",
         "link-verify",
+        "link-stress",
         "table-match",
         "table-verify",
         "review-rescore",
@@ -882,6 +887,10 @@ def main(argv: list[str] | None = None) -> int:
                 from .order_proof import verify_order
 
                 result = verify_order(args.scores, args.folder, args.sha256, args.audit)
+            elif args.command == "link-stress":
+                from .link_stress import stress_csv
+
+                result = stress_csv(args.rows)
             elif args.command in ("link-bounds", "link-verify"):
                 from .link_bounds import link_csv
 

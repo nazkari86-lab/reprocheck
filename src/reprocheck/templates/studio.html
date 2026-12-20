@@ -87,6 +87,26 @@
     </section>
     <section id="lab-panel" role="tabpanel" aria-labelledby="lab-tab" hidden>
       <div class="lab-heading"><div class="section-kicker"><span>03</span><span data-i18n="labTools">RESEARCH TOOLS</span></div><h2 data-i18n="labTitle">Investigate the assumptions</h2><p class="muted" data-i18n="labIntro">Run bounded checks on numeric class origins or uncertain item linkage.</p></div>
+      <details class="study" id="pairing">
+        <summary>{{ 'Что будет, если нарушить порядок прогнозов? 5 151 пара ImageNet' if lang=='ru' else 'What if the predictions are out of order? Explore 5,151 ImageNet pairs' }}</summary>
+        <div class="study-body">
+          <div>
+            <p class="study-kicker">{{ 'Сохранённые результаты ModelSelector и ReaL' if lang=='ru' else 'Archived ModelSelector and ReaL results' }}</p>
+            <h3>{{ 'В скольких парах сохраняется лидер?' if lang=='ru' else 'How many pairs still have a guaranteed winner?' }}</h3>
+            <p>{{ 'В каждом из k классов прогнозы B могут стоять в любом порядке относительно A. Для каждой пары рассматриваем худший набор классов.' if lang=='ru' else 'In up to k classes, B can appear in any order relative to A. Each pair faces its own worst set of classes.' }}</p>
+            <div id="study-number" aria-live="polite"></div>
+            <label class="study-switch"><input id="distinct" type="checkbox"> {{ 'Убрать повторы прогнозов' if lang=='ru' else 'Remove duplicate prediction columns' }}</label>
+            <a href="/static/pairing.csv" download>{{ 'Скачать 1 001 результат в CSV' if lang=='ru' else 'Download all 1,001 settings as CSV' }}</a>
+          </div>
+          <div>
+            <div id="study-plot"></div>
+            <label for="study-k">{{ 'Максимум классов с нарушенным порядком' if lang=='ru' else 'Maximum classes with broken pairing' }}</label>
+            <output id="study-value" for="study-k"></output>
+            <input type="range" id="study-k" min="0" max="1000" step="1" value="10" disabled>
+            <div id="study-preset"></div>
+          </div>
+        </div>
+      </details>
       <div class="lab-grid">
         <article class="lab-card">
           <span class="number">A / 01</span><h3 data-i18n="classTitle">Class origins</h3>
@@ -105,9 +125,24 @@
           <form id="link-form">
             <label><span data-i18n="linkFile">CSV with block, a, b, accepted</span><input type="file" name="file" accept=".csv" required></label>
             <button class="primary" data-i18n="linkRun">Calculate bounds</button>
+            <button class="secondary" type="button" id="stress-run" data-i18n="stressRun">Run pairing sensitivity</button>
           </form>
-          <p class="privacy" data-i18n="labLimit">Lab uploads are limited to 2 MB. Linkage checks accept up to 2,000 rows and 32 per block.</p>
+          <button class="secondary" type="button" id="link-example" data-i18n="linkExample">Load and calculate example</button>
+          <a class="example-download" href="/api/studio/link-example" download data-i18n="exampleDownload">Download example CSV</a>
+          <p class="privacy" data-i18n="labLimit">Linkage CSVs are limited to 16 MB. Linkage checks accept up to 2,000 rows and 32 per block.</p>
           <div id="link-result" class="lab-result" aria-live="polite"></div>
+          <div id="stress-result" class="lab-result" aria-live="polite"></div>
+        </article>
+        <article class="lab-card">
+          <span class="number">C / 03</span><h3 data-i18n="verifyTitle">Verify a certificate</h3>
+          <p data-i18n="verifyHelp">Check a downloaded certificate against its original CSV. Verification checks the supplied bounds without running the assignment solver.</p>
+          <form id="verify-form">
+            <label><span data-i18n="verifyCsv">Original linkage CSV</span><input type="file" name="file" accept=".csv" required></label>
+            <label><span data-i18n="verifyProof">Certificate JSON</span><input type="file" name="proof" accept=".json" required></label>
+            <button class="primary" data-i18n="verifyRun">Verify certificate</button>
+          </form>
+          <p class="privacy" data-i18n="verifyLimit">CSV up to 16 MB and certificate up to 32 MB. Linkage row limits also apply.</p>
+          <div id="verify-result" class="lab-result" aria-live="polite"></div>
         </article>
       </div>
     </section>

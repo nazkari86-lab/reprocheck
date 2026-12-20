@@ -11,6 +11,17 @@ lab can bound a paired comparison under explicit matching assumptions.
 [Reproduction guide and CSVs](benchmarks/infomatrix_2027/) ·
 [All studies and commands](RESEARCH.md) · [License](LICENSE)
 
+## New in 0.61.0
+
+**How many mismatched classes would change the decision?** Studio now
+computes the smallest number of blocks that could remove a guaranteed lead.
+It identifies one such set and lets a reviewer verify a saved certificate
+against the original CSV without running the optimizer again.
+
+[Open the paper](docs/infomatrix/Paper/ReproCheck-EN.pdf) /
+[Читать по-русски](docs/infomatrix/Paper/ReproCheck-RU.pdf) /
+[Explore the methods and results](benchmarks/pairing_stress/)
+
 ## Try it on your computer
 
 Python 3.11–3.14. Start from a checkout. The commands below are for macOS/Linux.
@@ -39,6 +50,22 @@ loopback by default. Keep it local. The browser sends files to the server.
    checks up to 20 audit JSONs at once and exports CSV. Integrity does not
    authenticate authors or prove that the original inputs were correct.
 
+## Test a broken pairing in one minute
+
+With Studio running, open the [interactive curve](http://127.0.0.1:8000/studio?lang=en#pairing)
+or [график на русском](http://127.0.0.1:8000/studio?lang=ru#pairing). Move the
+slider to change how many classes could have lost the pairing. The chart
+uses archived data. Use the linkage form below it to calculate on your own file.
+
+```sh
+reprocheck link-stress --rows examples/shared-three.csv
+```
+
+The first row guarantees a one-hit advantage for A if the other two rows
+remain paired. With one block unpaired, the smallest gap falls to −1 and
+the largest rises to +3. Check the IDs of the second block before publishing
+a winner. The result names one possible explanation, not an observed error.
+
 ## Input contract
 
 For classification use `id,y_true,y_pred` in predictions and `id,label` in the
@@ -60,8 +87,14 @@ matching for both models establishes **1,622 strict orders**. Subtracting
 separate ranges establishes **774**. A further 3,519 allow either winner
 and ten are fixed ties. These are conditional decisions on dependent pairs.
 
+Allow arbitrary loss of pairing in up to ten of the 1,000 classes and **1,515**
+pairs still have a guaranteed winner. This retains **741 of 848** additional
+decisions. [Check every threshold](benchmarks/pairing_stress/thresholds.csv)
+or [rebuild the full analysis](benchmarks/pairing_stress/).
+
 ```sh
 python -B benchmarks/infomatrix_2027/replay.py
+python -B benchmarks/pairing_stress/replay.py
 reprocheck link-bounds --rows examples/shared-three.csv --proof joint.json
 reprocheck link-verify --rows examples/shared-three.csv --proof joint.json
 ```

@@ -243,3 +243,4 @@ weight-check:
 .PHONY: replay-infomatrix
 replay-infomatrix:
 	python3 -B benchmarks/infomatrix_2027/replay.py
+	python3 -B benchmarks/pairing_stress/replay.py

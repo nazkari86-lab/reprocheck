@@ -4,6 +4,7 @@
 #include <array>
 #include <cstdint>
 #include <iostream>
+#include <string_view>
 #include <stdexcept>
 #include <utility>
 #include <vector>
@@ -99,7 +100,9 @@ std::pair<int, int> range(const Column &left, const Column &right) {
 }
 }
 
-int main() {
+int main(int argc, char **argv) {
+    const bool by_block = argc == 2 && std::string_view(argv[1]) == "--blocks";
+    require(argc == 1 || by_block);
     std::ios::sync_with_stdio(false);
     std::vector<std::pair<int,int>> pairs;
     for (int i = 0; i < m - 1; ++i)
@@ -114,12 +117,18 @@ int main() {
         for (std::size_t k = 0; k < pairs.size(); ++k) {
             auto [i,j] = pairs[k];
             auto [lo,hi] = range(columns[i],columns[j]);
+            if (by_block) {
+                // Offset both signed endpoints into [0,100] for portable bytes.
+                std::cout.put(static_cast<char>(lo + n));
+                std::cout.put(static_cast<char>(hi + n));
+            }
             totals[k].first += lo;
             totals[k].second += hi;
         }
         if ((block+1)%100 == 0) std::cerr << "Verified blocks " << block+1 << '\n';
     }
     require(std::cin.peek() == std::char_traits<char>::eof());
+    if (by_block) return std::cout ? 0 : 1;
     for (std::size_t k = 0; k < pairs.size(); ++k)
         std::cout << pairs[k].first << ' ' << pairs[k].second << ' '
                   << totals[k].first << ' ' << totals[k].second << '\n';
