@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ReproCheck · ImageNet</title>
+<style>
+:root{--ink:#272721;--fade:#665e54;--rule:#cdc5b6;--red:#a53720;--green:#175e53;--blue:#46568a;--paper:#faf7ee}
+*{box-sizing:border-box}body{background:var(--paper);color:var(--ink);font:16px/1.45 -apple-system,BlinkMacSystemFont,Arial,sans-serif;margin:0;padding:0 4vw 38px}main{max-width:1200px;margin:auto}
+header,.row,nav,footer,.key,.controls{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+header,footer,.row{justify-content:space-between}header{border-bottom:1px solid var(--ink);padding:16px 0}
+header strong{color:var(--red);font:700 23px Georgia,serif;letter-spacing:-1px}header span,small,footer,.micro{font-size:13px;color:var(--fade)}
+button,select,input{font:inherit;color:inherit;cursor:pointer;accent-color:var(--red)}
+button,select{background:none;border:1px solid var(--rule);padding:5px 10px;line-height:1.3;border-radius:3px}
+button:hover,button.on{background:var(--ink);color:white;border-color:var(--ink)}
+a{color:var(--green);text-underline-offset:4px}a:hover{color:var(--red)}
+:focus-visible{outline:3px solid var(--blue);outline-offset:4px}
+h1,h2,p{margin:0}h1,h2,.number{font-family:Georgia,'Times New Roman',serif;font-weight:400;line-height:1.08;letter-spacing:-.035em}
+h1{font-size:clamp(35px,4.2vw,60px);margin:25px 0 10px}h2{font-size:clamp(23px,2.25vw,36px)}
+.intro{max-width:920px;color:var(--fade);font-size:17px}
+.grid{margin:25px 0;display:grid;grid-template-columns:minmax(0,43fr) minmax(0,57fr);gap:4vw}
+section{border-top:1px solid var(--ink);padding-top:14px;min-width:0}
+.number{font-size:clamp(30px,3.1vw,48px);color:var(--green);font-variant-numeric:tabular-nums}
+#count .number{font-weight:600}#count{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+#matrix{display:block;width:100%;aspect-ratio:1;cursor:crosshair;background:#e8e2d6}
+.matrix{position:relative;margin:12px auto 10px;width:min(100%,452px)}
+.key{font-size:13px;gap:4px 18px;margin:9px 0}.key span:before{display:inline-block;width:11px;height:11px;background:var(--c);content:"";margin-right:6px}
+label{font-size:15px}select{font-weight:600;margin-left:3px;min-width:65px}
+#chart{width:100%;display:block;cursor:crosshair;touch-action:pan-y}
+#verdict{margin-top:18px;font-size:clamp(23px,2.1vw,34px)}
+#interpret{min-height:3em;color:var(--fade);margin-top:8px}
+.scope{display:flex;align-items:center;gap:16px;margin:12px 0 6px;font-weight:600}
+.scope input[type=range]{width:100%;min-width:50px;flex:1}.scope input[type=number]{width:82px;background:white;border:1px solid var(--rule);padding:6px 4px;text-align:center;border-radius:3px}
+#presets{gap:7px;margin:8px 0 14px}#presets button{font-size:14px;min-height:33px}
+.readout{font-variant-numeric:tabular-nums;border-bottom:1px solid var(--rule);padding:8px 0 12px;gap:8px}
+#gap{font-size:clamp(24px,2.6vw,36px);letter-spacing:-.02em}
+footer{border-top:1px solid var(--ink);padding:15px 0}footer p{max-width:760px}
+#download{color:var(--green);text-decoration:underline;text-underline-offset:4px;border:none;padding:6px 0;font-size:14px}#download:hover{color:var(--red);background:none}
+#marker{position:absolute;pointer-events:none;border:2px solid #181814;box-shadow:0 0 0 2px white;width:13px;height:13px;border-radius:50%;transform:translate(-50%,-50%)}
+#tag{position:absolute;pointer-events:none;display:none;bottom:100%;background:#282620;color:white;padding:4px 9px;font-size:13px}
+@media(max-width:820px){.grid{grid-template-columns:1fr;gap:24px}.detail{grid-row:1}header span{display:none}header{padding:10px 0}nav{font-size:14px;gap:10px}.intro{font-size:15px}.controls{gap:8px}.scope{gap:9px}.readout{margin-top:8px}h1{margin-top:18px}.grid{margin-top:17px}#interpret{min-height:0}#presets button{padding:6px 9px}.matrix{margin-top:16px}}
+@media(max-width:410px){header strong{font-size:20px}header{gap:8px}nav{gap:7px;font-size:13px}nav button{padding:5px 6px}select{min-width:58px;padding:5px}#verdict{margin-top:14px}}
+</style>
+<main>
+<header><strong>ReproCheck</strong><span>ImageNet · ModelSelector · ReaL</span><nav><a id="report"></a><a id="slides"></a><button id="language"></button></nav></header>
+<h1 id="title"></h1><p class="intro" id="intro"></p>
+<div class="grid">
+<section>
+<h2 id="count"><span class="number" id="total"></span><span id="of"></span></h2>
+<p class="micro" id="subtitle"></p>
+<div class="matrix"><canvas id="matrix" width="1020" height="1020" role="img" tabindex="0"></canvas><div id="marker"></div><div id="tag"></div></div>
+<div class="key"><span style="--c:var(--green)" id="rowkey"></span><span style="--c:var(--blue)" id="colkey"></span><span style="--c:#cd672f" id="lostkey"></span><span style="--c:#ded8cc" id="openkey"></span></div>
+<p class="micro" id="help"></p>
+</section>
+<section class="detail">
+<div class="row"><h2 id="pair"></h2><div class="controls"><label>A <select id="a"></select></label><button id="swap">⇄</button><label>B <select id="b"></select></label></div></div>
+<h2 id="verdict" aria-live="polite"></h2><p id="interpret"></p>
+<div class="row readout"><span id="gaplabel"></span><strong class="number" id="gap"></strong></div>
+<svg id="chart" viewBox="0 0 620 220" role="img"></svg>
+<div class="scope"><label for="k" id="klabel"></label><input type="range" id="k" min="0" max="1000" value="115"><input id="amount" type="number" min="0" max="1000" value="115"></div>
+<div id="presets" class="controls"></div>
+<p id="threshold"></p><button id="download"></button>
+</section>
+</div>
+<footer><p id="method"></p><a href="https://github.com/nazkari86-lab/reprocheck/tree/v0.61.0/benchmarks/pairing_stress" id="source"></a></footer>
+</main>
+<script>
+'use strict';
+const rows=[/*PAIR_DATA*/];
+const $=id=>document.getElementById(id), params=new URLSearchParams(location.search);
+let ru=(params.get('lang')||navigator.language).startsWith('ru');
+let A=1,B=6,K=115,low,high,first;
+const pick=(en,rs)=>ru?rs:en, put=(id,en,rs)=>$(id).textContent=pick(en,rs);
+const fmt=n=>Math.abs(n).toLocaleString(ru?'ru-RU':'en-US'), signed=n=>(n<0?'−':n>0?'+':'')+fmt(n);
+const id=(i,j)=>(i-1)*(204-i)/2+j-i-1;
+const order=Array.from({length:102},(_,i)=>i+1), score=Array(103).fill(0);
+for(const [a,b,l,h] of rows){const s=l>0?1:h<0?-1:0;score[a]+=s;score[b]-=s}
+order.sort((a,b)=>score[b]-score[a]||a-b);
+const rank=Array(103);order.forEach((a,i)=>rank[a]=i);
+function expand(value,arr,delta){
+ const ret=[value];
+ for(let i=0;i<arr.length;i+=2)for(let t=0;t<arr[i+1];t++)ret.push(value+=delta*arr[i]);
+ return ret;
+}
+function profile(a,b){
+ const rev=a>b,r=rows[rev?id(b,a):id(a,b)];
+ const l=expand(r[2],r[5],-1),h=expand(r[3],r[6],1);
+ return rev?[h.map(n=>-n),l.map(n=>-n),r[4]]:[l,h,r[4]];
+}
+function matrix(){
+ const c=$('matrix').getContext('2d');c.fillStyle='#faf7ee';c.fillRect(0,0,1020,1020);
+ let count=0;
+ for(const [a,b,l,h,t] of rows){
+  const x=10*rank[b],y=10*rank[a],win=t>K;
+  if(win)count++;
+  const neutral=t===0?'#ded8cc':'#cd672f';
+  c.fillStyle=win?(l>0?'#175e53':'#46568a'):neutral;c.fillRect(x,y,10,10);
+  c.fillStyle=win?(l>0?'#46568a':'#175e53'):neutral;c.fillRect(y,x,10,10);
+ }
+ $('marker').style.left=(rank[B]+.5)*100/102+'%';$('marker').style.top=(rank[A]+.5)*100/102+'%';
+ $('total').textContent=fmt(count);
+ put('of','of 5,151 pairs','из 5 151 пары');
+ put('subtitle','Pairs with a guaranteed winner at k = '+K,'Гарантированный победитель при k = '+K);
+ $('matrix').setAttribute('aria-label',$('count').innerText+'. '+$('subtitle').innerText+'. A '+A+', B '+B+'. '+$('help').innerText);
+}
+function chart(){
+ const l=Math.min(0,low[1000]),h=Math.max(0,high[1000]),x=k=>88+k*.51,y=v=>23+151*(h-v)/(h-l||1);
+ const line=(a,b,c,d,s,dash='')=>'<path stroke="'+s+'" d="M'+a+' '+b+'L'+c+' '+d+'" stroke-dasharray="'+dash+'"/>';
+ const text=(a,b,value,anchor='middle')=>'<text fill="#514e46" font-size="18" text-anchor="'+anchor+'" x="'+a+'" y="'+b+'">'+value+'</text>';
+ const pts=arr=>arr.map((v,i)=>x(i).toFixed(2)+','+y(v).toFixed(2));
+ const top=pts(high),bottom=pts(low);
+ let svg='<polygon fill="#d3e5de" points="'+top.join(' ')+' '+bottom.slice().reverse().join(' ')+'"/>';
+ for(const v of [h,l])if(v&&Math.abs(y(v)-y(0))>20)svg+=line(88,y(v),598,y(v),'#cfcabc')+text(80,y(v)+6,signed(v),'end');
+ for(const k of [0,250,500,750,1000])svg+=line(x(k),23,x(k),174,'#cfcabc','3,4')+text(x(k),204,k);
+ for(const a of [top,bottom])svg+='<polyline fill="none" stroke="#175e53" stroke-width="2.7" points="'+a.join(' ')+'"/>';
+ svg+=line(88,y(0),598,y(0),'#272721')+text(80,y(0)+6,'0','end');
+ svg+=line(x(K),12,x(K),181,'#a53720');
+ for(const v of [low[K],high[K]])svg+='<circle cx="'+x(K)+'" cy="'+y(v)+'" r="5" stroke="#faf7ee" stroke-width="1.7" fill="#a53720"/>';
+ $('chart').innerHTML=svg;
+ $('chart').setAttribute('aria-label',$('gaplabel').innerText+' '+$('gap').innerText+', k = '+K+'. '+$('threshold').innerText);
+}
+function refresh(k){
+ K=Math.max(0,Math.min(1000,Math.round(k)));$('k').value=$('amount').value=K;
+ const l=low[K],h=high[K],winner=l>0?A:h<0?B:0,margin=l>0?l:-h;
+ $('gap').textContent='['+signed(l)+', '+signed(h)+']';
+ $('verdict').style.color=winner?'#175e53':'#a53720';
+ if(winner){
+  put('verdict','Column '+winner+' always wins','Столбец '+winner+' всегда выигрывает');
+  put('interpret','Even in the worst case, its lead in correct predictions is at least '+fmt(margin)+'.',
+    'Минимальный отрыв по числу верных ответов равен '+fmt(margin)+'.');
+ }else{
+  if(l===0&&h===0)put('verdict','Guaranteed tie','Гарантированная ничья');
+  else if(l===0||h===0)put('verdict','A tie is possible','Возможна ничья');
+  else put('verdict','Either column can win','Победить может любая сторона');
+  put('interpret',l===h?'Every allowed assignment gives the same score.':l===0||h===0?'One endpoint is zero. A strict winner cannot be guaranteed.':'The minimum is negative and the maximum is positive. Both can be reached.',
+  l===h?'Число верных ответов совпадает при любом допустимом сопоставлении.':l===0||h===0?'Одна из границ равна нулю. Гарантировать строгое преимущество нельзя.':'Нижняя граница отрицательна, верхняя положительна. Обе достижимы.');
+ }
+ if(first===1001)put('threshold','The winner stays the same even if all 1,000 classes lose pairing.','Победитель сохраняется даже при потере парности во всех 1 000 классах.');
+ else if(!first)put('threshold','No strict lead is guaranteed even with intact pairing.','Даже при полной парности строгого преимущества нет.');
+ else put('threshold','The guarantee holds up to k = '+(first-1)+' and first disappears at k = '+first+'.','Гарантия сохраняется до k = '+(first-1)+' включительно и впервые исчезает при k = '+first+'.');
+ for(const el of $('presets').children){const active=+el.value===K;el.classList.toggle('on',active);el.setAttribute('aria-pressed',String(active))}
+ matrix();chart();
+}
+function choose(a,b,k=K){
+ if(a===b)return;
+ A=a;B=b;[low,high,first]=profile(A,B);
+ $('a').value=A;$('b').value=B;
+ for(const el of $('a').options)el.disabled=+el.value===B;
+ for(const el of $('b').options)el.disabled=+el.value===A;
+ const stops=[0,10,1000];if(first>0&&first<=1000)stops.push(first-1,first);
+ $('presets').replaceChildren();
+ for(const n of [...new Set(stops)].sort((a,b)=>a-b)){
+  const button=document.createElement('button');button.textContent='k = '+n;button.value=n;
+  button.onclick=()=>refresh(n);$('presets').append(button);
+ }
+ refresh(k);
+}
+function language(){
+ document.documentElement.lang=ru?'ru':'en';$('language').textContent=ru?'EN':'RU';
+ put('title','When does the lead disappear?','Когда исчезает преимущество?');
+ put('intro','The images have lost their IDs. Two prediction columns still refer to the same rows, except in up to k classes. Choose a pair and change k to see which conclusions hold for every allowed match.',
+ 'Идентификаторы изображений потеряны. Допустим, что порядок предсказаний двух моделей мог разойтись внутри не более чем k классов. Выберите пару и меняйте k, чтобы узнать, когда победитель гарантирован.');
+ put('report','Paper','Статья');put('slides','Talk','Слайды');
+ const lang=ru?'RU':'EN';
+ const base=location.pathname.includes('/docs/infomatrix/')?'':'https://github.com/nazkari86-lab/reprocheck/raw/refs/heads/main/docs/infomatrix/';
+ $('report').href=base+'Paper/ReproCheck-'+lang+'.pdf';$('slides').href=base+'Defense/ReproCheck-'+lang+'.html#25';
+ put('pair','Prediction columns','Столбцы прогнозов');
+ put('rowkey','Row A wins','Сильнее строка A');put('colkey','Column B wins','Сильнее столбец B');
+ put('lostkey','Lost guarantee','Гарантия потеряна');put('openkey','No initial lead','Гарантии не было');
+ put('help','Click a cell or use the arrow keys. The same pair appears twice with sides reversed. Axes follow wins minus losses at k = 0.',
+ 'Выберите ячейку мышью или стрелками. Каждая пара показана в двух направлениях. Порядок по обеим осям задан разностью побед и поражений при k = 0.');
+ put('gaplabel','Correct predictions, A − B','Разность верных ответов A − B');
+ put('klabel','Class limit, k','Максимум классов, k');
+ $('amount').setAttribute('aria-label',$('klabel').innerText);
+ $('swap').setAttribute('aria-label',pick('Swap columns','Поменять столбцы местами'));
+ put('download','Download all 1,001 intervals for this pair (CSV)','Скачать все интервалы для всех значений k (CSV)');
+ put('method','102 columns and 46,837 scored images. The shaded band shows the extreme attainable scores for each k. Each endpoint has its own worst case. The experiment does not estimate error rates.',
+ '102 столбца, 46 837 оценённых изображений. Границы закрашенной области показывают крайние достижимые разности для каждого k. У каждой границы свой худший случай. Частоту ошибок этот опыт не измеряет.');
+ put('source','Data and method ↗','Данные и методика ↗');
+ choose(A,B);
+}
+for(const side of ['a','b'])for(let i=1;i<=102;i++)$(side).add(new Option(i,i));
+$('a').onchange=e=>choose(+e.target.value,B);$('b').onchange=e=>choose(A,+e.target.value);
+$('swap').onclick=()=>choose(B,A);
+$('language').onclick=()=>{ru=!ru;language()};
+$('k').oninput=e=>refresh(+e.target.value);$('amount').onchange=e=>refresh(e.target.value===''?K:+e.target.value);
+$('chart').onclick=e=>{const r=$('chart').getBoundingClientRect();refresh(((e.clientX-r.left)*620/r.width-88)/.51)};
+function cell(e){
+ const r=$('matrix').getBoundingClientRect(),at=v=>order[Math.max(0,Math.min(101,Math.floor(v*102)))];
+ return [at((e.clientY-r.top)/r.height),at((e.clientX-r.left)/r.width)];
+}
+$('matrix').onclick=e=>choose(...cell(e));
+$('matrix').onpointermove=e=>{const [a,b]=cell(e);$('tag').style.display=a===b?'none':'block';$('tag').textContent='A '+a+'  /  B '+b};
+$('matrix').onpointerleave=()=>$('tag').style.display='none';
+$('matrix').onkeydown=e=>{
+ const moves={ArrowLeft:[0,-1],ArrowRight:[0,1],ArrowDown:[1,0],ArrowUp:[-1,0]};
+ if(!moves[e.key])return;e.preventDefault();const [dy,dx]=moves[e.key];
+ let i=rank[A]+dy,j=rank[B]+dx;if(i===j){i+=dy;j+=dx}
+ if(order[i]&&order[j])choose(order[i],order[j]);
+};
+$('download').onclick=()=>{
+ const csv='column_A,column_B,k,min_gap,max_gap\n'+low.map((v,k)=>[A,B,k,v,high[k]].join(',')).join('\n')+'\n';
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));
+ a.download='ReproCheck-'+A+'-'+B+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+};
+language();
+</script></html>

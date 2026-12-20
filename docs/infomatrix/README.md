@@ -8,6 +8,7 @@ the competition. The Russian version is for preparation.
 
 | Material | English | Русский |
 | --- | --- | --- |
+| All pairs, offline | [Comparison matrix](Explore.html) | [Матрица всех пар](Explore.html) |
 | Interactive slides | [Download HTML](Defense/ReproCheck-EN.html) | [Скачать HTML](Defense/ReproCheck-RU.html) |
 | Editable main slides | [PowerPoint](Defense/ReproCheck-EN.pptx) | Earlier editable English version of the main talk |
 | Slides for printing | [PDF](Defense/ReproCheck-EN.pdf) | [PDF](Defense/ReproCheck-RU.pdf) |

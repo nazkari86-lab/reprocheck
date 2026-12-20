@@ -22,6 +22,11 @@ against the original CSV without running the optimizer again.
 [Читать по-русски](docs/infomatrix/Paper/ReproCheck-RU.pdf) /
 [Explore the methods and results](benchmarks/pairing_stress/)
 
+[Download the interactive comparison matrix](https://github.com/nazkari86-lab/reprocheck/raw/refs/heads/main/docs/infomatrix/Explore.html)
+and open it offline in a browser. Compare any of 5,151 pairs, change the
+number of unpaired classes, or export the interval at every value of k.
+Try columns 1 and 6 at 115 classes, then click **k = 116**.
+
 ![Studio showing 1,515 decisions at ten potentially unpaired classes](docs/infomatrix/Studio.jpg)
 
 ## Try it on your computer

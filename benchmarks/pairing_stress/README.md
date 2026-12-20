@@ -114,3 +114,19 @@ pairs (1,6), (1,4), (59,60) and five individual columns, then compares all
 1,001 budgets on each of those three pairs against the production Python
 implementation. These solvers share the source panel. The tests also check
 small synthetic inputs against exhaustive permutation and subset enumeration.
+
+## Browse every pair offline
+
+Open [Explore.html](../../docs/infomatrix/Explore.html) from the checkout.
+It contains the archived paired bounds, threshold and both loss histograms
+for each of the 5,151 pairs. The plot expands the two histograms in
+descending order and sums their first k values. Swapping columns reverses
+the signs and exchanges endpoints. Each comparison occurs twice in the
+matrix but counts once in the total. Sorting by wins minus losses at k = 0
+is only for display. A blank diagonal excludes self-comparisons.
+
+Use the selectors or click the matrix. Arrow keys move the selection.
+Download a CSV of all 1,001 intervals for the selected orientation.
+The explorer is a companion to the v0.61.0 study. Rebuild with
+`python benchmarks/pairing_stress/explorer.py --write` and omit
+`--write` to check for stale data.
