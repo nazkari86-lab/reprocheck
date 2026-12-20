@@ -21,7 +21,7 @@ the competition. The Russian version is for preparation.
 
 Download the raw HTML file and open it in a browser. The presentation works
 offline. Arrow keys advance, F enters full screen, N shows notes, M opens
-contents, Z enlarges an application capture and Q jumps to the nine backup
+contents, Z enlarges an application capture and Q jumps to the eight backup
 slides. L switches languages. P starts the timed main presentation. The first 17 slides take about
 5 minutes 41 seconds in English and 4 minutes 45 seconds in Russian. T
 switches to a three-minute script before playback. The films are silent, with
@@ -29,23 +29,33 @@ subtitles. The two-minute demonstration and the editable PowerPoint preserve
 the earlier main experiment. The new analysis is in the interactive decks
 and their PDFs.
 
-On slide 4, click a prediction or press 1–4 to change it. On slides 5, 7,
-8, 11, 12 and Q2, use D to change the comparison. R resets the slide.
-V opens the original Studio captures on slides 3–5, 13, 16 and Q3.
-Use Z to zoom and Esc to return. The notes include a downloadable archive
-of the examples and supporting tables. Both languages work offline.
+On slide 4, click a prediction or press 1–4 to change it. Use D on slides
+5, 7 and 8 to change the answer key. R resets the current example. V opens
+the original Studio captures on slides 3–5, 13, 16 and 20. Use Z to zoom
+and Esc to return. The examples preserve the original 0.60 screenshots.
 
-On slide 14, select a mark to inspect an individual control. Drag the line
-on slide 15. In Q8 click the curve or press D to change the maximum number
-of classes that can have lost the pairing. Q9 credits data and assistance.
-The embedded examples use the original captures from the 0.60 study.
+* **11**. Press D to compare only distinct prediction columns.
+* **12**. Press D once to let 115 classes lose pairing, then again for
+  116. For columns 1 and 6 the upper bound changes from −3 to +6.
+* **19**. Press D to compare all 102 columns with the 92 distinct ones
+  at different limits on the number of unpaired classes.
+* **24**. Press D for the three-row sensitivity command. The first two
+  commands verify the original pairing. Releasing block 2 allows either winner.
+
+N opens the script, sources and a downloadable evidence archive. The
+archive includes a supplementary check of all 5,366,000 class intervals
+using both solvers and the same pinned inputs. To repeat it, copy
+`Verification/Extra-check.py` into a checkout and follow its instructions.
+The 26-slide edition remains available in the [v0.61.0 release](https://github.com/nazkari86-lab/reprocheck/releases/tag/v0.61.0).
 
 ## Проверка результатов
 
-В обеих версиях 17 основных слайдов и 9 ответов на вопросы. Клавиша M
+В обеих версиях 17 основных слайдов и 8 ответов на вопросы. Клавиша M
 открывает оглавление, N показывает текст защиты, Q возвращает с вопросов.
-На слайде 25 нажмите D, чтобы менять число классов с нарушенной парностью.
-В разделах 6 и 7 статьи приведены методика и результат этого опыта.
+На слайде 12 нажмите D дважды, чтобы увидеть порог между 115 и 116 классами.
+На слайде 19 клавиша D показывает, сколько сравнений остаются однозначными
+после потери парности. На слайде 24 она открывает команду проверки на трёх
+строках. Разделы 6 и 7 статьи содержат методику и результаты этого опыта.
 
 ## Reproduce the results
 

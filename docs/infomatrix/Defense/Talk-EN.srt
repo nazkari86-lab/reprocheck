@@ -63,12 +63,12 @@ right in this arrangement.
 
 15
 00:01:12,000 --> 00:01:18,667
-Swap those labels and both lose two hits.
-A still leads by one. Separate ranges miss
+Both models lose two correct answers. A
+still wins by one. Separate ranges combine
 
 16
 00:01:18,667 --> 00:01:22,000
-this constraint.
+two incompatible answer keys.
 
 17
 00:01:22,000 --> 00:01:29,333
@@ -98,58 +98,53 @@ Of 5,151 pairs, separate ranges settled
 gives a clear winner in 848 more pairs.
 
 23
-00:01:54,000 --> 00:02:02,000
-For one against six, six leads by at least
-1,617 hits. For one against four, either
+00:01:54,000 --> 00:02:06,000
+Column six still leads if 115 classes lose
+pairing. At 116, either side can win.
 
 24
-00:02:02,000 --> 00:02:06,000
-can win, so I ask for IDs.
+00:02:06,000 --> 00:02:12,667
+The certificate lets another reviewer
+check the bounds. Two solvers agreed in
 
 25
-00:02:06,000 --> 00:02:11,000
-Certificates give matchings and integer
-prices proving the bounds. Two solvers
+00:02:12,667 --> 00:02:16,000
+all 5,366 comparisons including controls.
 
 26
-00:02:11,000 --> 00:02:16,000
-agreed on all 5,366 intervals, including
-controls.
-
-27
 00:02:16,000 --> 00:02:23,333
 I made six variants of each of 13 public
 runs. A separate copy revealed all 39
 
-28
+27
 00:02:23,333 --> 00:02:27,000
 inserted conflicts. Thirteen lacked IDs.
 
-29
+28
 00:02:27,000 --> 00:02:33,500
 Either model can win in 3,519 pairs. Ten
 always tie. All six control pairs needed
 
-30
+29
 00:02:33,500 --> 00:02:40,000
 more than half the classes to reach one
 percentage point.
 
-31
+30
 00:02:40,000 --> 00:02:45,000
 A teacher can check integrity and inspect
 flagged cases. A checksum cannot establish
 
-32
+31
 00:02:45,000 --> 00:02:50,000
 correctness. Our timed human comparison is
 pending.
 
-33
+32
 00:02:50,000 --> 00:02:56,667
 I would request the class dictionary or
 missing IDs. When the winner survives
 
-34
+33
 00:02:56,667 --> 00:03:00,000
 every matching, I can share the proof.
