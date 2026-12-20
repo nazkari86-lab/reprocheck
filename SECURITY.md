@@ -1,8 +1,18 @@
 # Security policy
 
-ReproCheck treats all uploads as untrusted data. The web application limits
-each upload to 20 MB, stores it in a temporary directory, and never executes
-uploaded scripts or notebooks.
+ReproCheck treats all uploads as untrusted data. The regular review form
+limits each file to 20 MB. The Studio lab accepts class panels up to 24 MB,
+linkage CSVs up to 16 MB and proof JSON up to 32 MB. The linkage form also
+limits analysis to 2,000 rows and 32 per block. Uploaded scripts and notebooks
+are never executed.
+
+### Archived study inputs
+
+The three third-party requirements files under
+`benchmarks/reprocheck_ml_v1/data/materialized-development-v1/sources/`
+are frozen benchmark evidence. Do not install them. They can trigger Dependabot
+alerts for packages outside the application environment. Use the project
+lockfile and report dependency issues against the specific manifest.
 
 DOCX expanded content is capped at 100 MB and PDF reports at 1000 pages.
 Certificate verification rejects path traversal, malformed digests, malformed

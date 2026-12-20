@@ -2,24 +2,31 @@
 
 **Which model wins when image IDs are missing?** The defense follows one
 public numbering discrepancy, then tests the shared-matching hypothesis.
-The science report has native Word footnotes. Open the English version for
+The nine-page science report has native Word footnotes. Sections 6 and 7
+study what happens if the predictions themselves are out of order. Open the English version for
 the competition. The Russian version is for preparation.
 
 | Material | English | Русский |
 | --- | --- | --- |
 | Interactive slides | [Download HTML](Defense/ReproCheck-EN.html) | [Скачать HTML](Defense/ReproCheck-RU.html) |
-| Editable main slides | [PowerPoint](Defense/ReproCheck-EN.pptx) | English deck with speaker notes |
+| Editable main slides | [PowerPoint](Defense/ReproCheck-EN.pptx) | Earlier editable English version of the main talk |
 | Slides for printing | [PDF](Defense/ReproCheck-EN.pdf) | [PDF](Defense/ReproCheck-RU.pdf) |
 | Script and jury questions | [Notes](Defense/Notes-EN.pdf) | [Речь и вопросы](Defense/Notes-RU.pdf) |
 | Scientific paper | [Word](Paper/ReproCheck-EN.docx) · [PDF](Paper/ReproCheck-EN.pdf) | [Word](Paper/ReproCheck-RU.docx) · [PDF](Paper/ReproCheck-RU.pdf) |
 | Stand and handout | [A1 poster](Stand/Poster-A1-EN.pdf) · [A4 handout](Stand/Handout-A4-EN.pdf) | English print set |
-| Captioned demonstration | [Silent MP4](Defense/Film-EN.mp4) · [English SRT](Defense/Film-EN.srt) | English film |
+| Three-minute talk | [MP4](Defense/Talk-EN.mp4) and [SRT](Defense/Talk-EN.srt) | [MP4](Defense/Talk-RU.mp4) и [SRT](Defense/Talk-RU.srt) |
+| Slide preview | [English](Defense/Preview-EN.jpg) | [Русский](Defense/Preview-RU.jpg) |
+| Original two-minute demonstration | [Silent MP4](Defense/Film-EN.mp4) · [English SRT](Defense/Film-EN.srt) | English film |
 
 Download the raw HTML file and open it in a browser. The presentation works
 offline. Arrow keys advance, F enters full screen, N shows notes, M opens
-contents, Z enlarges an application capture and Q jumps to the eight backup
+contents, Z enlarges an application capture and Q jumps to the nine backup
 slides. L switches languages. P starts the timed main presentation. The first 17 slides take about
-5 minutes 41 seconds in English. The film is a separate two-minute overview.
+5 minutes 41 seconds in English and 4 minutes 45 seconds in Russian. T
+switches to a three-minute script before playback. The films are silent, with
+subtitles. The two-minute demonstration and the editable PowerPoint preserve
+the earlier main experiment. The new analysis is in the interactive decks
+and their PDFs.
 
 On slide 4, click a prediction or press 1–4 to change it. On slides 5, 7,
 8, 11, 12 and Q2, use D to change the comparison. R resets the slide.
@@ -27,7 +34,29 @@ V opens the original Studio captures on slides 3–5, 13, 16 and Q3.
 Use Z to zoom and Esc to return. The notes include a downloadable archive
 of the examples and supporting tables. Both languages work offline.
 
-## Verify instead of taking the slides on trust
+On slide 14, select a mark to inspect an individual control. Drag the line
+on slide 15. In Q8 click the curve or press D to change the maximum number
+of classes that can have lost the pairing. Q9 credits data and assistance.
+The embedded examples use the original captures from the 0.60 study.
+
+## Проверка результатов
+
+В обеих версиях 17 основных слайдов и 9 ответов на вопросы. Клавиша M
+открывает оглавление, N показывает текст защиты, Q возвращает с вопросов.
+На слайде 25 нажмите D, чтобы менять число классов с нарушенной парностью.
+В разделах 6 и 7 статьи приведены методика и результат этого опыта.
+
+## Reproduce the results
+
+[Example files and tables](Defense/ReproCheck-Evidence.zip) /
+[New experiment](../../benchmarks/pairing_stress/) /
+[All 1,001 budgets](../../benchmarks/pairing_stress/curve.csv) /
+[First loss for every pair](../../benchmarks/pairing_stress/thresholds.csv)
+
+Use the full checkout for the raw-data rebuild. The study archive includes
+all files needed for the offline sensitivity replay from the archived
+histograms. The classroom pilot still has zero participants.
+
 
 [All 5,151 pairs](../../benchmarks/infomatrix_2027/pairs.csv) ·
 [Both public panels](../../benchmarks/infomatrix_2027/numbering.csv) ·

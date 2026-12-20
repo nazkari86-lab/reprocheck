@@ -22,6 +22,8 @@ against the original CSV without running the optimizer again.
 [Читать по-русски](docs/infomatrix/Paper/ReproCheck-RU.pdf) /
 [Explore the methods and results](benchmarks/pairing_stress/)
 
+![Studio showing 1,515 decisions at ten potentially unpaired classes](docs/infomatrix/Studio.jpg)
+
 ## Try it on your computer
 
 Python 3.11–3.14. Start from a checkout. The commands below are for macOS/Linux.

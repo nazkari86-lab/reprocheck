@@ -33,6 +33,13 @@ jobs:
       - run: make dependency-audit
       - name: Generate CycloneDX SBOM
         run: make runtime-sbom
+      - name: Package the bilingual study and its offline replay
+        run: |
+          git archive --format=zip --prefix="ReproCheck-${PACKAGE_VERSION}/" \
+            --output="dist/reprocheck-${PACKAGE_VERSION}-study.zip" HEAD \
+            docs/infomatrix benchmarks/pairing_stress benchmarks/infomatrix_2027 \
+            src/reprocheck/static/pairing.csv examples/shared-three.csv examples/undecided.csv LICENSE
+          unzip -tq "dist/reprocheck-${PACKAGE_VERSION}-study.zip"
       - name: Write checksums
         shell: bash
         run: |
@@ -40,6 +47,7 @@ jobs:
           sha256sum \
             "reprocheck-${PACKAGE_VERSION}-py3-none-any.whl" \
             "reprocheck-${PACKAGE_VERSION}.tar.gz" \
+            "reprocheck-${PACKAGE_VERSION}-study.zip" \
             reprocheck-sbom.cdx.json > SHA256SUMS
           sha256sum -c SHA256SUMS
       - name: Attest release provenance
@@ -48,6 +56,7 @@ jobs:
           subject-path: |
             dist/reprocheck-${{ env.PACKAGE_VERSION }}-py3-none-any.whl
             dist/reprocheck-${{ env.PACKAGE_VERSION }}.tar.gz
+            dist/reprocheck-${{ env.PACKAGE_VERSION }}-study.zip
             dist/reprocheck-sbom.cdx.json
             dist/SHA256SUMS
       - name: Publish immutable GitHub release
@@ -57,8 +66,9 @@ jobs:
           gh release create "$GITHUB_REF_NAME"
           "dist/reprocheck-${PACKAGE_VERSION}-py3-none-any.whl"
           "dist/reprocheck-${PACKAGE_VERSION}.tar.gz"
+          "dist/reprocheck-${PACKAGE_VERSION}-study.zip"
           dist/reprocheck-sbom.cdx.json
           dist/SHA256SUMS
           --verify-tag
-          --generate-notes
+          --notes-file docs/infomatrix/RELEASE.md
           --title "ReproCheck $GITHUB_REF_NAME"

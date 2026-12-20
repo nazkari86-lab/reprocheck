@@ -1,0 +1,155 @@
+1
+00:00:00,000 --> 00:00:06,000
+Would you trust 556 matches on 50,000
+images? I checked another release before
+
+2
+00:00:06,000 --> 00:00:09,000
+ranking the model.
+
+3
+00:00:09,000 --> 00:00:15,667
+The reference starts at one, but column 59
+starts at zero. Adding one reproduces the
+
+4
+00:00:15,667 --> 00:00:19,000
+second file exactly.
+
+5
+00:00:19,000 --> 00:00:25,667
+ReproCheck compares code ranges before
+scores. One of 102 columns stands out. I
+
+6
+00:00:25,667 --> 00:00:29,000
+would request the class dictionary.
+
+7
+00:00:29,000 --> 00:00:36,333
+I trace the claim to four rows. Three hits
+mean 75 percent, but one test example also
+
+8
+00:00:36,333 --> 00:00:40,000
+appears in training.
+
+9
+00:00:40,000 --> 00:00:46,667
+Now the IDs match, but two labels differ.
+Against the test file only C is right.
+
+10
+00:00:46,667 --> 00:00:50,000
+Verification must wait.
+
+11
+00:00:50,000 --> 00:00:57,333
+Could we name a winner without image IDs?
+I thought using the same matching for both
+
+12
+00:00:57,333 --> 00:01:01,000
+models would resolve more pairs.
+
+13
+00:01:01,000 --> 00:01:08,333
+Take these three rows. Only A gets the
+first right. Both models get the other two
+
+14
+00:01:08,333 --> 00:01:12,000
+right in this arrangement.
+
+15
+00:01:12,000 --> 00:01:18,667
+Swap those labels and both lose two hits.
+A still leads by one. Separate ranges miss
+
+16
+00:01:18,667 --> 00:01:22,000
+this constraint.
+
+17
+00:01:22,000 --> 00:01:29,333
+I used 102 columns and 50,000 ImageNet
+rows. Within classes I hid the label
+
+18
+00:01:29,333 --> 00:01:33,000
+links. We scored 46,837 nonempty sets.
+
+19
+00:01:33,000 --> 00:01:40,333
+Each match gets plus one for A alone,
+minus one for B alone, and zero otherwise.
+
+20
+00:01:40,333 --> 00:01:44,000
+Class bounds add together.
+
+21
+00:01:44,000 --> 00:01:50,667
+Of 5,151 pairs, separate ranges settled
+774. Shared matching settled 1,622. That
+
+22
+00:01:50,667 --> 00:01:54,000
+gives a clear winner in 848 more pairs.
+
+23
+00:01:54,000 --> 00:02:02,000
+For one against six, six leads by at least
+1,617 hits. For one against four, either
+
+24
+00:02:02,000 --> 00:02:06,000
+can win, so I ask for IDs.
+
+25
+00:02:06,000 --> 00:02:11,000
+Certificates give matchings and integer
+prices proving the bounds. Two solvers
+
+26
+00:02:11,000 --> 00:02:16,000
+agreed on all 5,366 intervals, including
+controls.
+
+27
+00:02:16,000 --> 00:02:23,333
+I made six variants of each of 13 public
+runs. A separate copy revealed all 39
+
+28
+00:02:23,333 --> 00:02:27,000
+inserted conflicts. Thirteen lacked IDs.
+
+29
+00:02:27,000 --> 00:02:33,500
+Either model can win in 3,519 pairs. Ten
+always tie. All six control pairs needed
+
+30
+00:02:33,500 --> 00:02:40,000
+more than half the classes to reach one
+percentage point.
+
+31
+00:02:40,000 --> 00:02:45,000
+A teacher can check integrity and inspect
+flagged cases. A checksum cannot establish
+
+32
+00:02:45,000 --> 00:02:50,000
+correctness. Our timed human comparison is
+pending.
+
+33
+00:02:50,000 --> 00:02:56,667
+I would request the class dictionary or
+missing IDs. When the winner survives
+
+34
+00:02:56,667 --> 00:03:00,000
+every matching, I can share the proof.
