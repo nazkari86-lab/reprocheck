@@ -1,0 +1,9 @@
+{
+  "design": "Secondary sensitivity analysis on previously inspected ImageNet predictions. Not an independent holdout or external preregistration.",
+  "base": "3e0db6477a1a5d58d2f1bcc3aaa6b29aaf71408c",
+  "inputs": "Same pinned files, class mapping and filter as benchmarks/linkage/panels.py. All 102 ModelSelector columns, 1000 classes, 46837 scored images. No sampling.",
+  "perturbation": "In at most k entire classes an independent within-class permutation of B is possible. All other classes retain paired predictions. Revised label slots are still matched within classes. Each comparison and each endpoint has its own worst case.",
+  "primary": "How many of the 848 additional strict decisions remain strict at k=10? Report the absolute count and retained share.",
+  "secondary": "Report strict totals for every integer k from 0 through 1000. Repeat with the first column of each distinct response vector. Report the first loss of strict order for each pair, including the previously described 1 vs 6 and 1 vs 4.",
+  "checks": "Endpoints at k=0 and 1000 must match archived shared and separate bounds for every pair. Counts must be monotone. Cross-check selected pairs with a full square solver. No independence or frequency interpretation."
+}
