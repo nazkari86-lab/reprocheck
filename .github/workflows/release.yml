@@ -38,8 +38,15 @@ jobs:
           git archive --format=zip --prefix="ReproCheck-${PACKAGE_VERSION}/" \
             --output="dist/reprocheck-${PACKAGE_VERSION}-study.zip" HEAD \
             docs/infomatrix benchmarks/pairing_stress benchmarks/infomatrix_2027 \
+            benchmarks/external_tsml_eval/protocol.json benchmarks/external_tsml_eval/sources \
+            benchmarks/linkage/results/endpoints.json \
             src/reprocheck/static/pairing.csv examples/shared-three.csv examples/undecided.csv LICENSE
           unzip -tq "dist/reprocheck-${PACKAGE_VERSION}-study.zip"
+          check_dir="$(mktemp -d)"
+          unzip -q "dist/reprocheck-${PACKAGE_VERSION}-study.zip" -d "$check_dir"
+          cd "$check_dir/ReproCheck-${PACKAGE_VERSION}"
+          python -I benchmarks/pairing_stress/replay.py
+          python -I benchmarks/infomatrix_2027/replay.py
       - name: Write checksums
         shell: bash
         run: |

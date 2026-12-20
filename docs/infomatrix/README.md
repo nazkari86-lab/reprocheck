@@ -53,9 +53,22 @@ The embedded examples use the original captures from the 0.60 study.
 [All 1,001 budgets](../../benchmarks/pairing_stress/curve.csv) /
 [First loss for every pair](../../benchmarks/pairing_stress/thresholds.csv)
 
-Use the full checkout for the raw-data rebuild. The study archive includes
-all files needed for the offline sensitivity replay from the archived
-histograms. The classroom pilot still has zero participants.
+From the top directory of the extracted **study ZIP**, run the first
+command with Python 3.11–3.14. It verifies the 5,151 loss thresholds and
+1,001 rows of the sensitivity curve using the standard library. The second
+command requires ReproCheck 0.61.0 and its runtime dependencies installed.
+It checks the pair table, 78 controlled audits and label exchanges using
+archived endpoints and original tsml-eval predictions.
+
+```sh
+python -I benchmarks/pairing_stress/replay.py
+python -I benchmarks/infomatrix_2027/replay.py
+```
+
+Both commands work offline once installed. Recomputing the endpoints from
+raw ImageNet predictions and auditing the numbering require the full
+checkout and the pinned external inputs. The classroom pilot still has
+zero participants.
 
 
 [All 5,151 pairs](../../benchmarks/infomatrix_2027/pairs.csv) ·
